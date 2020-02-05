@@ -10,12 +10,12 @@ public interface DirectionEnum {
      * 
      * @return movement along the X axis.
      */
-    int getX();
+    int movementAlongX();
  
     /**
      * 
      * @return movement along the Y axis.
      */
-    int getY();
+    int movementAlongY();
 
 }
