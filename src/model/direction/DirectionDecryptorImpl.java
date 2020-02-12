@@ -6,11 +6,12 @@ package model.direction;
  *
  */
 public class DirectionDecryptorImpl implements DirectionDecryptor {
-    /**
-     * 
-     */
+  
     @Override
     public DirectionEnum getDirection(final int parameter) {
+        if (parameter < 0) {
+            throw new IllegalArgumentException();
+        }
         return DirectionEnumImpl.getDirection(parameter % DirectionEnumImpl.SIZE);
     }
 
