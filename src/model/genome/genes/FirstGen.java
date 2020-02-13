@@ -1,0 +1,22 @@
+package model.genome.genes;
+
+import model.cell.Cell;
+
+/**
+ * 
+ * Something.
+ *
+ */
+public class FirstGen implements Gene {
+
+    @Override
+    public void launch(final Cell cell) {
+        System.out.println(getDescription());
+    }
+
+    @Override
+    public final String getDescription() {
+        return "First gene maked for testing";
+    }
+
+}
