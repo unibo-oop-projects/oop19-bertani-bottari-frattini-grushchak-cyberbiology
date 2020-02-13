@@ -28,9 +28,8 @@ public enum DirectionEnumImpl implements DirectionEnum {
         private static final long serialVersionUID = -7069331028250445469L;
 
         {
-            int i = 0;
             for (final DirectionEnumImpl direction : DirectionEnumImpl.values()) {
-                this.put(i++, direction);
+                this.put(direction.ordinal(), direction);
             }
         }
     };
