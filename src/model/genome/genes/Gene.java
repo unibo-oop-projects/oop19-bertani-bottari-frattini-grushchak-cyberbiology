@@ -9,7 +9,7 @@ import model.cell.Cell;
  */
 public interface Gene {
     /**
-     * Launch gene functions.
+     * Launches the functions of gene.
      * @param cell that launches the gene.
      */
     void launch(Cell cell);

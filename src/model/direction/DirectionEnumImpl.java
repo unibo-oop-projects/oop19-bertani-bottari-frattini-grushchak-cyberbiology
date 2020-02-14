@@ -43,9 +43,10 @@ public enum DirectionEnumImpl implements DirectionEnum {
     }
 
     /**
-     * If index is not present in map lunch illegalArgumentExceptin.
      * @param index of direction.
      * @return the direction of this index.
+     * @throws IllegalArgumentException 
+     *              if the index does not correspond to any direction.
      */
     public static DirectionEnum getDirection(final int index) {
         if (!DIRECTION_MAP.containsKey(index)) {

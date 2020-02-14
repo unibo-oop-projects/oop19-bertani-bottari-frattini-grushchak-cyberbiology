@@ -12,6 +12,7 @@ public interface GeneDecryptor {
      * 
      * @param index of a gene.
      * @return A gene that correspond to the index.
+     * @throws IllegalArgumentException if the index has not corresponded gene.
      */
     Gene getGene(int index);
 
@@ -20,7 +21,7 @@ public interface GeneDecryptor {
      * @param index of a possible gene.
      * @return true if the index has a corresponded gene.
      */
-    boolean isGenePresent(int index); // probabilmente serve rinominare
+    boolean isGenePresent(int index);
 
     /**
      * Return index of gene.

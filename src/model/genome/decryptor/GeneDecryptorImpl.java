@@ -24,6 +24,8 @@ public class GeneDecryptorImpl implements GeneDecryptor {
     private static Map<Integer, Gene> genomeMap = new HashMap<>() {
         private static final long serialVersionUID = 132234587117071376L;
         private final Random random = new Random();
+
+        // The list with all possible indexes 
         private final List<Integer> indexes = Stream.iterate(0, i -> i + 1)
                                                     .limit(GENOME_SIZE)
                                                     .collect(Collectors.toList());
@@ -48,9 +50,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
 
     @Override
     public final Gene getGene(final int index) {
-        if (!GeneDecryptorImpl.genomeMap.containsKey(index)) {
-            throw new IllegalArgumentException();
-        }
+        check(!isGenePresent(index));
         return GeneDecryptorImpl.genomeMap.get(index);
     }
 
@@ -59,16 +59,21 @@ public class GeneDecryptorImpl implements GeneDecryptor {
         return GeneDecryptorImpl.genomeMap.containsKey(index);
     }
 
+    // this method can be useful for creating a first cell
     @Override
     public final int getIndexOfGene(final Gene gene) {
         Optional<Integer> index = genomeMap.entrySet().stream()
                                             .filter(f -> f.getValue().equals(gene))
                                             .map(m -> m.getKey())
                                             .findFirst();
-        if (index.isEmpty()) {
+        check(index.isEmpty());
+        return index.get(); 
+    }
+
+    private void check(final boolean exception) {
+        if (exception) {
             throw new IllegalArgumentException();
         }
-        return index.get(); 
     }
 
 }
