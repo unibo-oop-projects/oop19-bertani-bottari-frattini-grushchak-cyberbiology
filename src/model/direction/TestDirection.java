@@ -6,7 +6,7 @@ import org.junit.Test;
 
 /**
  * 
- * Simple tests for directions metods.
+ * Simple tests for directions methods.
  *
  */
 public class TestDirection {

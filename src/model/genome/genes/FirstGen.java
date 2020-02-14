@@ -16,7 +16,7 @@ public class FirstGen implements Gene {
 
     @Override
     public final String getDescription() {
-        return "First gene maked for testing";
+        return GeneDescriptor.extractDescription("lol");
     }
 
 }

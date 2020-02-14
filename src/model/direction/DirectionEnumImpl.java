@@ -43,7 +43,6 @@ public enum DirectionEnumImpl implements DirectionEnum {
     }
 
     /**
-     * If index is not present in map lunch illegalArgumentExceptin.
      * @param index of direction.
      * @return the direction of this index.
      * @throws IllegalArgumentException 
