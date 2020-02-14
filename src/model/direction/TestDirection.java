@@ -31,6 +31,7 @@ public class TestDirection {
         assertEquals(decr.getDirection(i), DirectionEnumImpl.EAST);
         //caso
         assertEquals(decr.getDirection(i), DirectionEnumImpl.EAST);
+        assertEquals(decr.getDirection(i), DirectionEnumImpl.EAST);
     }
 
     /**
