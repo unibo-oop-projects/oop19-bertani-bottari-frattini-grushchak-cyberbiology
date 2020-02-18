@@ -14,7 +14,7 @@ public enum DirectionEnumImpl implements DirectionEnum {
      * Names of relative coordinations compare with a pair.
      * 
      */
-    EAST(0, 1, 0), NORTHEAST(1, 1, -1), NORTH(2, 0, -1), NORTHWEST(3, -1, -1), WEST(4, -1, 0), SOUTHWEST(5, -1, 1), SOUTH(6, 0, 1), SOUTHEAST(7, 1, 1);
+    EAST(1, 0), NORTHEAST(1, -1), NORTH(0, -1), NORTHWEST(-1, -1), WEST(-1, 0), SOUTHWEST(-1, 1), SOUTH(0, 1), SOUTHEAST(1, 1);
 
     /**
      * The number of directions.
@@ -28,9 +28,8 @@ public enum DirectionEnumImpl implements DirectionEnum {
         private static final long serialVersionUID = -7069331028250445469L;
 
         {
-            int i = 0;
-            for (DirectionEnumImpl direction : DirectionEnumImpl.values()) {
-                this.put(i++, direction);
+            for (final DirectionEnumImpl direction : DirectionEnumImpl.values()) {
+                this.put(direction.ordinal(), direction);
             }
         }
     };
@@ -38,15 +37,16 @@ public enum DirectionEnumImpl implements DirectionEnum {
     private final int x;
     private final int y;
 
-    DirectionEnumImpl(final int  index, final int x, final int y) {
+    DirectionEnumImpl(final int x, final int y) {
         this.x = x;
         this.y = y;
     }
 
     /**
-     * If index is not present in map lunch illegalArgumentExceptin.
      * @param index of direction.
      * @return the direction of this index.
+     * @throws IllegalArgumentException 
+     *              if the index does not correspond to any direction.
      */
     public static DirectionEnum getDirection(final int index) {
         if (!DIRECTION_MAP.containsKey(index)) {
