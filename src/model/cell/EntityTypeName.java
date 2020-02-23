@@ -1,0 +1,13 @@
+package model.cell;
+
+/**
+ * enum defining the type of entity present in the square. At the moment only the cell entity is taken
+ *
+ */
+public enum EntityTypeName {
+
+    /**
+     * cell, in turn it can be of different types.
+     */
+    CELL
+}
