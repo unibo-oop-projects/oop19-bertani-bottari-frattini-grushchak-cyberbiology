@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 import model.genome.genes.Gene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
-import model.properties.GenesPropertiesPanel;
+import model.properties.GenesData;
 
 /**
  * 
@@ -17,7 +17,7 @@ import model.properties.GenesPropertiesPanel;
  *
  */
 public class InitializeGenomeMap {
-    private final GenesPropertiesPanel properties;
+    private final GenesData properties;
     // The list with all possible indexes
     private final List<Integer> indexes;
     private final Random random = new Random();
@@ -26,7 +26,7 @@ public class InitializeGenomeMap {
      * 
      * @param properties utilized by genes.
      */
-    public InitializeGenomeMap(final GenesPropertiesPanel properties) {
+    public InitializeGenomeMap(final GenesData properties) {
         this.properties = properties;
 
         this.indexes = Stream.iterate(0, i -> i + 1)

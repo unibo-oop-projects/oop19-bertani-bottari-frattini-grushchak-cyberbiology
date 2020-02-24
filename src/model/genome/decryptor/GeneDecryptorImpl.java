@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.genome.genes.Gene;
-import model.properties.GenesPropertiesPanel;
+import model.properties.GenesData;
 
 /**
  * 
@@ -21,7 +21,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
      * 
      * @param properties utilized by genes.
      */
-    public GeneDecryptorImpl(final GenesPropertiesPanel properties) {
+    public GeneDecryptorImpl(final GenesData properties) {
         genomeMap = new InitializeGenomeMap(properties).createMap();
     }
 

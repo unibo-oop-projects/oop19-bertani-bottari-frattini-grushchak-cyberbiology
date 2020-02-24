@@ -3,28 +3,28 @@ package model.genome.genes;
 import java.util.Random;
 
 import model.cell.Cell;
-import model.properties.GenesPropertiesPanel;
+import model.properties.GenesData;
 /**
  * 
  * Implementation of Mutation gene.
  *
  */
 public class MutationGene implements Gene {
-    private final GenesPropertiesPanel properties;
+    private final GenesData properties;
     private final Random rand = new Random();
 
     /**
      * 
      * @param properties The global properties of genes.
      */
-    public MutationGene(final GenesPropertiesPanel properties) {
+    public MutationGene(final GenesData properties) {
         this.properties = properties;
     }
 
     @Override
     public final void launch(final Cell cell) {
         if (Math.random() < properties.getMutationRate()) {
-            int postion = rand.nextInt(properties.getGenomeSize());
+            int postion = rand.nextInt(cell.getGenomeSize());
             int newGene = rand.nextInt(properties.getNumberOfGenes());
             // cell.getGenome().set(position, newGene));
         }
