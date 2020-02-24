@@ -71,9 +71,10 @@ public interface GenesPropertiesPanel {
      * @return the number of genes in genome of cell.
      */
     int getGenomeSize();
-    
+
     /**
      * The number of possible genes.
+     * 
      * @return a multiple of 8.
      */
     int getNumberOfGenes();

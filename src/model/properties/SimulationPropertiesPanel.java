@@ -22,5 +22,7 @@ public interface SimulationPropertiesPanel {
      * @return world width.
      */
     int getWorldWidth();
+    
+    
 
 }

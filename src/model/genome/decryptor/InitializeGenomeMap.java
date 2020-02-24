@@ -13,7 +13,7 @@ import model.properties.GenesPropertiesPanel;
 
 /**
  * 
- * A class for genome map creating and initialization.
+ * A class for a genome map creation and initialization .
  *
  */
 public class InitializeGenomeMap {
@@ -29,8 +29,9 @@ public class InitializeGenomeMap {
     public InitializeGenomeMap(final GenesPropertiesPanel properties) {
         this.properties = properties;
 
-        this.indexes = Stream.iterate(0, i -> i + 1).limit(this.properties.getNumberOfGenes())
-                .collect(Collectors.toList());
+        this.indexes = Stream.iterate(0, i -> i + 1)
+                        .limit(this.properties.getNumberOfGenes())
+                        .collect(Collectors.toList());
     }
 
     /**
