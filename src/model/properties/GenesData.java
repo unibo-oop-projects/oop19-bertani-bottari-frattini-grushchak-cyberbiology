@@ -1,76 +1,45 @@
 package model.properties;
 
-import java.util.ResourceBundle;
-
 /**
  * 
  * Interface for receiving the properties of genes.
  *
  */
-public interface GenesPropertiesPanel {
+public interface GenesData {
     /**
      * @return the amount of energy required for reproduction.
      */
     int getCostOfReproduction();
 
     /**
-     * At what depth cells can perform photosynthesis.
-     * 
-     * @return a value in range 0,0 - 1,0.
+     * @return At what depth cells can perform photosynthesis.
      */
-    float getSunDepth();
-
-    // TO DO range
-    /**
-     * How effective is photosynthesis.
-     * 
-     * @return a value in range ...
-     */
-    int getSunEfficiency();
+    float getSunPenetration();
 
     /**
-     * At what height cells can absorb minerals.
-     * 
-     * @return a value in range 0,0 - 1,0.
+     * @return How effective is photosynthesis.
+     */
+    int getSunEnergy();
+
+    /**
+     * @return At what depth cells can absorb minerals.
      */
     float getMineralsDepth();
 
-    // TO DO range
     /**
-     * How effective is absorbing of minerals.
-     * 
-     * @return a value in range ...
+     * @return How effective is absorbing of minerals.
      */
-    int getMineralsEfficency();
+    int getMineralsAbsorption();
 
     /**
-     * A mutation rate during reproduction.
-     * 
-     * @return a value in range 0,01 - 0,50.
+     * @return A mutation rate during reproduction.
      */
     float getMutationRate();
 
     /**
-     * How much energy a cell receives if it ate a dead cell.
-     * 
-     * @return a value in range 100 - 500.
+     * @return How much energy a cell receives if it ate a dead cell.
      */
     int getNutritionOfDeadCell();
-
-    /**
-     * @return current language bundle.
-     */
-    ResourceBundle getResourseBundle();
-
-    /**
-     * @return world height.
-     */
-    int getWorldHeight();
-
-    /**
-     * @return the number of genes in genome of cell.
-     */
-    int getGenomeSize();
 
     /**
      * The number of possible genes.

@@ -7,7 +7,7 @@ import java.util.ResourceBundle;
  * Interface for access to all properties of simulation.
  *
  */
-public interface SimulationPropertiesPanel {
+public interface SimulationData {
     /**
      * @return current language bundle.
      */
@@ -22,7 +22,5 @@ public interface SimulationPropertiesPanel {
      * @return world width.
      */
     int getWorldWidth();
-    
-    
 
 }

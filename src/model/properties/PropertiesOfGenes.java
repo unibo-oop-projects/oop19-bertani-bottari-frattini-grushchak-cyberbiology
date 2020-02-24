@@ -59,4 +59,5 @@ public interface PropertiesOfGenes {
      * @return a multiple of 8.
      */
     int getNumberOfGenes();
+    
 }
