@@ -27,12 +27,24 @@ public abstract class AbstractEntity implements Entity {
         this.entityTypeName = entityTypeName;
     }
 
-    @Override
-    public abstract EntityTypeName getTypeEntity();
+    /**
+     * @return the x
+     */
+    public int getX() {
+        return x;
+    }
 
-    @Override
-    public abstract int getPositionX();
+    /**
+     * @return the y
+     */
+    public int getY() {
+        return y;
+    }
 
-    @Override
-    public abstract int getPositionY();
+    /**
+     * @return the entityTypeName
+     */
+    public EntityTypeName getEntityTypeName() {
+        return entityTypeName;
+    }
 }
