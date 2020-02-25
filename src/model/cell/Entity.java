@@ -1,6 +1,3 @@
-/**
- * 
- */
 package model.cell;
 
 /**
@@ -9,16 +6,19 @@ package model.cell;
  *
  */
 public interface Entity {
-
-    TypeEntity getTypeEntity();
-
+    /**
+     * Get the {@link EntityTypeName} of the {@link Entity}.
+     * @return the type of the entity.
+     */
+    EntityTypeName getTypeEntity();
+    /**
+     * Get the X of the {@link Entity} on the map.
+     * @return the X of the word;
+     */
     int getPositionX();
-
-    void setPositionX(int positionX);
-
+    /**
+     * Get the Y of the {@link Entity} on the map.
+     * @return the Y of the word;
+     */
     int getPositionY();
-
-    void setPositionY(int positionY);
-
-    Color getColor();
 }
