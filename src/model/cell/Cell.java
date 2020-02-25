@@ -1,5 +1,5 @@
 package model.cell;
 
-public interface Cell {
+public interface Cell extends Entity {
 
 }
