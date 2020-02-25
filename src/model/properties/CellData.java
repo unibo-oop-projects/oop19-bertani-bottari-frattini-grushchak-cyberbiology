@@ -23,4 +23,9 @@ public interface CellData {
      * @return the number of genes in genome of cell.
      */
     int getGenomeSize();
+
+    /**
+     * jfj.
+     */
+    void bla();
 }
