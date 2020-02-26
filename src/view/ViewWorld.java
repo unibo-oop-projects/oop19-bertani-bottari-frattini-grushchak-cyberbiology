@@ -8,6 +8,7 @@ import java.util.Map;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import date.DataProgram;
 import utilities.Pair;
 
 /* TO DO:
@@ -17,7 +18,7 @@ import utilities.Pair;
 public class ViewWorld extends JFrame {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> buttons = new HashMap<>();
-    private final int size = (int) Math.sqrt(2500);
+    private final int size = (int) Math.sqrt(DataProgram.getNumCellMax());
 
     public ViewWorld() {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -34,6 +35,8 @@ public class ViewWorld extends JFrame {
                 panel.add(square);
             }
         }
+        /*
+         * oppure mondo.foreach {...} DA PENSARE*/
         this.setVisible(true);
     }
 
