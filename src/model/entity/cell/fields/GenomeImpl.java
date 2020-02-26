@@ -1,47 +1,80 @@
 package model.entity.cell.fields;
 
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Random;
+
 public class GenomeImpl implements Genome {
+    /**
+     * the genome list. i choose a linked list because i assume that there is a lot
+     * of mutation.
+     */
+    private final List<Integer> genome = new LinkedList();
+    /**
+     * pointer of current gene.
+     */
+    private int current = 0;
+    /**
+     * the side of genome.
+     */
+    private int size;
+    /**
+     * random for some function.
+     */
+    private final Random rand = new Random();
 
     @Override
-    public void generateRandomGene() {
-        // TODO Auto-generated method stub
-
+    public final int generateRandomGene() {
+        return rand.nextInt(MAX_GENE);
     }
 
     @Override
-    public void changeSideLength(int value) {
-        // TODO Auto-generated method stub
-
+    public final void changeSideLength(final int value) {
+        this.size += value;
+        if (!(this.size > 0)) {
+            throw new IndexOutOfBoundsException();
+        }
+        if (value > 0) {
+            for (int i = 0; i < value; i++) {
+                genome.add(generateRandomGene());
+            }
+        }
     }
 
     @Override
     public void startGene() {
         // TODO Auto-generated method stub
-
+        this.current = round(1);
     }
 
     @Override
-    public int getGeneValue(int index) {
-        // TODO Auto-generated method stub
-        return 0;
+    public final int getGeneValue(final int index) {
+        return this.genome.get(round(index));
     }
 
     @Override
-    public int getGeneIndex(int value) {
-        // TODO Auto-generated method stub
-        return 0;
+    public final int getGeneIndex(final int value) {
+        return this.genome.indexOf(value);
     }
 
     @Override
-    public int getGeneValueWithOffset(int offset) {
-        // TODO Auto-generated method stub
-        return 0;
+    public final void setGene(final int index, final int value) {
+        this.genome.set(round(index), value);
     }
 
     @Override
-    public void setGene(int index, int value) {
-        // TODO Auto-generated method stub
+    public final int getGeneValueWithOffsetAndJump(final int offset) {
+        this.current = round(offset);
+        return this.genome.get(this.current);
+    }
 
+    @Override
+    public final int getSize() {
+        return this.size;
+    }
+
+    private int round(final int value) {
+        return ((this.current + value) % this.size);
     }
 
 }

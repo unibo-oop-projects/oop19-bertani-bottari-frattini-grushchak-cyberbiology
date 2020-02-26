@@ -40,7 +40,7 @@ public interface Genome {
      * @param offset a int for the "Jump"
      * @return the value of the gene index
      */
-    int getGeneValueWithOffset(int offset);
+    int getGeneValueWithOffsetAndJump(int offset);
     /**
      * 
      * @param index index of genome
@@ -48,5 +48,11 @@ public interface Genome {
      * 
      */
     void setGene(int index, int value);
+    /**
+     * 
+     * @return
+     * the size of the genome
+     */
+    int getSize();
 
 }
