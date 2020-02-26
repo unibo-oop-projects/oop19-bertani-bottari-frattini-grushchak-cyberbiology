@@ -22,7 +22,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * the GENOME.
      * 
-     * a classe with amethod for genes manipulation and all genes data.
+     * a class with a method for genes manipulation and all genes data.
      */
     private final Genome genome;
 
