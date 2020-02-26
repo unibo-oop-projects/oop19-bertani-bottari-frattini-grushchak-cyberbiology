@@ -44,7 +44,7 @@ public abstract class AbstractEntity implements Entity {
     /**
      * @return the entityTypeName
      */
-    public EntityTypeNameEnum getEntityTypeName() {
+    public EntityTypeNameEnum getEntityType() {
         return this.entityTypeName;
     }
 }
