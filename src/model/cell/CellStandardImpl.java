@@ -15,6 +15,16 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * the mineral of the cell.
      */
     private int mineral;
+    /**
+     * the age of the cell.
+     */
+    private final Age age = new AgeImpl();
+    /**
+     * the GENOME.
+     * 
+     * a classe with amethod for genes manipulation and all genes data.
+     */
+    private final Genome genome;
 
     @Override
     public final void setX(final int x) {
