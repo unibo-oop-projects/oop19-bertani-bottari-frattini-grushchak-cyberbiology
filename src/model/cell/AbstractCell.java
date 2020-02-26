@@ -4,7 +4,7 @@ public abstract class AbstractCell extends AbstractEntity implements Cell {
 
     private final CellTypeNameEnum cellTypeName;
 
-    protected AbstractCell(final int x, final int y, final EntityTypeName entityTypeName,
+    protected AbstractCell(final int x, final int y, final EntityTypeNameEnum entityTypeName,
             final CellTypeNameEnum cellTypeName) {
         super(x, y, entityTypeName);
         this.cellTypeName = cellTypeName;
