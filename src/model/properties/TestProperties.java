@@ -5,27 +5,27 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.Test;
 
 public class TestProperties {
-
+    
     @Test
     public void genesBuilderTest() {
         GenesDataBuilder builder = new GenesDataImpl.GenesDataBuilderImpl();
-        GenesData data = builder.setCostOfReproduction(200)
+        GenesData data = builder.setReproductionCost(200)
                                 .setMineralsAbsorption(3)
-                                .setMineralsDepth(0.5F)
-                                .setMutationRate(0.2F)
+                                .setMineralsDepth(50)
+                                .setMutationRate(20)
                                 .setNumberOfGenes(40)
                                 .setNutritionOfDeadCell(300)
                                 .setSunEnergy(15)
-                                .setSunPenetration(0.4F)
+                                .setSunPenetration(50)
                                 .build();
-        assertEquals(200, data.getCostOfReproduction());
+        assertEquals(200, data.getReproductionCost());
         assertEquals(3, data.getMineralsAbsorption());
-        assertEquals(0.5F, data.getMineralsDepth());
-        assertEquals(0.2F, data.getMutationRate());
+        assertEquals(50, data.getMineralsDepth());
+        assertEquals(20, data.getMutationRate());
         assertEquals(40, data.getNumberOfGenes());
         assertEquals(300, data.getNutritionOfDeadCell());
         assertEquals(15, data.getSunEnergy());
-        assertEquals(0.4F, data.getSunPenetration());
+        assertEquals(50, data.getSunPenetration());
 
     }
     
