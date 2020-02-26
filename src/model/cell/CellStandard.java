@@ -5,8 +5,6 @@ package model.cell;
  *
  */
 
-import org.junit.experimental.max.MaxCore;
-
 import model.direction.DirectionEnum;
 
 public interface CellStandard extends Cell {

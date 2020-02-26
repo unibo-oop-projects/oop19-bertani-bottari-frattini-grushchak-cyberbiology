@@ -9,5 +9,10 @@ public enum EntityTypeName {
     /**
      * cell, in turn it can be of different types.
      */
-    CELL
+    CELL,
+    /**
+     * a stone.
+     * a immortal and innamovible object
+     */
+    STONE,
 }

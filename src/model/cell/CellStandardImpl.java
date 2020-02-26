@@ -1,0 +1,55 @@
+package model.cell;
+
+import model.direction.DirectionEnum;
+
+public class CellStandardImpl extends AbstractCell implements CellStandard {
+
+    private DirectionEnum direction;
+    private int energy;
+    private int mineral;
+
+    @Override
+    public final void setX(final int x) {
+        this.x = x;
+    }
+
+    @Override
+    public final void setY(final int y) {
+        this.y = y;
+    }
+
+    @Override
+    public final DirectionEnum getDirection() {
+        return this.direction;
+    }
+
+    @Override
+    public final void setDirection(final DirectionEnum direction) {
+        this.direction = direction;
+    }
+
+    @Override
+    public final int getEnergy() {
+        return this.energy;
+    }
+
+    @Override
+    public final void incrementMineral(final int value) {
+        this.mineral += value;
+        if (this.mineral >= MAX_MINERAL) {
+            this.mineral = MAX_MINERAL - 1;
+        } else if (this.mineral < 0) {
+            this.mineral = 0;
+        }
+    }
+    @Override
+    public final void incrementEnergy(final int value, final EnergyType energyType) {
+        this.energy += value;
+        if (this.energy >= MAX_MINERAL) {
+            this.energy = MAX_MINERAL - 1;
+        } else if (this.mineral < 0) {
+            this.energy = 0;
+        }
+    }
+
+}
