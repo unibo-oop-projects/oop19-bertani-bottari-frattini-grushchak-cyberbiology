@@ -42,7 +42,7 @@ public class GenomeImpl implements Genome {
     }
 
     @Override
-    public void startGene() {
+    public final void startGene() {
         // TODO Auto-generated method stub
         this.current = round(1);
     }

@@ -7,8 +7,10 @@ package model.entity.cell.fields;
 public interface Genome {
     /**
      * Generate a random int in the genome.
+     * @return 
+     * 
      */
-    void generateRandomGene();
+    int generateRandomGene();
 
     /**
      * this method change the length of the genome and help with some error.
