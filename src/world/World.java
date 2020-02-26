@@ -13,9 +13,7 @@ import model.direction.DirectionEnum;
 
 
 public interface World {
-    
-    static final int MAX_MINERAL=80;
-    static final int MAX_LIGHT=100;
+
     
     /**
      * 

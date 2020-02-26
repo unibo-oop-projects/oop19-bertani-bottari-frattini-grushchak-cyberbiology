@@ -11,8 +11,6 @@ import utils.Pair;
 public class WorldImp implements World {
     
     public Map <Pair <Integer, Integer>, SquareImp> world =new HashMap<>();
-    //private static final int MAX_LIGHT=100;
-    //private static final int MAX_MINERAL=80;
     
     private static Dimension size;
 
