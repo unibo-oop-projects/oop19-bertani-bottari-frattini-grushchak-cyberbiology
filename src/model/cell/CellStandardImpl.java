@@ -3,7 +3,6 @@ package model.cell;
 import model.direction.DirectionEnum;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
-    
     /**
      * the directione of the cell.
      */
