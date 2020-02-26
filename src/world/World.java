@@ -3,6 +3,8 @@ package world;
 import java.awt.Dimension;
 import java.util.Optional;
 
+import model.direction.DirectionEnum;
+
 /**
  * 
  * a class that creates the world where the cells lives
@@ -52,19 +54,19 @@ public interface World {
     public void removeCell (int x, int y);
     
     /**
-     * move the cell in the given direction
+     * move the cell in the given direction and update its position
      * if the position is already occupated, method is aborted
      * @param x
      * @param y
      * @param direction
      */
-    public void tryMoveCell (int x, int y, Direction direction);
+    public void tryMoveCell (int x, int y, DirectionEnum direction);
     
     /**
-     * return TRUE if there's at least one position free around the cell, FALSE otherwise
+     * check if there's at least one position free around the cell we want to move
      * @param x
      * @param y
-     * @return
+     * @return TRUE if there's at least one position free around the cell, FALSE otherwise
      */
     public boolean isThereFreeSpaceAround (int x, int y);
     
@@ -76,7 +78,7 @@ public interface World {
      * @param Cell
      * @param direction
      */
-    public void PutCell (int x, int y, Entony Cell, Direction direction);
+    public void PutCell (int x, int y, Entity Cell, DirectionEnum direction);
     
     /**
      * 

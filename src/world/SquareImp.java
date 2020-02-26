@@ -4,29 +4,22 @@ import java.util.Optional;
 
 public class SquareImp implements Square {
     
-    private Terrain terrain=new Terrain();
-    protected Optional<Entony> cell;
+    protected Optional<Entity> entity;
+    protected boolean Stone;
 
     @Override
-    public Terrain getTerrain() {
-        return this.terrain;
+    public Optional<Entity> getEntity() {
+        return Optional.ofNullable(entity);
     }
 
     @Override
-    public void setTerrain(int light, int mineral) {
-        this.terrain.mineral=mineral;
-        this.terrain.light=light;
+    public void setEntity(Entity cell) {
+        this.entity=cell;
+    }
         
-    }
-
-    @Override
-    public Optional<Entony> getEntony() {
-        return Optional.ofNullable(cell);
-    }
-
-    @Override
-    public void setEntony(Entony cell) {
-        this.cell=cell;
+       public final  isStone () {
+           return this.Stone;
+       }
         
     }
 
