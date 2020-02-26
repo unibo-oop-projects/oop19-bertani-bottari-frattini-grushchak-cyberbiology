@@ -1,7 +1,7 @@
 /**
  * 
  */
-package model.cell;
+package model.entity.cell.fields;
 
 /**
  * 

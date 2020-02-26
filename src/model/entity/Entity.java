@@ -1,4 +1,4 @@
-package model.cell;
+package model.entity;
 
 /**
  * generic interface for entities the entity is anything present in a square of

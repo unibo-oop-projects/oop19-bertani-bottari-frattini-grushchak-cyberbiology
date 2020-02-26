@@ -1,6 +1,10 @@
-package model.cell;
+package model.entity.cell;
 
 import model.direction.DirectionEnum;
+import model.entity.cell.fields.Age;
+import model.entity.cell.fields.AgeImpl;
+import model.entity.cell.fields.Genome;
+import model.entity.cell.fields.GenomeImpl;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
@@ -24,7 +28,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * 
      * a class with a method for genes manipulation and all genes data.
      */
-    private final Genome genome;
+    private final Genome genome = new GenomeImpl();
 
     @Override
     public final void setX(final int x) {

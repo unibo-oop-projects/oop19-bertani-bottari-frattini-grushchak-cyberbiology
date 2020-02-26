@@ -1,4 +1,4 @@
-package model.cell;
+package model.entity.cell.fields;
 
 /**
  * interface used for gene manipulation.

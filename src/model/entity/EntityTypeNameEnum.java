@@ -1,4 +1,4 @@
-package model.cell;
+package model.entity;
 
 /**
  * enum defining the type of entity present in the square. At the moment only the cell entity is taken

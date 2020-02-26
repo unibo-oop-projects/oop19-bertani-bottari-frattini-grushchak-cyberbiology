@@ -1,4 +1,4 @@
-package model.cell;
+package model.entity.cell;
 /**
  * 
  *the standard interface for the main protagonist of the game of life.
@@ -6,6 +6,7 @@ package model.cell;
  */
 
 import model.direction.DirectionEnum;
+import model.entity.cell.fields.EnergyTypeEnum;
 
 public interface CellStandard extends Cell {
     /**

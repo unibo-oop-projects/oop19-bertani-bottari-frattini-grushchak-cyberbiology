@@ -1,4 +1,6 @@
-package model.cell;
+package model.entity.cell;
+
+import model.entity.Entity;
 
 /**
  * 

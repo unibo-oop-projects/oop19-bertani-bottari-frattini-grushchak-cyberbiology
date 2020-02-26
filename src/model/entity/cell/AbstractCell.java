@@ -1,4 +1,7 @@
-package model.cell;
+package model.entity.cell;
+
+import model.entity.AbstractEntity;
+import model.entity.EntityTypeNameEnum;
 
 public abstract class AbstractCell extends AbstractEntity implements Cell {
 

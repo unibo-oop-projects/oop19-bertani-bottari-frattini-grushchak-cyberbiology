@@ -1,5 +1,5 @@
 
-package model.cell;
+package model.entity;
 
 public abstract class AbstractEntity implements Entity {
     /**

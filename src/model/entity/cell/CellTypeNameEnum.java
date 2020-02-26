@@ -1,4 +1,4 @@
-package model.cell;
+package model.entity.cell;
 
 /**
  * enum to declare the type of the cell.
