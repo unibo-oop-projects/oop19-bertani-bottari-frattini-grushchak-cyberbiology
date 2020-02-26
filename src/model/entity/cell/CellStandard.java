@@ -52,4 +52,9 @@ public interface CellStandard extends Cell {
      * an int to add (or subtract) to the mineral of the cell.
      */
     void incrementMineral(int value);
+    /**
+     * the main method .
+     * start the cell work with gene.
+     */
+    void run();
 }

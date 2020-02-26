@@ -1,12 +1,15 @@
 package model.entity.cell;
 
 import model.direction.DirectionEnum;
+import model.entity.cell.fields.Actions;
 import model.entity.cell.fields.Age;
 import model.entity.cell.fields.AgeImpl;
+import model.entity.cell.fields.EnergyTypeEnum;
 import model.entity.cell.fields.Genome;
 import model.entity.cell.fields.GenomeImpl;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
+
     /**
      * the direction of the cell.
      */
@@ -29,6 +32,10 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * a class with a method for genes manipulation and all genes data.
      */
     private final Genome genome = new GenomeImpl();
+    /**
+     * Actions are some action that the cell can do.
+     */
+    private final Actions actions = new ActionsImpl();
 
     @Override
     public final void setX(final int x) {
@@ -64,14 +71,40 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             this.mineral = 0;
         }
     }
+
     @Override
-    public final void incrementEnergy(final int value, final EnergyType energyType) {
+    public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
         this.energy += value;
         if (this.energy >= MAX_ENERGY) {
             this.energy = MAX_ENERGY - 1;
         } else if (this.mineral < 0) {
             this.energy = 0;
         }
+    }
+
+    @Override
+    public final void run() {
+        this.age.increment();
+        if (this.age.isDead()) {
+            suicide();
+        }
+        if (energyDrain()) {
+            this.genome.startGene();
+        }
+
+    }
+    
+    private void suicide() {
+        this.actions.becomeDead();
+    }
+
+    private boolean energyDrain() {
+        this.energy -= ENERGY_FOR_RUN;
+        if (this.energy < 0) {
+            suicide();
+            return false;
+        }
+        return true;
     }
 
 }
