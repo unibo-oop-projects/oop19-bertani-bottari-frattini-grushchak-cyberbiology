@@ -1,9 +1,11 @@
 package world;
 
 import java.awt.Dimension;
+import java.util.Map;
 import java.util.Optional;
 
 import model.direction.DirectionEnum;
+import utils.Pair;
 
 /**
  * 
@@ -15,13 +17,6 @@ import model.direction.DirectionEnum;
 public interface World {
 
     
-    /**
-     * 
-     * create the world and the squares with the given dimension 
-     * 
-     * @param the size of the screen
-     */
-    public void create (Dimension size);
     
     /**
      * 
@@ -30,12 +25,16 @@ public interface World {
     public Dimension getSize();
     
     /**
+     * return the map containing all the cells
+     */
+    public static Map <Pair<Integer, Integer>, SquareImp> getMap ();
+    /**
      * 
      * @param x
      * @param y
      * @return the cell in the given position, null if there's no cell
      */
-    public Optional getCell (int x, int y);
+    public Optional <Entity> getCell (int x, int y);
     
     /**
      * create a new dead cell in the given position

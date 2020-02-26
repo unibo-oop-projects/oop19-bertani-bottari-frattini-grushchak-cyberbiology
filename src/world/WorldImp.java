@@ -10,38 +10,42 @@ import utils.Pair;
 
 public class WorldImp implements World {
     
-    public Map <Pair <Integer, Integer>, SquareImp> world =new HashMap<>();
+    public static Map <Pair <Integer, Integer>, SquareImp> world = new HashMap<>();
+    protected int counterAliveCells=0;
+    protected int counterDeathCells=0;
     
-    private static Dimension size;
-
-    @Override
-    public void create(final Dimension size) {
-        WorldImp.size = size;
-        for (int i=0; i<size.height; i++) {
+    private Dimension size;
+    
+    public WorldImp (Dimension size) {
+        this.size=size;
+         for (int i=0; i<size.height; i++) {
             for (int j=0; j<size.width; j++) {
                 SquareImp sq=new SquareImp ();
                 //sq.setTerrain((i * size.height) / World.MAX_MINERAL, (World.MAX_LIGHT / size.height) * i);
                 world.put(new Pair <>(i, j), sq);
             }
         }
-
+        
     }
+
 
     @Override
     public Dimension getSize() {
-        return WorldImp.size;
+        return this.size;
     }
 
     @Override
-    public Optional getCell(int x, int y) {
-        // TODO Auto-generated method stub
-        return null;
+    public Optional <Entity> getCell(int x, int y) {
+        return Optional.ofNullable(world.get(new Pair<>(x, y)).getEntity());
+
     }
 
     @Override
     public void makeCellDeath(int x, int y) {
         Square sq = world.get(new Pair<>(x, y));
         sq.setEntity(new Entity.dead);
+        this.counterDeathCells++;
+        this.counterAliveCells--;
         
     }
 
@@ -56,10 +60,9 @@ public class WorldImp implements World {
     public void tryMoveCell(int x, int y, DirectionEnum direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
-        SquareImp sq=world.get(new Pair<>(i, j));
-        if (sq.getEntity()==null) {
-            Entity cell=world.get(new Pair<>(i, j)).getEntity();
-            sq.setEntony(cell); 
+        if (this.getCell(i, j)==null) {
+            Entity cell=this.getCell(x, y);
+            world.get(new Pair<>(i, j)).setEntity(cell);
         }
     }
 
@@ -88,18 +91,22 @@ public class WorldImp implements World {
     public void PutCell(int x, int y, Entity Cell, DirectionEnum direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
-        if (world.get(new Pair<>(i, j)).getEntity()==null)
+        if (this.getCell(i, j)==null) {
             world.get(new Pair <>(i, j)).setEntity(Cell);
+            this.counterAliveCells++;
+        }
         else {
             Pair <Integer, Integer> p=SpaceAroundCell(x, y);
-            if (p!=null) 
+            if (p!=null) {
                 world.get(p).setEntity(Cell);
+                this.counterDeathCells++;
+            }
         }  
     }
 
     @Override
     public Type getType(int x, int y) {
-       Entity entity=world.get(new Pair<>(x, y)).getEntity();
+       Entity entity=this.getCell(x, y);
        return null;
     }
 
@@ -112,14 +119,19 @@ public class WorldImp implements World {
                     j=size.height-1;
                 else if (j==size.height)
                     j=0;
-                if (world.get(new Pair<>(i, j)).getEntity()==null)
+                if (this.getCell(i, j)==null)
                     return new Pair<>(i, j);                             
             }
         }
         return null;   
     }
 
-    
+
+    @Override
+    public static Map<Pair<Integer, Integer>, SquareImp> getMap() {
+        return WorldImp.world;
+    }
+
     
     }
 
