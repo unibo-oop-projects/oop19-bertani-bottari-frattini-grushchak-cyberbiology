@@ -3,9 +3,18 @@ package model.cell;
 import model.direction.DirectionEnum;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
-
+    
+    /**
+     * the directione of the cell.
+     */
     private DirectionEnum direction;
+    /**
+     * the energy of the cell.
+     */
     private int energy;
+    /**
+     * the mineral of the cell.
+     */
     private int mineral;
 
     @Override
@@ -45,8 +54,8 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void incrementEnergy(final int value, final EnergyType energyType) {
         this.energy += value;
-        if (this.energy >= MAX_MINERAL) {
-            this.energy = MAX_MINERAL - 1;
+        if (this.energy >= MAX_ENERGY) {
+            this.energy = MAX_ENERGY - 1;
         } else if (this.mineral < 0) {
             this.energy = 0;
         }
