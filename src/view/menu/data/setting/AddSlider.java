@@ -16,18 +16,13 @@ public class AddSlider extends JPanel {
      */
     private static final long serialVersionUID = -3677584699835834509L;
     private JSlider slider;
-    private final JLabel text = new JLabel("" + 1);
+    private final JLabel text = new JLabel("" + 1); 
 
-    public AddSlider(String string, int min, int max) {
-        System.out.println("inizio");
+    public AddSlider(final String string, final int min, final int max) {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        System.out.println("inizio");
         this.add(text(string));
-        System.out.println("testo");
         this.add(setSlicer(min, max));
-        System.out.println("slicer");
         this.add(new JSeparator());
-        System.out.println("separatore");
     }
 
     private JSlider setSlicer(final int min, final int max) {
@@ -35,8 +30,8 @@ public class AddSlider extends JPanel {
         slider.setPaintTrack(true); 
         slider.setPaintTicks(true);
                                                     /*CAMBIARE MAGIC NUMBER CON ENUM*/
-        slider.setMajorTickSpacing(max/2); 
-        slider.setMinorTickSpacing(max/4);
+        slider.setMajorTickSpacing(max / 2); 
+        slider.setMinorTickSpacing(max / 4);
         text.setText("" + slider.getValue());
 
 
