@@ -1,4 +1,4 @@
-package model.properties.defaultData;
+package model.properties.defaultdata;
 
 /**
  * 
@@ -6,6 +6,11 @@ package model.properties.defaultData;
  *
  */
 public interface DefaultDataEnum {
+    /**
+     * Minimum of parameters is 0.
+     */
+    int MIN = 0;
+
     /**
      * @return a minimum value of enum.
      */
@@ -19,6 +24,6 @@ public interface DefaultDataEnum {
     /**
      * @return a default value of enum.
      */
-    int getDafaultValur();
+    int getDafaultValue();
 
 }
