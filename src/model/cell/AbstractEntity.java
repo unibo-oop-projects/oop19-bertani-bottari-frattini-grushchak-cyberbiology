@@ -31,20 +31,20 @@ public abstract class AbstractEntity implements Entity {
      * @return the x
      */
     public int getX() {
-        return x;
+        return this.x;
     }
 
     /**
      * @return the y
      */
     public int getY() {
-        return y;
+        return this.y;
     }
 
     /**
      * @return the entityTypeName
      */
     public EntityTypeName getEntityTypeName() {
-        return entityTypeName;
+        return this.entityTypeName;
     }
 }

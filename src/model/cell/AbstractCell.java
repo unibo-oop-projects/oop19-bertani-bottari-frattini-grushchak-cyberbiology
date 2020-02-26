@@ -14,6 +14,6 @@ public abstract class AbstractCell extends AbstractEntity implements Cell {
      * @return the cellTypeName
      */
     public CellTypeName getCellTypeName() {
-        return cellTypeName;
+        return this.cellTypeName;
     }
 }
