@@ -131,7 +131,7 @@ public final class GenesDataImpl implements GenesData {
 
         @Override
         public final GenesDataBuilder setNumberOfGenes(final int number) {
-            check(number < MIN_GENE_TYPES || number > MAX_GENE_TYPES);
+            check(number < MIN_GENE_TYPES || number > MAX_GENE_TYPES || number % GENE_TYPES_MULTIPLE != 0);
             this.numberOfGenes = number;
             return this;
         }

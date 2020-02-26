@@ -24,8 +24,8 @@ public class MutationGene implements Gene {
     @Override
     public final void launch(final Cell cell) {
         if (Math.random() < properties.getMutationRate()) {
-            int postion = rand.nextInt(cell.getGenomeSize());
-            int newGene = rand.nextInt(properties.getNumberOfGenes());
+            final int postion = rand.nextInt(cell.getGenomeSize());
+            final int newGene = rand.nextInt(properties.getNumberOfGenes());
             // cell.getGenome().set(position, newGene));
         }
     }

@@ -24,8 +24,4 @@ public interface CellData {
      */
     int getGenomeSize();
 
-    /**
-     * jfj.
-     */
-    void bla();
 }
