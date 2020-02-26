@@ -5,7 +5,7 @@ package model.cell;
  * This serves to catologize the behaviour of the cellules according to their feeding habits.
  *
  */
-public enum EnergyType {
+public enum EnergyTypeEnum {
     /**
      * eating another cell.
      */

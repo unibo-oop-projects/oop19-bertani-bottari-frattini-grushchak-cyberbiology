@@ -44,7 +44,7 @@ public interface CellStandard extends Cell {
     * @param energyType
     * the type of the energy added.
     */
-    void incrementEnergy(int value, EnergyType energyType);
+    void incrementEnergy(int value, EnergyTypeEnum energyType);
     /**
      * add or subtract (with a MAX and a MIN(0) ) to mineral.
      * @param value

@@ -5,7 +5,7 @@ package model.cell;
  * 
  *
  */
-public enum CellTypeName {
+public enum CellTypeNameEnum {
     /**
      * the standard (and only) cell of the cell type.
      */

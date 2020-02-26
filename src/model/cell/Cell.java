@@ -13,5 +13,5 @@ public interface Cell extends Entity {
      * 
      * @return the {@link CellTypeName}.
      */
-    CellTypeName getCellTypeName();
+    CellTypeNameEnum getCellTypeName();
 }

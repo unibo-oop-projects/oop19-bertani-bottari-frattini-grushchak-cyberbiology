@@ -2,10 +2,10 @@ package model.cell;
 
 public abstract class AbstractCell extends AbstractEntity implements Cell {
 
-    private final CellTypeName cellTypeName;
+    private final CellTypeNameEnum cellTypeName;
 
     protected AbstractCell(final int x, final int y, final EntityTypeName entityTypeName,
-            final CellTypeName cellTypeName) {
+            final CellTypeNameEnum cellTypeName) {
         super(x, y, entityTypeName);
         this.cellTypeName = cellTypeName;
     }
@@ -13,7 +13,7 @@ public abstract class AbstractCell extends AbstractEntity implements Cell {
     /**
      * @return the cellTypeName
      */
-    public CellTypeName getCellTypeName() {
+    public CellTypeNameEnum getCellTypeName() {
         return this.cellTypeName;
     }
 }

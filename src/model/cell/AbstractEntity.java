@@ -13,7 +13,7 @@ public abstract class AbstractEntity implements Entity {
     /**
      * the type of the entity.
      */
-    private final EntityTypeName entityTypeName;
+    private final EntityTypeNameEnum entityTypeName;
 
     /**
      * 
@@ -21,7 +21,7 @@ public abstract class AbstractEntity implements Entity {
      * @param y              the y of the entity
      * @param entityTypeName the type of the entity
      */
-    protected AbstractEntity(final int x, final int y, final EntityTypeName entityTypeName) {
+    protected AbstractEntity(final int x, final int y, final EntityTypeNameEnum entityTypeName) {
         this.x = x;
         this.y = y;
         this.entityTypeName = entityTypeName;
@@ -44,7 +44,7 @@ public abstract class AbstractEntity implements Entity {
     /**
      * @return the entityTypeName
      */
-    public EntityTypeName getEntityTypeName() {
+    public EntityTypeNameEnum getEntityTypeName() {
         return this.entityTypeName;
     }
 }
