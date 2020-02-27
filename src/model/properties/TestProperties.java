@@ -4,6 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.Test;
 
+import model.properties.genes.GenesData;
+import model.properties.genes.GenesDataBuilder;
+import model.properties.genes.GenesDataImpl;
+
 public class TestProperties {
     
     @Test
