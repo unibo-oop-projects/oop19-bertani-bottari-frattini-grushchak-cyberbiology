@@ -1,5 +1,5 @@
 
-package model.properties;
+package model.properties.genes;
 
 import model.properties.defaultdata.DefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
@@ -75,14 +75,14 @@ public final class GenesDataImpl implements GenesData {
      * A builder for create immutable GenesData class.
      */
     public static class GenesDataBuilderImpl implements GenesDataBuilder {
-        private int reproductionCost = GenesDefaultDataEnum.REPRODUCTION_COST.getDafaultValue();
-        private int sunEnergy = GenesDefaultDataEnum.SUN_ENERGY.getDafaultValue();
-        private int mineralsAbsorption = GenesDefaultDataEnum.MINERALS_ABSORPTION.getDafaultValue();
-        private int nutritionOfDeadCell = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL.getDafaultValue();
-        private int numberOfGenes = GenesDefaultDataEnum.NUMBER_GENE_TYPES.getDafaultValue();
-        private int sunPenetration = GenesDefaultDataEnum.SUN_PENETRATION.getDafaultValue();
-        private int mineralsDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getDafaultValue();
-        private int mutationRate = GenesDefaultDataEnum.MUTATION_RATE.getDafaultValue();
+        private int reproductionCost = GenesDefaultDataEnum.REPRODUCTION_COST.getData().getDafaultValue();
+        private int sunEnergy = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue();
+        private int mineralsAbsorption = GenesDefaultDataEnum.MINERALS_ABSORPTION.getData().getDafaultValue();
+        private int nutritionOfDeadCell = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL.getData().getDafaultValue();
+        private int numberOfGenes = GenesDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue();
+        private int sunPenetration = GenesDefaultDataEnum.SUN_PENETRATION.getData().getDafaultValue();
+        private int mineralsDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getData().getDafaultValue();
+        private int mutationRate = GenesDefaultDataEnum.MUTATION_RATE.getData().getDafaultValue();
 
         @Override
         public final GenesDataBuilder setReproductionCost(final int cost) {
@@ -136,7 +136,7 @@ public final class GenesDataImpl implements GenesData {
         @Override
         public final GenesDataBuilder setNumberOfGenes(final int number) {
             DefaultDataEnum enu = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL;
-            check(number < enu.getMinimumValue() || number > enu.getMaximumValue() 
+            check(number < enu.getData().getMinimumValue() || number > enu.getData().getMaximumValue() 
                     || number % GenesDefaultDataEnum.GENE_TYPES_MULTIPLE != 0);
             this.numberOfGenes = number;
             return this;
@@ -148,7 +148,7 @@ public final class GenesDataImpl implements GenesData {
         }
 
         private void checkLimits(final int value, final DefaultDataEnum defaultData) {
-            check(value < defaultData.getMinimumValue() || value > defaultData.getMaximumValue());
+            check(value < defaultData.getData().getMinimumValue() || value > defaultData.getData().getMaximumValue());
         }
 
         private void check(final boolean bool) {

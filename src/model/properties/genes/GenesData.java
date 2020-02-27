@@ -1,8 +1,8 @@
-package model.properties;
+package model.properties.genes;
 
 /**
  * 
- * Interface for receiving the properties of genes.
+ * The interface with methods that giving access to genes data.
  *
  */
 public interface GenesData {
