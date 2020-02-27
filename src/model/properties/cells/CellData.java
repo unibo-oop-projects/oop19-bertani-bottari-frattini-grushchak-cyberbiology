@@ -1,10 +1,10 @@
-package model.properties;
+package model.properties.cells;
 
 import model.genome.decryptor.GeneDecryptor;
 
 /**
  * 
- * Interface for receiving the global properties of cell.
+ * The interface with methods that giving access to cells data.
  *
  */
 public interface CellData {
@@ -17,11 +17,28 @@ public interface CellData {
     /**
      * @return the amount of energy that cell spends making its turn.
      */
-    int getCostOfTurn();
+    int getTurnCost();
 
     /**
      * @return the number of genes in genome of cell.
      */
     int getGenomeSize();
+
+    /**
+     * @return the maximum number of energy that can have a cell.
+     */
+    int getMaxEnergy();
+
+    /**
+     * @return the maximum number of minerals that can have a cell.
+     */
+    int getMaxMinerals();
+
+    /**
+     * When a cell reaches this age it dies.
+     * 
+     * @return maximum age.
+     */
+    int getMaxAge();
 
 }
