@@ -2,6 +2,7 @@ package model.genome.decryptor;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -9,7 +10,7 @@ import java.util.stream.Stream;
 import model.genome.genes.Gene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
-import model.properties.GenesData;
+import model.properties.genes.GenesData;
 
 /**
  * 
@@ -39,8 +40,8 @@ public class InitializeGenomeMap {
      * 
      * @return genome map.
      */
-    public final HashMap<Integer, Gene> createMap() {
-        HashMap<Integer, Gene> map = new HashMap<>();
+    public final Map<Integer, Gene> createMap() {
+        Map<Integer, Gene> map = new HashMap<>();
 
         map.put(getIndex(), new PhotosynthesisGene(this.properties));
         map.put(getIndex(), new MutationGene(properties));
@@ -55,7 +56,7 @@ public class InitializeGenomeMap {
      */
     private int getIndex() {
         if (indexes.isEmpty()) {
-            throw new IllegalStateException();
+            throw new IllegalStateException("There are not free indexes for genes");
         }
         return indexes.remove(random.nextInt(indexes.size()));
     }

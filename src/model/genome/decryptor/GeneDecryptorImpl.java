@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.genome.genes.Gene;
-import model.properties.GenesData;
+import model.properties.genes.GenesData;
 
 /**
  * 
@@ -13,7 +13,7 @@ import model.properties.GenesData;
  */
 public class GeneDecryptorImpl implements GeneDecryptor {
     /**
-     * A genomeMap from index to the corresponded Gene.
+     * A genome map from index to the corresponded Gene.
      */
     private final Map<Integer, Gene> genomeMap;
 
