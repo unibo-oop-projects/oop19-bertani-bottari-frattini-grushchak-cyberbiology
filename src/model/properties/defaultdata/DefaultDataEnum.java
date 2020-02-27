@@ -6,24 +6,11 @@ package model.properties.defaultdata;
  *
  */
 public interface DefaultDataEnum {
+    
     /**
-     * Minimum of parameters is 0.
+     * 
+     * @return container with data.
      */
-    int MIN = 0;
-
-    /**
-     * @return a minimum value of enum.
-     */
-    int getMinimumValue();
-
-    /**
-     * @return a maximum value of enum.
-     */
-    int getMaximumValue();
-
-    /**
-     * @return a default value of enum.
-     */
-    int getDafaultValue();
+    DefaultDataContainer getData();
 
 }
