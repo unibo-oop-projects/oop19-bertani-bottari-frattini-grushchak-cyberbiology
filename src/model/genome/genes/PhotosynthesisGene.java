@@ -1,7 +1,7 @@
 package model.genome.genes;
 
 import model.cell.Cell;
-import model.properties.GenesData;
+import model.properties.genes.GenesData;
 
 /**
  * 

@@ -3,10 +3,10 @@ package model.genome.genes;
 import java.util.Random;
 
 import model.cell.Cell;
-import model.properties.GenesData;
+import model.properties.genes.GenesData;
 /**
  * 
- * Implementation of Mutation gene.
+ * Mutation gene in some cases changes one gene in genome of cell.
  *
  */
 public class MutationGene implements Gene {
