@@ -38,7 +38,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
     // this method can be useful for creating a first cell
     @Override
     public final int getIndexOfGene(final Gene gene) {
-        Optional<Integer> index = genomeMap.entrySet().stream().filter(f -> f.getValue().equals(gene))
+        final Optional<Integer> index = genomeMap.entrySet().stream().filter(f -> f.getValue().equals(gene))
                 .map(m -> m.getKey()).findFirst();
         check(index.isEmpty());
         return index.get();

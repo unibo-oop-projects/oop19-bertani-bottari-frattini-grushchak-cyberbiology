@@ -4,9 +4,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import model.genome.factory.GenesFactory;
+import model.genome.factory.GenesFactoryImpl;
 import model.genome.genes.Gene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
@@ -41,10 +44,12 @@ public class InitializeGenomeMap {
      * @return genome map.
      */
     public final Map<Integer, Gene> createMap() {
-        Map<Integer, Gene> map = new HashMap<>();
+        final Map<Integer, Gene> map = new HashMap<>();
 
-        map.put(getIndex(), new PhotosynthesisGene(this.properties));
-        map.put(getIndex(), new MutationGene(properties));
+       GenesFactory factory = new GenesFactoryImpl(properties);
+
+        map.put(getIndex(), factory.createPhotosynthesisGene());
+        map.put(getIndex(), factory.createMutationGene());
 
         return map;
     }

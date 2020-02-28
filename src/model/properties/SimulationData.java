@@ -12,15 +12,4 @@ public interface SimulationData {
      * @return current language bundle.
      */
     ResourceBundle getResourseBundle();
-
-    /**
-     * @return world height.
-     */
-    int getWorldHeight();
-
-    /**
-     * @return world width.
-     */
-    int getWorldWidth();
-
 }
