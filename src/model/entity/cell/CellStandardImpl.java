@@ -93,7 +93,6 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         }
 
     }
-    
     private void suicide() {
         this.actions.becomeDead();
     }
