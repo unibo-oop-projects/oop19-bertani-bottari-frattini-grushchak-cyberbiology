@@ -29,8 +29,7 @@ public class TestDirection {
         assertEquals(decr.getDirection(i++), DirectionEnumImpl.SOUTH);
         assertEquals(decr.getDirection(i++), DirectionEnumImpl.SOUTHEAST);
         assertEquals(decr.getDirection(i), DirectionEnumImpl.EAST);
-        //test da cancellare
-        assertEquals(decr.getDirection(i + i), DirectionEnumImpl.EAST);
+
     }
 
     /**

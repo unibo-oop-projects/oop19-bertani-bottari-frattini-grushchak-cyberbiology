@@ -35,7 +35,7 @@ public class TestGenes {
     @Test
     public void genesDescriptionTest() {
         Gene phot = new PhotosynthesisGene();
-        Gene first = new FirstGen();
+        Gene first = new MutationGene();
 
         Locale.setDefault(Locale.US);
         System.out.println(Locale.getDefault());

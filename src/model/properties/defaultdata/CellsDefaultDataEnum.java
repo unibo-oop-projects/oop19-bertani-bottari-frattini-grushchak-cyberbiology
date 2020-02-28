@@ -1,0 +1,40 @@
+package model.properties.defaultdata;
+
+/**
+ * 
+ * Every enum contains a container with limits and default value of different utilities utilized by cells.
+ *
+ */
+public enum CellsDefaultDataEnum implements DefaultDataEnum {
+    /**
+     *  Contains the minimum, maximum and default value of maximum cell energy.
+     */
+    MAX_CELL_ENERGY(new DefaultDataContainerImpl(100, 2000, 1000)),
+    /**
+     * Contains the minimum, maximum and default value of maximum number of minerals that can be contained into cell.
+     */
+    MAX_CELL_MINERALS(new DefaultDataContainerImpl(100, 5000, 1000)),
+    /**
+     * Contains the minimum, maximum and default number of energy that must be spend by cell every turn.
+     */
+    TURN_COST(new DefaultDataContainerImpl(1, 10, 3)),
+    /**
+     * Contains the minimum, maximum and default value of maximum age of a cell.
+     */
+    MAX_AGE(new DefaultDataContainerImpl(500, 10000, 1000)),
+    /**
+     * Contains the minimum, maximum and default genome size. 
+     */
+    GENOME_SIZE(new DefaultDataContainerImpl(5, 100, 36));
+
+    private final DefaultDataContainer data;
+
+    CellsDefaultDataEnum(final DefaultDataContainer data) {
+        this.data = data;
+    }
+
+    @Override
+    public DefaultDataContainer getData() {
+        return this.data;
+    }
+}
