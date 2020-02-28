@@ -1,4 +1,4 @@
-package world;
+package model.world;
 import model.direction.*;
 
 import java.awt.Dimension;

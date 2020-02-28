@@ -7,13 +7,15 @@ import org.junit.Test;
 import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilder;
 import model.properties.genes.GenesDataBuilderImpl;
+import model.world.World;
+import model.world.WorldImp;
 
 // Al moment serve per testare GenesDataBuilder. In futuro questa classe sarà sostituita con un'altra.
 public class TestProperties {
 
     @Test
     public void genesBuilderTest() {
-        GenesDataBuilder builder = new GenesDataBuilderImpl();
+        GenesDataBuilder builder = new GenesDataBuilderImpl(new WorldImp(10,10));
         GenesData data = builder.setReproductionCost(200)
                                 .setMineralsAbsorption(3)
                                 .setMineralsDepth(50)
@@ -36,7 +38,7 @@ public class TestProperties {
 
     @Test(expected = IllegalArgumentException.class)
     public void genesBuilderExeptionTest() {
-        GenesDataBuilder builder = new GenesDataBuilderImpl();
+        GenesDataBuilder builder =new GenesDataBuilderImpl(new WorldImp(10,10));
         GenesData data = builder.setNumberOfGenes(33).build();
     }
 

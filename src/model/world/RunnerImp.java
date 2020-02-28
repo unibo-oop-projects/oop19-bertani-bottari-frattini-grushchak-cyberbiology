@@ -1,9 +1,9 @@
-package world;
+package model.world;
 import java.util.HashMap;
 import java.util.Map;
 
+import model.world.WorldImp;
 import utils.Pair;
-import world.WorldImp;
 
 public class RunnerImp implements Runner {
 

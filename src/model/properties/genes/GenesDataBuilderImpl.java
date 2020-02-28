@@ -2,6 +2,7 @@ package model.properties.genes;
 
 import model.properties.defaultdata.DefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
+import model.world.World;
 
 /**
  * 
@@ -9,7 +10,7 @@ import model.properties.defaultdata.GenesDefaultDataEnum;
  *
  */
 public class GenesDataBuilderImpl implements GenesDataBuilder {
-
+    private final World world;
     private int reproductionCost;
     private int sunEnergy;
     private int mineralsAbsorption;
@@ -21,8 +22,9 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
 
     private boolean isBuild;
 
-    // TO DO add camp World
-    public GenesDataBuilderImpl() {
+    public GenesDataBuilderImpl(World world) {
+        this.world = world;
+        
         this.reproductionCost = GenesDefaultDataEnum.REPRODUCTION_COST.getData().getDafaultValue();
         this.sunEnergy = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue();
         this.mineralsAbsorption = GenesDefaultDataEnum.MINERALS_ABSORPTION.getData().getDafaultValue();
@@ -121,6 +123,11 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
         controlIsBuilt();
         this.isBuild = true;
         return new GenesData() {
+
+            @Override
+            public World getWorld() {
+                return world;
+            }
 
             @Override
             public int getReproductionCost() {

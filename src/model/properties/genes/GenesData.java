@@ -1,11 +1,18 @@
 package model.properties.genes;
 
+import model.world.World;
+
 /**
  * 
  * The interface with methods that giving access to genes data.
  *
  */
 public interface GenesData {
+    /**
+     * @return current simulation world.
+     */
+    World getWorld();
+
     /**
      * @return the amount of energy required for reproduction.
      */

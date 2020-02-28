@@ -2,7 +2,7 @@ package controller;
 import java.awt.Dimension;
 import java.util.Map;
 
-import world.*;
+import model.world.*;
 
 public class TurnOver {
     
