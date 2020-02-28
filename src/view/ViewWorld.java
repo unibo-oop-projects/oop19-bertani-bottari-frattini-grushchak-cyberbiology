@@ -11,9 +11,6 @@ import javax.swing.JPanel;
 import date.DataProgram;
 import utilities.Pair;
 
-/* TO DO:
- *      dimensione frame basata su dimensione schermo
- */
 
 public class ViewWorld extends JFrame {
     private static final long serialVersionUID = 1L;

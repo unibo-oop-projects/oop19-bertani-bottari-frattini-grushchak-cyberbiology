@@ -1,6 +1,5 @@
 package view.menu.data.setting;
 
-import java.awt.Component;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -40,7 +39,7 @@ public class AddWorldSize extends JPanel implements AddElem {
         return this;
     }
 
-    private Component display() {
+    private JPanel display() {
         final int maxCount = 30;
         final int minCount = 10;
         count = value;
