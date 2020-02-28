@@ -77,7 +77,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.energy += value;
         if (this.energy >= MAX_ENERGY) {
             this.energy = MAX_ENERGY - 1;
-        } else if (this.mineral < 0) {
+        } else if (this.energy < 0) {
             this.energy = 0;
         }
     }
