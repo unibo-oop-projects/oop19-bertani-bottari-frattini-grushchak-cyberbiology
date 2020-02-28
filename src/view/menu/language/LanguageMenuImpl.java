@@ -20,20 +20,18 @@ import date.LanguageImpl;
 import date.Languages;
 import view.menu.data.setting.DataMenu;
 import view.menu.data.setting.DataMenuImpl;
+import view.menu.data.setting.DimensionComponent;
 
 public class LanguageMenuImpl extends JFrame implements LanguageMenu {
 
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private final Dimension frameSize = new Dimension(screenSize.width / 4, screenSize.height / 3);
-    private final Dimension iconSize = new Dimension(frameSize.width / 11, frameSize.height);
     private final List<JRadioButton> buttons = new LinkedList<>();
 
     public LanguageMenuImpl() {
         this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-        this.setSize(frameSize);
+        this.setSize(DimensionComponent.LANGUAGE_MENU_FRAME.getDimension());
 
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
@@ -53,7 +51,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         final URL imgURL = ClassLoader.getSystemResource("image" + File.separator + "genomy.logo.png");
         final ImageIcon icon = new ImageIcon(imgURL);
         JPanel panel = new JPanel();
-        panel.setSize(iconSize);
+        panel.setSize(DimensionComponent.LOGO_IMAGE.getDimension());
         panel.add(new JLabel(icon));
         return panel;
     }

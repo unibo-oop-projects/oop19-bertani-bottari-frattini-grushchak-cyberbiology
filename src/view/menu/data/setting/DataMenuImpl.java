@@ -16,10 +16,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private final Dimension frameSize = new Dimension(screenSize.width / 3, (int) ((int) screenSize.height / 1.3));
     private LanguageGet l = new LanguageImpl();
-    private AddElem menuDesc = new AddMenuDescriptrion(l, frameSize);
+    private AddElem menuDesc = new AddMenuDescriptrion(l);
     private AddElem maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 1, 100);
     private AddElem maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 1, 100);
     private AddElem worldSize = new AddWorldSize(l);
@@ -29,7 +27,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     public DataMenuImpl() {
         this.setTitle(l.getkeyofbundle("TitleMenu"));
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setSize(frameSize);
+        this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension());
         this.setLocationRelativeTo(null);
         this.add(addElem());
         this.showElem();

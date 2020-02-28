@@ -1,0 +1,40 @@
+package view.menu.data.setting;
+
+import java.awt.Dimension;
+import java.awt.Toolkit;
+
+public enum DimensionComponent {
+
+    /**
+     * Contains the width and height value of the DataMenu frame.
+     */
+    DATA_MENU_FRAME(3, 1.3),
+    /**
+     * Contains the width and height value of the MenuDescription panel.
+     */
+    MENU_DESCRIPTION_PANEL(3, 26),
+    /**
+     * Contains the width and height value of the LanguageMenu frame.
+     */
+    LANGUAGE_MENU_FRAME(4, 3),
+    /**
+     * Contains the width and height value of the Logo image.
+     */
+    LOGO_IMAGE(44, 3),
+    /**
+     * Contains the width and height value of the World frame.
+     */
+    WORLD_FRAME(0, 0);
+
+    private Dimension size;
+    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+
+    DimensionComponent(final double width, final double height) { 
+        this.size = new Dimension((int) (screenSize.getWidth() / width), (int) (screenSize.getHeight() / height));
+    }
+
+    public Dimension getDimension() {
+        return size;
+    }
+
+}

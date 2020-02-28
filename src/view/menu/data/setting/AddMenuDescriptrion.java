@@ -1,8 +1,5 @@
 package view.menu.data.setting;
 
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -15,11 +12,8 @@ public class AddMenuDescriptrion extends JPanel implements AddElem {
     /**
      */
     private static final long serialVersionUID = -3347005479021142881L;
-    private Dimension panelSize;
 
-    public AddMenuDescriptrion(final LanguageGet l, final Dimension size) {
-        panelSize = new Dimension(size.width, size.height / 20);
-        this.setPreferredSize(panelSize);
+    public AddMenuDescriptrion(final LanguageGet l) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(new JSeparator());
@@ -46,8 +40,7 @@ public class AddMenuDescriptrion extends JPanel implements AddElem {
 
     private JPanel text(final String text) {
         JPanel panel = new JPanel();
-        panel.setPreferredSize(panelSize);
-        panel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, panelSize.height / 10));
+        panel.setPreferredSize(DimensionComponent.MENU_DESCRIPTION_PANEL.getDimension());
         panel.add(new JLabel(text));
         return panel;
     }
