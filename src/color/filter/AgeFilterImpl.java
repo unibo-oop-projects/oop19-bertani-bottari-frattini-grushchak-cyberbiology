@@ -12,7 +12,7 @@ import date.DataProgram;
  * DARK COLORS -> OLD CELLS
  */
 public class AgeFilterImpl implements AgeFilter {
-    private static final int HUE_COLOR = 289;
+    private int hueColor = 0;
     private final int maxAgeCell = DataProgram.getMaxAge();
 
     @Override
@@ -34,6 +34,17 @@ public class AgeFilterImpl implements AgeFilter {
     private float brightness(final int age) {
         int lifeCell =  maxAgeCell - age; 
         return lifeCell * 100 / DataProgram.getMaxAge();
+    }
+
+    @Override
+    public Color getColor(color.filter.Cell c) {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public void setColorForFilter(int c) {
+        hueColor = c;
     }
 
 }

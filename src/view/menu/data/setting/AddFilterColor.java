@@ -51,9 +51,7 @@ public class AddFilterColor extends JPanel implements AddElem {
         combo.addActionListener(new ActionListener() {
             public void actionPerformed(final ActionEvent event) {
                 String selected = (String) combo.getSelectedItem();
-                System.out.println("Selected Item  = " + selected + list.getValue(selected));
                 if (list.getValue(selected) == Filters.AGE.getValue()) {
-                    System.out.println("uguale");
                     colorChoose();
                 }
             }

@@ -1,4 +1,4 @@
-package view.menu.data.setting;
+package utilities;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -24,7 +24,15 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the World frame.
      */
-    WORLD_FRAME(0, 0);
+    WORLD_FRAME(0, 0),
+    /**
+     * Contains the width and height value of the color button.
+     */
+    COLOR_CHOOSE_BUTTON(40, 35),
+    /**
+     * Contains the width and height value of the ColorChoose frame.
+     */
+    COLOR_CHOOSE_FRAME(3, 5);
 
     private Dimension size;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

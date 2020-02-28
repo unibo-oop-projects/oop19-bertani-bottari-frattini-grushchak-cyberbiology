@@ -8,4 +8,5 @@ public interface AddColorChoose {
 
     JFrame getelem();
 
+    float getHueColor();
 }

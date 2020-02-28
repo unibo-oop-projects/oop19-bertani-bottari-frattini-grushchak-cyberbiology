@@ -9,6 +9,7 @@ import javax.swing.JSeparator;
 
 import date.LanguageGet;
 import date.LanguageImpl;
+import utilities.DimensionComponent;
 
 public class DataMenuImpl extends JFrame implements DataMenu {
     /** 

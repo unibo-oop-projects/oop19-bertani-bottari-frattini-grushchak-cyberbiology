@@ -18,9 +18,9 @@ import javax.swing.JRadioButton;
 import date.LanguageSet;
 import date.LanguageImpl;
 import date.Languages;
+import utilities.DimensionComponent;
 import view.menu.data.setting.DataMenu;
 import view.menu.data.setting.DataMenuImpl;
-import view.menu.data.setting.DimensionComponent;
 
 public class LanguageMenuImpl extends JFrame implements LanguageMenu {
 
