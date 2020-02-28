@@ -3,7 +3,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import model.world.WorldImp;
-import utils.Pair;
 
 public class RunnerImp implements Runner {
 

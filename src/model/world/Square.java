@@ -2,8 +2,6 @@ package model.world;
 
 import java.util.Optional;
 
-import model.cell.*;
-
 public interface Square {
     
     /**

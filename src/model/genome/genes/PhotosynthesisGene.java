@@ -28,7 +28,7 @@ public class PhotosynthesisGene implements Gene {
 
     @Override
     public final String getDescription() {
-        return properties.getResourseBundle().getString("Photosynthesis");
+        return null;//properties.getResourseBundle().getString("Photosynthesis");
     }
 
 }
