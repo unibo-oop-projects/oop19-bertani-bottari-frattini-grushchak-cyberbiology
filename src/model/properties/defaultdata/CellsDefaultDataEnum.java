@@ -25,7 +25,7 @@ public enum CellsDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains the minimum, maximum and default value of maximum age of a cell.
      */
-    COLOR_HSB_RANGE(new DefaultDataContainerImpl(0, 359, 0)),
+    COLOR_HSB_RANGE(new DefaultDataContainerImpl(0, 360, 0)),
     /**
      * Contains the minimum, maximum and default value of hue according to the HSB color scheme.
      */
