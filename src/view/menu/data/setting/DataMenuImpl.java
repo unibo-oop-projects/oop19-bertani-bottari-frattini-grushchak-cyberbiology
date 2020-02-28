@@ -1,7 +1,6 @@
 package view.menu.data.setting;
 
 import java.awt.BorderLayout;
-import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import javax.swing.BoxLayout;
@@ -18,33 +17,63 @@ public class DataMenuImpl extends JFrame implements DataMenu {
      */
     private static final long serialVersionUID = -4256558330444585208L;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private final Dimension frameSize = new Dimension(screenSize.width / 5, screenSize.height / 2);
-    private LanguageGet l = new LanguageImpl();;
-
+    private final Dimension frameSize = new Dimension(screenSize.width / 3, (int) ((int) screenSize.height / 1.3));
+    private LanguageGet l = new LanguageImpl();
+    private AddElem menuDesc = new AddMenuDescriptrion(l, frameSize);
+    private AddElem maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 1, 100);
+    private AddElem maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 1, 100);
+    private AddElem worldSize = new AddWorldSize(l);
+    private AddElem upDateview = new AddUpDateView(l);
+    
+ 
     public DataMenuImpl() {
+        this.setTitle(l.getkeyofbundle("TitleMenu"));
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setSize(frameSize);
+        this.setLocationRelativeTo(null);
+        this.add(addElem());
+        this.showElem();
+    }
 
+
+    private void setValue() {
+        System.out.println(maxEnergy.getValue());
+        System.out.println(maxSunLight.getValue());
+        System.out.println(worldSize.getValue());
+        System.out.println(upDateview.getValue());
+    }
+
+
+    private void showElem() {
+        menuDesc.showElem();
+        maxEnergy.showElem();
+        maxSunLight.showElem();
+        worldSize.showElem();
+        upDateview .showElem();
+    }
+
+
+    private JPanel addElem() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         this.getContentPane().add(BorderLayout.CENTER, panel);
 
+        panel.add(menuDesc.getelem());
+        panel.add(maxEnergy.getelem());
+        panel.add(maxSunLight.getelem());
+        panel.add(worldSize.getelem());
+        panel.add(upDateview.getelem());
         panel.add(new JSeparator());
-        panel.add(new AddMenuDescriptrion(l, this.getSize()));
-        panel.add(new AddSlider(l.getkeyofbundle("MaxEnergy"), 1, 100));
-        panel.add(new AddSlider(l.getkeyofbundle("MaxSunLight"), 1, 100));
-        panel.add(new JSeparator());
-        panel.add(startButton());
-
-        this.setVisible(true);
+        panel.add(startButton()); 
+        return panel;
     }
 
 
     private JPanel startButton() {
         JPanel panel = new JPanel();
-        JButton jb = new JButton(l.getkeyofbundle("Button"));
+        JButton jb = new JButton(l.getkeyofbundle("ButtonStart"));
         jb.addActionListener(a -> {
-                                                        /*SALVARE TUTTI I DATI SETTATI*/
+            setValue();
             this.dispose();
                                                         /*FAR PARTIRE WORDL*/
         });

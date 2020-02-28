@@ -1,36 +1,51 @@
 package view.menu.data.setting;
 
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.event.ActionListener;
+//import java.awt.Dimension;
+//import java.awt.event.ActionListener;
 import java.util.LinkedList;
 import java.util.List;
 import javax.swing.BoxLayout;
-import javax.swing.JButton;
 import javax.swing.JCheckBox;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-import javax.swing.JTextArea;
+//import javax.swing.JTextArea;
 
 import date.LanguageGet;
 
-public class AddUpDateView extends JPanel {
+public class AddUpDateView extends JPanel implements AddElem {
 
     /**
      */
     private static final long serialVersionUID = -3059697665791907178L;
+    private int value = 1;                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
     private LanguageGet l;
-    private JFrame menuFrame;
+    private JCheckBox cbDefault = new JCheckBox("" + value);                  /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private JCheckBox cbOther;
 
-    public AddUpDateView(final LanguageGet l, JFrame menuFrame) {
+    public AddUpDateView(final LanguageGet l) {
         this.l = l;
-        this.menuFrame = menuFrame;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(text(l.getkeyofbundle("FrequenceUpDateView")));
+        cbOther = new JCheckBox(l.getkeyofbundle("ClickSet"));
         this.add(addBox());
         this.add(new JSeparator());
+    }
+
+    @Override
+    public final void showElem() {
+        this.setVisible(true);
+    }
+
+    @Override
+    public final int getValue() {
+        return value;
+    }
+
+    @Override
+    public final JPanel getelem() {
+        return this;
     }
 
     private JPanel text(final String string) {
@@ -44,60 +59,57 @@ public class AddUpDateView extends JPanel {
         JPanel panel = new JPanel();
         List<JCheckBox> checkboxs = new LinkedList<>();
 
-        ActionListener a = (e) -> {
-            final JCheckBox cb = (JCheckBox) e.getSource();
-            checkboxs.forEach(b -> b.setSelected(false));
-            cb.setSelected(true);
-        };
         numberFrame.forEach(n -> {
-            JCheckBox cb = new JCheckBox("" + n);
+            JCheckBox cb;
+            if (n == value) {
+                cb = cbDefault;
+                defaltvalue();
+            } else {
+            cb = new JCheckBox("" + n);
+            }
             checkboxs.add(cb);
-            cb.addActionListener(a);
-            panel.add(cb);
         });
-        JCheckBox cb = new JCheckBox("altro");
-        checkboxs.add(cb);
-        cb.addActionListener(e -> {
-            checkboxs.forEach(b -> b.setSelected(false));
-            cb.setSelected(true);
-            tempFrame();
+        checkboxs.add(cbOther);
+
+        checkboxs.forEach(ckb -> {
+            ckb.addActionListener(e -> {
+                final JCheckBox cb = (JCheckBox) e.getSource();
+                checkboxs.forEach(b -> b.setSelected(false));
+                if (cb == cbOther) {
+                    tempFrame();
+                } else {
+                    updateValue(cb, Integer.parseInt(cb.getText()));
+                }
+            });
+            panel.add(ckb);
         });
-        panel.add(cb);
         return panel;
+    }
+
+    private void updateValue(final JCheckBox cb, final int n) {
+        cb.setSelected(true);
+        value = n;
     }
 
     private void tempFrame() {
-        JFrame temp = new JFrame();
-        temp.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
-        temp.setMinimumSize(new Dimension(menuFrame.getSize().width, menuFrame.getSize().width / 2));
-        menuFrame.setEnabled(false);
-
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        JTextArea textArea = new JTextArea(l.getkeyofbundle("Text"));
-
-        panel.add(text(l.getkeyofbundle("NewValueFrame")));
-        panel.add(new JSeparator());
-        panel.add(text(l.getkeyofbundle("InfoMex1")));
-        panel.add(text(l.getkeyofbundle("InfoMex2")));
-        panel.add(new JSeparator());
-        panel.add(new JPanel().add(textArea));
-        panel.add(new JSeparator());
-        panel.add(addButtonSelect(textArea, temp));
-        temp.add(panel);
-
-        temp.setVisible(true);
+        String input;
+        input = JOptionPane.showInputDialog(null, l.getkeyofbundle("InfoMex"), l.getkeyofbundle("TitleInfo"),
+                JOptionPane.QUESTION_MESSAGE);
+        boolean exceptionVerificate = false;
+        try {
+            value = Integer.parseInt(input); 
+        } catch (NumberFormatException e) {
+            exceptionVerificate = true;
+            defaltvalue();
+            JOptionPane.showMessageDialog(null, l.getkeyofbundle("ErrorMex"), l.getkeyofbundle("TitleError"),
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        if (!exceptionVerificate) {
+            cbOther.setText(input + " (" + l.getkeyofbundle("ClickChange") + ")");
+        }
     }
 
-    private JPanel addButtonSelect(JTextArea textArea, JFrame temp) {
-        JPanel panel = new JPanel();
-        JButton select = new JButton(l.getkeyofbundle("ButtonSelect"));
-        select.addActionListener(a -> {
-            menuFrame.setEnabled(true);
-            System.out.println(textArea.getText());
-            temp.dispose();
-        });
-        panel.add(select);
-        return panel;
+    private void defaltvalue() {
+        updateValue(cbDefault, 1);                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
     }
 }

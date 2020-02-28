@@ -10,13 +10,14 @@ import javax.swing.event.ChangeListener;
 
 import date.LanguageGet;
 
-public class AddSlider extends JPanel {
+public class AddSlider extends JPanel implements AddElem {
 
     /*
      */
     private static final long serialVersionUID = -3677584699835834509L;
     private JSlider slider;
     private final JLabel text = new JLabel("" + 1); 
+    private int value = 50;                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
 
     public AddSlider(final String string, final int min, final int max) {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -25,11 +26,26 @@ public class AddSlider extends JPanel {
         this.add(new JSeparator());
     }
 
+    @Override
+    public final void showElem() {
+        this.setVisible(true);
+    }
+
+    @Override
+    public final int getValue() {
+        return value;
+    }
+
+    @Override
+    public final JPanel getelem() {
+        return this;
+    }
+
     private JSlider setSlicer(final int min, final int max) {
         slider = new JSlider(min, max);
+        slider.setValue(value);
         slider.setPaintTrack(true); 
         slider.setPaintTicks(true);
-                                                    /*CAMBIARE MAGIC NUMBER CON ENUM*/
         slider.setMajorTickSpacing(max / 2); 
         slider.setMinorTickSpacing(max / 4);
         text.setText("" + slider.getValue());
@@ -38,6 +54,7 @@ public class AddSlider extends JPanel {
         slider.addChangeListener(new ChangeListener() {
             public void stateChanged(final ChangeEvent e) {
                 text.setText("" + slider.getValue());
+                value = slider.getValue();
             }
         });
         return slider;
