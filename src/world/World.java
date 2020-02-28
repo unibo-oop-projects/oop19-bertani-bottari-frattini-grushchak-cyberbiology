@@ -20,14 +20,20 @@ public interface World {
     
     /**
      * 
-     * @return the size of the world
+     * @return height of the world
      */
-    public Dimension getSize();
+    public int getWorldHeight ();
+    
+    /**
+     * 
+     * @return width of the world
+     */
+    public int getWorldWidth ();
     
     /**
      * return the map containing all the cells
      */
-    public static Map <Pair<Integer, Integer>, SquareImp> getMap ();
+    public Map <Pair<Integer, Integer>, SquareImp> getMap ();
     /**
      * 
      * @param x

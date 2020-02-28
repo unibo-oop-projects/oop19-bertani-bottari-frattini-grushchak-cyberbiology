@@ -16,8 +16,9 @@ public class WorldImp implements World {
     
     private Dimension size;
     
-    public WorldImp (Dimension size) {
-        this.size=size;
+    public WorldImp (int height, int width) {
+        this.size.height=height;
+        this.size.width=width;
          for (int i=0; i<size.height; i++) {
             for (int j=0; j<size.width; j++) {
                 SquareImp sq=new SquareImp ();
@@ -28,11 +29,6 @@ public class WorldImp implements World {
         
     }
 
-
-    @Override
-    public Dimension getSize() {
-        return this.size;
-    }
 
     @Override
     public Optional <Entity> getCell(int x, int y) {
@@ -128,9 +124,22 @@ public class WorldImp implements World {
 
 
     @Override
-    public static Map<Pair<Integer, Integer>, SquareImp> getMap() {
+    public  Map<Pair<Integer, Integer>, SquareImp> getMap() {
         return WorldImp.world;
     }
+
+
+    @Override
+    public int getWorldHeight() {
+        return size.height;
+    }
+
+
+    @Override
+    public int getWorldWidth() {
+        return size.width;
+    }
+
 
     
     }
