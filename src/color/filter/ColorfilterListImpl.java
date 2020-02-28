@@ -13,10 +13,14 @@ public class ColorfilterListImpl implements ColorfilterList {
         this.colorfilterList.add(Filters.ENERGY);
         this.colorfilterList.add(Filters.NUTRITION);
     }
-    /**
-     *@return list of strings showing possible color filters
-    */
+
+    @Override
     public final List<Filters> getList() {
         return this.colorfilterList;
+    }
+
+    @Override
+    public final int getValue(final String name) {
+       return colorfilterList.stream().filter(x -> x.getName().equals(name)).findFirst().get().getValue();
     }
 }
