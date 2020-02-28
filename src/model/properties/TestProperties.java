@@ -6,13 +6,14 @@ import org.junit.Test;
 
 import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilder;
-import model.properties.genes.GenesDataImpl;
+import model.properties.genes.GenesDataBuilderImpl;
 
+// Al moment serve per testare GenesDataBuilder. In futuro questa classe sarà sostituita con un'altra.
 public class TestProperties {
-    
+
     @Test
     public void genesBuilderTest() {
-        GenesDataBuilder builder = new GenesDataImpl.GenesDataBuilderImpl();
+        GenesDataBuilder builder = new GenesDataBuilderImpl();
         GenesData data = builder.setReproductionCost(200)
                                 .setMineralsAbsorption(3)
                                 .setMineralsDepth(50)
@@ -32,11 +33,11 @@ public class TestProperties {
         assertEquals(50, data.getSunPenetration());
 
     }
-    
+
     @Test(expected = IllegalArgumentException.class)
     public void genesBuilderExeptionTest() {
-        GenesDataBuilder builder = new GenesDataImpl.GenesDataBuilderImpl();
+        GenesDataBuilder builder = new GenesDataBuilderImpl();
         GenesData data = builder.setNumberOfGenes(33).build();
     }
-    
+
 }
