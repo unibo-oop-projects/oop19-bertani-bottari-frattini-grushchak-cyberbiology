@@ -7,20 +7,26 @@ public enum Filters {
     /**
     *describes the filter that colors the cells according to their age.
     */
-    AGE("Age"), 
+    AGE("Age", 0), 
     /**
     *describes the filter that colors the cells according to their energy.
     */
-    ENERGY("Energy"), 
+    ENERGY("Energy", 1), 
     /**
     *describes the filter that colors the cells according to their type of nutrition.
     */
-    NUTRITION("Nutrition");
+    NUTRITION("Nutrition", 2);
+
     private String name;
-    Filters(final String name) { 
+    private int value;
+    Filters(final String name, final int value) { 
         this.name = name;
+        this.value = value;
     }
     public String getName() {
         return name;
+    }
+    public int getValue() {
+        return value;
     }
 }

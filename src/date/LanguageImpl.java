@@ -6,7 +6,7 @@ import java.util.ResourceBundle;
 public class LanguageImpl implements LanguageSet, LanguageGet {
 
     private ResourceBundle currentbundle;
-    private Locale local = new Locale("ENGLISH");
+    private Locale local = Locale.ENGLISH;
 
     public final void setcurrentbundle(final String text) {
         if (text.equals(Languages.ITALIAN.getName())) {
@@ -14,7 +14,7 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
             System.out.println(Languages.ITALIAN.getName());
         }
         if (text.equals(Languages.ENGLISH.getName())) {
-            local = Locale.UK;
+            local = Locale.ENGLISH;
             System.out.println(Languages.ENGLISH.getName());
         }
     }

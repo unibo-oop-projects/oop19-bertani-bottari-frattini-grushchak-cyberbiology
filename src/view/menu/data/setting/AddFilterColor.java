@@ -67,7 +67,7 @@ public class AddFilterColor extends JPanel implements AddElem {
         });
         return panel;
     }
-    
+
     private void colorChoose() {
         JFrame colorFrame = new JFrame();
         colorFrame.setPreferredSize(new Dimension(this.getWidth(), this.getHeight()));

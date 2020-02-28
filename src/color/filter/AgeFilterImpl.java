@@ -16,8 +16,13 @@ public class AgeFilterImpl implements AgeFilter {
     private final int maxAgeCell = DataProgram.getMaxAge();
 
     @Override
-    public final Color getColor(final Cell c) {
-        return Color.getHSBColor(HUE_COLOR, 100, brightness(c.getAge()));
+    public final Color getColor(final Entony c) {
+        if(c./*is empty*/) {
+            return Color.LIGHT_GRAY;
+        }else {
+            return Color.getHSBColor(HUE_COLOR, 100, brightness(c.getAge()));
+        }
+            
     }
 
     /** 

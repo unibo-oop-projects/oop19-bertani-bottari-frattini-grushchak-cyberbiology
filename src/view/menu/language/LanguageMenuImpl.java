@@ -9,10 +9,17 @@ import java.util.List;
 
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+
+import date.LanguageSet;
+import date.LanguageImpl;
+import date.Languages;
+import view.menu.data.setting.DataMenu;
+import view.menu.data.setting.DataMenuImpl;
 
 public class LanguageMenuImpl extends JFrame implements LanguageMenu {
 
@@ -22,9 +29,10 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private final Dimension frameSize = new Dimension(screenSize.width / 4, screenSize.height / 3);
     private final Dimension iconSize = new Dimension(frameSize.width / 11, frameSize.height);
+    private final List<JRadioButton> buttons = new LinkedList<>();
 
     public LanguageMenuImpl() {
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         this.setSize(frameSize);
 
         JPanel panel = new JPanel();
@@ -33,6 +41,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
 
         panel.add(addLogo());
         panel.add(addLanguage());
+
     }
 
     @Override
@@ -50,13 +59,15 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     }
 
     private JPanel addLanguage() {
-        List<String> languages = new LinkedList<>(List.of("Italiano", "English"));
-        List<JRadioButton> buttons = new LinkedList<>();
+        List<String> languages = new LinkedList<>(List.of(Languages.ITALIAN.getName(), Languages.ENGLISH.getName()));
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
         languages.forEach(l -> {
             JRadioButton jb = new JRadioButton(l);
+            if (l.equals(Languages.ENGLISH.getName())) {
+                jb.setSelected(true);
+            }
             jb.addActionListener(a -> {
                 buttons.forEach(but -> but.setSelected(false));
                 jb.setSelected(true);
@@ -67,7 +78,21 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         panel.add(new JLabel("Select language: "));
         buttons.forEach(jb -> panel.add(jb));
 
+        panel.add(addButtonStart());
+
         return panel;
+    }
+
+    private JButton addButtonStart() {
+        LanguageSet l = new LanguageImpl();
+        JButton start = new JButton("START");
+        start.addActionListener(a -> {
+            l.setcurrentbundle(buttons.stream().filter(jb -> jb.isSelected()).findFirst().get().getText());
+            this.dispose();
+            DataMenu secondMenu = new DataMenuImpl();
+            secondMenu.showDataMenu();
+        });
+        return start;
     }
 
 }

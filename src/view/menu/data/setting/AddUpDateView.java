@@ -1,7 +1,5 @@
 package view.menu.data.setting;
 
-//import java.awt.Dimension;
-//import java.awt.event.ActionListener;
 import java.util.LinkedList;
 import java.util.List;
 import javax.swing.BoxLayout;
@@ -10,7 +8,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-//import javax.swing.JTextArea;
 
 import date.LanguageGet;
 

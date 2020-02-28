@@ -1,22 +1,14 @@
 package date;
 
-public class DataProgram {
-    private static int maxEnergy;
-    private static int maxLight;
-    private static int maxAge;
-    private static int upDateView;
-    private static int numCellStart;
-    private static color.filter.Filters colorFilter;
+import color.filter.Filters;
 
-    public DataProgram(final int maxEnergy, final int maxLight, final int maxAge, final int upDateView, 
-            final int numCellStart, final color.filter.Filters colorFilter) {
-        DataProgram.maxAge = maxAge;
-        DataProgram.maxEnergy = maxEnergy;
-        DataProgram.maxLight = maxLight;
-        DataProgram.upDateView = upDateView;
-        DataProgram.numCellStart = numCellStart;
-        DataProgram.colorFilter = colorFilter;
-    }
+public class DataProgram {
+    private static int maxEnergy = 100;
+    private static int maxLight = 50;
+    private static int upDateView = 5;
+    private static int numCellMax = 2500;
+    private static int numCellStart = 1;
+    private static Filters colorFilter = Filters.AGE;
 
     /**
      * @return the maxEnergy
@@ -49,15 +41,15 @@ public class DataProgram {
     /**
      * @return the colorFilter
      */
-    public static color.filter.Filters getColorFilter() {
+    public static Filters getColorFilter() {
         return colorFilter;
     }
 
     /**
-     * @return the maxAge
+     * @return the numCellMax
      */
-    public static int getMaxAge() {
-        return maxAge;
+    public static int getNumCellMax() {
+        return numCellMax;
     }
 
 }

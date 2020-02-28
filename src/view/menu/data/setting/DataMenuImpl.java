@@ -24,7 +24,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private AddElem maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 1, 100);
     private AddElem worldSize = new AddWorldSize(l);
     private AddElem upDateview = new AddUpDateView(l);
-    
+    private AddElem filterColor = new AddFilterColor(l);
  
     public DataMenuImpl() {
         this.setTitle(l.getkeyofbundle("TitleMenu"));
@@ -41,6 +41,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         System.out.println(maxSunLight.getValue());
         System.out.println(worldSize.getValue());
         System.out.println(upDateview.getValue());
+        System.out.println(filterColor.getValue());
     }
 
 
@@ -50,6 +51,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         maxSunLight.showElem();
         worldSize.showElem();
         upDateview .showElem();
+        filterColor.showElem();
     }
 
 
@@ -63,6 +65,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         panel.add(maxSunLight.getelem());
         panel.add(worldSize.getelem());
         panel.add(upDateview.getelem());
+        panel.add(filterColor.getelem());
         panel.add(new JSeparator());
         panel.add(startButton()); 
         return panel;

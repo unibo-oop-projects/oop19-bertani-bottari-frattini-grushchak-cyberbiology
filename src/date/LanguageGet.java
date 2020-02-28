@@ -4,7 +4,7 @@ package date;
 public interface LanguageGet {
 
     /**
-     * @return key of specific bundle
+     * @return a string whit the contenet of key
     */
     String getkeyofbundle(String key);
 

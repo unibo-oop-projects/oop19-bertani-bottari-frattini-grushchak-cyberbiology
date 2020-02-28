@@ -17,11 +17,6 @@ public class AddMenuDescriptrion extends JPanel implements AddElem {
     private static final long serialVersionUID = -3347005479021142881L;
     private Dimension panelSize;
 
-    /*public AddMenuDescriptrion(final LanguageGet l, final Dimension size) {
-        this.setLayout(new FlowLayout(FlowLayout.CENTER, 0, size.height / 90));
-        panelSize = new Dimension(size.width, size.height / 20);
-        this.add(text(l.getkeyofbundle("MenuDescription")));
-    }*/
     public AddMenuDescriptrion(final LanguageGet l, final Dimension size) {
         panelSize = new Dimension(size.width, size.height / 20);
         this.setPreferredSize(panelSize);
@@ -49,16 +44,6 @@ public class AddMenuDescriptrion extends JPanel implements AddElem {
         return this;
     }
 
-    /*private JPanel text(final String text) {
-        JPanel panel = new JPanel();
-        panel.setPreferredSize(panelSize);
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.add(new JSeparator());
-        panel.add(new JLabel(text));
-        panel.add(new JSeparator());
-        panel.add(new JSeparator());
-        return panel;
-    }*/
     private JPanel text(final String text) {
         JPanel panel = new JPanel();
         panel.setPreferredSize(panelSize);
