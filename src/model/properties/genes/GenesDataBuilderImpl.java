@@ -45,7 +45,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
 
     private void check(final boolean bool) {
         if (bool) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("The parameter is out of limits");
         }
     }
 
@@ -109,7 +109,8 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     public final GenesDataBuilder setNumberOfGenes(final int number) {
         controlIsBuilt();
         DefaultDataEnum enu = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL;
-        check(number < enu.getData().getMinimumValue() || number > enu.getData().getMaximumValue()
+        check(number < enu.getData().getMinimumValue() 
+                || number > enu.getData().getMaximumValue()
                 || number % GenesDefaultDataEnum.GENE_TYPES_MULTIPLE != 0);
         this.numberOfGenes = number;
         return this;
