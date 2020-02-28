@@ -39,7 +39,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
          * @return index for a gene
          */
         private int getIndex() {
-            if (indexes.isEmpty()) {
+            if (indexes.isEmpty()) { 
                 throw new IllegalStateException();
             }
             return indexes.remove(random.nextInt(indexes.size()));

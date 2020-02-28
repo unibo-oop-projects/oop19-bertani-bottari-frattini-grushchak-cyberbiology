@@ -1,0 +1,112 @@
+package view.menu.data.setting;
+
+import java.util.LinkedList;
+import java.util.List;
+import javax.swing.BoxLayout;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JSeparator;
+
+import date.LanguageGet;
+
+public class AddUpDateView extends JPanel implements AddElem {
+
+    /**
+     */
+    private static final long serialVersionUID = -3059697665791907178L;
+    private int value = 1;                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private LanguageGet l;
+    private JCheckBox cbDefault = new JCheckBox("" + value);                  /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private JCheckBox cbOther;
+
+    public AddUpDateView(final LanguageGet l) {
+        this.l = l;
+        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.add(text(l.getkeyofbundle("FrequenceUpDateView")));
+        cbOther = new JCheckBox(l.getkeyofbundle("ClickSet"));
+        this.add(addBox());
+        this.add(new JSeparator());
+    }
+
+    @Override
+    public final void showElem() {
+        this.setVisible(true);
+    }
+
+    @Override
+    public final int getValue() {
+        return value;
+    }
+
+    @Override
+    public final JPanel getelem() {
+        return this;
+    }
+
+    private JPanel text(final String string) {
+        JPanel panel = new JPanel();
+        panel.add(new JLabel(string));
+        return panel;
+    }
+
+    private JPanel addBox() {
+        List<Integer> numberFrame = new LinkedList<>(List.of(1, 2, 3, 5, 10, 15));
+        JPanel panel = new JPanel();
+        List<JCheckBox> checkboxs = new LinkedList<>();
+
+        numberFrame.forEach(n -> {
+            JCheckBox cb;
+            if (n == value) {
+                cb = cbDefault;
+                defaltvalue();
+            } else {
+            cb = new JCheckBox("" + n);
+            }
+            checkboxs.add(cb);
+        });
+        checkboxs.add(cbOther);
+
+        checkboxs.forEach(ckb -> {
+            ckb.addActionListener(e -> {
+                final JCheckBox cb = (JCheckBox) e.getSource();
+                checkboxs.forEach(b -> b.setSelected(false));
+                if (cb == cbOther) {
+                    tempFrame();
+                } else {
+                    updateValue(cb, Integer.parseInt(cb.getText()));
+                }
+            });
+            panel.add(ckb);
+        });
+        return panel;
+    }
+
+    private void updateValue(final JCheckBox cb, final int n) {
+        cb.setSelected(true);
+        value = n;
+    }
+
+    private void tempFrame() {
+        String input;
+        input = JOptionPane.showInputDialog(null, l.getkeyofbundle("InfoMex"), l.getkeyofbundle("TitleInfo"),
+                JOptionPane.QUESTION_MESSAGE);
+        boolean exceptionVerificate = false;
+        try {
+            value = Integer.parseInt(input); 
+        } catch (NumberFormatException e) {
+            exceptionVerificate = true;
+            defaltvalue();
+            JOptionPane.showMessageDialog(null, l.getkeyofbundle("ErrorMex"), l.getkeyofbundle("TitleError"),
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        if (!exceptionVerificate) {
+            cbOther.setText(input + " (" + l.getkeyofbundle("ClickChange") + ")");
+        }
+    }
+
+    private void defaltvalue() {
+        updateValue(cbDefault, 1);                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    }
+}

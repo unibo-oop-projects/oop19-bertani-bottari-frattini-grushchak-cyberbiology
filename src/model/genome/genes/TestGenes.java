@@ -25,7 +25,7 @@ public class TestGenes {
         bundle = ResourceBundle.getBundle("resource.i18n.Bundle", locale);
         System.out.println(bundle.getString("Photosynthesis"));
 
-        System.out.println();
+        System.out.println(); 
 
     }
 
