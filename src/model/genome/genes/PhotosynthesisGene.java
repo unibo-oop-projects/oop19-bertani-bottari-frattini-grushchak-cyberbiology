@@ -1,34 +1,42 @@
 package model.genome.genes;
 
-import model.entity.cell.CellStandard;
-import model.properties.genes.GenesData;
+import java.util.function.Function;
 
+import model.entity.cell.CellStandard;
+import model.entity.cell.fields.EnergyTypeEnum;
 
 /**
- * Implementation of Photosynthesis gene.
+ * The photosynthesis gene give to a cell energy if it is in the sun penetration zone.
  */
-public class PhotosynthesisGene implements Gene {
-    private final GenesData properties;
+public class PhotosynthesisGene extends AbstractDescriptionGene implements Gene {
+    private final int worldHeight;
+    private final int sunEnergy;
+    private final float sunPenetration;
 
     /**
-     * @param properties The global properties of genes.
+     * @param interpreter transform the description key in correct description.
+     * @param worldHeight the world height.
+     * @param sunPenetration at what depth cells can perform photosynthesis.
+     * @param sunEnergy how effective is photosynthesis.
      */
-    public PhotosynthesisGene(final GenesData properties) {
-        this.properties = properties;
+    public PhotosynthesisGene(final Function<String, String> interpreter,
+                                final int worldHeight,
+                                final int sunPenetration,
+                                final int sunEnergy) {
+        super(() -> interpreter.apply("Photosynthesis"));
+
+        this.worldHeight = worldHeight;
+        this.sunPenetration = (float) sunPenetration / 100; // cast
+        this.sunEnergy = sunEnergy;
     }
 
     @Override
     public final void launch(final CellStandard cell) {
-        float position = (1 - /*cell.getY*/ 4/this.properties.getWorld().getWorldHeight());
-        if( position >= properties.getSunPenetration()){
-            int energy = Math.round(position*properties.getSunEnergy());
-            //cell.incrementEnergy(energy);
+        final float position = cell.getY() / this.worldHeight;
+        if (position <= this.sunPenetration) {
+            final int energy = Math.round((1 - position) * this.sunEnergy);
+            cell.incrementEnergy(energy, EnergyTypeEnum.PHOTOSYNTHESIS);
         }
-    }
-
-    @Override
-    public final String getDescription() {
-        return null;//properties.getResourseBundle().getString("Photosynthesis");
     }
 
 }

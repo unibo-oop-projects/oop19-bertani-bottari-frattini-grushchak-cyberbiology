@@ -1,38 +1,39 @@
 package model.genome.genes;
 
 import java.util.Random;
+import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
-import model.properties.genes.GenesData;
+
 /**
  * 
  * Mutation gene in some cases changes one gene in genome of cell.
  *
  */
-public class MutationGene implements Gene {
-    private final GenesData properties;
+public class MutationGene extends AbstractDescriptionGene implements Gene {
     private final Random rand = new Random();
+    private final int genesNumber;
+    private final float mutatioinRate;
 
     /**
-     * 
-     * @param properties The global properties of genes.
+     * @param interpreter  transform the description key in correct description.
+     * @param genesNumber  the number of possible genes.
+     * @param mutationRate a mutation rate during reproduction.
      */
-    public MutationGene(final GenesData properties) {
-        this.properties = properties;
+    public MutationGene(final Function<String, String> interpreter, final int genesNumber, final int mutationRate) {
+        super(() -> interpreter.apply("Mutation"));
+
+        this.genesNumber = genesNumber;
+        this.mutatioinRate = (float) mutationRate / 100;
     }
 
     @Override
     public final void launch(final CellStandard cell) {
-        if (Math.random() < properties.getMutationRate()) {
-           // final int postion = rand.nextInt(cell.genomesize());
-            final int newGene = rand.nextInt(properties.getNumberOfGenes());
-            // cell.getGenome().set(position, newGene));
+        if (Math.random() < this.mutatioinRate) {
+            // final int position = rand.nextInt(cell.genomesize());
+            final int newGeneIndex = rand.nextInt(this.genesNumber);
+            // cell..set(position, newGeneIndex));
         }
-    }
-
-    @Override
-    public final String getDescription() {
-        return null;//properties.getResourseBundle().getString("Mutation");
     }
 
 }
