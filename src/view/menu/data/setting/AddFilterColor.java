@@ -1,18 +1,9 @@
 package view.menu.data.setting;
 
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.LinkedList;
-import java.util.List;
-
 import javax.swing.BoxLayout;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -28,8 +19,10 @@ public class AddFilterColor extends JPanel implements AddElem {
     private static final long serialVersionUID = 2751971486480470019L;
     private int value = Filters.AGE.getValue();
     private ColorfilterList list = new ColorfilterListImpl();
+    private LanguageGet l;
 
     public AddFilterColor(final LanguageGet l) {
+        this.l = l;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(text(l.getkeyofbundle("Colorfilter")));
         this.add(colorfilter());
@@ -69,19 +62,8 @@ public class AddFilterColor extends JPanel implements AddElem {
     }
 
     private void colorChoose() {
-        JFrame colorFrame = new JFrame();
-        colorFrame.setPreferredSize(new Dimension(this.getWidth(), this.getHeight()));
-        JPanel panel = new JPanel(new GridLayout(2, 7));
-        List<JButton> buttons = new LinkedList<>();
-        for (int i=0; i<(2*7); i++) {
-            float hue = (float)(i*25)/360;
-            JButton jb = new JButton(i*25 + " " + hue);
-            jb.setBackground(Color.getHSBColor(hue, 1, 1));
-            buttons.add(jb);
-            panel.add(jb);
-        }
-        colorFrame.add(panel);
-        colorFrame.setVisible(true);
+        AddColorChoose colorFrame = new AddColorChooseImpl(l);
+        colorFrame.showElem();
     }
 
     private JPanel text(final String string) {
