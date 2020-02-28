@@ -2,7 +2,8 @@ package model.world;
 
 import java.util.Map;
 
-import utils.Pair;
+import utilities.Pair;
+
 
 public interface Gravity {
     

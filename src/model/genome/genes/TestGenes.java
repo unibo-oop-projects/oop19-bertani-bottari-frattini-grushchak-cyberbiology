@@ -32,18 +32,18 @@ public class TestGenes {
     /**
      * tests.
      */
-    @Test
-    public void genesDescriptionTest() {
-        Gene phot = new PhotosynthesisGene();
-        Gene first = new MutationGene();
-
-        Locale.setDefault(Locale.US);
-        System.out.println(Locale.getDefault());
-        System.out.println(phot.getDescription() + "\n");
-
-        Locale.setDefault(Locale.ITALIAN);
-        System.out.println(Locale.getDefault());
-        System.out.println(phot.getDescription() + "\n");
-    }
+//    @Test
+//    public void genesDescriptionTest() {
+//        Gene phot = new PhotosynthesisGene();
+//        Gene first = new MutationGene();
+//
+//        Locale.setDefault(Locale.US);
+//        System.out.println(Locale.getDefault());
+//        System.out.println(phot.getDescription() + "\n");
+//
+//        Locale.setDefault(Locale.ITALIAN);
+//        System.out.println(Locale.getDefault());
+//        System.out.println(phot.getDescription() + "\n");
+//    }
 
 }

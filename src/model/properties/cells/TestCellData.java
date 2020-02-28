@@ -5,7 +5,8 @@ import org.junit.Test;
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.genes.GenesData;
-import model.properties.genes.GenesDataImpl;
+import model.properties.genes.GenesDataBuilderImpl;
+import model.world.WorldImp;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -15,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *
  */
 public class TestCellData {
-    private final GenesData genesData = new GenesDataImpl.GenesDataBuilderImpl().build();
+    private final GenesData genesData = new GenesDataBuilderImpl(new WorldImp(10,10)).build();
 
     /**
      * Test correct working of the builder.

@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.direction.DirectionEnum;
-import utils.Pair;
+import utilities.Pair;
 
 /**
  * 
@@ -16,8 +16,6 @@ import utils.Pair;
 
 public interface World {
 
-    
-    
     /**
      * 
      * @return height of the world

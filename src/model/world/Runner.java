@@ -2,7 +2,6 @@ package model.world;
 
 import java.util.Map;
 
-import utils.Pair;
 
 public interface Runner {
     /**

@@ -2,7 +2,7 @@ package model.world;
 import java.util.Map;
 
 import model.direction.*;
-import utils.Pair;
+import utilities.Pair;
 
 public class GravityImp implements Gravity {
     

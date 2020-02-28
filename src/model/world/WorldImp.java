@@ -1,12 +1,12 @@
 package model.world;
 import model.direction.*;
+import utilities.Pair;
 
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import utils.Pair;
 
 public class WorldImp implements World {
     

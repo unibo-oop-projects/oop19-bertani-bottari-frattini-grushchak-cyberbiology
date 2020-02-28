@@ -2,7 +2,7 @@ package model.genome.genes;
 
 import java.util.Random;
 
-import model.cell.Cell;
+import model.entity.cell.CellStandard;
 import model.properties.genes.GenesData;
 /**
  * 
@@ -22,9 +22,9 @@ public class MutationGene implements Gene {
     }
 
     @Override
-    public final void launch(final Cell cell) {
+    public final void launch(final CellStandard cell) {
         if (Math.random() < properties.getMutationRate()) {
-            final int postion = rand.nextInt(cell.getGenomeSize());
+           // final int postion = rand.nextInt(cell.genomesize());
             final int newGene = rand.nextInt(properties.getNumberOfGenes());
             // cell.getGenome().set(position, newGene));
         }
@@ -32,7 +32,7 @@ public class MutationGene implements Gene {
 
     @Override
     public final String getDescription() {
-        return properties.getResourseBundle().getString("Mutation");
+        return null;//properties.getResourseBundle().getString("Mutation");
     }
 
 }
