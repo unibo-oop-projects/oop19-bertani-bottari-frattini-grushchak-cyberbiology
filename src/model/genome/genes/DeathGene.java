@@ -1,11 +1,11 @@
 package model.genome.genes;
 
-import model.cell.Cell;
+import model.entity.cell.CellStandard;
 
 public class DeathGene implements Gene {
 
     @Override
-    public void launch(Cell cell) {
+    public void launch(CellStandard cell) {
       
     }
 

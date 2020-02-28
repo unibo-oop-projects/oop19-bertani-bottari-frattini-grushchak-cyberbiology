@@ -1,6 +1,6 @@
 package model.genome.genes;
 
-import model.entity.cell.Cell;
+import model.entity.cell.CellStandard;
 
 /**
  * 
@@ -12,7 +12,7 @@ public interface Gene {
      * Launches the functions of gene.
      * @param cell that launches the gene.
      */
-    void launch(Cell cell);
+    void launch(CellStandard cell);
 
     /**
      * 

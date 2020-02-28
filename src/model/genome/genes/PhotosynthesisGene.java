@@ -1,6 +1,6 @@
 package model.genome.genes;
 
-import model.entity.cell.Cell;
+import model.entity.cell.CellStandard;
 import model.properties.genes.GenesData;
 
 
@@ -18,10 +18,10 @@ public class PhotosynthesisGene implements Gene {
     }
 
     @Override
-    public final void launch(final Cell cell) {
-        float position = (1 - /*cell.getY*/ 4/this.properties.getWorldHeight());
-        if( position >= properties.getSunDepth()){
-            int energy = Math.round(position*properties.getSunEfficiency());
+    public final void launch(final CellStandard cell) {
+        float position = (1 - /*cell.getY*/ 4/this.properties.getWorld().getWorldHeight());
+        if( position >= properties.getSunPenetration()){
+            int energy = Math.round(position*properties.getSunEnergy());
             //cell.incrementEnergy(energy);
         }
     }
