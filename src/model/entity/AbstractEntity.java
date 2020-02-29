@@ -5,7 +5,7 @@ public abstract class AbstractEntity implements Entity {
     /**
      * the x of the entity.
      */
-    private int x;
+    protected int x;
     /**
      * the x of the entity.
      */

@@ -32,7 +32,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * the age of the cell.
      */
-    private final Age age = new AgeImpl();
+    private final Age age = new AgeImpl(this.cellData.getMaxAge());
     /**
      * the GENOME.
      * 
@@ -45,9 +45,8 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     private final Actions actions = new ActionsImpl();
 
     private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
-    //TODO 
+    //TODO  celldata new
     private final CellData cellData;
-    
 
     @Override
     public final void setX(final int x) {
