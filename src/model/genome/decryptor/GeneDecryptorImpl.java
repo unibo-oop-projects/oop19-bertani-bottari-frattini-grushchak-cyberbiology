@@ -18,10 +18,11 @@ public class GeneDecryptorImpl implements GeneDecryptor {
     private final Map<Integer, Gene> genomeMap;
 
     /**
-     * @param properties utilized by genes.
+     * @param genesData utilized by genes.
+     * @param numberOfGenes the number of possible genes.
      */
-    public GeneDecryptorImpl(final GenesData properties) {
-        genomeMap = new InitializeGenomeMap(properties).createMap();
+    public GeneDecryptorImpl(final GenesData genesData, final int numberOfGenes) {
+        genomeMap = new InitializeGenomeMap(genesData, numberOfGenes).createMap();
     }
 
     @Override
@@ -46,8 +47,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
 
     private void check(final boolean exception) {
         if (exception) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Invalid argument");
         }
     }
-
 }

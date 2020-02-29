@@ -30,5 +30,5 @@ public interface GeneDecryptor {
      * @throws IllegalArgumentException if the gene has not an index.
      */
     int getIndexOfGene(Gene gene);
-
+    
 }
