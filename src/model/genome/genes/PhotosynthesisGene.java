@@ -8,7 +8,7 @@ import model.entity.cell.fields.EnergyTypeEnum;
 /**
  * The photosynthesis gene give to a cell energy if it is in the sun penetration zone.
  */
-public class PhotosynthesisGene extends AbstractDescriptionGene implements Gene {
+public class PhotosynthesisGene extends AbstractGeneDescription implements Gene {
     private final int worldHeight;
     private final int sunEnergy;
     private final float sunPenetration;
@@ -32,9 +32,10 @@ public class PhotosynthesisGene extends AbstractDescriptionGene implements Gene 
 
     @Override
     public final void launch(final CellStandard cell) {
-        final float position = cell.getY() / this.worldHeight;
-        if (position <= this.sunPenetration) {
-            final int energy = Math.round((1 - position) * this.sunEnergy);
+        float depth = cell.getY() / this.worldHeight;
+        if (depth  <= this.sunPenetration) {
+            final float relativeDepth = cell.getY() / this.sunPenetration;
+            final int energy = Math.round((1 -  relativeDepth) * this.sunEnergy);
             cell.incrementEnergy(energy, EnergyTypeEnum.PHOTOSYNTHESIS);
         }
     }

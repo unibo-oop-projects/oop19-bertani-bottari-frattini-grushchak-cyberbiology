@@ -1,18 +1,30 @@
 package model.genome.genes;
 
+import java.util.function.Function;
+
 import model.entity.cell.CellStandard;
+import model.world.World;
 
-public class DeathGene implements Gene {
+/**
+ * 
+ * Death gene orders to the world to replace the cell with a dead cell.
+ *
+ */
+public class DeathGene extends AbstractGeneDescription implements Gene {
+    private final World world;
 
-    @Override
-    public void launch(CellStandard cell) {
-      
+    /**
+     * @param interpreter transform the description key in correct description.
+     * @param world  the current world of simulation.
+     */
+    public DeathGene(final Function<String, String> interpreter, final  World world) {
+        super(() -> interpreter.apply("Death"));
+
+        this.world = world;
     }
 
     @Override
-    public String getDescription() {
-        // TODO Auto-generated method stub
-        return null;
+    public final void launch(final CellStandard cell) {
+        world.makeCellDeath(cell.getX(), cell.getY());
     }
-
 }

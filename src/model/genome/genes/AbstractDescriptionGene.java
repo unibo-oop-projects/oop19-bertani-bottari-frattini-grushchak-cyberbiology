@@ -4,10 +4,10 @@ import java.util.function.Supplier;
 
 import model.entity.cell.CellStandard;
 
-abstract class AbstractDescriptionGene implements Gene {
+abstract class AbstractGeneDescription implements Gene {
     private final Supplier<String> descriptor;
 
-    protected AbstractDescriptionGene(final Supplier<String> descriptor) {
+    protected AbstractGeneDescription(final Supplier<String> descriptor) {
         this.descriptor = descriptor;
     }
 
