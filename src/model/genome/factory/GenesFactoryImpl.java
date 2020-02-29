@@ -2,8 +2,11 @@ package model.genome.factory;
 
 import java.util.function.Function;
 
+import model.genome.genes.ChangeDirectionGene;
 import model.genome.genes.DeathGene;
+import model.genome.genes.DigestMineralsGene;
 import model.genome.genes.MineralsAbsorptionGene;
+import model.genome.genes.MovementGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
 import model.properties.genes.GenesData;
@@ -58,6 +61,21 @@ public class GenesFactoryImpl implements GenesFactory {
     @Override
     public final MineralsAbsorptionGene createMineralsAbsorptionGene() {
         return new MineralsAbsorptionGene(interpreter, worldHeight, mineralsAbsorption, mineralsDepth);
+    }
+
+    @Override
+    public final MovementGene createMovementGene() {
+        return new MovementGene(interpreter, world);
+    }
+
+    @Override
+    public final ChangeDirectionGene createChangeDirectionGene() {
+        return new ChangeDirectionGene(interpreter, world);
+    }
+
+    @Override
+    public final DigestMineralsGene createDigestMineralsGene() {
+        return new DigestMineralsGene(interpreter);
     }
 
 }

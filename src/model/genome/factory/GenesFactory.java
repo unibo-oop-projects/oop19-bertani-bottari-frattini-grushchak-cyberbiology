@@ -1,7 +1,10 @@
 package model.genome.factory;
 
+import model.genome.genes.ChangeDirectionGene;
 import model.genome.genes.DeathGene;
+import model.genome.genes.DigestMineralsGene;
 import model.genome.genes.MineralsAbsorptionGene;
+import model.genome.genes.MovementGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
 
@@ -26,10 +29,25 @@ public interface GenesFactory {
      * @return a new {@link DeathGene}.
      */
     DeathGene createDeathGene();
-    
+
     /**
      * @return a new {@link MineralAbsorptionGene}.
      */
     MineralsAbsorptionGene createMineralsAbsorptionGene();
+
+    /**
+     * @return a new {@link MovementGene}.
+     */
+    MovementGene createMovementGene();
+
+    /**
+     * @return a new {@link ChangeDirectionGene}.
+     */
+    ChangeDirectionGene createChangeDirectionGene();
+
+    /**
+     * @return a new {@link DigestMineralsGene}.
+     */
+    DigestMineralsGene createDigestMineralsGene();
 
 }
