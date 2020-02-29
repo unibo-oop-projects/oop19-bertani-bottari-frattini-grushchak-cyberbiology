@@ -8,6 +8,7 @@ import model.entity.cell.fields.AgeImpl;
 import model.entity.cell.fields.EnergyTypeEnum;
 import model.entity.cell.fields.Genome;
 import model.entity.cell.fields.GenomeImpl;
+import model.properties.cells.CellData;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
 
@@ -44,6 +45,9 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     private final Actions actions = new ActionsImpl();
 
     private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
+    //TODO 
+    private final CellData cellData;
+    
 
     @Override
     public final void setX(final int x) {
@@ -73,8 +77,8 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void incrementMineral(final int value) {
         this.mineral += value;
-        if (this.mineral >= MAX_MINERAL) {
-            this.mineral = MAX_MINERAL - 1;
+        if (this.mineral >= this.cellData.getMaxMinerals()) {
+            this.mineral = this.cellData.getMaxMinerals() - 1;
         } else if (this.mineral < 0) {
             this.mineral = 0;
         }
@@ -83,8 +87,8 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
         this.energy += value;
-        if (this.energy >= MAX_ENERGY) {
-            this.energy = MAX_ENERGY - 1;
+        if (this.energy >= this.cellData.getMaxEnergy()) {
+            this.energy = this.cellData.getMaxEnergy() - 1;
         } else if (this.energy < 0) {
             this.energy = 0;
         }
@@ -107,7 +111,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     private boolean energyDrain() {
-        this.energy -= ENERGY_FOR_RUN;
+        this.energy -= this.cellData.getTurnCost();
         if (this.energy < 0) {
             suicide();
             return false;
