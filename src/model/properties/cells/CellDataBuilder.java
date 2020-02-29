@@ -58,6 +58,19 @@ public interface CellDataBuilder {
     CellDataBuilder setMaxAge(int maxAge);
 
     /**
+     * The number of possible genes.
+     * 
+     * @param number of genes.
+     * @return builder.
+     * @throws IlleagalArgumentException if the passed param is out of limits
+     *                                   defined by
+     *                                   {@link CellsDefaultDataEnum#NUMBER_GENE_TYPES}
+     *                                   or if is not multiple of
+     *                                   {@value CellsDefaultDataEnum#GENE_TYPES_MULTIPLE}.
+     */
+    CellDataBuilder setNumberOfGenes(int number);
+
+    /**
      * Build a CellData class. All uninitialized fields will be set by default.
      * The default values will be taken from
      * {@link model.properties.defaultdata.CellsDefaultDataEnum}

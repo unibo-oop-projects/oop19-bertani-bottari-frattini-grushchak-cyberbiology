@@ -6,7 +6,6 @@ package model.properties.defaultdata;
  *
  */
 public enum GenesDefaultDataEnum implements DefaultDataEnum {
-
     /**
      * Contains the minimum, maximum and default cost of cellular reproduction.
      */
@@ -38,19 +37,7 @@ public enum GenesDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains the minimum, maximum and default mutation rate.
      */
-    MUTATION_RATE(new DefaultDataContainerImpl(5, 100, 25)),
-    /**
-     * Contains the minimum, maximum and default number of different types of genes.
-     * The minimum must be greater than types number of genes.
-     */
-    NUMBER_GENE_TYPES(new DefaultDataContainerImpl(GenesDefaultDataEnum.GENE_TYPES_MULTIPLE * 4, 
-                                                    GenesDefaultDataEnum.GENE_TYPES_MULTIPLE * 8,
-                                                    GenesDefaultDataEnum.GENE_TYPES_MULTIPLE * 6));
-
-    /**
-     * The number of types of genes must be multiple of this value.
-     */
-    public static final int GENE_TYPES_MULTIPLE = 8;
+    MUTATION_RATE(new DefaultDataContainerImpl(5, 100, 25));
 
     private final DefaultDataContainer data;
 

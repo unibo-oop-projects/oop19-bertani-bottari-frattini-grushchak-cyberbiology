@@ -15,21 +15,22 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     private int sunEnergy;
     private int mineralsAbsorption;
     private int nutritionOfDeadCell;
-    private int numberOfGenes;
     private int sunPenetration;
     private int mineralsDepth;
     private int mutationRate;
 
     private boolean isBuild;
 
-    public GenesDataBuilderImpl(World world) {
+    /**
+     * @param world the current world of simulation.
+     */
+    public GenesDataBuilderImpl(final World world) {
         this.world = world;
-        
+
         this.reproductionCost = GenesDefaultDataEnum.REPRODUCTION_COST.getData().getDafaultValue();
         this.sunEnergy = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue();
         this.mineralsAbsorption = GenesDefaultDataEnum.MINERALS_ABSORPTION.getData().getDafaultValue();
         this.nutritionOfDeadCell = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL.getData().getDafaultValue();
-        this.numberOfGenes = GenesDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue();
         this.sunPenetration = GenesDefaultDataEnum.SUN_PENETRATION.getData().getDafaultValue();
         this.mineralsDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getData().getDafaultValue();
         this.mutationRate = GenesDefaultDataEnum.MUTATION_RATE.getData().getDafaultValue();
@@ -42,12 +43,8 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     }
 
     private void checkLimits(final int value, final DefaultDataEnum defaultData) {
-        check(value < defaultData.getData().getMinimumValue() || value > defaultData.getData().getMaximumValue());
-    }
-
-    private void check(final boolean bool) {
-        if (bool) {
-            throw new IllegalArgumentException("The parameter is out of limits");
+        if (value < defaultData.getData().getMinimumValue() || value > defaultData.getData().getMaximumValue()) {
+            throw new IllegalArgumentException("The parameter " + String.valueOf(value) + " is out of limits");
         }
     }
 
@@ -108,17 +105,6 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     }
 
     @Override
-    public final GenesDataBuilder setNumberOfGenes(final int number) {
-        controlIsBuilt();
-        DefaultDataEnum enu = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL;
-        check(number < enu.getData().getMinimumValue() 
-                || number > enu.getData().getMaximumValue()
-                || number % GenesDefaultDataEnum.GENE_TYPES_MULTIPLE != 0);
-        this.numberOfGenes = number;
-        return this;
-    }
-
-    @Override
     public final GenesData build() {
         controlIsBuilt();
         this.isBuild = true;
@@ -162,11 +148,6 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
             @Override
             public int getNutritionOfDeadCell() {
                 return nutritionOfDeadCell;
-            }
-
-            @Override
-            public int getNumberOfGenes() {
-                return numberOfGenes;
             }
 
         };

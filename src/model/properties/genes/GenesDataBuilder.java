@@ -85,19 +85,6 @@ public interface GenesDataBuilder {
     GenesDataBuilder setNutritionOfDeadCell(int nutrition);
 
     /**
-     * The number of possible genes.
-     * 
-     * @param number of genes.
-     * @return builder.
-     * @throws IlleagalArgumentException if the passed param is out of limits
-     *                                   defined by
-     *                                   {@link GenesDefaultDataEnum#NUMBER_GENE_TYPES}
-     *                                   or if is not multiple of
-     *                                   {@value GenesDefaultDataEnum#GENE_TYPES_MULTIPLE}.
-     */
-    GenesDataBuilder setNumberOfGenes(int number);
-
-    /**
      * Build a GenesData class. All uninitialized fields will be set by default. The
      * default values will be taken from
      * {@link GenesDefaultDataEnum}

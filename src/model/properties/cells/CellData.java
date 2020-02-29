@@ -41,4 +41,11 @@ public interface CellData {
      */
     int getMaxAge();
 
+    /**
+     * The number of possible genes.
+     * 
+     * @return a multiple of 8.
+     */
+    int getNumberOfGenes();
+
 }

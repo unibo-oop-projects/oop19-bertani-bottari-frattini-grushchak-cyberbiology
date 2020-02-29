@@ -47,11 +47,4 @@ public interface GenesData {
      * @return How much energy a cell receives if it ate a dead cell.
      */
     int getNutritionOfDeadCell();
-
-    /**
-     * The number of possible genes.
-     * 
-     * @return a multiple of 8.
-     */
-    int getNumberOfGenes();
 }

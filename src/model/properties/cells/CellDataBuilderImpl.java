@@ -3,6 +3,7 @@ package model.properties.cells;
 import model.genome.decryptor.GeneDecryptor;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.DefaultDataEnum;
+import model.properties.defaultdata.GenesDefaultDataEnum;
 
 /**
  * 
@@ -16,6 +17,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     private int maxEnergy;
     private int maxMinerals;
     private int maxAge;
+    private int numberOfGenes;
 
     private boolean isBuild;
 
@@ -30,17 +32,22 @@ public class CellDataBuilderImpl implements CellDataBuilder {
         this.maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue();
         this.maxMinerals = CellsDefaultDataEnum.MAX_CELL_MINERALS.getData().getDafaultValue();
         this.maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue();
-    }
-
-    private void checkLimits(final int value, final DefaultDataEnum defaultData) {
-        if (value < defaultData.getData().getMinimumValue() || value > defaultData.getData().getMaximumValue()) {
-            throw new IllegalArgumentException("The parameter " + String.valueOf(value) + " is out of limits");
-        }
+        this.numberOfGenes = CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue();
     }
 
     private void controlIsBuilt() {
         if (this.isBuild) {
             throw new IllegalStateException("This builder has already built");
+        }
+    }
+
+    private void checkLimits(final int value, final DefaultDataEnum defaultData) {
+        check(value < defaultData.getData().getMinimumValue() || value > defaultData.getData().getMaximumValue());
+    }
+
+    private void check(final boolean bool) {
+        if (bool) {
+            throw new IllegalArgumentException("The parameter is out of limits");
         }
     }
 
@@ -85,6 +92,17 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     }
 
     @Override
+    public final CellDataBuilder setNumberOfGenes(final int number) {
+        controlIsBuilt();
+        DefaultDataEnum enu = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL;
+        check(number < enu.getData().getMinimumValue() 
+                || number > enu.getData().getMaximumValue()
+                || number % CellsDefaultDataEnum.GENE_TYPES_MULTIPLE != 0);
+        this.numberOfGenes = number;
+        return this;
+    }
+
+    @Override
     public final CellData build() {
         controlIsBuilt();
         this.isBuild = true;
@@ -119,6 +137,11 @@ public class CellDataBuilderImpl implements CellDataBuilder {
             @Override
             public int getMaxAge() {
                 return maxAge;
+            }
+
+            @Override
+            public int getNumberOfGenes() {
+                return numberOfGenes;
             }
 
         };
