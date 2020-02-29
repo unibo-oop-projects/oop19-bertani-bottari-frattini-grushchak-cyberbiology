@@ -1,6 +1,7 @@
 package model.properties.cells;
 
 import model.genome.decryptor.GeneDecryptor;
+import model.genome.factory.GenesFactory;
 
 /**
  * 
@@ -47,5 +48,10 @@ public interface CellData {
      * @return a multiple of 8.
      */
     int getNumberOfGenes();
+
+    /**
+     * @return a {@link GenesFactory}.
+     */
+    GenesFactory getGenesFactory();
 
 }

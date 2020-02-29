@@ -1,6 +1,7 @@
 package model.properties.cells;
 
 import model.genome.decryptor.GeneDecryptor;
+import model.genome.factory.GenesFactory;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.DefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
@@ -12,6 +13,7 @@ import model.properties.defaultdata.GenesDefaultDataEnum;
  */
 public class CellDataBuilderImpl implements CellDataBuilder {
     private final GeneDecryptor geneDecryptor;
+    private GenesFactory genesFactory; 
     private int turnCost;
     private int genomeSize;
     private int maxEnergy;
@@ -22,11 +24,13 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     private boolean isBuild;
 
     /**
-     * 
      * @param decryptor used for read the cell's genome.
+     * @param genesFactory that can create the different genes.
      */
-    public CellDataBuilderImpl(final GeneDecryptor decryptor) {
+    public CellDataBuilderImpl(final GeneDecryptor decryptor, final GenesFactory genesFactory) {
         this.geneDecryptor = decryptor;
+        this.genesFactory = genesFactory;
+
         this.turnCost = CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue();
         this.genomeSize = CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue();
         this.maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue();
@@ -142,6 +146,11 @@ public class CellDataBuilderImpl implements CellDataBuilder {
             @Override
             public int getNumberOfGenes() {
                 return numberOfGenes;
+            }
+
+            @Override
+            public GenesFactory getGenesFactory() {
+                return genesFactory;
             }
 
         };
