@@ -32,7 +32,7 @@ public class PhotosynthesisGene extends AbstractGeneDescription implements Gene 
 
     @Override
     public final void launch(final CellStandard cell) {
-        float depth = cell.getY() / this.worldHeight;
+        final float depth = cell.getY() / this.worldHeight;
         if (depth  <= this.sunPenetration) {
             final float relativeDepth = cell.getY() / this.sunPenetration;
             final int energy = Math.round((1 -  relativeDepth) * this.sunEnergy);
