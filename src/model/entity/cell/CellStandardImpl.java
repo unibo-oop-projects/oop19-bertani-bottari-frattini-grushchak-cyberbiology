@@ -1,6 +1,6 @@
 package model.entity.cell;
 
-import model.direction.DirectionEnum;
+import model.direction.Direction;
 import model.entity.cell.fields.Actions;
 import model.entity.cell.fields.Age;
 import model.entity.cell.fields.AgeImpl;
@@ -13,7 +13,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * the direction of the cell.
      */
-    private DirectionEnum direction;
+    private Direction direction;
     /**
      * the energy of the cell.
      */
@@ -48,12 +48,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     @Override
-    public final DirectionEnum getDirection() {
+    public final Direction getDirection() {
         return this.direction;
     }
 
     @Override
-    public final void setDirection(final DirectionEnum direction) {
+    public final void setDirection(final Direction direction) {
         this.direction = direction;
     }
 

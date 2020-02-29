@@ -4,7 +4,7 @@ import java.awt.Dimension;
 import java.util.Map;
 import java.util.Optional;
 
-import model.direction.DirectionEnum;
+import model.direction.Direction;
 import utilities.Pair;
 
 /**
@@ -61,7 +61,7 @@ public interface World {
      * @param y
      * @param direction
      */
-    public void tryMoveCell (int x, int y, DirectionEnum direction);
+    public void tryMoveCell (int x, int y, Direction direction);
     
     /**
      * check if there's at least one position free around the cell we want to move
@@ -79,7 +79,7 @@ public interface World {
      * @param Cell
      * @param direction
      */
-    public void PutCell (int x, int y, Entity Cell, DirectionEnum direction);
+    public void PutCell (int x, int y, Entity Cell, Direction direction);
     
     /**
      * 

@@ -5,7 +5,7 @@ package model.entity.cell;
  *
  */
 
-import model.direction.DirectionEnum;
+import model.direction.Direction;
 import model.entity.cell.fields.EnergyTypeEnum;
 
 public interface CellStandard extends Cell {
@@ -26,12 +26,12 @@ public interface CellStandard extends Cell {
      * 
      * @return the direction
      */
-    DirectionEnum getDirection();
+    Direction getDirection();
     /**
      * a standard setter.
      * @param direction
      */
-    void setDirection(DirectionEnum direction);
+    void setDirection(Direction direction);
     /**
      * 
      * a standard getter.
