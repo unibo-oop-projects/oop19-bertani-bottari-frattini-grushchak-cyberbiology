@@ -4,6 +4,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
+import model.genome.decryptor.GeneDecryptor;
+import model.genome.genes.Gene;
+
 public class GenomeImpl implements Genome {
     /**
      * the genome list. i choose a linked list because i assume that there is a lot
@@ -23,11 +26,22 @@ public class GenomeImpl implements Genome {
      */
     private final Random rand = new Random();
 
-    @Override
-    public final int generateRandomGene() {
-        return rand.nextInt(MAX_GENE);
+    private final GeneDecryptor geneDecryptor;
+
+    public GenomeImpl(final int genomeSize, final GeneDecryptor geneDecryptor) {
+        this.size = genomeSize;
+        this.geneDecryptor = geneDecryptor;
+
+        for (int i = 0; i < size; i++) {
+            genome.add(this.geneDecryptor.getIndexOfGene(new Gene()));
+        }
     }
 
+    @Override 
+    public final int generateRandomGene() { 
+        return rand.nextInt(this.geneDecryptor.); 
+    }
+ 
     @Override
     public final void changeSideLength(final int value) {
         this.size += value;
@@ -44,6 +58,7 @@ public class GenomeImpl implements Genome {
     @Override
     public final void startGene() {
         // TODO Auto-generated method stub
+        this.geneDecryptor.getGene(this.current);
         this.current = round(1);
     }
 

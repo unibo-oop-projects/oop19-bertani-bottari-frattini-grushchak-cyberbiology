@@ -38,7 +38,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * 
      * a class with a method for genes manipulation and all genes data.
      */
-    private final Genome genome = new GenomeImpl();
+    private final Genome genome = new GenomeImpl(this.cellData.getGenomeSize());
     /**
      * Actions are some action that the cell can do.
      */
