@@ -1,6 +1,7 @@
 package model.entity.cell;
 
 import model.direction.DirectionEnum;
+import model.entity.EntityTypeNameEnum;
 import model.entity.cell.fields.Actions;
 import model.entity.cell.fields.Age;
 import model.entity.cell.fields.AgeImpl;
@@ -9,6 +10,11 @@ import model.entity.cell.fields.Genome;
 import model.entity.cell.fields.GenomeImpl;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
+
+    protected CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName, final CellTypeNameEnum cellTypeName) {
+        super(x, y, entityTypeName, cellTypeName);
+        // TODO Auto-generated constructor stub
+    }
 
     /**
      * the direction of the cell.
@@ -36,6 +42,8 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * Actions are some action that the cell can do.
      */
     private final Actions actions = new ActionsImpl();
+
+    private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
 
     @Override
     public final void setX(final int x) {
@@ -93,6 +101,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         }
 
     }
+
     private void suicide() {
         this.actions.becomeDead();
     }

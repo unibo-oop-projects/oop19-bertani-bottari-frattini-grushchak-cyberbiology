@@ -6,6 +6,7 @@ import model.entity.EntityTypeNameEnum;
 public abstract class AbstractCell extends AbstractEntity implements Cell {
 
     private final CellTypeNameEnum cellTypeName;
+    private final EntityTypeNameEnum entityTypeName = EntityTypeNameEnum.CELL;
 
     protected AbstractCell(final int x, final int y, final EntityTypeNameEnum entityTypeName,
             final CellTypeNameEnum cellTypeName) {
