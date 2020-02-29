@@ -2,9 +2,12 @@ package model.genome.factory;
 
 import java.util.function.Function;
 
+import model.genome.genes.DeathGene;
+import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
 import model.properties.genes.GenesData;
+import model.world.World;
 
 /**
  * 
@@ -13,11 +16,13 @@ import model.properties.genes.GenesData;
  */
 public class GenesFactoryImpl implements GenesFactory {
     private final Function<String, String> interpreter;
+    private final World world;
     private final int worldHeight;
     private final int sunPenetration;
     private final int sunEnergy;
-    private final int genesNumber;
     private final int mutationRate;
+    private final int mineralsAbsorption;
+    private final int mineralsDepth;
 
     /**
      * @param genesData {@link GenesData} is a instance with the genes data utilized
@@ -26,11 +31,13 @@ public class GenesFactoryImpl implements GenesFactory {
     public GenesFactoryImpl(final GenesData genesData) {
         this.interpreter = a -> a;
 
-        this.worldHeight = genesData.getWorld().getWorldHeight();
+        this.world = genesData.getWorld();
+        this.worldHeight = this.world.getWorldHeight();
         this.sunPenetration = genesData.getSunPenetration();
         this.sunEnergy = genesData.getSunEnergy();
-        this.genesNumber = genesData.getNumberOfGenes();
         this.mutationRate = genesData.getMutationRate();
+        this.mineralsAbsorption = genesData.getMineralsAbsorption();
+        this.mineralsDepth = genesData.getMineralsDepth();
     }
 
     @Override
@@ -40,7 +47,17 @@ public class GenesFactoryImpl implements GenesFactory {
 
     @Override
     public final MutationGene createMutationGene() {
-        return new MutationGene(interpreter, genesNumber, mutationRate);
+        return new MutationGene(interpreter, mutationRate);
+    }
+
+    @Override
+    public final DeathGene createDeathGene() {
+        return new DeathGene(interpreter, world);
+    }
+
+    @Override
+    public final MineralsAbsorptionGene createMineralsAbsorptionGene() {
+        return new MineralsAbsorptionGene(interpreter, worldHeight, mineralsAbsorption, mineralsDepth);
     }
 
 }

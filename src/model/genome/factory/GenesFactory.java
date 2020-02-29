@@ -1,5 +1,7 @@
 package model.genome.factory;
 
+import model.genome.genes.DeathGene;
+import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
 
@@ -16,9 +18,18 @@ public interface GenesFactory {
     PhotosynthesisGene createPhotosynthesisGene();
 
     /**
-     * 
      * @return a new {@link MutationGene}.
      */
     MutationGene createMutationGene();
+
+    /**
+     * @return a new {@link DeathGene}.
+     */
+    DeathGene createDeathGene();
+    
+    /**
+     * @return a new {@link MineralAbsorptionGene}.
+     */
+    MineralsAbsorptionGene createMineralsAbsorptionGene();
 
 }
