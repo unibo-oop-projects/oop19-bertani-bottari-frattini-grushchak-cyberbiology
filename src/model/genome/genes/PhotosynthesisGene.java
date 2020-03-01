@@ -8,7 +8,7 @@ import model.entity.cell.fields.EnergyTypeEnum;
 /**
  * The photosynthesis gene give to a cell energy if it is in the sun penetration zone.
  */
-public class PhotosynthesisGene extends AbstractGeneDescription implements Gene {
+public class PhotosynthesisGene extends AbstractGeneDescription {
     private final int worldHeight;
     private final int sunEnergy;
     private final float sunPenetration;

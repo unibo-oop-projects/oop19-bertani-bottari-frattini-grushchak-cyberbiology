@@ -10,7 +10,7 @@ import model.entity.cell.CellStandard;
  * Mutation gene in some cases changes one gene in genome of cell.
  *
  */
-public class MutationGene extends AbstractGeneDescription implements Gene {
+public class MutationGene extends AbstractGeneDescription {
     private final Random rand = new Random();
     private final float mutatioinRate;
 

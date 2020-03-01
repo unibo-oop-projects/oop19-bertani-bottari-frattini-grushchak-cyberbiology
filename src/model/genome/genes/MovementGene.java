@@ -10,7 +10,7 @@ import model.world.World;
  * The movement gene tries to move a cell in its direction.
  *
  */
-public class MovementGene extends AbstractGeneDescription implements Gene {
+public class MovementGene extends AbstractGeneDescription {
     private final World world;
 
     /**

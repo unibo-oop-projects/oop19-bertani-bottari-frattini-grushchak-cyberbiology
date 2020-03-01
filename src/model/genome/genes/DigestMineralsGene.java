@@ -11,7 +11,7 @@ import model.world.World;
  * This instance transform minerals of cell to energy. 
  *
  */
-public class DigestMineralsGene extends AbstractGeneDescription implements Gene {
+public class DigestMineralsGene extends AbstractGeneDescription {
     private final int mineralsToDigest = 100;
 
     /**

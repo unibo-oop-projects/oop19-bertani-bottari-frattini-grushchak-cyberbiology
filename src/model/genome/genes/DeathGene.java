@@ -10,7 +10,7 @@ import model.world.World;
  * Death gene orders to the world to replace the cell with a dead cell.
  *
  */
-public class DeathGene extends AbstractGeneDescription implements Gene {
+public class DeathGene extends AbstractGeneDescription {
     private final World world;
 
     /**

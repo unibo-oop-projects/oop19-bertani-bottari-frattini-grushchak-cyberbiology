@@ -8,7 +8,7 @@ import model.entity.cell.fields.EnergyTypeEnum;
 /**
  * The minerals absorption gene give to a cell energy if it is in the minerals depth zone.
  */
-public class MineralsAbsorptionGene extends AbstractGeneDescription implements Gene {
+public class MineralsAbsorptionGene extends AbstractGeneDescription {
     private final int mineralsAbsorption;
     private final int worldHeight;
     private final float mineralsDepth;
