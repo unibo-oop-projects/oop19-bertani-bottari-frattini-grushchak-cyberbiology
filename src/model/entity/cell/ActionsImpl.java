@@ -1,8 +1,8 @@
 package model.entity.cell;
 
-import model.entity.cell.fields.Actions;
+import model.entity.cell.fields.ActionsManipulation;
 
-public class ActionsImpl implements Actions {
+public class ActionsImpl implements ActionsManipulation {
 
     @Override
     public void becomeDead() {

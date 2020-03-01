@@ -1,11 +1,7 @@
 package model.entity.cell.fields;
 
 public interface AgeManipulation extends Age {
-    /**
-     * a simple get.
-     * @return the age
-     */
-    int getAge();
+
     /**
      * increment with a +1.
      */

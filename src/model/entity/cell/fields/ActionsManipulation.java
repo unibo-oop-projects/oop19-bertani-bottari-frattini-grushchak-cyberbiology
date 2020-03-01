@@ -1,6 +1,6 @@
 package model.entity.cell.fields;
 
-public interface Actions {
+public interface ActionsManipulation {
     /**
      * kill the cell, comunicate with the world and create a dead cell.
      */

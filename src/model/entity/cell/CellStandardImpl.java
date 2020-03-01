@@ -2,7 +2,7 @@ package model.entity.cell;
 
 import model.direction.Direction;
 import model.entity.EntityTypeNameEnum;
-import model.entity.cell.fields.Actions;
+import model.entity.cell.fields.ActionsManipulation;
 import model.entity.cell.fields.AgeManipulation;
 import model.entity.cell.fields.AgeImpl;
 import model.entity.cell.fields.EnergyTypeEnum;
@@ -44,7 +44,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * Actions are some action that the cell can do.
      */
-    private final Actions actions = new ActionsImpl();
+    private final ActionsManipulation actions = new ActionsImpl();
 
     private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
     private final CellData cellData = null;
