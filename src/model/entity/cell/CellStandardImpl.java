@@ -76,7 +76,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void incrementMineral(final int value) {
         this.mineral += value;
         if (this.mineral >= this.cellData.getMaxMinerals()) {
-            this.mineral = this.cellData.getMaxMinerals() - 1;
+            this.mineral = this.cellData.getMaxMinerals();
         } else if (this.mineral < 0) {
             this.mineral = 0;
         }
@@ -86,7 +86,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
         this.energy += value;
         if (this.energy >= this.cellData.getMaxEnergy()) {
-            this.energy = this.cellData.getMaxEnergy() - 1;
+            this.energy = this.cellData.getMaxEnergy();
         } else if (this.energy < 0) {
             this.energy = 0;
         }
@@ -94,13 +94,17 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final void run() {
+        //age
         this.age.increment();
         if (this.age.isDead()) {
             suicide();
         }
+        //energy and gene
         if (energyDrain()) {
             this.genome.startGene(this);
         }
+        //reproduce
+        if (this.mineral == this.cellData.getMaxMinerals())
     }
 
     private void suicide() {
