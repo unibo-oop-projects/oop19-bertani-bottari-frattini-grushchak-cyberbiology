@@ -93,4 +93,9 @@ public class GenomeImpl implements GenomeManipulation {
         this.genome.set(index, gene);
     }
 
+    @Override
+    public final int getNumberOfGenes() {
+        return this.numberOfGenes;
+    }
+
 }

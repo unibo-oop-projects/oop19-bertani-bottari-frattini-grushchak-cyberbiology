@@ -40,4 +40,10 @@ public interface Genome {
      * 
      */
     void setGene(int index, int value);
+    /**
+     * a getter.
+     * @return
+     * a int of the numbers of type of genes
+     */
+    int getNumberOfGenes();
 }

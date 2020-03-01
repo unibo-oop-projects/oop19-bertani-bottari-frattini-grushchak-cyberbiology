@@ -156,7 +156,22 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final int getAge() {
-        return this.getAge();
+        return this.age.getAge();
+    }
+
+    @Override
+    public int getNumberOfGenes() {
+        return this.genome.getNumberOfGenes();
+    }
+
+    @Override
+    public CellStandardImpl makeChild() {
+        return this.actions.makeChild();
+    }
+
+    @Override
+    public void makeMutation() {
+        this.actions.makeMutation();
     }
 
 }

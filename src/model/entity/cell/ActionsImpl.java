@@ -10,4 +10,10 @@ public class ActionsImpl implements ActionsManipulation {
 
     }
 
+    @Override
+    public void reproduce() {
+        // TODO Auto-generated method stub
+        
+    }
+
 }
