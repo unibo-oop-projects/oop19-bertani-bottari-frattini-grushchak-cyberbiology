@@ -11,6 +11,7 @@ import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MovementGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
+import model.genome.genes.ReproductionGene;
 import model.properties.genes.GenesData;
 import model.world.World;
 
@@ -86,8 +87,13 @@ public class GenesFactoryImpl implements GenesFactory {
     }
 
     @Override
-    public AttackAllGene createAttackAllGene() {
+    public final AttackAllGene createAttackAllGene() {
         return new AttackAllGene(interpreter, world);
+    }
+
+    @Override
+    public final ReproductionGene createReproductionGene() {
+        return new ReproductionGene(interpreter, world);
     }
 
 }

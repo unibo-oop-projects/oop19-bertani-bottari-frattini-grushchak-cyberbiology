@@ -9,6 +9,7 @@ import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MovementGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
+import model.genome.genes.ReproductionGene;
 
 /**
  * 
@@ -61,5 +62,10 @@ public interface GenesFactory {
      * @return a new {@link AttackAllGene}.
      */
     AttackAllGene createAttackAllGene();
+
+    /**
+     * @return a new {@link ReproductionGene}.
+     */
+    ReproductionGene createReproductionGene();
 
 }
