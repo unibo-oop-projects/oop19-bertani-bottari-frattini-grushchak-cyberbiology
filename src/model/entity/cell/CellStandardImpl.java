@@ -3,7 +3,7 @@ package model.entity.cell;
 import model.direction.Direction;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.fields.Actions;
-import model.entity.cell.fields.Age;
+import model.entity.cell.fields.AgeManipulation;
 import model.entity.cell.fields.AgeImpl;
 import model.entity.cell.fields.EnergyTypeEnum;
 import model.entity.cell.fields.Genome;
@@ -33,7 +33,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * the age of the cell.
      */
-    private final Age age = new AgeImpl(this.cellData.getMaxAge());
+    private final AgeManipulation age = new AgeImpl(this.cellData.getMaxAge());
     /**
      * the GENOME.
      * 

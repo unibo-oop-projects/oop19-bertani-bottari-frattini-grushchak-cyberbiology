@@ -7,7 +7,7 @@ package model.entity.cell.fields;
  * 
  *
  */
-public class AgeImpl implements Age {
+public class AgeImpl implements AgeManipulation {
     /**
      * the age of the cell.
      */
