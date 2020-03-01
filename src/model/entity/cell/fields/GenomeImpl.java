@@ -6,7 +6,7 @@ import model.entity.cell.CellStandard;
 import model.genome.decryptor.GeneDecryptor;
 
 
-public class GenomeImpl implements Genome {
+public class GenomeImpl implements GenomeManipulation {
     /**
      * the genome list. i choose a linked list because i assume that there is a lot
      * of mutation.

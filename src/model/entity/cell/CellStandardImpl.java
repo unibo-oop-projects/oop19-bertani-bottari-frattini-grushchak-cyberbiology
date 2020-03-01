@@ -6,7 +6,7 @@ import model.entity.cell.fields.Actions;
 import model.entity.cell.fields.AgeManipulation;
 import model.entity.cell.fields.AgeImpl;
 import model.entity.cell.fields.EnergyTypeEnum;
-import model.entity.cell.fields.Genome;
+import model.entity.cell.fields.GenomeManipulation;
 import model.entity.cell.fields.GenomeImpl;
 import model.properties.cells.CellData;
 
@@ -39,7 +39,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * 
      * a class with a method for genes manipulation and all genes data.
      */
-    private final Genome genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
+    private final GenomeManipulation genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
             this.cellData.getNumberOfGenes());
     /**
      * Actions are some action that the cell can do.
