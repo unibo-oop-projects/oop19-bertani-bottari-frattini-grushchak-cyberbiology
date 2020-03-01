@@ -42,14 +42,20 @@ public abstract class AbstractEntity implements Entity {
     }
     /**
      * some entity can move like stone, but u can overwrite ;).
+     * 
+     * @param x
+     * the x
      */
-    public void setX() {
+    public void setX(final int x) {
         throw new IllegalCallerException();
     }
     /**
      * some entity can move like stone, but u can overwrite ;).
+     * 
+     * @param y
+     * the y
      */
-    public void setY() {
+    public void setY(final int y) {
         throw new IllegalCallerException();
     }
 
