@@ -129,4 +129,40 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         return this.mineral;
     }
 
+    @Override
+    public void mutateGene(int index, int gene) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public int getGeneValue(int index) {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
+    @Override
+    public int getGeneIndex(int value) {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
+    @Override
+    public int getGeneValueWithOffsetAndJump(int offset) {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
+    @Override
+    public void setGene(int index, int value) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public int getAge() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
 }
