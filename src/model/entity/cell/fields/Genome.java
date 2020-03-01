@@ -1,5 +1,7 @@
 package model.entity.cell.fields;
 
+import model.entity.cell.CellStandard;
+
 /**
  * interface used for gene manipulation.
  *
@@ -7,7 +9,7 @@ package model.entity.cell.fields;
 public interface Genome {
     /**
      * Generate a random int in the genome.
-     * @return 
+     * @return  a int in the range of gene;
      * 
      */
     int generateRandomGene();
@@ -21,8 +23,10 @@ public interface Genome {
 
     /**
      * start with the current gene. add 1 to count. refresh if out of bound.
+     * @param currentCell
+     * the current cell that call the gene.
      */
-    void startGene();
+    void startGene(CellStandard currentCell);
     /**
      * get the gene int of a specific index.
      * 
@@ -56,5 +60,12 @@ public interface Genome {
      * the size of the genome
      */
     int getSize();
-
+    /**
+     * is a standard set.
+     * @param index
+     * the index of the gene
+     * @param gene
+     * the new gene
+     */
+    void mutateGene(int index, int gene);
 }

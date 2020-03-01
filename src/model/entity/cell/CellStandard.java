@@ -38,6 +38,12 @@ public interface CellStandard extends Cell {
      * @return energy
      */
     int getEnergy();
+    /**
+     * 
+     * a standard getter.
+     * @return mineral
+     */
+    int getMineral();
    /**
     * add or subtract (with a MAX and a MIN(0) ) to energy.
     * @param value
@@ -57,4 +63,5 @@ public interface CellStandard extends Cell {
      * start the cell work with gene.
      */
     void run();
+    
 }

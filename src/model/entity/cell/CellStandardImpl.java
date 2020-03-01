@@ -16,7 +16,6 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         super(x, y, entityTypeName, cellTypeName);
         // TODO Auto-generated constructor stub
     }
-
     /**
      * the direction of the cell.
      */
@@ -38,7 +37,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * 
      * a class with a method for genes manipulation and all genes data.
      */
-    private final Genome genome = new GenomeImpl(this.cellData.getGenomeSize());
+    private final Genome genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes());
     /**
      * Actions are some action that the cell can do.
      */
@@ -100,9 +99,8 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             suicide();
         }
         if (energyDrain()) {
-            this.genome.startGene();
+            this.genome.startGene(this);
         }
-
     }
 
     private void suicide() {
@@ -116,6 +114,11 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public final int getMineral() {
+        return this.mineral;
     }
 
 }
