@@ -59,12 +59,12 @@ public class GenomeImpl implements Genome {
     @Override
     public final void startGene(final CellStandard currentCell) {
         this.geneDecryptor.getGene(this.current).launch(currentCell);
-        this.current = round(1);
+        this.current++;
     }
 
     @Override
     public final int getGeneValue(final int index) {
-        return this.genome.get(round(index));
+        return this.genome.get(index);
     }
 
     @Override
@@ -74,12 +74,12 @@ public class GenomeImpl implements Genome {
 
     @Override
     public final void setGene(final int index, final int value) {
-        this.genome.set(round(index), value);
+        this.genome.set(index, value);
     }
 
     @Override
     public final int getGeneValueWithOffsetAndJump(final int offset) {
-        this.current = round(offset);
+        this.current += offset;
         return this.genome.get(this.current);
     }
 
@@ -90,7 +90,7 @@ public class GenomeImpl implements Genome {
 
     @Override
     public final void mutateGene(final int index, final int gene) {
-        this.genome.set(round(index), gene);
+        this.genome.set(index, gene);
     }
 
 }
