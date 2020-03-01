@@ -1,6 +1,5 @@
 package model.properties.cells;
 
-import model.genome.decryptor.GeneDecryptor;
 //The imported class utilized by the documentation references
 import model.properties.defaultdata.CellsDefaultDataEnum;
 

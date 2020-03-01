@@ -13,7 +13,7 @@ import model.properties.defaultdata.GenesDefaultDataEnum;
  */
 public class CellDataBuilderImpl implements CellDataBuilder {
     private final GeneDecryptor geneDecryptor;
-    private GenesFactory genesFactory; 
+    private final GenesFactory genesFactory; 
     private int turnCost;
     private int genomeSize;
     private int maxEnergy;
@@ -98,7 +98,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setNumberOfGenes(final int number) {
         controlIsBuilt();
-        DefaultDataEnum enu = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL;
+        final DefaultDataEnum enu = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL;
         check(number < enu.getData().getMinimumValue() 
                 || number > enu.getData().getMaximumValue()
                 || number % CellsDefaultDataEnum.GENE_TYPES_MULTIPLE != 0);

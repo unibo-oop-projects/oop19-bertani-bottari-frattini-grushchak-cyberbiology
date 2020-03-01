@@ -28,7 +28,6 @@ public enum CellsDefaultDataEnum implements DefaultDataEnum {
     GENOME_SIZE(new DefaultDataContainerImpl(5, 100, 36)),
     /**
      * Contains the minimum, maximum and default number of different types of genes.
-     * The minimum must be greater than types number of genes.
      */
     NUMBER_GENE_TYPES(new DefaultDataContainerImpl(CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 4, 
                                                     CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 8,

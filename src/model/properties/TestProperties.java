@@ -7,37 +7,52 @@ import org.junit.Test;
 import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilder;
 import model.properties.genes.GenesDataBuilderImpl;
-import model.world.World;
 import model.world.WorldImp;
 
-// Al moment serve per testare GenesDataBuilder. In futuro questa classe sarà sostituita con un'altra.
+/**
+ * Al moment serve per testare GenesDataBuilder.
+ * In futuro questa classe sarà sostituita con un'altra.
+ */
 public class TestProperties {
 
+    /**
+     * Test for GenesDataBuilder.
+     */
     @Test
     public void genesBuilderTest() {
-        GenesDataBuilder builder = new GenesDataBuilderImpl(new WorldImp(10,10));
-        GenesData data = builder.setReproductionCost(200)
-                                .setMineralsAbsorption(3)
-                                .setMineralsDepth(50)
-                                .setMutationRate(20)
-                                .setNutritionOfDeadCell(300)
-                                .setSunEnergy(15)
-                                .setSunPenetration(50)
+        final int cost = 200;
+        final int absorption = 3;
+        final int depth = 50;
+        final int mutation = 20;
+        final int nutrition = 300;
+        final int sun = 15;
+        final int penetration = 50;
+        final GenesDataBuilder builder = new GenesDataBuilderImpl(new WorldImp(10, 10));
+        final GenesData data = builder.setReproductionCost(cost)
+                                .setMineralsAbsorption(absorption)
+                                .setMineralsDepth(depth)
+                                .setMutationRate(mutation)
+                                .setNutritionOfDeadCell(nutrition)
+                                .setSunEnergy(sun)
+                                .setSunPenetration(penetration)
                                 .build();
-        assertEquals(200, data.getReproductionCost());
-        assertEquals(3, data.getMineralsAbsorption());
-        assertEquals(50, data.getMineralsDepth());
-        assertEquals(20, data.getMutationRate());
-        assertEquals(300, data.getNutritionOfDeadCell());
-        assertEquals(15, data.getSunEnergy());
-        assertEquals(50, data.getSunPenetration());
+        assertEquals(cost, data.getReproductionCost(), "test reproduntion cost");
+        assertEquals(absorption, data.getMineralsAbsorption(), "test minerals absorption");
+        assertEquals(depth, data.getMineralsDepth(), "test minerals depth");
+        assertEquals(mutation, data.getMutationRate(), "test mutation rate");
+        assertEquals(nutrition, data.getNutritionOfDeadCell(), "test nutrition of det dead cell");
+        assertEquals(sun, data.getSunEnergy(), "test sun energy");
+        assertEquals(penetration, data.getSunPenetration(), "test sun penetrations");
 
     }
 
+    /**
+     * Test for GenesDataBuilder exception.
+     */
     @Test(expected = IllegalArgumentException.class)
     public void genesBuilderExeptionTest() {
-        GenesDataBuilder builder =new GenesDataBuilderImpl(new WorldImp(10,10));
-        GenesData data = builder.setReproductionCost(-1).build();
+        final GenesDataBuilder builder = new GenesDataBuilderImpl(new WorldImp(10, 10));
+        builder.setReproductionCost(-1).build();
     }
 
 }

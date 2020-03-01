@@ -1,9 +1,12 @@
 package model.properties.cells;
 
 import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
 
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
+import model.genome.factory.GenesFactory;
+import model.genome.factory.GenesFactoryImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilderImpl;
@@ -17,20 +20,30 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *
  */
 public class TestCellData {
-    private final GenesData genesData = new GenesDataBuilderImpl(new WorldImp(10,10)).build();
-    private final GeneDecryptor decryptor = new GeneDecryptorImpl(genesData, 36);
+    private CellDataBuilder builder;
+
+    /**
+     * Before each.
+     */
+    @BeforeEach
+    public void init() {
+        final GenesData genesData = new GenesDataBuilderImpl(new WorldImp(10, 10)).build();
+        final GeneDecryptor decryptor = new GeneDecryptorImpl(genesData, 36);
+        final GenesFactory factory = new GenesFactoryImpl(genesData);
+        this.builder =  new CellDataBuilderImpl(decryptor, factory);
+    }
 
     /**
      * Test correct working of the builder.
      */
     @Test
     public void testCellBuilder() {
-        int age = 666;
-        CellData data = new CellDataBuilderImpl(decryptor).setMaxAge(age).build();
+        final int age = 666;
+        final CellData data = this.builder.setMaxAge(age).build();
 
-        assertEquals(CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue(), data.getTurnCost());
-        assertEquals(CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue(), data.getGenomeSize());
-        assertEquals(age, data.getMaxAge());
+        assertEquals(CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue(), data.getTurnCost(), "test turn cost");
+        assertEquals(CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue(), data.getGenomeSize(), "test genome size");
+        assertEquals(age, data.getMaxAge(), "test max age");
     }
 
     /**
@@ -38,7 +51,7 @@ public class TestCellData {
      */
     @Test(expected = IllegalArgumentException.class)
     public void testCellBuilderArgumentException() {
-        new CellDataBuilderImpl(decryptor).setTurnCost(-1).build();
+        this.builder.setTurnCost(-1).build();
 
     }
 
@@ -47,9 +60,8 @@ public class TestCellData {
      */
     @Test(expected = IllegalStateException.class)
     public void testCellBuilderStateException() {
-        CellDataBuilder builder = new CellDataBuilderImpl(decryptor);
-        builder.build();
-        builder.setGenomeSize(36);
+        this.builder.build();
+        this.builder.setMaxAge(1000);
 
     }
 }

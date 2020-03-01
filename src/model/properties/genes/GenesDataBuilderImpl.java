@@ -44,7 +44,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
 
     private void checkLimits(final int value, final DefaultDataEnum defaultData) {
         if (value < defaultData.getData().getMinimumValue() || value > defaultData.getData().getMaximumValue()) {
-            throw new IllegalArgumentException("The parameter " + String.valueOf(value) + " is out of limits");
+            throw new IllegalArgumentException("The parameter " + value + " is out of limits");
         }
     }
 
