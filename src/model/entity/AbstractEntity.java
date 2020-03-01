@@ -40,6 +40,18 @@ public abstract class AbstractEntity implements Entity {
     public int getY() {
         return this.y;
     }
+    /**
+     * some entity can move like stone, but u can overwrite ;).
+     */
+    public void setX() {
+        throw new IllegalCallerException();
+    }
+    /**
+     * some entity can move like stone, but u can overwrite ;).
+     */
+    public void setY() {
+        throw new IllegalCallerException();
+    }
 
     /**
      * @return the entityTypeName
