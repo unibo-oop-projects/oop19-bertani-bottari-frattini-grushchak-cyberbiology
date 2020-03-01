@@ -1,14 +1,22 @@
 package model.entity.cell;
 
 import model.direction.Direction;
+import model.entity.EntityTypeNameEnum;
 import model.entity.cell.fields.Actions;
 import model.entity.cell.fields.Age;
 import model.entity.cell.fields.AgeImpl;
 import model.entity.cell.fields.EnergyTypeEnum;
 import model.entity.cell.fields.Genome;
 import model.entity.cell.fields.GenomeImpl;
+import model.properties.cells.CellData;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
+    protected CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
+            final CellTypeNameEnum cellTypeName) {
+        super(x, y, entityTypeName, cellTypeName);
+        this.cellData = null;
+        // TODO Auto-generated constructor stub
+    }
 
     /**
      * the direction of the cell.
@@ -25,17 +33,21 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * the age of the cell.
      */
-    private final Age age = new AgeImpl();
+    private final Age age = new AgeImpl(this.cellData.getMaxAge());
     /**
      * the GENOME.
      * 
      * a class with a method for genes manipulation and all genes data.
      */
-    private final Genome genome = new GenomeImpl();
+    private final Genome genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
+            this.cellData.getNumberOfGenes());
     /**
      * Actions are some action that the cell can do.
      */
     private final Actions actions = new ActionsImpl();
+
+    private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
+    private final CellData cellData = null;
 
     @Override
     public final void setX(final int x) {
@@ -65,8 +77,8 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void incrementMineral(final int value) {
         this.mineral += value;
-        if (this.mineral >= MAX_MINERAL) {
-            this.mineral = MAX_MINERAL - 1;
+        if (this.mineral >= this.cellData.getMaxMinerals()) {
+            this.mineral = this.cellData.getMaxMinerals();
         } else if (this.mineral < 0) {
             this.mineral = 0;
         }
@@ -75,35 +87,46 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
         this.energy += value;
-        if (this.energy >= MAX_ENERGY) {
-            this.energy = MAX_ENERGY - 1;
-        } else if (this.mineral < 0) {
+        if (this.energy >= this.cellData.getMaxEnergy()) {
+            this.energy = this.cellData.getMaxEnergy();
+        } else if (this.energy < 0) {
             this.energy = 0;
         }
     }
 
     @Override
     public final void run() {
+        // age
         this.age.increment();
         if (this.age.isDead()) {
             suicide();
         }
+        // energy and gene
         if (energyDrain()) {
-            this.genome.startGene();
+            this.genome.startGene(this);
         }
-
+        // reproduce
+        if (this.mineral == this.cellData.getMaxMinerals()) {
+            this.actions.reproduce();
+        }
     }
+
     private void suicide() {
         this.actions.becomeDead();
     }
 
     private boolean energyDrain() {
-        this.energy -= ENERGY_FOR_RUN;
+        this.energy -= this.cellData.getTurnCost();
         if (this.energy < 0) {
             suicide();
             return false;
         }
         return true;
+    }
+
+    @Override
+    public final int getMineral() {
+        return this.mineral;
     }
 
 }
