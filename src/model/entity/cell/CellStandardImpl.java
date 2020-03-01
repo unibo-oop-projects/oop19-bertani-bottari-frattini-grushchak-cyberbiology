@@ -130,39 +130,33 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     @Override
-    public void mutateGene(int index, int gene) {
-        // TODO Auto-generated method stub
-        
+    public final void mutateGene(final int index, final int gene) {
+        this.genome.mutateGene(index, gene);
     }
 
     @Override
-    public int getGeneValue(int index) {
-        // TODO Auto-generated method stub
-        return 0;
+    public final int getGeneValue(final int index) {
+        return this.genome.getGeneValue(index);
     }
 
     @Override
-    public int getGeneIndex(int value) {
-        // TODO Auto-generated method stub
-        return 0;
+    public final int getGeneIndex(final int value) {
+        return this.genome.getGeneIndex(value);
     }
 
     @Override
-    public int getGeneValueWithOffsetAndJump(int offset) {
-        // TODO Auto-generated method stub
-        return 0;
+    public final int getGeneValueWithOffsetAndJump(final int offset) {
+        return this.genome.getGeneValueWithOffsetAndJump(offset);
     }
 
     @Override
-    public void setGene(int index, int value) {
-        // TODO Auto-generated method stub
-        
+    public final void setGene(final int index, final int value) {
+        this.genome.setGene(index, value);
     }
 
     @Override
-    public int getAge() {
-        // TODO Auto-generated method stub
-        return 0;
+    public final int getAge() {
+        return this.getAge();
     }
 
 }
