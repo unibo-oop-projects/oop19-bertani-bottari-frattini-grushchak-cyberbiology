@@ -1,8 +1,10 @@
 package model.genome.factory;
 
+import model.genome.genes.AttackAllGene;
 import model.genome.genes.ChangeDirectionGene;
 import model.genome.genes.DeathGene;
 import model.genome.genes.DigestMineralsGene;
+import model.genome.genes.HorizontallyAligningGene;
 import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MovementGene;
 import model.genome.genes.MutationGene;
@@ -46,8 +48,18 @@ public interface GenesFactory {
     ChangeDirectionGene createChangeDirectionGene();
 
     /**
+     * @return a new {@link HorizontallyAligningGene}.
+     */
+    HorizontallyAligningGene createHorizontallyAligningGene();
+
+    /**
      * @return a new {@link DigestMineralsGene}.
      */
     DigestMineralsGene createDigestMineralsGene();
+
+    /**
+     * @return a new {@link AttackAllGene}.
+     */
+    AttackAllGene createAttackAllGene();
 
 }
