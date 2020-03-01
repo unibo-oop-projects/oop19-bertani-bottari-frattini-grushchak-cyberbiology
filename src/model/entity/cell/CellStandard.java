@@ -63,5 +63,4 @@ public interface CellStandard extends Cell {
      * start the cell work with gene.
      */
     void run();
-    
 }
