@@ -16,4 +16,16 @@ public class ActionsImpl implements ActionsManipulation {
         
     }
 
+    @Override
+    public CellStandardImpl makeChild() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public void makeMutation() {
+        // TODO Auto-generated method stub
+        
+    }
+
 }
