@@ -32,6 +32,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     public LanguageMenuImpl() {
         this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         this.setSize(DimensionComponent.LANGUAGE_MENU_FRAME.getDimension());
+        this.setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
