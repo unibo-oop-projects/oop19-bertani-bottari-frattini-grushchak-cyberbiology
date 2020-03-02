@@ -7,6 +7,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
+import color.filter.ColorfilterListImpl;
 import color.filter.Filters;
 import date.LanguageGet;
 import date.LanguageImpl;
@@ -42,7 +43,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         System.out.println("WORDL HEIGHT: " + worldHSize.getValue());
         System.out.println("WORDL WIDTH: " + worldWSize.getValue());
         System.out.println("UP DATE VIEW: " + upDateview.getValue());
-        System.out.println("FILTER COLOR: " + Filters.filterColor.getValue());
+        System.out.println("FILTER COLOR: " + new ColorfilterListImpl().getName(filterColor.getValue()));
     }
 
 

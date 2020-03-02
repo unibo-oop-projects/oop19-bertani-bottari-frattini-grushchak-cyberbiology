@@ -32,7 +32,11 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the ColorChoose frame.
      */
-    COLOR_CHOOSE_FRAME(3, 5);
+    COLOR_CHOOSE_FRAME(3, 5),
+    /**
+     * Contains the width and height value of the color control button.
+     */
+    CONTROL_COLOR_BUTTON(60, 35);
 
     private Dimension size;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

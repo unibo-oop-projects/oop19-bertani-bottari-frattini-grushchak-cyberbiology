@@ -2,6 +2,7 @@ package view.menu.data.setting;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -24,15 +25,14 @@ public class AddColorChooseImpl extends JFrame implements AddColorChoose {
      * 
      */
     private static final long serialVersionUID = -7335472278869528332L;
-    private JPanel text = new JPanel();
     private Map<JButton, Float> buttons = new HashMap<>();
     private LanguageGet l;
-    private Float hueColor;
+    private Float hueColor = (float) 0;
+    private List<JButton> control = new LinkedList<JButton>();
 
 
     public AddColorChooseImpl(final LanguageGet l) {
         this.l = l;
-        text.add(new JLabel(l.getkeyofbundle("ConfirmdMex")));
         this.setSize(DimensionComponent.COLOR_CHOOSE_FRAME.getDimension());
         this.setLocationRelativeTo(null);
         this.setResizable(false);
@@ -73,7 +73,10 @@ public class AddColorChooseImpl extends JFrame implements AddColorChoose {
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         hue.forEach(h -> {
             JButton jb = new JButton();
-            jb.addActionListener(a -> text.setBackground(((JButton) a.getSource()).getBackground()));
+            jb.addActionListener(a -> {
+                control.forEach(b -> b.setBackground(((JButton) a.getSource()).getBackground()));
+               hueColor = h;
+            });
             jb.setBorderPainted(false);
             jb.setMaximumSize(DimensionComponent.COLOR_CHOOSE_BUTTON.getDimension());
             jb.setBackground(Color.getHSBColor(h, 1, 1));
@@ -87,17 +90,33 @@ public class AddColorChooseImpl extends JFrame implements AddColorChoose {
         JPanel panel = new JPanel();
         panel.setAlignmentY(CENTER_ALIGNMENT);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        text.setAlignmentX(CENTER_ALIGNMENT);
-        panel.add(text);
+        panel.add(control());
         JButton confirmBotton = new JButton(l.getkeyofbundle("ButtonConfirmd"));
         confirmBotton.addActionListener(a -> {
-            JButton jb = (JButton) a.getSource();
-            hueColor = buttons.get(jb);
+            System.out.println("COLOR: " + hueColor);
             this.dispose();
         });
         confirmBotton.setAlignmentX(CENTER_ALIGNMENT);
         panel.add(confirmBotton);
 
+        return panel;
+    }
+
+    private JPanel control() {
+        JPanel panel = new JPanel();
+        panel.setAlignmentY(CENTER_ALIGNMENT);
+        panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
+
+        for (int i = 0; i < 2; i++) {
+            control.add(new JButton());
+            control.get(i).setPreferredSize(DimensionComponent.CONTROL_COLOR_BUTTON.getDimension());
+            control.get(i).setBackground(Color.getHSBColor(hueColor, 1, 1));
+            control.get(i).setEnabled(false);
+            control.get(i).setBorderPainted(false);
+        }
+        panel.add(control.get(0));
+        panel.add(new JLabel("  " + l.getkeyofbundle("ConfirmdMex") + "  "));
+        panel.add(control.get(1));
         return panel;
     }
 }

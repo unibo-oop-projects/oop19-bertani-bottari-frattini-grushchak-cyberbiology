@@ -40,6 +40,9 @@ public class AddFilterColor extends JPanel implements AddElem {
 
     @Override
     public final int getValue() {
+        if (value == Filters.AGE.getValue()) {
+            colorChoose();
+        }
         return value;
     }
 
@@ -49,11 +52,8 @@ public class AddFilterColor extends JPanel implements AddElem {
         list.getList().forEach(filter -> combo.addItem(filter.getName()));
         panel.add(combo);
         combo.addActionListener(new ActionListener() {
-            public void actionPerformed(final ActionEvent event) {
-                String selected = (String) combo.getSelectedItem();
-                if (list.getValue(selected) == Filters.AGE.getValue()) {
-                    colorChoose();
-                }
+                public void actionPerformed(final ActionEvent event) {
+                value = combo.getSelectedIndex();
             }
         });
         return panel;
