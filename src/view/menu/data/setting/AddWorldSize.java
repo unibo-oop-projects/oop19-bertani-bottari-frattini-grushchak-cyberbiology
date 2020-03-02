@@ -6,19 +6,23 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import date.LanguageGet;
+import model.properties.defaultdata.DefaultDataContainer;
+import model.properties.defaultdata.WorldDefaultDataEnum;
 
 public class AddWorldSize extends JPanel implements AddElem {
 
     /**
      */
     private static final long serialVersionUID = -4009059151616472243L;
-    private int count = 0;
-    private int value = 15;                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private int value;
+    private DefaultDataContainer data;
 
-    public AddWorldSize(final LanguageGet l) {
+    public AddWorldSize(final String description, final DefaultDataContainer data) {
+        this.value = data.getDafaultValue();
+        this.data = data;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         JPanel panel = new JPanel();
-        panel.add(new JLabel(l.getkeyofbundle("SizeWorld")));
+        panel.add(new JLabel(description));
         this.add(panel);
         this.add(display());
         this.add(new JSeparator());
@@ -40,38 +44,33 @@ public class AddWorldSize extends JPanel implements AddElem {
     }
 
     private JPanel display() {
-        final int maxCount = 30;
-        final int minCount = 10;
-        count = value;
         JPanel panel = new JPanel();
-        JLabel text = new JLabel(count + "x" + count);
+        JLabel text = new JLabel("" + value);
         JButton dec = new JButton("<");
         JButton inc = new JButton(">");
         dec.addActionListener(a -> {
-            if (count > minCount) {
-                count--;
+            if (value > data.getMinimumValue()) {
+                value--;
                 if (!inc.isEnabled()) {
                     inc.setEnabled(true);
                 }
             }
-            if (count == minCount) {
+            if (value == data.getMinimumValue()) {
                 dec.setEnabled(false);
             }
-            text.setText(count + "x" + count);
-            value = count;
+            text.setText("" + value);
         });
         inc.addActionListener(a -> {
-            if (count < maxCount) {
-                count++;
+            if (value < data.getMaximumValue()) {
+                value++;
                 if (!dec.isEnabled()) {
                     dec.setEnabled(true);
                 }
             }
-            if (count == maxCount) {
+            if (value == data.getDafaultValue()) {
                 inc.setEnabled(false);
             }
-            text.setText(count + "x" + count);
-            value = count;
+            text.setText("" + value);
         });
 
         panel.add(dec);

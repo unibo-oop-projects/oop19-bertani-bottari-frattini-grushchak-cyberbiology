@@ -9,6 +9,8 @@ import javax.swing.JSeparator;
 
 import date.LanguageGet;
 import date.LanguageImpl;
+import model.properties.defaultdata.CellsDefaultDataEnum;
+import model.properties.defaultdata.WorldDefaultDataEnum;
 import utilities.DimensionComponent;
 
 public class DataMenuImpl extends JFrame implements DataMenu {
@@ -19,7 +21,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private AddElem menuDesc = new AddMenuDescriptrion(l);
     private AddElem maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 1, 100);
     private AddElem maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 1, 100);
-    private AddElem worldSize = new AddWorldSize(l);
+    private AddElem worldHSize = new AddWorldSize(l.getkeyofbundle("SizeHWorld"), WorldDefaultDataEnum.WORLD_HEIGHT.getData());
+    private AddElem worldWSize = new AddWorldSize(l.getkeyofbundle("SizeWWorld"), WorldDefaultDataEnum.WORLD_WIDTH.getData());
     private AddElem upDateview = new AddUpDateView(l);
     private AddElem filterColor = new AddFilterColor(l);
  
@@ -36,7 +39,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private void setValue() {
         System.out.println("MAX ENERGY: " + maxEnergy.getValue());
         System.out.println("MAX SUN LIGHT: " + maxSunLight.getValue());
-        System.out.println("WORDL SIZE: " + worldSize.getValue());
+        System.out.println("WORDL HEIGHT: " + worldHSize.getValue());
+        System.out.println("WORDL WIDTH: " + worldWSize.getValue());
         System.out.println("UP DATE VIEW: " + upDateview.getValue());
         System.out.println("FILTER COLOR: " + filterColor.getValue());
     }
@@ -46,7 +50,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         menuDesc.showElem();
         maxEnergy.showElem();
         maxSunLight.showElem();
-        worldSize.showElem();
+        worldHSize.showElem();
+        worldWSize.showElem();
         upDateview .showElem();
         filterColor.showElem();
     }
@@ -60,7 +65,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         panel.add(menuDesc.getelem());
         panel.add(maxEnergy.getelem());
         panel.add(maxSunLight.getelem());
-        panel.add(worldSize.getelem());
+        panel.add(worldHSize.getelem());
+        panel.add(worldWSize.getelem());
         panel.add(upDateview.getelem());
         panel.add(filterColor.getelem());
         panel.add(new JSeparator());
