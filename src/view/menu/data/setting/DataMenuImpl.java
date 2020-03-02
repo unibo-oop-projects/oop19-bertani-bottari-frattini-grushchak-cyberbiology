@@ -9,7 +9,6 @@ import javax.swing.JSeparator;
 
 import date.LanguageGet;
 import date.LanguageImpl;
-import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 import utilities.DimensionComponent;
 
