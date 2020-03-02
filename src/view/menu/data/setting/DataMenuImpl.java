@@ -34,11 +34,11 @@ public class DataMenuImpl extends JFrame implements DataMenu {
 
 
     private void setValue() {
-        System.out.println(maxEnergy.getValue());
-        System.out.println(maxSunLight.getValue());
-        System.out.println(worldSize.getValue());
-        System.out.println(upDateview.getValue());
-        System.out.println(filterColor.getValue());
+        System.out.println("MAX ENERGY: " + maxEnergy.getValue());
+        System.out.println("MAX SUN LIGHT: " + maxSunLight.getValue());
+        System.out.println("WORDL SIZE: " + worldSize.getValue());
+        System.out.println("UP DATE VIEW: " + upDateview.getValue());
+        System.out.println("FILTER COLOR: " + filterColor.getValue());
     }
 
 
