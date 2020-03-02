@@ -23,4 +23,10 @@ public class ColorfilterListImpl implements ColorfilterList {
     public final int getValue(final String name) {
        return colorfilterList.stream().filter(x -> x.getName().equals(name)).findFirst().get().getValue();
     }
+
+    @Override
+    public final String getName(final int value) {
+        return  new ColorfilterListImpl().getList().stream()
+                .filter(x -> x.getValue() == value).findFirst().get().getName();
+    }
 }

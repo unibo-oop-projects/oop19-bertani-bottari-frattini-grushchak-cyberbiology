@@ -13,4 +13,6 @@ public interface ColorfilterList {
      *@return the value of enum Filters
     */
     int getValue(String name);
+
+    String getName(int value);
 }
