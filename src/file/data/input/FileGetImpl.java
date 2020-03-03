@@ -14,11 +14,12 @@ import color.filter.Filters;
 
 public class FileGetImpl implements FileGet {
 
-    private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separatorChar + "data.user.txt");
+    //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
+    private static final URL FILE_URL = ClassLoader.getSystemResource("data/data.user.txt");
     private int maxEnergy;
     private int maxSunLight;
     private int heightWorld;
-    private int wedthWorld;
+    private int widthWorld;
     private int upDateFrame;
     private int colorFilter;
     private Optional<Float> hue;
@@ -30,10 +31,10 @@ public class FileGetImpl implements FileGet {
             maxEnergy = dstream.readInt();
             maxSunLight = dstream.readInt();
             heightWorld = dstream.readInt();
-            wedthWorld = dstream.readInt();
+            widthWorld = dstream.readInt();
             upDateFrame = dstream.readInt();
             colorFilter = dstream.readInt();
-            if (colorFilter == Filters.AGE.getValue()) {
+            if(colorFilter == Filters.AGE.getValue()) {
                 hue = Optional.of(dstream.readFloat());
             } else {
                 hue = Optional.empty();
@@ -61,8 +62,8 @@ public class FileGetImpl implements FileGet {
     }
 
     @Override
-    public final int getWedthWorld() {
-        return wedthWorld;
+    public final int getWidthWorld() {
+        return widthWorld;
     }
 
     @Override
