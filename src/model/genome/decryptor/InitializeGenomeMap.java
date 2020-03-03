@@ -1,16 +1,15 @@
 package model.genome.decryptor;
 
-import java.util.HashMap;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import model.genome.factory.GenesFactory;
-import model.genome.factory.GenesFactoryImpl;
+import model.genome.factory.GenesEnum;
+import model.genome.factory.GenesTable;
 import model.genome.genes.Gene;
-import model.properties.genes.GenesData;
 
 /**
  * 
@@ -18,18 +17,17 @@ import model.properties.genes.GenesData;
  *
  */
 public class InitializeGenomeMap {
-    private final GenesData genesData;
+    private final GenesTable table;
     // The list with all possible indexes
     private final List<Integer> indexes;
     private final Random random = new Random();
 
     /**
-     * @param genesData utilized by genes.
      * @param numberOfGenes the number of possible genes.
+     * @param table that can give access to genes.
      */
-    public InitializeGenomeMap(final GenesData genesData, final int numberOfGenes) {
-        this.genesData = genesData;
-
+    public InitializeGenomeMap(final int numberOfGenes, final GenesTable table) {
+        this.table = table;
         this.indexes = Stream.iterate(0, i -> i + 1)
                         .limit(numberOfGenes)
                         .collect(Collectors.toList());
@@ -41,14 +39,8 @@ public class InitializeGenomeMap {
      * @return genome map.
      */
     public final Map<Integer, Gene> createMap() {
-        final Map<Integer, Gene> map = new HashMap<>();
-        final GenesFactory factory = new GenesFactoryImpl(genesData);
-
-        map.put(getIndex(), factory.createPhotosynthesisGene());
-        map.put(getIndex(), factory.createMutationGene());
-        map.put(getIndex(), factory.createMineralsAbsorptionGene());
-
-        return map;
+        List<Gene> list = table.getGenesList(Arrays.asList(GenesEnum.values()));
+        return list.stream().collect(Collectors.toMap(l -> getIndex(), g -> g));
     }
 
     /**
@@ -56,7 +48,7 @@ public class InitializeGenomeMap {
      * 
      * @return index for a gene.
      */
-    private int getIndex() {
+    private Integer getIndex() {
         if (indexes.isEmpty()) {
             throw new IllegalStateException("There are not free indexes for genes");
         }

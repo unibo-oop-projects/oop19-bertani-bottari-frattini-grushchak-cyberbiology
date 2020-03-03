@@ -3,6 +3,7 @@ package model.genome.decryptor;
 import java.util.Map;
 import java.util.Optional;
 
+import model.genome.factory.GenesTable;
 import model.genome.genes.Gene;
 import model.properties.genes.GenesData;
 
@@ -18,11 +19,11 @@ public class GeneDecryptorImpl implements GeneDecryptor {
     private final Map<Integer, Gene> genomeMap;
 
     /**
-     * @param genesData utilized by genes.
      * @param numberOfGenes the number of possible genes.
+     * @param table that can give access to genes.
      */
-    public GeneDecryptorImpl(final GenesData genesData, final int numberOfGenes) {
-        genomeMap = new InitializeGenomeMap(genesData, numberOfGenes).createMap();
+    public GeneDecryptorImpl(final int numberOfGenes, final GenesTable table) {
+        genomeMap = new InitializeGenomeMap(numberOfGenes, table).createMap();
     }
 
     @Override
