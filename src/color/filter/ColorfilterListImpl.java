@@ -26,7 +26,12 @@ public class ColorfilterListImpl implements ColorfilterList {
 
     @Override
     public final String getName(final int value) {
-        return  new ColorfilterListImpl().getList().stream()
-                .filter(x -> x.getValue() == value).findFirst().get().getName();
+        return  getEnum(value).getName();
     }
+
+    @Override
+    public final Filters getEnum(final int value) {
+        return colorfilterList.stream().filter(x -> x.getValue() == value).findFirst().get();
+    }
+
 }
