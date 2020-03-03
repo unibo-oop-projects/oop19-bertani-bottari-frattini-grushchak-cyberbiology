@@ -16,6 +16,10 @@ public class AddWorldSize extends JPanel implements AddElem {
     private static final long serialVersionUID = -4009059151616472243L;
     private int value;
     private DefaultDataContainer data;
+    private JButton dec = new JButton("<");
+    private JButton ddec = new JButton("<<");
+    private JButton inc = new JButton(">");
+    private JButton dinc = new JButton(">>");
 
     public AddWorldSize(final String description, final DefaultDataContainer data) {
         this.value = data.getDafaultValue();
@@ -46,37 +50,47 @@ public class AddWorldSize extends JPanel implements AddElem {
     private JPanel display() {
         JPanel panel = new JPanel();
         JLabel text = new JLabel("" + value);
-        JButton dec = new JButton("<");
-        JButton inc = new JButton(">");
         dec.addActionListener(a -> {
-            if (value > data.getMinimumValue()) {
-                value--;
-                if (!inc.isEnabled()) {
-                    inc.setEnabled(true);
-                }
-            }
-            if (value == data.getMinimumValue()) {
-                dec.setEnabled(false);
-            }
+            value--;
+            controll();
+            text.setText("" + value);
+        });
+        ddec.addActionListener(a -> {
+            value = value - 10;
+            controll();
             text.setText("" + value);
         });
         inc.addActionListener(a -> {
-            if (value < data.getMaximumValue()) {
-                value++;
-                if (!dec.isEnabled()) {
-                    dec.setEnabled(true);
-                }
-            }
-            if (value == data.getDafaultValue()) {
-                inc.setEnabled(false);
-            }
+            value++;
+            controll();
             text.setText("" + value);
         });
-
+        dinc.addActionListener(a -> {
+            value = value + 10;
+            controll();
+            text.setText("" + value);
+        });
+        panel.add(ddec);
         panel.add(dec);
         panel.add(text);
         panel.add(inc);
+        panel.add(dinc);
         return panel;
+    }
+
+    private void controll() {
+        inc.setEnabled(oneControll(1, data.getMaximumValue()));
+        dinc.setEnabled(oneControll(10, data.getMaximumValue()));
+        dec.setEnabled(oneControll(1, data.getMinimumValue()));
+        ddec.setEnabled(oneControll(10, data.getMinimumValue()));
+    }
+
+    private boolean oneControll(final int n, final int lim) {
+        if (lim == data.getMaximumValue()) {
+            return (value + n <= lim);
+        } else {
+            return (value - n >= lim);
+        }
     }
 
 }

@@ -10,6 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
 import date.LanguageGet;
+import model.properties.defaultdata.ViewDefaultDataEnum;
 
 public class AddUpDateView extends JPanel implements AddElem {
 
@@ -76,6 +77,7 @@ public class AddUpDateView extends JPanel implements AddElem {
                     tempFrame();
                 } else {
                     updateValue(cb, Integer.parseInt(cb.getText()));
+                    cbOther.setText(" (" + l.getkeyofbundle("ClickChange") + ")");
                 }
             });
             panel.add(ckb);
@@ -95,7 +97,13 @@ public class AddUpDateView extends JPanel implements AddElem {
         boolean exceptionVerificate = false;
         try {
             value = Integer.parseInt(input); 
-            cbOther.setSelected(true);
+            if(value < ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue() ||
+                    value > ViewDefaultDataEnum.UPDATE_VIEW.getData().getMaximumValue()) {
+                exceptionVerificate = true;
+                defaltvalue();
+            } else {
+                cbOther.setSelected(true);
+            }
         } catch (NumberFormatException e) {
             exceptionVerificate = true;
             defaltvalue();
