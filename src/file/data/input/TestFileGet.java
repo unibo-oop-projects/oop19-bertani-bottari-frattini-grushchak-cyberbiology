@@ -32,7 +32,7 @@ class TestFileGet {
         assertEquals(60, getterHueTest.getMaxEnery());
         assertEquals(70, getterHueTest.getSunLight());
         assertEquals(80, getterHueTest.getHeightWorld());
-        assertEquals(90, getterHueTest.getWedthWorld());
+        assertEquals(90, getterHueTest.getWidthWorld());
         assertEquals(100, getterHueTest.getUpDateFrame());
         assertEquals(Filters.AGE, getterHueTest.getColorFilter());
         assertEquals((float) 0.2, getterHueTest.getHeu());

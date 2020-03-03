@@ -1,14 +1,18 @@
 package view.menu.data.setting;
 
 import java.awt.BorderLayout;
+import java.util.Optional;
+
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-import color.filter.ColorfilterListImpl;
+import color.filter.Filters;
 import date.LanguageGet;
 import date.LanguageImpl;
+import file.data.input.FileSet;
+import file.data.input.FileSetImpl;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 import utilities.DimensionComponent;
 
@@ -36,12 +40,17 @@ public class DataMenuImpl extends JFrame implements DataMenu {
 
 
     private void setValue() {
-        System.out.println("MAX ENERGY: " + maxEnergy.getValue());
-        System.out.println("MAX SUN LIGHT: " + maxSunLight.getValue());
-        System.out.println("WORDL HEIGHT: " + worldHSize.getValue());
-        System.out.println("WORDL WIDTH: " + worldWSize.getValue());
-        System.out.println("UP DATE VIEW: " + upDateview.getValue());
-        System.out.println("FILTER COLOR: " + new ColorfilterListImpl().getName(filterColor.getValue()));
+        FileSet f = new FileSetImpl();
+        int filterValue = filterColor.getValue();
+        if (filterValue == Filters.AGE.getValue()) {
+            AddColorChoose frame = new AddColorChooseImpl(l);
+            frame.showElem();
+            f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), worldHSize.getValue(),
+                    worldWSize.getValue(), upDateview.getValue(), filterValue, Optional.of(frame.getHueColor()));
+        } else {
+            f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), worldHSize.getValue(),
+                    worldWSize.getValue(), upDateview.getValue(), filterValue);
+        }
     }
 
 
@@ -91,24 +100,5 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     public final void showDataMenu() {
         this.setVisible(true);
     }
-
-    /*
-     * File file = new File("C:/robots.txt");
-
-        try (FileInputStream fis = new FileInputStream(file)) {
-
-            System.out.println("Total file size to read (in bytes) : "+ fis.available());
-
-            int content;
-            while ((content = fis.read()) != -1) {
-                // convert to char and display it
-                System.out.print((char) content);
-            }
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-     * */
 
 }

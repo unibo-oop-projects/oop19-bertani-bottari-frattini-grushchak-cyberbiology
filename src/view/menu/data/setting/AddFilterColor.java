@@ -19,10 +19,8 @@ public class AddFilterColor extends JPanel implements AddElem {
     private static final long serialVersionUID = 2751971486480470019L;
     private int value = Filters.AGE.getValue();
     private ColorfilterList list = new ColorfilterListImpl();
-    private LanguageGet l;
 
     public AddFilterColor(final LanguageGet l) {
-        this.l = l;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(text(l.getkeyofbundle("Colorfilter")));
         this.add(colorfilter());
@@ -40,9 +38,6 @@ public class AddFilterColor extends JPanel implements AddElem {
 
     @Override
     public final int getValue() {
-        if (value == Filters.AGE.getValue()) {
-            colorChoose();
-        }
         return value;
     }
 
@@ -57,11 +52,6 @@ public class AddFilterColor extends JPanel implements AddElem {
             }
         });
         return panel;
-    }
-
-    private void colorChoose() {
-        AddColorChoose colorFrame = new AddColorChooseImpl(l);
-        colorFrame.showElem();
     }
 
     private JPanel text(final String string) {
