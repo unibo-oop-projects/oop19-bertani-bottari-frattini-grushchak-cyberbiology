@@ -32,7 +32,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the ColorChoose frame.
      */
-    COLOR_CHOOSE_FRAME(3, 5),
+    COLOR_CHOOSE_FRAME(3, 7),
     /**
      * Contains the width and height value of the color control button.
      */

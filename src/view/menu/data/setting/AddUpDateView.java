@@ -95,6 +95,7 @@ public class AddUpDateView extends JPanel implements AddElem {
         boolean exceptionVerificate = false;
         try {
             value = Integer.parseInt(input); 
+            cbOther.setSelected(true);
         } catch (NumberFormatException e) {
             exceptionVerificate = true;
             defaltvalue();

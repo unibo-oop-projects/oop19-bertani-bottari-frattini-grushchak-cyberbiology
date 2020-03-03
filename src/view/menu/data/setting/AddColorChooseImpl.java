@@ -39,11 +39,10 @@ public class AddColorChooseImpl extends JFrame implements AddColorChoose {
         this.setTitle(l.getkeyofbundle("TitleColor"));
 
         JPanel panel = new JPanel();
-        panel.setAlignmentY(CENTER_ALIGNMENT);
+
         panel.add(colorButton());
         panel.add(checkButton());
         this.add(panel);
-
     }
 
     @Override
