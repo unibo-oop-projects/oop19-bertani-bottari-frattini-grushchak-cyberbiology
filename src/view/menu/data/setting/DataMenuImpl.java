@@ -6,9 +6,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-
 import color.filter.ColorfilterListImpl;
-import color.filter.Filters;
 import date.LanguageGet;
 import date.LanguageImpl;
 import model.properties.defaultdata.WorldDefaultDataEnum;
@@ -93,5 +91,24 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     public final void showDataMenu() {
         this.setVisible(true);
     }
+
+    /*
+     * File file = new File("C:/robots.txt");
+
+        try (FileInputStream fis = new FileInputStream(file)) {
+
+            System.out.println("Total file size to read (in bytes) : "+ fis.available());
+
+            int content;
+            while ((content = fis.read()) != -1) {
+                // convert to char and display it
+                System.out.print((char) content);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+     * */
 
 }

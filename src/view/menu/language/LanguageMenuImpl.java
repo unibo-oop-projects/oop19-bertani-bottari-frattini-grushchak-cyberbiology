@@ -1,7 +1,5 @@
 package view.menu.language;
 import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Toolkit;
 import java.io.File;
 import java.net.URL;
 import java.util.LinkedList;
@@ -51,6 +49,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     private JPanel addLogo() {
         final URL imgURL = ClassLoader.getSystemResource("image" + File.separator + "genomy.logo.png");
         final ImageIcon icon = new ImageIcon(imgURL);
+        System.out.println(imgURL);
         JPanel panel = new JPanel();
         panel.setSize(DimensionComponent.LOGO_IMAGE.getDimension());
         panel.add(new JLabel(icon));
