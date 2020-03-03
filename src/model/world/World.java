@@ -5,6 +5,8 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.direction.DirectionEnum;
+import model.entity.*;
+import model.entity.cell.*;
 import utilities.Pair;
 
 /**
@@ -32,13 +34,13 @@ public interface World {
      * return the map containing all the cells
      */
     public Map <Pair<Integer, Integer>, SquareImp> getMap ();
+    
     /**
-     * 
      * @param x
      * @param y
      * @return the cell in the given position, null if there's no cell
      */
-    public Optional <Entity> getCell (int x, int y);
+    public Optional <CellStandardImpl> getCell (int x, int y);
     
     /**
      * create a new dead cell in the given position
@@ -79,7 +81,7 @@ public interface World {
      * @param Cell
      * @param direction
      */
-    public void PutCell (int x, int y, Entity Cell, DirectionEnum direction);
+    public void PutCell (int x, int y, Optional <CellStandardImpl> Cell, DirectionEnum direction);
     
     /**
      * 
@@ -87,7 +89,7 @@ public interface World {
      * @param y
      * @return the type of the cell in the given position (live or dead)
      */
-    public Type getType (int x, int y);
+    public CellTypeNameEnum getType (int x, int y);
         
  }
     

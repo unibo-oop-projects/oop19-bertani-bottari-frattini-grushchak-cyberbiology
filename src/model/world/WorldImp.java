@@ -1,7 +1,9 @@
 package model.world;
-import model.direction.*;
-import utilities.Pair;
 
+import model.direction.*;
+import model.entity.*;
+import model.entity.cell.*;
+import utilities.Pair;
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
@@ -31,15 +33,17 @@ public class WorldImp implements World {
 
 
     @Override
-    public Optional <Entity> getCell(int x, int y) {
-        return Optional.ofNullable(world.get(new Pair<>(x, y)).getEntity());
+    public Optional <CellStandardImpl> getCell(int x, int y) {
+        return world.get(new Pair<>(x, y)).getEntity();
 
     }
 
     @Override
     public void makeCellDeath(int x, int y) {
         Square sq = world.get(new Pair<>(x, y));
-        sq.setEntity(new Entity.dead);
+        Optional<CellStandard> celldead=new Optional <CellStandard> (x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
+        sq.setEntity(celldead);
+        
         this.counterDeathCells++;
         this.counterAliveCells--;
         
@@ -57,7 +61,7 @@ public class WorldImp implements World {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {
-            Entity cell=this.getCell(x, y);
+            Optional <CellStandardImpl> cell=this.getCell(x, y);
             world.get(new Pair<>(i, j)).setEntity(cell);
         }
     }
@@ -84,7 +88,7 @@ public class WorldImp implements World {
     }
 
     @Override
-    public void PutCell(int x, int y, Entity Cell, DirectionEnum direction) {
+    public void PutCell(int x, int y, Optional <CellStandardImpl> Cell, DirectionEnum direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {
@@ -101,8 +105,10 @@ public class WorldImp implements World {
     }
 
     @Override
-    public Type getType(int x, int y) {
-       Entity entity=this.getCell(x, y);
+    public CellTypeNameEnum getType(int x, int y) {
+       Optional <CellStandardImpl> entity=this.getCell(x, y);
+       
+       if (entity)
        return null;
     }
 
