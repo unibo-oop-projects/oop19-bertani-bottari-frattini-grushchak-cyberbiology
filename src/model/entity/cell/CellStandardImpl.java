@@ -9,7 +9,6 @@ import model.entity.cell.fields.ActionsManipulation;
 import model.entity.cell.fields.AgeManipulation;
 import model.entity.cell.fields.AgeImpl;
 import model.entity.cell.fields.EnergyTypeEnum;
-import model.entity.cell.fields.Genome;
 import model.entity.cell.fields.GenomeManipulation;
 import model.entity.cell.fields.GenomeImpl;
 import model.properties.cells.CellData;
