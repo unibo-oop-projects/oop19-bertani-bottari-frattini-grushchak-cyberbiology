@@ -14,7 +14,7 @@ abstract class AbstractGeneDescription implements Gene {
     public abstract void launch(CellStandard cell);
 
     @Override
-    public String getDescription() {
+    public String toString() {
         return descriptor.get();
     }
 

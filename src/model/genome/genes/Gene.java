@@ -18,5 +18,5 @@ public interface Gene {
      * 
      * @return Description of gene.
      */
-    String getDescription();
+    String toString();
 }
