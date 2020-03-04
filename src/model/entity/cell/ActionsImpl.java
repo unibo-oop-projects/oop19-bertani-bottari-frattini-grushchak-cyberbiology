@@ -11,21 +11,18 @@ public class ActionsImpl implements ActionsManipulation {
     }
 
     @Override
+    public final CellStandardImpl dupicate(final CellStandardImpl cell) {
+        return new CellStandardBuilderImpl()
+                .setDirection(cell.getDirection())
+                .setEnergy(cell.getEnergy())
+                .setMineral(cell.getMineral())
+                .setCellTypeName(cell.getCellTypeName())
+                .setGenome(cell.getGenome())
+                .build();
+    }
+
+    @Override
     public void reproduce() {
         // TODO Auto-generated method stub
-        
     }
-
-    @Override
-    public CellStandardImpl makeChild() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public void makeMutation() {
-        // TODO Auto-generated method stub
-        
-    }
-
 }

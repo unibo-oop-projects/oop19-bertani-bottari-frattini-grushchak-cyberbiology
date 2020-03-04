@@ -1,27 +1,40 @@
 package model.entity.cell;
 
-import model.direction.Direction;
+
+import java.util.List;
+
+import model.direction.DirectionEnum;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.fields.ActionsManipulation;
 import model.entity.cell.fields.AgeManipulation;
 import model.entity.cell.fields.AgeImpl;
 import model.entity.cell.fields.EnergyTypeEnum;
+import model.entity.cell.fields.Genome;
 import model.entity.cell.fields.GenomeManipulation;
 import model.entity.cell.fields.GenomeImpl;
 import model.properties.cells.CellData;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
-    protected CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
-            final CellTypeNameEnum cellTypeName) {
+
+    public CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
+            final CellTypeNameEnum cellTypeName, final DirectionEnum direction, final int energy, final int mineral,
+            final CellData cellData, final ActionsManipulation action) {
         super(x, y, entityTypeName, cellTypeName);
-        this.cellData = null;
-        // TODO Auto-generated constructor stub
+        this.direction = direction;
+        this.energy = energy;
+        this.mineral = mineral;
+        this.cellData = cellData;
+        this.actions = action;
+        age = new AgeImpl(this.cellData.getMaxAge());
+        genome = new GenomeImpl(this.cellData.getGenomeSize(),
+                this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes());
     }
 
+    private final CellData cellData;
     /**
      * the direction of the cell.
      */
-    private Direction direction;
+    private DirectionEnum direction;
     /**
      * the energy of the cell.
      */
@@ -33,21 +46,19 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * the age of the cell.
      */
-    private final AgeManipulation age = new AgeImpl(this.cellData.getMaxAge());
+    private final AgeManipulation age;
     /**
      * the GENOME.
      * 
      * a class with a method for genes manipulation and all genes data.
      */
-    private final GenomeManipulation genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
-            this.cellData.getNumberOfGenes());
+    private final GenomeManipulation genome;
     /**
      * Actions are some action that the cell can do.
      */
-    private final ActionsManipulation actions = new ActionsImpl();
+    private final ActionsManipulation actions;
 
     private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
-    private final CellData cellData = null;
 
     @Override
     public final void setX(final int x) {
@@ -60,12 +71,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     @Override
-    public final Direction getDirection() {
+    public final DirectionEnum getDirection() {
         return this.direction;
     }
 
     @Override
-    public final void setDirection(final Direction direction) {
+    public final void setDirection(final DirectionEnum direction) {
         this.direction = direction;
     }
 
@@ -166,12 +177,16 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final CellStandardImpl makeChild() {
-        return this.actions.makeChild();
+        this.energy = this.energy / 2;
+        this.mineral = this.mineral / 2;
+        var newCell = this.actions.dupicate(this);
+        newCell.age.resetAge();
+
+        return newCell;
     }
 
-    @Override
-    public final void makeMutation() {
-        this.actions.makeMutation();
+    public final List<Integer> getGenome() {
+        return this.genome.getGenome();
     }
 
 }

@@ -6,7 +6,8 @@ package model.entity.cell;
  *
  */
 
-import model.direction.Direction;
+
+import model.direction.DirectionEnum;
 import model.entity.cell.fields.Action;
 import model.entity.cell.fields.Age;
 import model.entity.cell.fields.EnergyTypeEnum;
@@ -32,14 +33,14 @@ public interface CellStandard extends Cell, Genome, Age, Action {
      * 
      * @return the direction
      */
-    Direction getDirection();
+    DirectionEnum getDirection();
 
     /**
      * a standard setter.
      * 
      * @param direction
      */
-    void setDirection(Direction direction);
+    void setDirection(DirectionEnum direction);
 
     /**
      * 
@@ -76,4 +77,10 @@ public interface CellStandard extends Cell, Genome, Age, Action {
      * the main method . start the cell work with gene.
      */
     void run();
+    /**
+     * 
+     * @return
+     *  a copy of the cell
+     */
+    CellStandardImpl makeChild();
 }
