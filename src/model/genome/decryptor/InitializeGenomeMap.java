@@ -39,7 +39,9 @@ public class InitializeGenomeMap {
      * @return genome map.
      */
     public final Map<Integer, Gene> createMap() {
-        List<Gene> list = table.getGenesList(Arrays.asList(GenesEnum.values()));
+        List<GenesEnum> enums = Arrays.asList(GenesEnum.values());
+        enums.remove(GenesEnum.DEATH);
+        List<Gene> list = table.getGenesList(enums);
         return list.stream().collect(Collectors.toMap(l -> getIndex(), g -> g));
     }
 
