@@ -36,4 +36,9 @@ public class AgeImpl implements AgeManipulation {
         return this.age > this.maxAge;
     }
 
+    @Override
+    public final void resetAge() {
+        this.age = 0;
+    }
+
 }

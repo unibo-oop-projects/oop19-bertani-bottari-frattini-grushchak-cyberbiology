@@ -1,10 +1,10 @@
 package model.entity.cell.fields;
+
 import java.util.List;
 import java.util.Random;
 
 import model.entity.cell.CellStandard;
 import model.genome.decryptor.GeneDecryptor;
-
 
 public class GenomeImpl implements GenomeManipulation {
     /**
@@ -32,17 +32,17 @@ public class GenomeImpl implements GenomeManipulation {
         this.size = genomeSize;
         this.geneDecryptor = geneDecryptor;
         this.numberOfGenes = numberOfGenes;
-
+        // TODO
         for (int i = 0; i < size; i++) {
             genome.add(this.geneDecryptor.getIndexOfGene(null));
         }
     }
 
-    @Override 
-    public final int generateRandomGene() { 
-        return rand.nextInt(this.numberOfGenes); 
+    @Override
+    public final int generateRandomGene() {
+        return rand.nextInt(this.numberOfGenes);
     }
- 
+
     @Override
     public final void changeSideLength(final int value) {
         this.size += value;
@@ -97,5 +97,25 @@ public class GenomeImpl implements GenomeManipulation {
     public final int getNumberOfGenes() {
         return this.numberOfGenes;
     }
+
+    @Override
+    public final void setCurrent(final int value) {
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        } else {
+            this.current = value;
+        }
+    }
+
+    @Override
+    public final int getCurrent() {
+        return this.current;
+    }
+
+    @Override
+    public final List<Integer> getGenome() {
+        return this.genome;
+    }
+
 
 }

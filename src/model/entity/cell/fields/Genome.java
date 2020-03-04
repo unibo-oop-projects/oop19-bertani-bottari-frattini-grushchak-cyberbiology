@@ -1,4 +1,7 @@
 package model.entity.cell.fields;
+
+import java.util.List;
+
 /**
  * 
  * the standard interface for the manipulation of the gene integrated in the cell.
@@ -46,4 +49,12 @@ public interface Genome {
      * a int of the numbers of type of genes
      */
     int getNumberOfGenes();
+    /**
+     * 
+     * @return
+     * the genome list
+     */
+    List<Integer> getGenome();
+
+
 }

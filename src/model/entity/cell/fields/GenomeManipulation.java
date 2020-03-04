@@ -1,5 +1,6 @@
 package model.entity.cell.fields;
 
+
 import model.entity.cell.CellStandard;
 
 /**
@@ -34,5 +35,16 @@ public interface GenomeManipulation extends Genome {
      * @return the size of the genome
      */
     int getSize();
+    /**
+     * 
+     * @param value
+     * the new value of current pointer
+     */
+    void setCurrent(int value);
+    /**
+     * @return
+     * the value of current
+     */
+    int getCurrent();
 
 }
