@@ -30,7 +30,7 @@ public class AddMenuDescriptrion extends JPanel implements AddElem<JPanel, Integ
     }
 
     @Override
-    public final JPanel getelem() {
+    public final JPanel getElem() {
         return this;
     }
 

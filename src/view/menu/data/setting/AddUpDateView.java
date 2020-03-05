@@ -37,7 +37,7 @@ public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
     }
 
     @Override
-    public final JPanel getelem() {
+    public final JPanel getElem() {
         return this;
     }
 

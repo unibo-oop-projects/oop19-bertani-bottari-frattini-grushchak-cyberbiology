@@ -12,7 +12,7 @@ public interface AddElem<X, Y> {
      * @return the created item of type JPanel.
      *
      */
-    X getelem();
+    X getElem();
 
     /**
      * @return the value set by that particular element.
