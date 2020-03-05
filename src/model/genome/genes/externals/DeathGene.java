@@ -1,8 +1,9 @@
-package model.genome.genes;
+package model.genome.genes.externals;
 
 import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
+import model.genome.genes.AbstractGeneDescription;
 import model.world.World;
 
 /**
@@ -19,7 +20,6 @@ public class DeathGene extends AbstractGeneDescription {
      */
     public DeathGene(final Function<String, String> interpreter, final  World world) {
         super(() -> interpreter.apply("Death"));
-
         this.world = world;
     }
 

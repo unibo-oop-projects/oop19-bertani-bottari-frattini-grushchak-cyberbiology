@@ -1,8 +1,9 @@
-package model.genome.genes;
+package model.genome.genes.externals;
 
 import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
+import model.genome.genes.AbstractGeneDescription;
 import model.world.World;
 
 /**
