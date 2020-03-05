@@ -16,19 +16,18 @@ public class TestDirection {
      */
     @Test
     public void testDirectionDecriptorImpl() {
-        final DirectionDecryptor decr = new DirectionDecryptorImpl();
         int i = 0;
-        assertEquals(decr.getDirection(i), DirectionEnum.EAST);
+        assertEquals(DirectionDecryptor.getDirection(i), DirectionEnum.EAST);
         i = i + DirectionEnum.SIZE;
-        assertEquals(decr.getDirection(i++), DirectionEnum.EAST);
-        assertEquals(decr.getDirection(i++), DirectionEnum.NORTHEAST);
-        assertEquals(decr.getDirection(i++), DirectionEnum.NORTH);
-        assertEquals(decr.getDirection(i++), DirectionEnum.NORTHWEST);
-        assertEquals(decr.getDirection(i++), DirectionEnum.WEST);
-        assertEquals(decr.getDirection(i++), DirectionEnum.SOUTHWEST);
-        assertEquals(decr.getDirection(i++), DirectionEnum.SOUTH);
-        assertEquals(decr.getDirection(i++), DirectionEnum.SOUTHEAST);
-        assertEquals(decr.getDirection(i), DirectionEnum.EAST);
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.EAST);
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.NORTHEAST);
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.NORTH);
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.NORTHWEST);
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.WEST);
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.SOUTHWEST);
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.SOUTH);
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.SOUTHEAST);
+        assertEquals(DirectionDecryptor.getDirection(i), DirectionEnum.EAST);
 
     }
 
@@ -37,7 +36,7 @@ public class TestDirection {
      */
     @Test(expected = IllegalArgumentException.class)
     public void testException() {
-        new DirectionDecryptorImpl().getDirection(-1);
+        DirectionDecryptor.getDirection(-1);
         DirectionEnum.getDirection(-1);
         DirectionEnum.getDirection(DirectionEnum.SIZE + 1);
     }

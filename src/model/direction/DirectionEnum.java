@@ -11,10 +11,37 @@ import java.util.Map;
  */
 public enum DirectionEnum implements Direction {
     /**
-     * Names of relative coordinations compare with a pair.
-     * 
+     *  Direction to east (1, 0).
      */
-    EAST(1, 0), NORTHEAST(1, -1), NORTH(0, -1), NORTHWEST(-1, -1), WEST(-1, 0), SOUTHWEST(-1, 1), SOUTH(0, 1), SOUTHEAST(1, 1);
+    EAST(1, 0),
+    /**
+     * Direction to northeast (1, -1).
+     */
+    NORTHEAST(1, -1),
+    /**
+     * Direction to north (0, -1).
+     */
+    NORTH(0, -1),
+    /**
+     * Direction to northwest (-1, -1).
+     */
+    NORTHWEST(-1, -1),
+    /**
+     * Direction to west (-1, 0).
+     */
+    WEST(-1, 0),
+    /**
+     * Direction to southwest (-1, 1).
+     */
+    SOUTHWEST(-1, 1),
+    /**
+     * Direction to south (0, 1).
+     */
+    SOUTH(0, 1),
+    /**
+     * Direction to southeast (1, 1).
+     */
+    SOUTHEAST(1, 1);
 
     /**
      * The number of directions.
@@ -26,7 +53,6 @@ public enum DirectionEnum implements Direction {
      */
     private static final Map<Integer, DirectionEnum>  DIRECTION_MAP = new HashMap<>() {
         private static final long serialVersionUID = -7069331028250445469L;
-
         {
             for (final DirectionEnum direction : DirectionEnum.values()) {
                 this.put(direction.ordinal(), direction);
@@ -50,7 +76,7 @@ public enum DirectionEnum implements Direction {
      */
     public static Direction getDirection(final int index) {
         if (!DIRECTION_MAP.containsKey(index)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("The index is not correspond to any direction.");
         }
         return DIRECTION_MAP.get(index);
     }
