@@ -8,11 +8,6 @@ import javax.swing.JPanel;
  * 
  */
 public interface AddElem {
-    /**
-     * shows the created item on screen.
-     *
-     */
-    void showElem();
 
     /**
      * @return the created item of type JPanel.

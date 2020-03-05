@@ -27,11 +27,6 @@ public class AddFilterColor extends JPanel implements AddElem {
     }
 
     @Override
-    public final void showElem() {
-        this.setVisible(true);
-    }
-
-    @Override
     public final JPanel getelem() {
         return this;
     }

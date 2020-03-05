@@ -35,7 +35,6 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension());
         this.setLocationRelativeTo(null);
         this.add(addElem());
-        this.showElem();
     }
 
 
@@ -52,18 +51,6 @@ public class DataMenuImpl extends JFrame implements DataMenu {
                     worldWSize.getValue(), upDateview.getValue(), filterValue);
         }
     }
-
-
-    private void showElem() {
-        menuDesc.showElem();
-        maxEnergy.showElem();
-        maxSunLight.showElem();
-        worldHSize.showElem();
-        worldWSize.showElem();
-        upDateview .showElem();
-        filterColor.showElem();
-    }
-
 
     private JPanel addElem() {
         JPanel panel = new JPanel();

@@ -25,11 +25,6 @@ public class AddMenuDescriptrion extends JPanel implements AddElem {
     }
 
     @Override
-    public final void showElem() {
-        this.setVisible(true);
-    }
-
-    @Override
     public final int getValue() {
         return 0;
     }
