@@ -14,32 +14,29 @@ import date.DataProgram;
  * LIGHT COLORS -> YOUNG CELLS
  * DARK COLORS -> OLD CELLS
  */
-public class AgeFilterImpl implements AgeFilter {
+public class AgeFilterImpl implements Filter {
 
     private int hue = 0;
 
     @Override
     public final Color getColor(Square square) {
-        if(!square.getEntity().isEmpty() /*&& square.getEntity().....equal(EntityTypeNameEnum.CELL)*/) {
-            switch(square.getEntity().get()) {
+        if(!square.getEntity().
+                
+                
+                /*getEntity().isEmpty() /*&& square.getEntity().....equal(EntityTypeNameEnum.CELL)*/) {
+           /*switch(square.getEntity().get()) {
                 case EntityTypeNameEnum.CELL:
-                    return Color.getHSBColor(hue, 1, brightness(square.getEntity().get()./*get age*/));
+                    return Color.getHSBColor(hue, 1, brightness(square.getEntity().get().));
                 case EntityTypeNameEnum.STONE:
                     return Color.BLACK;
                 default :
                     return Color.LIGHT_GRAY;
-            }
+            }*/
             return Color.LIGHT_GRAY;
         }
         
     }
 
-    @Override
-    public void setColorForFilter(int c) {
-        // TODO Auto-generated method stub
-        
-    }
-    
     private float brightness(final int age) {
         DataProgram data = new DataProgram();
         int lifeCell =  data.getMaxAge() - age; 
