@@ -8,7 +8,7 @@ import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-public class AddSlider extends JPanel implements AddElem {
+public class AddSlider extends JPanel implements AddElem<JPanel, Integer> {
 
     /*
      */
@@ -25,7 +25,7 @@ public class AddSlider extends JPanel implements AddElem {
     }
 
     @Override
-    public final int getValue() {
+    public final Integer getValue() {
         return value;
     }
 

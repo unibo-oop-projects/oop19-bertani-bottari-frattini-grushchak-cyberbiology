@@ -12,7 +12,7 @@ import color.filter.ColorfilterListImpl;
 import color.filter.Filters;
 import date.LanguageGet;
 
-public class AddFilterColor extends JPanel implements AddElem {
+public class AddFilterColor extends JPanel implements AddElem<JPanel, Integer> {
 
     /**
      */
@@ -32,7 +32,7 @@ public class AddFilterColor extends JPanel implements AddElem {
     }
 
     @Override
-    public final int getValue() {
+    public final Integer getValue() {
         return value;
     }
 

@@ -9,7 +9,7 @@ import date.LanguageGet;
 import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 
-public class AddWorldSize extends JPanel implements AddElem {
+public class AddWorldSize extends JPanel implements AddElem<JPanel, Integer> {
 
     /**
      */
@@ -33,7 +33,7 @@ public class AddWorldSize extends JPanel implements AddElem {
     }
 
     @Override
-    public final int getValue() {
+    public final Integer getValue() {
         return value;
     }
 

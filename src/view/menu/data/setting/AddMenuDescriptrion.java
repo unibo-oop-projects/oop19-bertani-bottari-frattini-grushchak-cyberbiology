@@ -8,7 +8,7 @@ import javax.swing.JSeparator;
 import date.LanguageGet;
 import utilities.DimensionComponent;
 
-public class AddMenuDescriptrion extends JPanel implements AddElem {
+public class AddMenuDescriptrion extends JPanel implements AddElem<JPanel, Integer> {
 
     /**
      */
@@ -25,7 +25,7 @@ public class AddMenuDescriptrion extends JPanel implements AddElem {
     }
 
     @Override
-    public final int getValue() {
+    public final Integer getValue() {
         return 0;
     }
 

@@ -12,7 +12,7 @@ import javax.swing.JSeparator;
 import date.LanguageGet;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 
-public class AddUpDateView extends JPanel implements AddElem {
+public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
 
     /**
      */
@@ -32,7 +32,7 @@ public class AddUpDateView extends JPanel implements AddElem {
     }
 
     @Override
-    public final int getValue() {
+    public final Integer getValue() {
         return value;
     }
 

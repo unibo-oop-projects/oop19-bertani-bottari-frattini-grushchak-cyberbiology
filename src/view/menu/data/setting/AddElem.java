@@ -1,24 +1,23 @@
 package view.menu.data.setting;
 
-import javax.swing.JPanel;
-
 /**
  * interface for adding graphic elements.
- * each returned element extends JPanel.
+ * @param <X> type of graphic element add (JPanel, JFrame..)
+ * @param <Y> type of value returned
  * 
  */
-public interface AddElem {
+public interface AddElem<X, Y> {
 
     /**
      * @return the created item of type JPanel.
      *
      */
-    JPanel getelem();
+    X getelem();
 
     /**
      * @return the value set by that particular element.
      *
      */
-    int getValue();
+    Y getValue();
 
 }
