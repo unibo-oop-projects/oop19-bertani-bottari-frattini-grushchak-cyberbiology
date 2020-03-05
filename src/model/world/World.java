@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.direction.Direction;
+import model.entity.Entity;
 import utilities.Pair;
 
 /**

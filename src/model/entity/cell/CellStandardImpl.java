@@ -3,7 +3,7 @@ package model.entity.cell;
 
 import java.util.List;
 
-import model.direction.DirectionEnum;
+import model.direction.Direction;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.fields.ActionsManipulation;
 import model.entity.cell.fields.AgeManipulation;
@@ -17,7 +17,7 @@ import model.properties.cells.CellData;
 public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     public CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
-            final CellTypeNameEnum cellTypeName, final DirectionEnum direction, final int energy, final int mineral,
+            final CellTypeNameEnum cellTypeName, final Direction direction, final int energy, final int mineral,
             final CellData cellData, final ActionsManipulation action) {
         super(x, y, entityTypeName, cellTypeName);
         this.direction = direction;
@@ -34,7 +34,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * the direction of the cell.
      */
-    private DirectionEnum direction;
+    private Direction direction;
     /**
      * the energy of the cell.
      */
@@ -71,12 +71,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     @Override
-    public final DirectionEnum getDirection() {
+    public final Direction getDirection() {
         return this.direction;
     }
 
     @Override
-    public final void setDirection(final DirectionEnum direction) {
+    public final void setDirection(final Direction direction) {
         this.direction = direction;
     }
 

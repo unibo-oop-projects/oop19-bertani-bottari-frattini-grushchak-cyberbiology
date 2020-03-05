@@ -53,7 +53,7 @@ public class WorldImp implements World {
     }
 
     @Override
-    public void tryMoveCell(int x, int y, DirectionEnum direction) {
+    public void tryMoveCell(int x, int y, Direction direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {
@@ -84,7 +84,7 @@ public class WorldImp implements World {
     }
 
     @Override
-    public void PutCell(int x, int y, Entity Cell, DirectionEnum direction) {
+    public void PutCell(int x, int y, Entity Cell, Direction direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {

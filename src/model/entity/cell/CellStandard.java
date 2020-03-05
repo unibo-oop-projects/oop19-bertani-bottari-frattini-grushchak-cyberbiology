@@ -7,7 +7,7 @@ package model.entity.cell;
  */
 
 
-import model.direction.DirectionEnum;
+import model.direction.Direction;
 import model.entity.cell.fields.Action;
 import model.entity.cell.fields.Age;
 import model.entity.cell.fields.EnergyTypeEnum;
@@ -33,14 +33,14 @@ public interface CellStandard extends Cell, Genome, Age, Action {
      * 
      * @return the direction
      */
-    DirectionEnum getDirection();
+    Direction getDirection();
 
     /**
      * a standard setter.
      * 
      * @param direction
      */
-    void setDirection(DirectionEnum direction);
+    void setDirection(Direction direction);
 
     /**
      * 
