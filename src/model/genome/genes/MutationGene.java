@@ -27,9 +27,9 @@ public class MutationGene extends AbstractGeneDescription {
     @Override
     public final void launch(final CellStandard cell) {
         if (Math.random() < this.mutatioinRate) {
-            // final int position = rand.nextInt(cell.genomesize());
-            // final int newGeneIndex = rand.nextInt();
-            // cell..set(position, newGeneIndex));
+            final int position = rand.nextInt(cell.getNumberOfGenes());
+            final int newGeneIndex = rand.nextInt(cell.getGenome().size());
+            cell.mutateGene(position, newGeneIndex);
         }
     }
 

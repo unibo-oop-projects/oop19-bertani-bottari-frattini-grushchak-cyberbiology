@@ -12,20 +12,26 @@ import model.world.World;
  */
 public class ReproductionGene extends AbstractGeneDescription {
     private final World world;
+    private final Gene mutationGene;
 
     /**
-     * @param interpreter
-     * @param world
+     * @param interpreter transform the description key in correct description.
+     * @param world of current simulation.
+     * @param mutationGene a gene that can mutate a cell.
      */
-    public ReproductionGene(final Function<String, String> interpreter, final World world) {
+    public ReproductionGene(final Function<String, String> interpreter, final World world, final Gene mutationGene) {
         super(() -> interpreter.apply("Reproduction"));
         this.world = world;
+        this.mutationGene = mutationGene;
     }
 
     @Override
     public final void launch(final CellStandard cell) {
-        // TODO Auto-generated method stub
-        to.do
+        if (world.isThereFreeSpaceAround(cell.getX(), cell.getY())) {
+            final CellStandard child = cell.makeChild();
+            this.mutationGene.launch(child);
+            world.PutCell(cell.getX(), cell.getY(), child, cell.getDirection());
+        }
 
     }
 

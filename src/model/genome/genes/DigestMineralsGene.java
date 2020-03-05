@@ -4,7 +4,6 @@ import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
 import model.entity.cell.fields.EnergyTypeEnum;
-import model.world.World;
 
 /**
  * 
@@ -12,7 +11,7 @@ import model.world.World;
  *
  */
 public class DigestMineralsGene extends AbstractGeneDescription {
-    private final int mineralsToDigest = 100;
+    private static final int MINERALS_TO_DIGEST = 100;
 
     /**
      * @param interpreter  transform the description key in correct description.
@@ -23,9 +22,9 @@ public class DigestMineralsGene extends AbstractGeneDescription {
 
     @Override
     public final  void launch(final CellStandard cell) {
-        if(cell.getMinerals() > this.mineralsToDigest) {
-            cell.incrementMineral(-mineralsToDigest);
-            cell.incrementEnergy(mineralsToDigest, EnergyTypeEnum.CONVERTING_MINERAL);
+        if (cell.getMineral() > MINERALS_TO_DIGEST) {
+            cell.incrementMineral(-MINERALS_TO_DIGEST);
+            cell.incrementEnergy(MINERALS_TO_DIGEST, EnergyTypeEnum.CONVERTING_MINERAL);
         }
     }
 

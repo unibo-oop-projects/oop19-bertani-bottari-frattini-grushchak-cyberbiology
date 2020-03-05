@@ -26,8 +26,8 @@ public class ChangeDirectionGene extends AbstractGeneDescription {
 
     @Override
     public final void launch(final CellStandard cell) {
-         final int parameter = cell.getGenome.round(GenomeStepEnum.ONE);
-         Direction direction = this.directionDecryptor.getDirection(parameter);
+         final int parameter = cell.getGeneValueWithOffsetAndJump(GenomeStepEnum.ONE.getStep());
+         final Direction direction = this.directionDecryptor.getDirection(parameter);
          cell.setDirection(direction);
     }
 

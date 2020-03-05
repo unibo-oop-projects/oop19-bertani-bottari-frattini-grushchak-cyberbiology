@@ -93,7 +93,7 @@ public class GenesFactoryImpl implements GenesFactory {
 
     @Override
     public final ReproductionGene createReproductionGene() {
-        return new ReproductionGene(interpreter, world);
+        return new ReproductionGene(interpreter, world, createMutationGene());
     }
 
 }

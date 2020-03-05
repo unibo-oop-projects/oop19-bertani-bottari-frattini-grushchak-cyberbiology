@@ -4,6 +4,7 @@ import java.util.function.Function;
 
 import model.direction.DirectionEnum;
 import model.entity.cell.CellStandard;
+import model.genome.genes.steps.GenomeStepEnum;
 
 /**
  * 
@@ -21,7 +22,8 @@ public class HorizontallyAligningGene extends AbstractGeneDescription {
 
     @Override
     public final void launch(final CellStandard cell) {
-        if (Math.random() > 0.5F) {
+        final int parameter = cell.getGeneValueWithOffsetAndJump(GenomeStepEnum.ONE.getStep());
+        if (cell.getNumberOfGenes() / 2 > parameter) {
             cell.setDirection(DirectionEnum.EAST);
         } else {
             cell.setDirection(DirectionEnum.WEST);
