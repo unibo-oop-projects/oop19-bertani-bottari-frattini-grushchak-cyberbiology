@@ -1,28 +1,21 @@
 package model.entity.cell.fields;
 
+import java.util.List;
+
 /**
- * interface used for gene manipulation.
+ * 
+ * the standard interface for the manipulation of the gene integrated in the cell.
  *
  */
 public interface Genome {
     /**
-     * Generate a random int in the genome.
-     * @return 
-     * 
+     * is a standard set.
+     * @param index
+     * the index of the gene
+     * @param gene
+     * the new gene
      */
-    int generateRandomGene();
-
-    /**
-     * this method change the length of the genome and help with some error.
-     * 
-     * @param value the change of the length of the genome
-     */
-    void changeSideLength(int value);
-
-    /**
-     * start with the current gene. add 1 to count. refresh if out of bound.
-     */
-    void startGene();
+    void mutateGene(int index, int gene);
     /**
      * get the gene int of a specific index.
      * 
@@ -51,10 +44,17 @@ public interface Genome {
      */
     void setGene(int index, int value);
     /**
+     * a getter.
+     * @return
+     * a int of the numbers of type of genes
+     */
+    int getNumberOfGenes();
+    /**
      * 
      * @return
-     * the size of the genome
+     * the genome list
      */
-    int getSize();
+    List<Integer> getGenome();
+
 
 }

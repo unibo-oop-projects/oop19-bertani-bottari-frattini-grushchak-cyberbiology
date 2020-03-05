@@ -1,0 +1,118 @@
+package model.entity.cell;
+
+import java.util.List;
+
+
+import model.direction.DirectionEnum;
+import model.entity.EntityTypeNameEnum;
+import model.entity.cell.fields.ActionsManipulation;
+import model.entity.cell.fields.AgeImpl;
+import model.entity.cell.fields.AgeManipulation;
+import model.entity.cell.fields.GenomeImpl;
+import model.entity.cell.fields.GenomeManipulation;
+import model.properties.cells.CellData;
+
+public class CellStandardBuilderImpl implements CellStandardBuilder {
+    private int x = 0;
+    private int y = 0;
+    private DirectionEnum direction = DirectionEnum.NORTH;
+    /**
+     * the energy of the cell.
+     */
+    private int energy = 0;
+    /**
+     * the mineral of the cell.
+     */
+    private int mineral = 0;
+    /**
+     * the age of the cell.
+     */
+    private AgeManipulation age;
+    /**
+     * the GENOME.
+     * 
+     * a class with a method for genes manipulation and all genes data.
+     */
+    private GenomeManipulation genome;
+    /**
+     * Actions are some action that the cell can do.
+     */
+    private ActionsManipulation actions = new ActionsImpl();
+
+    private CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
+
+    private final CellData cellData = null;
+
+    /**
+     * @param direction the direction to set
+     * @return the builder
+     */
+    public CellStandardBuilderImpl setDirection(final DirectionEnum direction) {
+        this.direction = direction;
+        return this;
+    }
+
+    /**
+     * @param energy the energy to set
+     * @return the builder
+     */
+    public CellStandardBuilderImpl setEnergy(final int energy) {
+        this.energy = energy;
+        return this;
+    }
+
+    /**
+     * @param mineral the mineral to set
+     * @return the builder
+     */
+    public CellStandardBuilderImpl setMineral(final int mineral) {
+        this.mineral = mineral;
+        return this;
+    }
+
+    /**
+     * @param genome the genome to set
+     * @return the builder
+     */
+    public CellStandardBuilderImpl setGenome(final List<Integer> genome) {
+        this.genome = new GenomeImpl(genome.size(), this.cellData.getGeneDecryptor(),
+                this.cellData.getNumberOfGenes());
+        for (int i = 0; i < genome.size(); i++) {
+            this.genome.setGene(i, genome.get(i));
+        }
+        return this;
+    }
+
+    /**
+     * @param actions the actions to set
+     * @return the builder
+     */
+    public CellStandardBuilderImpl setActions(final ActionsManipulation actions) {
+        this.actions = actions;
+        return this;
+    }
+
+    /**
+     * @param cellTypeName the cellTypeName to set
+     * @return the builder
+     */
+    public CellStandardBuilderImpl setCellTypeName(final CellTypeNameEnum cellTypeName) {
+        this.cellTypeName = cellTypeName;
+        return this;
+    }
+
+    @Override
+    public final CellStandardImpl build() {
+        if (this.genome == null) {
+            this.genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
+                    this.cellData.getNumberOfGenes());
+        }
+        if (this.age == null) {
+            this.age = new AgeImpl(this.cellData.getMaxAge());
+        }
+
+        return new CellStandardImpl(x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_STANDARD_ALIVE, direction,
+                energy, mineral, cellData, actions);
+    }
+
+}

@@ -7,7 +7,7 @@ package model.entity.cell.fields;
  * 
  *
  */
-public class AgeImpl implements Age {
+public class AgeImpl implements AgeManipulation {
     /**
      * the age of the cell.
      */
@@ -15,7 +15,11 @@ public class AgeImpl implements Age {
     /**
      * the max age of the cell.
      */
-    private final int MAX_AGE = 100;
+    private final int maxAge;
+
+    public AgeImpl(final int maxAge) {
+        this.maxAge = maxAge;
+    }
 
     @Override
     public final int getAge() {
@@ -29,7 +33,12 @@ public class AgeImpl implements Age {
 
     @Override
     public final boolean isDead() {
-        return this.age > MAX_AGE;
+        return this.age > this.maxAge;
+    }
+
+    @Override
+    public final void resetAge() {
+        this.age = 0;
     }
 
 }

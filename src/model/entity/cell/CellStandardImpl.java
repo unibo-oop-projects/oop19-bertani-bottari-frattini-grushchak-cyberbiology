@@ -1,19 +1,40 @@
 package model.entity.cell;
 
-import model.direction.Direction;
-import model.entity.cell.fields.Actions;
-import model.entity.cell.fields.Age;
+
+import java.util.List;
+
+import model.direction.DirectionEnum;
+import model.entity.EntityTypeNameEnum;
+import model.entity.cell.fields.ActionsManipulation;
+import model.entity.cell.fields.AgeManipulation;
 import model.entity.cell.fields.AgeImpl;
 import model.entity.cell.fields.EnergyTypeEnum;
 import model.entity.cell.fields.Genome;
+import model.entity.cell.fields.GenomeManipulation;
 import model.entity.cell.fields.GenomeImpl;
+import model.properties.cells.CellData;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
 
+    public CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
+            final CellTypeNameEnum cellTypeName, final DirectionEnum direction, final int energy, final int mineral,
+            final CellData cellData, final ActionsManipulation action) {
+        super(x, y, entityTypeName, cellTypeName);
+        this.direction = direction;
+        this.energy = energy;
+        this.mineral = mineral;
+        this.cellData = cellData;
+        this.actions = action;
+        age = new AgeImpl(this.cellData.getMaxAge());
+        genome = new GenomeImpl(this.cellData.getGenomeSize(),
+                this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes());
+    }
+
+    private final CellData cellData;
     /**
      * the direction of the cell.
      */
-    private Direction direction;
+    private DirectionEnum direction;
     /**
      * the energy of the cell.
      */
@@ -25,17 +46,19 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     /**
      * the age of the cell.
      */
-    private final Age age = new AgeImpl();
+    private final AgeManipulation age;
     /**
      * the GENOME.
      * 
      * a class with a method for genes manipulation and all genes data.
      */
-    private final Genome genome = new GenomeImpl();
+    private final GenomeManipulation genome;
     /**
      * Actions are some action that the cell can do.
      */
-    private final Actions actions = new ActionsImpl();
+    private final ActionsManipulation actions;
+
+    private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
 
     @Override
     public final void setX(final int x) {
@@ -48,12 +71,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     @Override
-    public final Direction getDirection() {
+    public final DirectionEnum getDirection() {
         return this.direction;
     }
 
     @Override
-    public final void setDirection(final Direction direction) {
+    public final void setDirection(final DirectionEnum direction) {
         this.direction = direction;
     }
 
@@ -65,8 +88,8 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void incrementMineral(final int value) {
         this.mineral += value;
-        if (this.mineral >= MAX_MINERAL) {
-            this.mineral = MAX_MINERAL - 1;
+        if (this.mineral >= this.cellData.getMaxMinerals()) {
+            this.mineral = this.cellData.getMaxMinerals();
         } else if (this.mineral < 0) {
             this.mineral = 0;
         }
@@ -75,35 +98,95 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
         this.energy += value;
-        if (this.energy >= MAX_ENERGY) {
-            this.energy = MAX_ENERGY - 1;
-        } else if (this.mineral < 0) {
+        if (this.energy >= this.cellData.getMaxEnergy()) {
+            this.energy = this.cellData.getMaxEnergy();
+        } else if (this.energy < 0) {
             this.energy = 0;
         }
     }
 
     @Override
     public final void run() {
+        // age
         this.age.increment();
         if (this.age.isDead()) {
             suicide();
         }
+        // energy and gene
         if (energyDrain()) {
-            this.genome.startGene();
+            this.genome.startGene(this);
         }
-
+        // reproduce
+        if (this.mineral == this.cellData.getMaxMinerals()) {
+            this.actions.reproduce();
+        }
     }
+
     private void suicide() {
         this.actions.becomeDead();
     }
 
     private boolean energyDrain() {
-        this.energy -= ENERGY_FOR_RUN;
+        this.energy -= this.cellData.getTurnCost();
         if (this.energy < 0) {
             suicide();
             return false;
         }
         return true;
+    }
+
+    @Override
+    public final int getMineral() {
+        return this.mineral;
+    }
+
+    @Override
+    public final void mutateGene(final int index, final int gene) {
+        this.genome.mutateGene(index, gene);
+    }
+
+    @Override
+    public final int getGeneValue(final int index) {
+        return this.genome.getGeneValue(index);
+    }
+
+    @Override
+    public final int getGeneIndex(final int value) {
+        return this.genome.getGeneIndex(value);
+    }
+
+    @Override
+    public final int getGeneValueWithOffsetAndJump(final int offset) {
+        return this.genome.getGeneValueWithOffsetAndJump(offset);
+    }
+
+    @Override
+    public final void setGene(final int index, final int value) {
+        this.genome.setGene(index, value);
+    }
+
+    @Override
+    public final int getAge() {
+        return this.age.getAge();
+    }
+
+    @Override
+    public final int getNumberOfGenes() {
+        return this.genome.getNumberOfGenes();
+    }
+
+    @Override
+    public final CellStandardImpl makeChild() {
+        this.energy = this.energy / 2;
+        this.mineral = this.mineral / 2;
+        var newCell = this.actions.dupicate(this);
+        newCell.age.resetAge();
+
+        return newCell;
+    }
+
+    public final List<Integer> getGenome() {
+        return this.genome.getGenome();
     }
 
 }

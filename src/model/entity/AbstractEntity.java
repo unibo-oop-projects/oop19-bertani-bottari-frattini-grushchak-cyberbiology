@@ -5,11 +5,11 @@ public abstract class AbstractEntity implements Entity {
     /**
      * the x of the entity.
      */
-    private int x;
+    protected int x;
     /**
      * the x of the entity.
      */
-    private int y;
+    protected int y;
     /**
      * the type of the entity.
      */
@@ -39,6 +39,24 @@ public abstract class AbstractEntity implements Entity {
      */
     public int getY() {
         return this.y;
+    }
+    /**
+     * some entity can move like stone, but u can overwrite ;).
+     * 
+     * @param x
+     * the x
+     */
+    public void setX(final int x) {
+        throw new IllegalCallerException();
+    }
+    /**
+     * some entity can move like stone, but u can overwrite ;).
+     * 
+     * @param y
+     * the y
+     */
+    public void setY(final int y) {
+        throw new IllegalCallerException();
     }
 
     /**

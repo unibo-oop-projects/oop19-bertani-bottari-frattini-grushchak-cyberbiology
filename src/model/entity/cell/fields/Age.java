@@ -6,13 +6,4 @@ public interface Age {
      * @return the age
      */
     int getAge();
-    /**
-     * increment with a +1.
-     */
-    void increment();
-    /**
-     * 
-     * @return <code>true</code> if is dead for old age.
-     */
-    boolean isDead();
 }

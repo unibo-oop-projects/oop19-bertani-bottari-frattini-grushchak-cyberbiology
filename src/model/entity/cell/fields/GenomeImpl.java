@@ -1,15 +1,17 @@
 package model.entity.cell.fields;
 
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
-public class GenomeImpl implements Genome {
+import model.entity.cell.CellStandard;
+import model.genome.decryptor.GeneDecryptor;
+
+public class GenomeImpl implements GenomeManipulation {
     /**
      * the genome list. i choose a linked list because i assume that there is a lot
      * of mutation.
      */
-    private final List<Integer> genome = new LinkedList();
+    private final List<Integer> genome = new CircularLinkedList<Integer>();
     /**
      * pointer of current gene.
      */
@@ -22,10 +24,23 @@ public class GenomeImpl implements Genome {
      * random for some function.
      */
     private final Random rand = new Random();
+    private final int numberOfGenes;
+
+    private final GeneDecryptor geneDecryptor;
+
+    public GenomeImpl(final int genomeSize, final GeneDecryptor geneDecryptor, final int numberOfGenes) {
+        this.size = genomeSize;
+        this.geneDecryptor = geneDecryptor;
+        this.numberOfGenes = numberOfGenes;
+        // TODO
+        for (int i = 0; i < size; i++) {
+            genome.add(this.geneDecryptor.getIndexOfGene(null));
+        }
+    }
 
     @Override
     public final int generateRandomGene() {
-        return rand.nextInt(MAX_GENE);
+        return rand.nextInt(this.numberOfGenes);
     }
 
     @Override
@@ -42,14 +57,14 @@ public class GenomeImpl implements Genome {
     }
 
     @Override
-    public final void startGene() {
-        // TODO Auto-generated method stub
-        this.current = round(1);
+    public final void startGene(final CellStandard currentCell) {
+        this.geneDecryptor.getGene(this.current).launch(currentCell);
+        this.current++;
     }
 
     @Override
     public final int getGeneValue(final int index) {
-        return this.genome.get(round(index));
+        return this.genome.get(index);
     }
 
     @Override
@@ -59,12 +74,12 @@ public class GenomeImpl implements Genome {
 
     @Override
     public final void setGene(final int index, final int value) {
-        this.genome.set(round(index), value);
+        this.genome.set(index, value);
     }
 
     @Override
     public final int getGeneValueWithOffsetAndJump(final int offset) {
-        this.current = round(offset);
+        this.current += offset;
         return this.genome.get(this.current);
     }
 
@@ -73,8 +88,34 @@ public class GenomeImpl implements Genome {
         return this.size;
     }
 
-    private int round(final int value) {
-        return ((this.current + value) % this.size);
+    @Override
+    public final void mutateGene(final int index, final int gene) {
+        this.genome.set(index, gene);
     }
+
+    @Override
+    public final int getNumberOfGenes() {
+        return this.numberOfGenes;
+    }
+
+    @Override
+    public final void setCurrent(final int value) {
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        } else {
+            this.current = value;
+        }
+    }
+
+    @Override
+    public final int getCurrent() {
+        return this.current;
+    }
+
+    @Override
+    public final List<Integer> getGenome() {
+        return this.genome;
+    }
+
 
 }
