@@ -2,6 +2,7 @@ package model.world;
 import java.util.HashMap;
 import java.util.Map;
 
+import model.entity.cell.*;
 import model.world.WorldImp;
 
 public class RunnerImp implements Runner {
@@ -11,7 +12,7 @@ public class RunnerImp implements Runner {
     @Override
     public void AliveCells() {
         map.values().stream().filter(v -> v.getEntity()== Entity.alive);
-        WorldImp.getMap();
+        WorldImp.world.keySet().stream().filter(p -> WorldImp.world.get(p).getEntity() == CellTypeNameEnum.CELL_STANDARD_ALIVE);
         // TODO Auto-generated method stub
         
     }
@@ -19,11 +20,11 @@ public class RunnerImp implements Runner {
     @Override
     public void DeadCells() {
         Gravity gravity = new GravityImp();
-        WorldImp.getMap()
+        WorldImp.world
                 .keySet()
                 .stream()
-                .filter(p-> WorldImp.getMap().get(p).getEntity()==Entity.celldead)
-                .forEach(p -> gravity.CellFallingDown(p.getFirst(), p.getSecond(), WorldImp.getMap()));
+                .filter(p-> WorldImp.world.get(p).getEntity()==CellTypeNameEnum.CELL_DEAD)
+                .forEach(p -> gravity.CellFallingDown(p.getX(), p.getY()));
 
         
     }

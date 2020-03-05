@@ -13,8 +13,8 @@ import java.util.Optional;
 public class WorldImp implements World {
     
     public static Map <Pair <Integer, Integer>, SquareImp> world = new HashMap<>();
-    protected int counterAliveCells=0;
-    protected int counterDeathCells=0;
+    protected static int counterAliveCells=0;
+    protected static int counterDeathCells=0;
     
     private Dimension size;
     
@@ -24,7 +24,6 @@ public class WorldImp implements World {
          for (int i=0; i<size.height; i++) {
             for (int j=0; j<size.width; j++) {
                 SquareImp sq=new SquareImp ();
-                //sq.setTerrain((i * size.height) / World.MAX_MINERAL, (World.MAX_LIGHT / size.height) * i);
                 world.put(new Pair <>(i, j), sq);
             }
         }
@@ -44,8 +43,8 @@ public class WorldImp implements World {
         Optional<CellStandard> celldead=new Optional <CellStandard> (x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
         sq.setEntity(celldead);
         
-        this.counterDeathCells++;
-        this.counterAliveCells--;
+        counterDeathCells++;
+        counterAliveCells--;
         
     }
 
@@ -93,21 +92,20 @@ public class WorldImp implements World {
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {
             world.get(new Pair <>(i, j)).setEntity(Cell);
-            this.counterAliveCells++;
+            counterAliveCells++;
         }
         else {
             Pair <Integer, Integer> p=SpaceAroundCell(x, y);
             if (p!=null) {
                 world.get(p).setEntity(Cell);
-                this.counterDeathCells++;
+                counterAliveCells++;
             }
         }  
     }
 
     @Override
     public CellTypeNameEnum getType(int x, int y) {
-       Optional <CellStandardImpl> entity=this.getCell(x, y);
-       
+       Optional <CellStandardImpl> entity=this.getCell(x, y).;
        if (entity)
        return null;
     }
