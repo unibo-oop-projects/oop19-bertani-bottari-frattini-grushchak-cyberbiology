@@ -66,7 +66,7 @@ public class ViewWorldImpl extends JPanel implements ViewWorld,AddElem<JPanel, I
         square.setBackground(Color.LIGHT_GRAY);
         return square;
     }
-    
+
     private JPanel grid() {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(height, width));
@@ -76,11 +76,8 @@ public class ViewWorldImpl extends JPanel implements ViewWorld,AddElem<JPanel, I
             for (int x = 0; x < width; x++) {
                 final JPanel square = getSquare();
                 squares.put(square, new Pair<>(x, y));
-                if(x==2 && y == 10 || x ==9 && y ==5) {
+                if (x==2 && y == 10 || x ==9 && y ==5) {
                     square.setBackground(Color.BLACK);
-                }
-                if(x == 49) {
-                    square.setBackground(Color.RED);
                 }
                 panel.add(square);
             }
