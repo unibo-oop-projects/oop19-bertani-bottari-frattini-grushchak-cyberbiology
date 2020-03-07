@@ -30,17 +30,6 @@ public class ViewWorldImpl extends JPanel implements ViewWorld,AddElem<JPanel, I
     public ViewWorldImpl() {
         this.add(grid());
         this.setPreferredSize(size);
-        System.out.println("DEF_W: " + DimensionComponent.WORLD_FRAME.getDimension().width);
-        System.out.println("DEF_H: " + DimensionComponent.WORLD_FRAME.getDimension().height);
-        System.out.println("DEF|_W: " + DimensionComponent.WORLD_FRAME.getDimension().getWidth());
-        System.out.println("DEF|_H: " + DimensionComponent.WORLD_FRAME.getDimension().getHeight());
-        System.out.println("W: " + width);
-        System.out.println("H: " + height);
-        System.out.println("SIZE_SQUARE: " + sizeSquare);
-        System.out.println("WSIZE: " + sizeSquare * width);
-        System.out.println("HSIZE: " + sizeSquare * height);
-        System.out.println("SIZE: " + size);
-        System.out.println("TOT: " + this.getSize());
     }
 
     @Override
@@ -82,7 +71,6 @@ public class ViewWorldImpl extends JPanel implements ViewWorld,AddElem<JPanel, I
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(height, width));
         panel.setPreferredSize(size);
-        System.out.println("OBJ_PANEL: " + panel.getSize());
         panel.setBorder(new EtchedBorder(EtchedBorder.RAISED));
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {

@@ -32,7 +32,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the World frame.
      */
-    WORLD_FRAME(1.3, 1.3),
+    WORLD_FRAME(1.7, 1.3),
     /**
      * Contains the width and height value of the color button.
      */
