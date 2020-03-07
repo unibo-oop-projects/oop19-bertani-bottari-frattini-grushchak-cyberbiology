@@ -23,6 +23,7 @@ public class ViewWorldImpl extends JPanel implements ViewWorld{
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private final DataProgram data = new DataProgram();
+    private int countUpDate = 0;
     private final int width = data.getWordlWidth();
     private final int height =  data.getWordlHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height/height,
@@ -49,11 +50,17 @@ public class ViewWorldImpl extends JPanel implements ViewWorld{
 
     @Override
     public final Integer getValue() {
-        return 0;
+        return countUpDate;
     }
 
     @Override
     public final void updateStatus() {
+        countUpDate++;
+        Filter filter = setectFilter();
+        squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(pos)));
+    }
+
+    private Filter setectFilter() {
         Filter filter;
         switch (data.getColorFilter()) {
             case AGE: filter = new AgeFilterImpl();
@@ -61,22 +68,7 @@ public class ViewWorldImpl extends JPanel implements ViewWorld{
             case NUTRITION: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
             default: filter = new AgeFilterImpl();
         }
-        squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(pos)));
-    }
-
-    private JPanel getGrid() {
-        JPanel panel = new JPanel(new GridLayout(height, width));
-        panel.setSize(size);
-        Border etchedBorder = new EtchedBorder(EtchedBorder.RAISED);
-        panel.setBorder(etchedBorder);
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                final JPanel square = getSquare();
-                squares.put(square, new Pair<>(x, y));
-                panel.add(square);
-            }
-        }
-        return panel;
+        return filter;
     }
 
     private JPanel getSquare() {
