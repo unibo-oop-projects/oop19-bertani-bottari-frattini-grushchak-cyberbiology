@@ -17,9 +17,9 @@ public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
     /**
      */
     private static final long serialVersionUID = -3059697665791907178L;
-    private int value = 1;                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue();      
     private LanguageGet l;
-    private JCheckBox cbDefault = new JCheckBox("" + value);                  /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private JCheckBox cbDefault = new JCheckBox("" + value);                 
     private JCheckBox cbOther;
 
     public AddUpDateView(final LanguageGet l) {
@@ -111,6 +111,6 @@ public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
     }
 
     private void defaltvalue() {
-        updateValue(cbDefault, 1);                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
+        updateValue(cbDefault, ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue());
     }
 }
