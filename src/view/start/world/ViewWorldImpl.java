@@ -5,10 +5,7 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.util.HashMap;
 import java.util.Map;
-import javax.swing.BoxLayout;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.border.Border;
 import javax.swing.border.EtchedBorder;
 
 import color.filter.AgeFilterImpl;
@@ -16,18 +13,17 @@ import color.filter.Filter;
 import date.DataProgram;
 import utilities.DimensionComponent;
 import utilities.Pair;
-import view.menu.data.setting.AddElem;
 
 
-public class ViewWorldImpl extends JPanel implements ViewWorld{
+public class ViewWorldImpl extends JPanel implements ViewWorld {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private final DataProgram data = new DataProgram();
     private int countUpDate = 0;
     private final int width = data.getWordlWidth();
     private final int height =  data.getWordlHeight();
-    private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height/height,
-            DimensionComponent.WORLD_FRAME.getDimension().width/width);
+    private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
+            DimensionComponent.WORLD_FRAME.getDimension().width / width);
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
 
     public ViewWorldImpl() {
