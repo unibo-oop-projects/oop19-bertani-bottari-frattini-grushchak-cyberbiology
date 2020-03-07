@@ -6,6 +6,14 @@ import java.awt.Toolkit;
 public enum DimensionComponent {
 
     /**
+     * Contains the width and height value of the screen.
+     */
+    SCREEN(1, 1),
+    /**
+     * Contains the width and height value of the screen.
+     */
+    CLOCK_DISPLAY(9, 8),
+    /**
      * Contains the width and height value of the DataMenu frame.
      */
     DATA_MENU_FRAME(3, 1.3),
@@ -24,7 +32,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the World frame.
      */
-    WORLD_FRAME(0, 0),
+    WORLD_FRAME(2, 1.2),
     /**
      * Contains the width and height value of the color button.
      */
