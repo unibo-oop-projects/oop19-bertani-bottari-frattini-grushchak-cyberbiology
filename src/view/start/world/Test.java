@@ -1,4 +1,4 @@
-package view.world;
+package view.start.world;
 
 import javax.swing.JFrame;
 
