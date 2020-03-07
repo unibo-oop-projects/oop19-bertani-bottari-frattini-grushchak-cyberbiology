@@ -1,4 +1,4 @@
-package view;
+package view.world;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -30,13 +30,20 @@ public class ViewWorldImpl extends JPanel implements ViewWorld{
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
 
     public ViewWorldImpl() {
+        this.setLayout(new GridLayout(height, width));
         this.setSize(size);
-        this.add(getGrid());
+        this.setBorder(new EtchedBorder(EtchedBorder.RAISED));
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                final JPanel square = getSquare();
+                squares.put(square, new Pair<>(x, y));
+                this.add(square);
+            }
+        }
     }
 
     @Override
     public final JPanel getElem() {
-        this.setVisible(true);
         return this;
     }
 
@@ -58,11 +65,8 @@ public class ViewWorldImpl extends JPanel implements ViewWorld{
     }
 
     private JPanel getGrid() {
-        int height = data.getWordlHeight();
-        int width = data.getWordlWidth();
-
         JPanel panel = new JPanel(new GridLayout(height, width));
-        //panel.setSize(size);
+        panel.setSize(size);
         Border etchedBorder = new EtchedBorder(EtchedBorder.RAISED);
         panel.setBorder(etchedBorder);
         for (int y = 0; y < height; y++) {

@@ -1,4 +1,4 @@
-package view;
+package view.world;
 
 import javax.swing.JPanel;
 import view.menu.data.setting.AddElem;
