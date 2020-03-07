@@ -7,6 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
+import utilities.DimensionComponent;
 import view.menu.data.setting.AddElem;
 
 public class ViewClock extends JPanel implements AddElem<JPanel, JLabel> {
@@ -17,17 +18,19 @@ public class ViewClock extends JPanel implements AddElem<JPanel, JLabel> {
     private JLabel text = new JLabel();
 
     public ViewClock() {
+        JPanel panel = new JPanel();
         TitledBorder titleBorder = new TitledBorder("Time: ");
-        this.setLayout(new BorderLayout());
-        this.add(setJLabel(), BorderLayout.CENTER);
-        this.setBorder(titleBorder);
+        panel.setLayout(new BorderLayout());
+        panel.setBorder(titleBorder);
+        panel.add(setJLabel(), BorderLayout.CENTER);
+        panel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
+        this.add(panel);
     }
 
     private JPanel setJLabel() {
         JPanel panel = new JPanel();
         text.setFont(new Font("Agency FB", Font.PLAIN, 24));
         panel.add(text);
-        //text.setAlignmentY(CENTER_ALIGNMENT);
         return panel;
     }
 
