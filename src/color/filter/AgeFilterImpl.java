@@ -6,6 +6,7 @@ import model.cell.Cell;
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
 import model.world.Square;
+import utilities.Pair;
 import date.DataProgram;
 
 /**
@@ -19,7 +20,7 @@ public class AgeFilterImpl implements Filter {
     private int hue = 0;
 
     @Override
-    public final Color getColor(Square square) {
+    public final Color getColor(Pair<Integer, Integer> pos) {
         if(!square.getEntity().
                 
                 
