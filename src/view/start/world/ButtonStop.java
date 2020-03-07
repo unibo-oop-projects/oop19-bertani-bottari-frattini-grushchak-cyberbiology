@@ -13,6 +13,7 @@ public class ButtonStop extends JButton implements AddElem<JButton, Boolean> {
     public ButtonStop() {
         this.setText("STOP");
         this.setBackground(Color.RED);
+        this.addActionListener(a -> this.setEnabled(false));
     }
 
     @Override
@@ -22,7 +23,7 @@ public class ButtonStop extends JButton implements AddElem<JButton, Boolean> {
 
     @Override
     public final Boolean getValue() {
-        return !this.isEnabled();
+        return this.isEnabled();
     }
 
 }
