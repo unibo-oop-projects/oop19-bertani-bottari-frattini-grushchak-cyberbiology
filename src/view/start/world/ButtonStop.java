@@ -12,8 +12,11 @@ public class ButtonStop extends JButton implements AddElem<JButton, Boolean> {
 
     public ButtonStop() {
         this.setText("STOP");
-        this.setBackground(Color.RED);
-        this.addActionListener(a -> this.setEnabled(false));
+        this.setBackground(new Color(204, 230, 255));
+        this.addActionListener(a -> {
+            this.setEnabled(false);
+            this.setBackground(Color.LIGHT_GRAY);
+        });
     }
 
     @Override
