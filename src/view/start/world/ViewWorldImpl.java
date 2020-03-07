@@ -13,9 +13,10 @@ import color.filter.Filter;
 import date.DataProgram;
 import utilities.DimensionComponent;
 import utilities.Pair;
+import view.menu.data.setting.AddElem;
 
 
-public class ViewWorldImpl extends JPanel implements ViewWorld {
+public class ViewWorldImpl extends JPanel implements ViewWorld,AddElem<JPanel, Integer> {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private final DataProgram data = new DataProgram();
@@ -27,16 +28,19 @@ public class ViewWorldImpl extends JPanel implements ViewWorld {
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
 
     public ViewWorldImpl() {
-        this.setLayout(new GridLayout(height, width));
-        this.setSize(size);
-        this.setBorder(new EtchedBorder(EtchedBorder.RAISED));
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                final JPanel square = getSquare();
-                squares.put(square, new Pair<>(x, y));
-                this.add(square);
-            }
-        }
+        this.add(grid());
+        this.setPreferredSize(size);
+        System.out.println("DEF_W: " + DimensionComponent.WORLD_FRAME.getDimension().width);
+        System.out.println("DEF_H: " + DimensionComponent.WORLD_FRAME.getDimension().height);
+        System.out.println("DEF|_W: " + DimensionComponent.WORLD_FRAME.getDimension().getWidth());
+        System.out.println("DEF|_H: " + DimensionComponent.WORLD_FRAME.getDimension().getHeight());
+        System.out.println("W: " + width);
+        System.out.println("H: " + height);
+        System.out.println("SIZE_SQUARE: " + sizeSquare);
+        System.out.println("WSIZE: " + sizeSquare * width);
+        System.out.println("HSIZE: " + sizeSquare * height);
+        System.out.println("SIZE: " + size);
+        System.out.println("TOT: " + this.getSize());
     }
 
     @Override
@@ -72,5 +76,27 @@ public class ViewWorldImpl extends JPanel implements ViewWorld {
         square.setSize(new Dimension(sizeSquare, sizeSquare));
         square.setBackground(Color.LIGHT_GRAY);
         return square;
+    }
+    
+    private JPanel grid() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(height, width));
+        panel.setPreferredSize(size);
+        System.out.println("OBJ_PANEL: " + panel.getSize());
+        panel.setBorder(new EtchedBorder(EtchedBorder.RAISED));
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                final JPanel square = getSquare();
+                squares.put(square, new Pair<>(x, y));
+                if(x==2 && y == 10 || x ==9 && y ==5) {
+                    square.setBackground(Color.BLACK);
+                }
+                if(x == 49) {
+                    square.setBackground(Color.RED);
+                }
+                panel.add(square);
+            }
+        }
+        return panel;
     }
 }

@@ -1,9 +1,6 @@
 package view.start.world;
 
-import javax.swing.JPanel;
-import view.menu.data.setting.AddElem;
-
-public interface ViewWorld extends AddElem<JPanel, Integer> {
+public interface ViewWorld {
 
     /**
      * scrolls through all the cells of the graphical interface and changes 
