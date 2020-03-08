@@ -80,7 +80,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
         }
 
         /**
-         * The method for createing new genome map.
+         * The method for creating new genome map.
          * 
          * @return genome map.
          */
