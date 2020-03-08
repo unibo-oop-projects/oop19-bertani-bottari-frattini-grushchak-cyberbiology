@@ -1,7 +1,9 @@
 package model.world;
-import model.direction.*;
-import utilities.Pair;
 
+import model.direction.*;
+import model.entity.*;
+import model.entity.cell.*;
+import utilities.Pair;
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
@@ -11,8 +13,8 @@ import java.util.Optional;
 public class WorldImp implements World {
     
     public static Map <Pair <Integer, Integer>, SquareImp> world = new HashMap<>();
-    protected int counterAliveCells=0;
-    protected int counterDeathCells=0;
+    protected static int counterAliveCells=0;
+    protected static int counterDeathCells=0;
     
     private Dimension size;
     
@@ -22,7 +24,6 @@ public class WorldImp implements World {
          for (int i=0; i<size.height; i++) {
             for (int j=0; j<size.width; j++) {
                 SquareImp sq=new SquareImp ();
-                //sq.setTerrain((i * size.height) / World.MAX_MINERAL, (World.MAX_LIGHT / size.height) * i);
                 world.put(new Pair <>(i, j), sq);
             }
         }
@@ -31,17 +32,19 @@ public class WorldImp implements World {
 
 
     @Override
-    public Optional <Entity> getCell(int x, int y) {
-        return Optional.ofNullable(world.get(new Pair<>(x, y)).getEntity());
+    public Optional <CellStandardImpl> getCell(int x, int y) {
+        return world.get(new Pair<>(x, y)).getEntity();
 
     }
 
     @Override
     public void makeCellDeath(int x, int y) {
         Square sq = world.get(new Pair<>(x, y));
-        sq.setEntity(new Entity.dead);
-        this.counterDeathCells++;
-        this.counterAliveCells--;
+        Optional<CellStandardImpl> celldead=new Optional <CellStandardImpl> (x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
+        sq.setEntity(celldead);
+        
+        counterDeathCells++;
+        counterAliveCells--;
         
     }
 
@@ -57,7 +60,7 @@ public class WorldImp implements World {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {
-            Entity cell=this.getCell(x, y);
+            Optional <CellStandardImpl> cell=this.getCell(x, y);
             world.get(new Pair<>(i, j)).setEntity(cell);
         }
     }
@@ -89,20 +92,21 @@ public class WorldImp implements World {
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {
             world.get(new Pair <>(i, j)).setEntity(Cell);
-            this.counterAliveCells++;
+            counterAliveCells++;
         }
         else {
             Pair <Integer, Integer> p=SpaceAroundCell(x, y);
             if (p!=null) {
                 world.get(p).setEntity(Cell);
-                this.counterDeathCells++;
+                counterAliveCells++;
             }
         }  
     }
 
     @Override
-    public Type getType(int x, int y) {
-       Entity entity=this.getCell(x, y);
+    public CellTypeNameEnum getType(int x, int y) {
+       Optional <CellStandardImpl> entity=this.getCell(x, y).;
+       if (entity)
        return null;
     }
 

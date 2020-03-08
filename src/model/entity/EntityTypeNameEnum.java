@@ -10,6 +10,7 @@ public enum EntityTypeNameEnum {
      * cell, in turn it can be of different types.
      */
     CELL,
+    
     /**
      * a stone.
      * a immortal and innamovible object

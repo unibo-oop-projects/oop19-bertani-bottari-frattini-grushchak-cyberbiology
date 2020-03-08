@@ -1,22 +1,22 @@
 package model.world;
 
 import java.util.Optional;
+import model.entity.*;
+import model.entity.cell.*;
 
 public class SquareImp implements Square {
     
-    protected Optional<Entity> entity;
+    protected Optional<CellStandardImpl> entity;
 
     @Override
-    public Optional<Entity> getEntity() {
-        return Optional.ofNullable(entity);
+    public Optional<CellStandardImpl> getEntity() {
+        return entity;
     }
 
     @Override
-    public void setEntity(Entity cell) {
+    public void setEntity(Optional<CellStandardImpl> cell) {
         this.entity=cell;
     }
 
         
-    }
-
 }
