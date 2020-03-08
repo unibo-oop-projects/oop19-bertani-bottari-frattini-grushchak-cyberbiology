@@ -1,15 +1,16 @@
-package model.world;
+package controller;
 
+import model.world.WorldImp;
 
 public interface Runner {
     /**
      * run operations for all the alive cells in the world simulating a day
      */
-    public void AliveCells ();
+    void aliveCells (WorldImp screen);
     
     /**
      *run operations for the dead cells in the world simulating a day
      */
-    public void DeadCells();
+    void deadCells(WorldImp screen);
 
 }

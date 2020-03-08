@@ -1,20 +1,34 @@
 package model.world;
 
-import java.util.Optional;
 import model.entity.*;
 import model.entity.cell.*;
 
 public class SquareImp implements Square {
     
-    protected Optional<CellStandardImpl> entity;
+    /**
+     * the occupant of each square
+     */
+    private Entity entity;
+    /**
+     * flag that indicates if the square is free or occupated
+     */
+    private boolean isFree=true;
 
+    public void setSquare(boolean assertion) {
+        this.isFree=assertion;
+    }
+    
+    public boolean getFree() {
+        return this.isFree;
+    }
+    
     @Override
-    public Optional<CellStandardImpl> getEntity() {
+    public Entity getEntity() {
         return entity;
     }
 
     @Override
-    public void setEntity(Optional<CellStandardImpl> cell) {
+    public void setEntity(Entity cell) {
         this.entity=cell;
     }
 

@@ -1,11 +1,12 @@
 package model.world;
 
-import utilities.Pair;
-
 
 public interface Gravity {
-    
-    public void CellFallingDown (int x, int y);
-
+    /**
+     * method that simulates gravity for dead cells
+     * @param x
+     * @param y
+     */
+    void cellFallingDown (int x, int y);
 
 }

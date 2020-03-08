@@ -1,13 +1,12 @@
 package model.world;
 
-import java.awt.Dimension;
 import java.util.Map;
-import java.util.Optional;
-
 import model.direction.Direction;
 import model.entity.Entity;
-import model.entity.cell.CellStandardImpl;;
+import model.entity.EntityTypeNameEnum;
+import model.entity.cell.CellTypeNameEnum;
 import utilities.Pair;
+
 
 /**
  * 
@@ -22,39 +21,47 @@ public interface World {
      * 
      * @return height of the world
      */
-    public int getWorldHeight ();
+    int getWorldHeight ();
     
     /**
      * 
      * @return width of the world
      */
-    public int getWorldWidth ();
+    int getWorldWidth ();
     
     /**
      * return the map containing all the cells
      */
-    public Map <Pair<Integer, Integer>, SquareImp> getMap ();
+    Map <Pair<Integer, Integer>, SquareImp> getMap ();
     
     /**
      * @param x
      * @param y
      * @return the cell in the given position, null if there's no cell
      */
-    public Optional <CellStandardImpl> getCell (int x, int y);
+    Entity getEntity (int x, int y);
     
     /**
      * create a new dead cell in the given position
      * @param x
      * @param y
      */
-    public void makeCellDeath (int x, int y);
+    void makeCellDeath (int x, int y);
+    
+    /**
+     * 
+     * @param x
+     * @param y
+     * @return the square at the given position
+     */
+    SquareImp getSquare (int x, int y);
     
     /**
      * free the square at the given position
      * @param x
      * @param y
      */
-    public void removeCell (int x, int y);
+    void removeCell (int x, int y);
     
     /**
      * move the cell in the given direction and update its position
@@ -63,7 +70,7 @@ public interface World {
      * @param y
      * @param direction
      */
-    public void tryMoveCell (int x, int y, Direction direction);
+    void tryMoveCell (int x, int y, Direction direction);
     
     /**
      * check if there's at least one position free around the cell we want to move
@@ -71,31 +78,37 @@ public interface World {
      * @param y
      * @return TRUE if there's at least one position free around the cell, FALSE otherwise
      */
-    public boolean isThereFreeSpaceAround (int x, int y);
+    boolean isThereFreeSpaceAround(int x, int y);
     
     /**
      * add the child cell of the cell in the position (x, y) in the given direction, 
      * if the position is already taken, it puts the cell in another place around the mother cell
      * @param x
      * @param y
-     * @param Cell
+     * @param cell
      * @param direction
      */
 
-    public void PutCell (int x, int y, Entity Cell, Direction direction);
+    void putCell(int x, int y, Entity cell, Direction direction);
 
     
     /**
      * 
      * @param x
      * @param y
-     * @return the type of the cell in the given position (live or dead)
+     * @return the type of the entity (cell or stone) in the given position (live or dead)
      */
-    public CellTypeNameEnum getType (int x, int y);
+    EntityTypeNameEnum getType (int x, int y);
+    
+    /** 
+     * 
+     * @param x
+     * @param y
+     * @return the cell type of the square in the given position
+     * @throws IllegalStateException if in the given position there's a stone or is empty
+     */
+    CellTypeNameEnum getCellType (int x, int y);
         
  }
-    
-    
-    
-    
+
 
