@@ -7,6 +7,7 @@ import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
 import model.genome.genes.externals.EatAllGene;
+import model.genome.genes.externals.GiveResourcesGene;
 import model.genome.genes.externals.LookAheadGene;
 import model.genome.genes.externals.ControlSpaceAroundGene;
 import model.genome.genes.externals.DeathGene;
@@ -91,5 +92,10 @@ public interface GenesFactory {
      * @return a new {@link ShareMineralsGene}.
      */
     ShareMineralsGene createShareMineralsGene();
+
+    /**
+     * @return a new {@link GiveResourcesGene}.
+     */
+    GiveResourcesGene createGiveResourcesGene();
 
 }

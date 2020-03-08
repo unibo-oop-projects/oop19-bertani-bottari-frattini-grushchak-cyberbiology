@@ -34,6 +34,7 @@ public class GenesTableImpl implements GenesTable {
                 put(GenesEnum.CONTROL_SPACE_AROUND, factory.createControlSpaceAroundGene());
                 put(GenesEnum.SHARE_ENERGY, factory.createShareEnergyGene());
                 put(GenesEnum.SHARE_MINERALS, factory.createShareMineralsGene());
+                put(GenesEnum.GIVE_RESOURCES, factory.createGiveResourcesGene());
                 put(GenesEnum.DEATH, factory.createDeathGene());
             }
         };

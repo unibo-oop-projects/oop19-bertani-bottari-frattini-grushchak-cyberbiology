@@ -9,6 +9,7 @@ import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
 import model.genome.genes.externals.EatAllGene;
+import model.genome.genes.externals.GiveResourcesGene;
 import model.genome.genes.externals.LookAheadGene;
 import model.genome.genes.externals.ControlSpaceAroundGene;
 import model.genome.genes.externals.DeathGene;
@@ -118,6 +119,11 @@ public class GenesFactoryImpl implements GenesFactory {
     @Override
     public final ShareMineralsGene createShareMineralsGene() {
         return new ShareMineralsGene(interpreter, world);
+    }
+
+    @Override
+    public final GiveResourcesGene createGiveResourcesGene() {
+        return new GiveResourcesGene(interpreter, world);
     }
 
 }

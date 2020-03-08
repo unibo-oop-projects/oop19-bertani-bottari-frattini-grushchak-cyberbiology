@@ -3,7 +3,6 @@ package model.genome.genes.externals;
 import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
-import model.genome.genes.AbstractGeneDescription;
 import model.genome.genes.steps.GenomeStepEnum;
 import model.world.World;
 
