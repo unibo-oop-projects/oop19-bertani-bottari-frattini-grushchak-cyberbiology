@@ -18,22 +18,25 @@ public class GenesTableImpl implements GenesTable {
      * @param factory that can create different genes.
      */
     public GenesTableImpl(final GenesFactory factory) {
-        this.map = new EnumMap<>(GenesEnum.class);
-
-        this.map.put(GenesEnum.REPRODUCTION, factory.createReproductionGene());
-        this.map.put(GenesEnum.MUTATION, factory.createMutationGene());
-        this.map.put(GenesEnum.PHOTOSYNTHESIS, factory.createPhotosynthesisGene());
-        this.map.put(GenesEnum.MINERALS_ABSORPTION, factory.createMineralsAbsorptionGene());
-        this.map.put(GenesEnum.DIGEST_MINERALS, factory.createDigestMineralsGene());
-        this.map.put(GenesEnum.MOVEMENT, factory.createMovementGene());
-        this.map.put(GenesEnum.CHANGE_DIRECTION, factory.createChangeDirectionGene());
-        this.map.put(GenesEnum.HORIZONTALLY_ALIGNING, factory.createHorizontallyAligningGene());
-        this.map.put(GenesEnum.ATTACK_ALL, factory.createEatAllGene());
-        this.map.put(GenesEnum.LOOK_AHEAD, factory.createLookAheadGene());
-        this.map.put(GenesEnum.CONTROL_SPACE_AROUND, factory.createControlSpaceAroundGene());
-        this.map.put(GenesEnum.SHARE_ENERGY, factory.createShareEnergyGene());
-        this.map.put(GenesEnum.DEATH, factory.createDeathGene());
-
+        this.map = new EnumMap<>(GenesEnum.class) {
+            private static final long serialVersionUID = -1274143813439230557L;
+            {
+                put(GenesEnum.REPRODUCTION, factory.createReproductionGene());
+                put(GenesEnum.MUTATION, factory.createMutationGene());
+                put(GenesEnum.PHOTOSYNTHESIS, factory.createPhotosynthesisGene());
+                put(GenesEnum.MINERALS_ABSORPTION, factory.createMineralsAbsorptionGene());
+                put(GenesEnum.DIGEST_MINERALS, factory.createDigestMineralsGene());
+                put(GenesEnum.MOVEMENT, factory.createMovementGene());
+                put(GenesEnum.CHANGE_DIRECTION, factory.createChangeDirectionGene());
+                put(GenesEnum.HORIZONTALLY_ALIGNING, factory.createHorizontallyAligningGene());
+                put(GenesEnum.ATTACK_ALL, factory.createEatAllGene());
+                put(GenesEnum.LOOK_AHEAD, factory.createLookAheadGene());
+                put(GenesEnum.CONTROL_SPACE_AROUND, factory.createControlSpaceAroundGene());
+                put(GenesEnum.SHARE_ENERGY, factory.createShareEnergyGene());
+                put(GenesEnum.SHARE_MINERALS, factory.createShareMineralsGene());
+                put(GenesEnum.DEATH, factory.createDeathGene());
+            }
+        };
     }
 
     @Override
@@ -46,9 +49,7 @@ public class GenesTableImpl implements GenesTable {
 
     @Override
     public final List<Gene> getGenesList(final List<GenesEnum> geneEnumList) {
-        return geneEnumList.stream()
-                .map(m -> getGene(m))
-                .collect(Collectors.toList());
+        return geneEnumList.stream().map(m -> getGene(m)).collect(Collectors.toList());
     }
 
 }

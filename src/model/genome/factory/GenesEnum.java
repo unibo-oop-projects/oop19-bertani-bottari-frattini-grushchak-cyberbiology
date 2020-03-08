@@ -55,7 +55,15 @@ public enum GenesEnum {
      */
     SHARE_ENERGY,
     /**
-     * Deat.
+     * Share minerals.
+     */
+    SHARE_MINERALS,
+    /**
+     * Give resources.
+     */
+    GIVE_RESOURCES,
+    /**
+     * Death.
      */
     DEATH;
 

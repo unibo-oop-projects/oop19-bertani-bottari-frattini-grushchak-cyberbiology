@@ -15,6 +15,7 @@ import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.MovementGene;
 import model.genome.genes.externals.ReproductionGene;
 import model.genome.genes.externals.ShareEnergyGene;
+import model.genome.genes.externals.ShareMineralsGene;
 import model.properties.genes.GenesData;
 import model.world.World;
 
@@ -112,6 +113,11 @@ public class GenesFactoryImpl implements GenesFactory {
     @Override
     public final ShareEnergyGene createShareEnergyGene() {
         return new ShareEnergyGene(interpreter, world);
+    }
+
+    @Override
+    public final ShareMineralsGene createShareMineralsGene() {
+        return new ShareMineralsGene(interpreter, world);
     }
 
 }

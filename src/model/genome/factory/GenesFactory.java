@@ -13,6 +13,7 @@ import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.MovementGene;
 import model.genome.genes.externals.ReproductionGene;
 import model.genome.genes.externals.ShareEnergyGene;
+import model.genome.genes.externals.ShareMineralsGene;
 
 /**
  * 
@@ -85,5 +86,10 @@ public interface GenesFactory {
      * @return a new {@link ShareEnergyGene}.
      */
     ShareEnergyGene createShareEnergyGene();
+
+    /**
+     * @return a new {@link ShareMineralsGene}.
+     */
+    ShareMineralsGene createShareMineralsGene();
 
 }
