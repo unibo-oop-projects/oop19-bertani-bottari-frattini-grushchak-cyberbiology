@@ -8,10 +8,13 @@ import model.genome.genes.HorizontallyAligningGene;
 import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
-import model.genome.genes.externals.AttackAllGene;
+import model.genome.genes.externals.EatAllGene;
+import model.genome.genes.externals.LookAheadGene;
+import model.genome.genes.externals.ControlSpaceAroundGene;
 import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.MovementGene;
 import model.genome.genes.externals.ReproductionGene;
+import model.genome.genes.externals.ShareEnergyGene;
 import model.properties.genes.GenesData;
 import model.world.World;
 
@@ -87,13 +90,28 @@ public class GenesFactoryImpl implements GenesFactory {
     }
 
     @Override
-    public final AttackAllGene createAttackAllGene() {
-        return new AttackAllGene(interpreter, world);
+    public final EatAllGene createEatAllGene() {
+        return new EatAllGene(interpreter, world);
     }
 
     @Override
     public final ReproductionGene createReproductionGene() {
         return new ReproductionGene(interpreter, world, createMutationGene());
+    }
+
+    @Override
+    public final LookAheadGene createLookAheadGene() {
+        return new LookAheadGene(interpreter, world);
+    }
+
+    @Override
+    public final ControlSpaceAroundGene createControlSpaceAroundGene() {
+        return new ControlSpaceAroundGene(interpreter, world);
+    }
+
+    @Override
+    public final ShareEnergyGene createShareEnergyGene() {
+        return new ShareEnergyGene(interpreter, world);
     }
 
 }

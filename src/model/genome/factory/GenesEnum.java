@@ -43,6 +43,18 @@ public enum GenesEnum {
      */
     ATTACK_ALL,
     /**
+     * Look ahead.
+     */
+    LOOK_AHEAD,
+    /**
+     * Control space around.
+     */
+    CONTROL_SPACE_AROUND,
+    /**
+     * Share energy.
+     */
+    SHARE_ENERGY,
+    /**
      * Deat.
      */
     DEATH;

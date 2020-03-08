@@ -28,7 +28,10 @@ public class GenesTableImpl implements GenesTable {
         this.map.put(GenesEnum.MOVEMENT, factory.createMovementGene());
         this.map.put(GenesEnum.CHANGE_DIRECTION, factory.createChangeDirectionGene());
         this.map.put(GenesEnum.HORIZONTALLY_ALIGNING, factory.createHorizontallyAligningGene());
-        this.map.put(GenesEnum.ATTACK_ALL, factory.createAttackAllGene());
+        this.map.put(GenesEnum.ATTACK_ALL, factory.createEatAllGene());
+        this.map.put(GenesEnum.LOOK_AHEAD, factory.createLookAheadGene());
+        this.map.put(GenesEnum.CONTROL_SPACE_AROUND, factory.createControlSpaceAroundGene());
+        this.map.put(GenesEnum.SHARE_ENERGY, factory.createShareEnergyGene());
         this.map.put(GenesEnum.DEATH, factory.createDeathGene());
 
     }

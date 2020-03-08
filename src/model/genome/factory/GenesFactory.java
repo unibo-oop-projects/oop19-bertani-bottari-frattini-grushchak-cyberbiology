@@ -6,10 +6,13 @@ import model.genome.genes.HorizontallyAligningGene;
 import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
-import model.genome.genes.externals.AttackAllGene;
+import model.genome.genes.externals.EatAllGene;
+import model.genome.genes.externals.LookAheadGene;
+import model.genome.genes.externals.ControlSpaceAroundGene;
 import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.MovementGene;
 import model.genome.genes.externals.ReproductionGene;
+import model.genome.genes.externals.ShareEnergyGene;
 
 /**
  * 
@@ -59,13 +62,28 @@ public interface GenesFactory {
     DigestMineralsGene createDigestMineralsGene();
 
     /**
-     * @return a new {@link AttackAllGene}.
+     * @return a new {@link EatAllGene}.
      */
-    AttackAllGene createAttackAllGene();
+    EatAllGene createEatAllGene();
 
     /**
      * @return a new {@link ReproductionGene}.
      */
     ReproductionGene createReproductionGene();
+
+    /**
+     * @return a new {@link LookAheadGene}.
+     */
+    LookAheadGene createLookAheadGene();
+
+    /**
+     * @return a new {@link ControlSpaceAroundGene}.
+     */
+    ControlSpaceAroundGene createControlSpaceAroundGene();
+
+    /**
+     * @return a new {@link ShareEnergyGene}.
+     */
+    ShareEnergyGene createShareEnergyGene();
 
 }
