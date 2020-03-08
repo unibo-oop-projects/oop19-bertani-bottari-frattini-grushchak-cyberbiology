@@ -8,7 +8,7 @@ package model.genome.genes.steps;
  */
 public enum GenomeStepEnum implements GenomeStep {
 
-    ONE, TWO, THREE;
+    ONE, TWO, THREE, FOUR, FIVE;
 
     @Override
     public final int getStep() {

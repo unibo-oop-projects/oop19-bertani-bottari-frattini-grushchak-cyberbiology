@@ -20,11 +20,10 @@ public class PhotosynthesisGene extends AbstractGeneDescription {
      * @param sunEnergy how effective is photosynthesis.
      */
     public PhotosynthesisGene(final Function<String, String> interpreter,
-                                final int worldHeight,
-                                final int sunPenetration,
-                                final int sunEnergy) {
+                                                    final int worldHeight,
+                                                    final int sunPenetration,
+                                                    final int sunEnergy) {
         super(() -> interpreter.apply("Photosynthesis"));
-
         this.worldHeight = worldHeight;
         this.sunPenetration = (float) sunPenetration / 100; // cast
         this.sunEnergy = sunEnergy;
