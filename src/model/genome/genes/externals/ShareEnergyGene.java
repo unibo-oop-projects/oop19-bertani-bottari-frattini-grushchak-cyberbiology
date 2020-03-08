@@ -16,38 +16,27 @@ import model.world.World;
  * energy, the cell share energy with another for make their energies equal.
  *
  */
-public class ShareEnergyGene extends AbstractGeneDescription {
-    private final World world;
-
+public class ShareEnergyGene extends AbstractExternalGene {
     /**
      * @param interpreter transform the description key in correct description.
      * @param world       the current world of simulation.
      */
     public ShareEnergyGene(final Function<String, String> interpreter, final World world) {
-        super(() -> interpreter.apply("Share energy"));
-        this.world = world;
+        super(() -> interpreter.apply("Share energy"), world);
     }
 
     @Override
     public void launch(final CellStandard cell) {
-        final Optional<Entity> something = world.getCell(cell.getX() + cell.getDirection().movementAlongX(), 
-                                                         cell.getY() + cell.getDirection().movementAlongY());
+        final Optional<Entity> something = getEntityInDirection(cell.getX(), cell.getY(), cell.getDirection());
+        
         if(something.isPresent() && something.get().getEntityType().equals(EntityTypeNameEnum.CELL)) {
             final Optional<CellStandard> receiverCell  = tryCastToCellStandard(something);
+            
             if(receiverCell.isPresent() && cell.getEnergy() > receiverCell.get().getEnergy()) {
                 final int energy = (cell.getEnergy() - receiverCell.get().getEnergy()) / 2;
-                cell.incrementEnergy(-energy, EnergyTypeEnum.); // DA rifare tipo
-                receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.); // DA rifare
-                
+                cell.decrementEnergy(energy); 
+                receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.); // aggiungere tipo
             }
         }
     }
-    
-    private Optional<CellStandard> tryCastToCellStandard(final Optional<Entity> entity) {
-        if (entity.isPresent() && entity.get() instanceof CellStandard) {
-            return Optional.of((CellStandard) entity.get());
-        }
-        return Optional.empty();
-    }
-
 }

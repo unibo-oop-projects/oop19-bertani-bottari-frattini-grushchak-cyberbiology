@@ -11,20 +11,17 @@ import model.world.World;
  * Death gene orders to the world to replace the cell with a dead cell.
  *
  */
-public class DeathGene extends AbstractGeneDescription {
-    private final World world;
-
+public class DeathGene extends AbstractExternalGene {
     /**
      * @param interpreter transform the description key in correct description.
      * @param world  the current world of simulation.
      */
     public DeathGene(final Function<String, String> interpreter, final  World world) {
-        super(() -> interpreter.apply("Death"));
-        this.world = world;
+        super(() -> interpreter.apply("Death"), world);
     }
 
     @Override
     public final void launch(final CellStandard cell) {
-        world.makeCellDeath(cell.getX(), cell.getY());
+        getWorld().makeCellDeath(cell.getX(), cell.getY());
     }
 }
