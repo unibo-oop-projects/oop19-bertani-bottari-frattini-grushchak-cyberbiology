@@ -40,7 +40,7 @@ public class WorldImp implements World {
     @Override
     public void makeCellDeath(int x, int y) {
         Square sq = world.get(new Pair<>(x, y));
-        Optional<CellStandard> celldead=new Optional <CellStandard> (x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
+        Optional<CellStandardImpl> celldead=new Optional <CellStandardImpl> (x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
         sq.setEntity(celldead);
         
         counterDeathCells++;
@@ -56,7 +56,7 @@ public class WorldImp implements World {
     }
 
     @Override
-    public void tryMoveCell(int x, int y, DirectionEnum direction) {
+    public void tryMoveCell(int x, int y, Direction direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {
@@ -87,7 +87,7 @@ public class WorldImp implements World {
     }
 
     @Override
-    public void PutCell(int x, int y, Optional <CellStandardImpl> Cell, DirectionEnum direction) {
+    public void PutCell(int x, int y, Optional <CellStandardImpl> Cell, Direction direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
         if (this.getCell(i, j)==null) {
