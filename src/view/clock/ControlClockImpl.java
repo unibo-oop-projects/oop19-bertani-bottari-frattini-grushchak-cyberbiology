@@ -1,25 +1,28 @@
 package view.clock;
 
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import date.DataProgram;
 import view.menu.data.setting.AddElem;
+import view.start.world.ApplicationFrame;
+import view.start.world.ApplicationFrameImpl;
+import view.start.world.ViewWorld;
 
-public class ControlClockImpl {
+public class ControlClockImpl implements ControlClock {
 
-    private LogicClock time;
-    private int contUpDate = 0;
-    private int upDateFrame = new DataProgram().getUpDateView();
+    private static LogicClock time;
+    private static int upDateFrame = new DataProgram().getUpDateView();
 
-    public ControlClockImpl(final AddElem<JPanel, JLabel> clockPanel) {
-        this.time = new LogicClockImpl();
-        while (contUpDate <= 5) {
+    public final void start(final AddElem<JPanel, JLabel> clockPanel, final ViewWorld viewWorld, final AddElem<JButton, Boolean> stop) {
+        ApplicationFrame startFrame = new ApplicationFrameImpl();
+        time = new LogicClockImpl();
+        while (stop.getValue()) {
+            System.out.println("controlIN");
             clockPanel.getValue().setText(time.getMinute() + " : " + time.getSecond());
             if (time.getIntSecond() % upDateFrame == 0) {
-                /*Aggiornare Wordl*/
-                System.out.print("" + contUpDate);
-                contUpDate++;
+                updateView(viewWorld);
             }
             try {
                 Thread.sleep(1000);
@@ -28,6 +31,11 @@ public class ControlClockImpl {
             }
         }
         System.out.println("FINE");
+    }
+
+    private static void updateView(final ViewWorld viewWorld) {
+        viewWorld.updateStatus();
+        System.out.print("" + viewWorld.getCoutUpDate());
     }
 
 }
