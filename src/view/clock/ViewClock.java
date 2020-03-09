@@ -3,6 +3,8 @@ package view.clock;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+
+import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
@@ -20,18 +22,10 @@ public class ViewClock extends JPanel implements AddElem<JPanel, JLabel> {
     public ViewClock() {
         JPanel panel = new JPanel();
         TitledBorder titleBorder = new TitledBorder("Time: ");
-        panel.setLayout(new BorderLayout());
+        panel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
         panel.setBorder(titleBorder);
         panel.add(setJLabel(), BorderLayout.CENTER);
-        panel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
         this.add(panel);
-    }
-
-    private JPanel setJLabel() {
-        JPanel panel = new JPanel();
-        text.setFont(new Font("Agency FB", Font.PLAIN, 24));
-        panel.add(text);
-        return panel;
     }
 
     @Override
@@ -42,6 +36,19 @@ public class ViewClock extends JPanel implements AddElem<JPanel, JLabel> {
     @Override
     public final JLabel getValue() {
         return text;
+    }
+
+    private JPanel setJLabel() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        text.setFont(new Font("Agency FB", Font.PLAIN, sizeText()));
+        System.out.print(text.getFont().getSize());
+        panel.add(text);
+        return panel;
+    }
+
+    private int sizeText() {
+        return DimensionComponent.CLOCK_DISPLAY.getDimension().width / 5;
     }
 
 }

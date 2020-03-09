@@ -12,7 +12,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the screen.
      */
-    CLOCK_DISPLAY(9, 8),
+    CLOCK_DISPLAY(9, 11),
     /**
      * Contains the width and height value of the DataMenu frame.
      */
