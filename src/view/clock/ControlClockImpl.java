@@ -16,10 +16,8 @@ public class ControlClockImpl implements ControlClock {
     private static int upDateFrame = new DataProgram().getUpDateView();
 
     public final void start(final AddElem<JPanel, JLabel> clockPanel, final ViewWorld viewWorld, final AddElem<JButton, Boolean> stop) {
-        ApplicationFrame startFrame = new ApplicationFrameImpl();
         time = new LogicClockImpl();
         while (stop.getValue()) {
-            System.out.println("controlIN");
             clockPanel.getValue().setText(time.getMinute() + " : " + time.getSecond());
             if (time.getIntSecond() % upDateFrame == 0) {
                 updateView(viewWorld);
@@ -30,12 +28,10 @@ public class ControlClockImpl implements ControlClock {
                 e.printStackTrace();
             }
         }
-        System.out.println("FINE");
     }
 
     private static void updateView(final ViewWorld viewWorld) {
         viewWorld.updateStatus();
-        System.out.print("" + viewWorld.getCoutUpDate());
     }
 
 }

@@ -19,6 +19,7 @@ import javax.swing.JPanel;
 import date.LanguageGet;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import utilities.DimensionComponent;
+import view.start.world.Start;
 
 public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
     /**
@@ -88,8 +89,9 @@ public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
         panel.add(control());
         JButton confirmBotton = new JButton(l.getkeyofbundle("ButtonConfirmd"));
         confirmBotton.addActionListener(a -> {
-            System.out.println("COLOR: " + hueColor);
             this.dispose();
+            Thread t = new Thread(new Start());
+            t.start();
         });
         confirmBotton.setAlignmentX(CENTER_ALIGNMENT);
         panel.add(confirmBotton);

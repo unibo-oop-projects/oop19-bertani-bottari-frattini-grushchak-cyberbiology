@@ -22,7 +22,7 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
     @Override
     public final String getkeyofbundle(final String key) {
         currentbundle = ResourceBundle.getBundle("resource.i18n.Bundle", local);
-        System.out.println(currentbundle.getString(key)+" "+local.toString());
+        //System.out.println(currentbundle.getString(key)+" "+local.toString());
         return currentbundle.getString(key);
     }
 }
