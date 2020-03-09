@@ -28,16 +28,15 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     private final List<JRadioButton> buttons = new LinkedList<>();
 
     public LanguageMenuImpl() {
-        this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-        this.setSize(DimensionComponent.LANGUAGE_MENU_FRAME.getDimension());
-        this.setLocationRelativeTo(null);
-
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         this.getContentPane().add(BorderLayout.CENTER, panel);
-
         panel.add(addLogo());
         panel.add(addLanguage());
+
+        this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        this.pack();
+        this.setLocationRelativeTo(null);
 
     }
 
@@ -49,7 +48,6 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     private JPanel addLogo() {
         final URL imgURL = ClassLoader.getSystemResource("image" + File.separator + "genomy.logo.png");
         final ImageIcon icon = new ImageIcon(imgURL);
-        System.out.println(imgURL);
         JPanel panel = new JPanel();
         panel.setSize(DimensionComponent.LOGO_IMAGE.getDimension());
         panel.add(new JLabel(icon));
