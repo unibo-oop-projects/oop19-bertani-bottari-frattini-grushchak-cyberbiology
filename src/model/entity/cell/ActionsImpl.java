@@ -7,7 +7,6 @@ public class ActionsImpl implements ActionsManipulation {
     @Override
     public void becomeDead() {
         // TODO Auto-generated method stub
-
     }
 
     @Override

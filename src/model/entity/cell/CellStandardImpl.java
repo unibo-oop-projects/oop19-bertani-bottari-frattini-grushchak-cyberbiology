@@ -25,12 +25,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.mineral = mineral;
         this.cellData = cellData;
         this.actions = action;
-        age = new AgeImpl(this.cellData.getMaxAge());
-        genome = new GenomeImpl(this.cellData.getGenomeSize(),
+        this.age = new AgeImpl(this.cellData.getMaxAge());
+        this.genome = new GenomeImpl(this.cellData.getGenomeSize(),
                 this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes());
+        this.active = true;
     }
-    private boolean active = true;
-    
+    private boolean active = false;
     private final CellData cellData;
     /**
      * the direction of the cell.
