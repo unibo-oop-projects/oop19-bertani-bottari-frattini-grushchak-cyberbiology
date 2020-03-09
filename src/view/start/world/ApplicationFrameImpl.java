@@ -1,6 +1,9 @@
 package view.start.world;
 
+import java.io.File;
+
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -22,6 +25,9 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         panel.add(world.getElem());
         panel.add(otherPanel());
         startFrame.add(panel);
+        final ImageIcon icon = new ImageIcon(ClassLoader.getSystemResource("image" + File.separator + "genomy.icon.png"));
+        startFrame.setIconImage(icon.getImage());
+        startFrame.setTitle("GENOMY");
         startFrame.pack();
     }
 
