@@ -34,7 +34,6 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension());
         this.setLocationRelativeTo(null);
-        this.add(addElem());
     }
 
 

@@ -13,6 +13,8 @@ public class DataProgram {
     private int wordlHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue();
     private int wordlWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue();
     private int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue();
+    private Filters colorFilter = Filters.AGE;
+    private int hueColor = 0;
 
     /**
      * @return the maxAge
@@ -27,9 +29,6 @@ public class DataProgram {
     public int getHueColor() {
         return hueColor;
     }
-
-    private Filters colorFilter = Filters.AGE;
-    private int hueColor = 0;
 
     /**
      * @return the maxEnergy
