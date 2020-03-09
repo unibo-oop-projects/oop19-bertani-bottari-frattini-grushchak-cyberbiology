@@ -15,6 +15,7 @@ import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 import utilities.DimensionComponent;
+import view.start.world.Start;
 
 public class DataMenuImpl extends JFrame implements DataMenu {
     /** 
@@ -34,6 +35,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension());
         this.setLocationRelativeTo(null);
+        this.addElem();
     }
 
 
@@ -75,7 +77,6 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         jb.addActionListener(a -> {
             setValue();
             this.dispose();
-                                                        /*FAR PARTIRE WORDL*/
         });
         panel.add(jb);
         return panel;
