@@ -1,8 +1,8 @@
 package color.filter;
 
 import java.awt.Color;
+import java.util.Random;
 
-import model.cell.Cell;
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
 import model.world.Square;
@@ -18,13 +18,14 @@ import date.DataProgram;
 public class AgeFilterImpl implements Filter {
 
     private int hue = 0;
+    private Random rand = new Random();
 
     @Override
     public final Color getColor(Pair<Integer, Integer> pos) {
-        if(!square.getEntity().
+        /*if(!square.getEntity().
                 
                 
-                /*getEntity().isEmpty() /*&& square.getEntity().....equal(EntityTypeNameEnum.CELL)*/) {
+                /*getEntity().isEmpty() && square.getEntity().....equal(EntityTypeNameEnum.CELL)) {
            /*switch(square.getEntity().get()) {
                 case EntityTypeNameEnum.CELL:
                     return Color.getHSBColor(hue, 1, brightness(square.getEntity().get().));
@@ -32,9 +33,11 @@ public class AgeFilterImpl implements Filter {
                     return Color.BLACK;
                 default :
                     return Color.LIGHT_GRAY;
-            }*/
-            return Color.LIGHT_GRAY;
-        }
+            }
+            //return Color.LIGHT_GRAY;
+        }*/
+                    return new Color(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
+                    
         
     }
 
