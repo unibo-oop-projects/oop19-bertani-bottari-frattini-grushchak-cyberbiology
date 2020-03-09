@@ -10,6 +10,7 @@ import javax.swing.border.EtchedBorder;
 
 import color.filter.AgeFilterImpl;
 import color.filter.Filter;
+import color.filter.Filters;
 import date.DataProgram;
 import utilities.DimensionComponent;
 import utilities.Pair;
@@ -54,11 +55,11 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, 
     }
 
     private Filter setectFilter() {
-        Filter filter;
+        Filter filter = null;
         switch (data.getColorFilter()) {
-            case AGE: filter = new AgeFilterImpl();
-            case ENERGY: System.out.println("ENERGY");//throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
-            case NUTRITION:  System.out.println("NUTRITION");//throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
+            case AGE:  filter = new AgeFilterImpl(); break;
+            case ENERGY: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
+            case NUTRITION: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
             default: filter = new AgeFilterImpl();
         }
         return filter;
@@ -80,9 +81,6 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, 
             for (int x = 0; x < width; x++) {
                 final JPanel square = getSquare();
                 squares.put(square, new Pair<>(x, y));
-                if (x==2 && y == 10 || x ==9 && y ==5) {
-                    square.setBackground(Color.BLACK);
-                }
                 panel.add(square);
             }
         }
