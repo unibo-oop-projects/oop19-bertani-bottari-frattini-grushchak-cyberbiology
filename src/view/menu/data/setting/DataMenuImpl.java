@@ -1,9 +1,11 @@
 package view.menu.data.setting;
 
 import java.awt.BorderLayout;
+import java.io.File;
 import java.util.Optional;
 
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -15,6 +17,7 @@ import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 import utilities.DimensionComponent;
+import utilities.Icon;
 import view.start.world.Start;
 
 public class DataMenuImpl extends JFrame implements DataMenu {
@@ -31,6 +34,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private AddElem<JPanel, Integer> filterColor = new AddFilterColor(l);
  
     public DataMenuImpl() {
+        this.setIconImage(Icon.SETTING.getIcon().getImage());
         this.setTitle(l.getkeyofbundle("TitleMenu"));
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension());

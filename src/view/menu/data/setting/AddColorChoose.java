@@ -2,6 +2,7 @@ package view.menu.data.setting;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.io.File;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -11,6 +12,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -19,6 +21,7 @@ import javax.swing.JPanel;
 import date.LanguageGet;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import utilities.DimensionComponent;
+import utilities.Icon;
 import view.start.world.Start;
 
 public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
@@ -34,6 +37,7 @@ public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
 
     public AddColorChoose(final LanguageGet l) {
         this.l = l;
+        this.setIconImage(Icon.COLOR.getIcon().getImage());
         this.setSize(DimensionComponent.COLOR_CHOOSE_FRAME.getDimension());
         this.setLocationRelativeTo(null);
         this.setResizable(false);
