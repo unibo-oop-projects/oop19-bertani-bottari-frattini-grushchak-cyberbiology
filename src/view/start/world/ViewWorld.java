@@ -8,4 +8,9 @@ public interface ViewWorld {
      */
     void updateStatus();
 
+    /**
+     * @return number of updates performed by the ViewWorld class up to that time
+     */
+    int getCoutUpDate();
+
 }

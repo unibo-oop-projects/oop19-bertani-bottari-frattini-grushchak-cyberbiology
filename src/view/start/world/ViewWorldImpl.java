@@ -16,7 +16,7 @@ import utilities.Pair;
 import view.menu.data.setting.AddElem;
 
 
-public class ViewWorldImpl extends JPanel implements ViewWorld,AddElem<JPanel, Integer> {
+public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, Integer> {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private final DataProgram data = new DataProgram();
@@ -39,22 +39,26 @@ public class ViewWorldImpl extends JPanel implements ViewWorld,AddElem<JPanel, I
 
     @Override
     public final Integer getValue() {
-        return countUpDate;
+        return null;
     }
 
     @Override
     public final void updateStatus() {
-        countUpDate++;
         Filter filter = setectFilter();
+        countUpDate++;
         squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(pos)));
+    }
+
+    public final int getCoutUpDate() {
+        return countUpDate;
     }
 
     private Filter setectFilter() {
         Filter filter;
         switch (data.getColorFilter()) {
             case AGE: filter = new AgeFilterImpl();
-            case ENERGY: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
-            case NUTRITION: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
+            case ENERGY: System.out.println("ENERGY");//throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
+            case NUTRITION:  System.out.println("NUTRITION");//throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
             default: filter = new AgeFilterImpl();
         }
         return filter;
@@ -84,4 +88,5 @@ public class ViewWorldImpl extends JPanel implements ViewWorld,AddElem<JPanel, I
         }
         return panel;
     }
+
 }
