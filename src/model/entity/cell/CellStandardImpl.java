@@ -1,6 +1,5 @@
 package model.entity.cell;
 
-
 import java.nio.channels.IllegalBlockingModeException;
 import java.util.List;
 
@@ -26,10 +25,11 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.cellData = cellData;
         this.actions = action;
         this.age = new AgeImpl(this.cellData.getMaxAge());
-        this.genome = new GenomeImpl(this.cellData.getGenomeSize(),
-                this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes());
+        this.genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
+                this.cellData.getNumberOfGenes());
         this.active = true;
     }
+
     private boolean active = false;
     private final CellData cellData;
     /**
@@ -92,22 +92,24 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void incrementMineral(final int value) {
         this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
         this.mineral += value;
         if (this.mineral >= this.cellData.getMaxMinerals()) {
             this.mineral = this.cellData.getMaxMinerals();
-        } else if (this.mineral < 0) {
-            this.mineral = 0;
         }
     }
 
     @Override
     public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
         this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
         this.energy += value;
         if (this.energy >= this.cellData.getMaxEnergy()) {
             this.energy = this.cellData.getMaxEnergy();
-        } else if (this.energy < 0) {
-            this.energy = 0;
         }
     }
 
@@ -198,9 +200,34 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final List<Integer> getGenome() {
         return this.genome.getGenome();
     }
+
     private void check() {
         if (!this.active) {
             throw new IllegalBlockingModeException();
+        }
+    }
+
+    @Override
+    public final void decrementEnergy(final int value) {
+        this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.energy -= value;
+        if (this.energy < 0) {
+            this.energy = 0;
+        }
+    }
+
+    @Override
+    public final void decrementMineral(final int value) {
+        this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.energy -= value;
+        if (this.energy < 0) {
+            this.energy = 0;
         }
     }
 }
