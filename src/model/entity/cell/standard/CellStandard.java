@@ -1,4 +1,4 @@
-package model.entity.cell;
+package model.entity.cell.standard;
 
 /**
  * 
@@ -8,11 +8,12 @@ package model.entity.cell;
 
 
 import model.direction.DirectionEnum;
-import model.entity.cell.fields.Action;
-import model.entity.cell.fields.Age;
-import model.entity.cell.fields.EnergyTypeEnum;
-import model.entity.cell.fields.Genome;
-import model.entity.cell.fields.Obtainable;
+import model.entity.cell.Cell;
+import model.entity.cell.standard.action.Action;
+import model.entity.cell.standard.age.Age;
+import model.entity.cell.standard.genome.Genome;
+import model.entity.cell.standard.obtainable.EnergyTypeEnum;
+import model.entity.cell.standard.obtainable.Obtainable;
 
 public interface CellStandard extends Cell, Genome, Age, Action, Obtainable {
     /**

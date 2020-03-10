@@ -1,4 +1,4 @@
-package model.entity.cell.fields;
+package model.entity.cell.standard.obtainable;
 /**
  * 
  * the motivation for the energy acquisition of a cell.

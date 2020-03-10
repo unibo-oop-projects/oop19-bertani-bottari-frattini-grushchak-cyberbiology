@@ -1,6 +1,7 @@
-package model.entity.cell;
+package model.entity.cell.standard.action;
 
-import model.entity.cell.fields.ActionsManipulation;
+import model.entity.cell.standard.CellStandardBuilderImpl;
+import model.entity.cell.standard.CellStandardImpl;
 
 public class ActionsImpl implements ActionsManipulation {
 

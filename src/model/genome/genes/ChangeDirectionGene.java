@@ -5,7 +5,7 @@ import java.util.function.Function;
 import model.direction.Direction;
 import model.direction.DirectionDecryptor;
 import model.direction.DirectionDecryptorImpl;
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 import model.genome.genes.steps.GenomeStepEnum;
 
 /**

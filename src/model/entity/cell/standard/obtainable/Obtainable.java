@@ -1,4 +1,4 @@
-package model.entity.cell.fields;
+package model.entity.cell.standard.obtainable;
 
 public interface Obtainable {
     /**

@@ -1,6 +1,8 @@
-package model.entity.cell;
+package model.entity.cell.cellDead;
 
 import model.entity.EntityTypeNameEnum;
+import model.entity.cell.AbstractCell;
+import model.entity.cell.CellTypeNameEnum;
 
 public class CellDeadImpl extends AbstractCell implements CellDead {
 

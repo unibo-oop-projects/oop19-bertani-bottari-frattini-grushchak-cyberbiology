@@ -1,7 +1,7 @@
-package model.entity.cell.fields;
+package model.entity.cell.standard.genome;
 
 
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 
 /**
  * interface used for gene manipulation.

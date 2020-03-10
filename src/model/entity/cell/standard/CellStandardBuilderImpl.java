@@ -1,15 +1,17 @@
-package model.entity.cell;
+package model.entity.cell.standard;
 
 import java.util.List;
 
 
 import model.direction.DirectionEnum;
 import model.entity.EntityTypeNameEnum;
-import model.entity.cell.fields.ActionsManipulation;
-import model.entity.cell.fields.AgeImpl;
-import model.entity.cell.fields.AgeManipulation;
-import model.entity.cell.fields.GenomeImpl;
-import model.entity.cell.fields.GenomeManipulation;
+import model.entity.cell.CellTypeNameEnum;
+import model.entity.cell.standard.action.ActionsImpl;
+import model.entity.cell.standard.action.ActionsManipulation;
+import model.entity.cell.standard.age.AgeImpl;
+import model.entity.cell.standard.age.AgeManipulation;
+import model.entity.cell.standard.genome.GenomeImpl;
+import model.entity.cell.standard.genome.GenomeManipulation;
 import model.properties.cells.CellData;
 
 public class CellStandardBuilderImpl implements CellStandardBuilder {

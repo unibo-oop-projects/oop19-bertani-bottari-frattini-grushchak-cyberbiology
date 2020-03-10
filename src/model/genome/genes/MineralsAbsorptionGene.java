@@ -2,8 +2,8 @@ package model.genome.genes;
 
 import java.util.function.Function;
 
-import model.entity.cell.CellStandard;
-import model.entity.cell.fields.EnergyTypeEnum;
+import model.entity.cell.standard.CellStandard;
+import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 
 /**
  * The minerals absorption gene give to a cell energy if it is in the minerals depth zone.
