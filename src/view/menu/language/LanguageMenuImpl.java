@@ -19,6 +19,7 @@ import date.LanguageSet;
 import date.LanguageImpl;
 import date.Languages;
 import utilities.DimensionComponent;
+import utilities.Icon;
 import view.menu.data.setting.DataMenu;
 import view.menu.data.setting.DataMenuImpl;
 
@@ -36,8 +37,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         panel.add(addAll());
         panel.add(addButtonStart());
 
-        final ImageIcon icon = new ImageIcon(ClassLoader.getSystemResource("image" + File.separator + "language.icon.png"));
-        this.setIconImage(icon.getImage());
+        this.setIconImage(Icon.LOGO.getIcon().getImage());
         this.setTitle("SELECT LANGUAGE");
         this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         this.pack();

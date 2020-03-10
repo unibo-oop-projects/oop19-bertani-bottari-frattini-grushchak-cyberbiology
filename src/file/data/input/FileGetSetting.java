@@ -2,7 +2,7 @@ package file.data.input;
 
 import color.filter.Filters;
 
-public interface FileGet {
+public interface FileGetSetting {
 
      /**
      * @return the maxEnergy

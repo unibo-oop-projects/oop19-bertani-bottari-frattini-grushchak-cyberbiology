@@ -12,10 +12,10 @@ import java.util.Optional;
 import color.filter.ColorfilterListImpl;
 import color.filter.Filters;
 
-public class FileGetImpl implements FileGet {
+public class FileGetSettingImpl implements FileGetSetting {
 
     //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
-    private static final URL FILE_URL = ClassLoader.getSystemResource("data/data.user.txt");
+    private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
     private int maxEnergy;
     private int maxSunLight;
     private int heightWorld;
@@ -24,17 +24,17 @@ public class FileGetImpl implements FileGet {
     private int colorFilter;
     private Optional<Float> hue;
 
-    public FileGetImpl() {
+    public FileGetSettingImpl() {
         try (DataInputStream dstream = new DataInputStream(
                 new BufferedInputStream(
-                        new FileInputStream(new File(FILE_URL.getFile()))));) {
+                        new FileInputStream(new File(FILE_SETTINGS_URL.getFile()))));) {
             maxEnergy = dstream.readInt();
             maxSunLight = dstream.readInt();
             heightWorld = dstream.readInt();
             widthWorld = dstream.readInt();
             upDateFrame = dstream.readInt();
             colorFilter = dstream.readInt();
-            if(colorFilter == Filters.AGE.getValue()) {
+            if (colorFilter == Filters.AGE.getValue()) {
                 hue = Optional.of(dstream.readFloat());
             } else {
                 hue = Optional.empty();

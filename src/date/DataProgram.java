@@ -1,8 +1,8 @@
 package date;
 
 import color.filter.Filters;
-import file.data.input.FileGet;
-import file.data.input.FileGetImpl;
+import file.data.input.FileGetSetting;
+import file.data.input.FileGetSettingImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.ViewDefaultDataEnum;
@@ -17,7 +17,7 @@ public class DataProgram {
     private int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue();
     private Filters colorFilter = Filters.AGE;
     private float hueColor = 0;
-    private FileGet file = new FileGetImpl();
+    private FileGetSetting file = new FileGetSettingImpl();
 
     /**
      * @return the maxAge

@@ -9,24 +9,20 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Optional;
 
+import date.Languages;
+
 public class FileSetImpl implements FileSet {
 
     //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
-    private static final URL FILE_URL = ClassLoader.getSystemResource("data/data.user.txt");
-    private static File f = new File(FILE_URL.getFile());
-
-
-    public FileSetImpl() {
-        try {
-            f.createNewFile();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+    private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
+    private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.user.txt");
+    private static File f; 
 
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int heightWorld, final int widthWorld,
             final int upDateFrame, final int colorFilter, final Optional<Float> hue) {
+        f = new File(FILE_SETTINGS_URL.getFile());
+        checkFile(f);
         try (DataOutputStream dstream = new DataOutputStream(
                 new BufferedOutputStream(
                         new FileOutputStream(f)));) {
@@ -47,8 +43,33 @@ public class FileSetImpl implements FileSet {
         }
     }
 
+    @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int heightWorld, final int wedthWorld,
             final int upDateFrame, final int colorFilter) {
         addtoFile(maxEnergy, maxSunLight, heightWorld, wedthWorld, upDateFrame, colorFilter, Optional.empty());
+    }
+
+    @Override
+    public final void addtoFile(final Languages languages) {
+        f = new File(FILE_LANGUAGE_URL.getFile());
+        checkFile(f);
+        try (DataOutputStream dstream = new DataOutputStream(
+                new BufferedOutputStream(
+                        new FileOutputStream(f)));) {
+            dstream.flush();
+            dstream.writeChars(languages.getName());
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void checkFile(final File f) {
+        try {
+            f.createNewFile();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
