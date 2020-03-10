@@ -12,8 +12,9 @@ import model.entity.cell.fields.Action;
 import model.entity.cell.fields.Age;
 import model.entity.cell.fields.EnergyTypeEnum;
 import model.entity.cell.fields.Genome;
+import model.entity.cell.fields.Obtainable;
 
-public interface CellStandard extends Cell, Genome, Age, Action {
+public interface CellStandard extends Cell, Genome, Age, Action, Obtainable {
     /**
      * a standard setter.
      * 
@@ -41,37 +42,6 @@ public interface CellStandard extends Cell, Genome, Age, Action {
      * @param direction
      */
     void setDirection(DirectionEnum direction);
-
-    /**
-     * 
-     * a standard getter.
-     * 
-     * @return energy
-     */
-    int getEnergy();
-
-    /**
-     * 
-     * a standard getter.
-     * 
-     * @return mineral
-     */
-    int getMineral();
-
-    /**
-     * add or subtract (with a MAX and a MIN(0) ) to energy.
-     * 
-     * @param value      an int to add (or subtract) to the energy of the cell.
-     * @param energyType the type of the energy added.
-     */
-    void incrementEnergy(int value, EnergyTypeEnum energyType);
-
-    /**
-     * add or subtract (with a MAX and a MIN(0) ) to mineral.
-     * 
-     * @param value an int to add (or subtract) to the mineral of the cell.
-     */
-    void incrementMineral(int value);
 
     /**
      * the main method . start the cell work with gene.
