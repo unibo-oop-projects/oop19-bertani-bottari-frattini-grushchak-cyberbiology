@@ -37,17 +37,16 @@ public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
 
     public AddColorChoose(final LanguageGet l) {
         this.l = l;
-        this.setIconImage(Icon.COLOR.getIcon().getImage());
-        this.setSize(DimensionComponent.COLOR_CHOOSE_FRAME.getDimension());
-        this.setLocationRelativeTo(null);
-        this.setResizable(false);
-        this.setTitle(l.getkeyofbundle("TitleColor"));
-
         JPanel panel = new JPanel();
-
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(colorButton());
         panel.add(checkButton());
+        this.setIconImage(Icon.COLOR.getIcon().getImage());
+        this.setResizable(false);
+        this.setTitle(l.getkeyofbundle("TitleColor"));
         this.add(panel);
+        this.pack();
+        this.setLocationRelativeTo(null);
     }
 
     @Override
