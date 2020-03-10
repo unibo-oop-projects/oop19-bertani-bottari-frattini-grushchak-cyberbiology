@@ -77,7 +77,7 @@ public class FileGetImpl implements FileGet {
     }
 
     @Override
-    public final float getHeu() {
+    public final float getHue() {
         return hue.get();
     }
 

@@ -1,6 +1,8 @@
 package date;
 
 import color.filter.Filters;
+import file.data.input.FileGet;
+import file.data.input.FileGetImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.ViewDefaultDataEnum;
@@ -14,7 +16,8 @@ public class DataProgram {
     private int wordlWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue();
     private int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue();
     private Filters colorFilter = Filters.AGE;
-    private int hueColor = 0;
+    private float hueColor = 0;
+    private FileGet file = new FileGetImpl();
 
     /**
      * @return the maxAge
@@ -26,7 +29,10 @@ public class DataProgram {
     /**
      * @return the hueColor
      */
-    public int getHueColor() {
+    public float getHueColor() {
+        if (hueColor != file.getHue()) {
+            hueColor = file.getHue();
+        }
         return hueColor;
     }
 
@@ -34,6 +40,9 @@ public class DataProgram {
      * @return the maxEnergy
      */
     public int getMaxEnergy() {
+        if (maxAge != file.getMaxEnery()) {
+            maxAge = file.getMaxEnery();
+        }
         return maxEnergy;
     }
 
@@ -41,6 +50,9 @@ public class DataProgram {
      * @return the maxLight
      */
     public int getMaxLight() {
+        if (maxLight != file.getSunLight()) {
+            maxLight = file.getSunLight();
+        }
         return maxLight;
     }
 
@@ -48,6 +60,9 @@ public class DataProgram {
      * @return the upDateView
      */
     public int getUpDateView() {
+        if (upDateView != file.getUpDateFrame()) {
+            upDateView = file.getUpDateFrame();
+        }
         return upDateView;
     }
 
@@ -55,6 +70,9 @@ public class DataProgram {
      * @return the colorFilter
      */
     public Filters getColorFilter() {
+        if (colorFilter != file.getColorFilter()) {
+            colorFilter = file.getColorFilter();
+        }
         return colorFilter;
     }
 
@@ -62,6 +80,9 @@ public class DataProgram {
      * @return the wordlHeight
      */
     public int getWordlHeight() {
+        if (wordlHeight != file.getHeightWorld()) {
+            wordlHeight = file.getHeightWorld();
+        }
         return wordlHeight;
     }
 
@@ -69,6 +90,9 @@ public class DataProgram {
      * @return the wordlWidth
      */
     public int getWordlWidth() {
+        if (wordlWidth != file.getWidthWorld()) {
+            wordlWidth = file.getWidthWorld();
+        }
         return wordlWidth;
     }
 

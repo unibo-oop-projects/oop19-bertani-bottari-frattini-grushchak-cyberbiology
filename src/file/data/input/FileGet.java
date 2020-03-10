@@ -36,6 +36,6 @@ public interface FileGet {
     /**
      * @return the hueColor
      */
-    float getHeu();
+    float getHue();
 
 }
