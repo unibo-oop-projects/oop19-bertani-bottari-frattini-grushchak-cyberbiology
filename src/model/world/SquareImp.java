@@ -1,10 +1,11 @@
 package model.world;
 
-import model.entity.*;
-import model.entity.cell.*;
+import model.entity.cell.CellStandardImpl;
+import model.entity.Entity;
+import model.entity.EntityTypeNameEnum;
 
 public class SquareImp implements Square {
-    
+
     /**
      * the occupant of each square
      */
@@ -12,10 +13,10 @@ public class SquareImp implements Square {
     /**
      * flag that indicates if the square is free or occupated
      */
-    private boolean isFree=true;
+    private boolean isFree = true;
 
     public void setSquare(boolean assertion) {
-        this.isFree=assertion;
+        this.isFree = assertion;
     }
     
     public boolean getFree() {
@@ -24,12 +25,19 @@ public class SquareImp implements Square {
     
     @Override
     public Entity getEntity() {
-        return entity;
+        return this.entity;
+    }
+    
+    public CellStandardImpl getCell() {
+        if (this.entity.getEntityType() == EntityTypeNameEnum.CELL)
+            return (CellStandardImpl) this.entity;
+        else
+            throw new IllegalStateException();
     }
 
     @Override
-    public void setEntity(Entity cell) {
-        this.entity=cell;
+    public void setEntity(final Entity entity) {
+        this.entity = entity;
     }
 
         
