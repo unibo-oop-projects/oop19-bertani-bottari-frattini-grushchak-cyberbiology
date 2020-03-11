@@ -1,6 +1,5 @@
 package model.genome.genes.externals;
 
-import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
 import model.genome.genes.steps.GenomeStepEnum;
@@ -13,11 +12,10 @@ import model.world.World;
  */
 public class ControlSpaceAroundGene extends AbstractExternalGene {
     /**
-     * @param interpreter transform the description key in correct description.
      * @param world the current world of simulation.
      */
-    public ControlSpaceAroundGene(final Function<String, String> interpreter, final World world) {
-        super(() -> interpreter.apply("Control space around"), world);
+    public ControlSpaceAroundGene(final World world) {
+        super(world);
     }
 
     @Override
@@ -25,6 +23,11 @@ public class ControlSpaceAroundGene extends AbstractExternalGene {
         if (!getWorld().isThereFreeSpaceAround(cell.getX(), cell.getY())) {
             cell.getGeneValueWithOffsetAndJump(GenomeStepEnum.ONE.getStep());
         }
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Control space around";
     }
 
 }

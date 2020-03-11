@@ -1,6 +1,5 @@
 package model.genome.genes.externals;
 
-import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
 import model.world.World;
@@ -12,15 +11,19 @@ import model.world.World;
  */
 public class DeathGene extends AbstractExternalGene {
     /**
-     * @param interpreter transform the description key in correct description.
      * @param world  the current world of simulation.
      */
-    public DeathGene(final Function<String, String> interpreter, final  World world) {
-        super(() -> interpreter.apply("Death"), world);
+    public DeathGene(final  World world) {
+        super(world);
     }
 
     @Override
     public final void launch(final CellStandard cell) {
         getWorld().makeCellDeath(cell.getX(), cell.getY());
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Death";
     }
 }

@@ -1,8 +1,6 @@
 package model.genome.genes;
 
 import java.util.Random;
-import java.util.function.Function;
-
 import model.entity.cell.CellStandard;
 
 /**
@@ -15,12 +13,9 @@ public class MutationGene extends AbstractGeneDescription {
     private final float mutatioinRate;
 
     /**
-     * @param interpreter  transform the description key in correct description.
      * @param mutationRate a mutation rate during reproduction.
      */
-    public MutationGene(final Function<String, String> interpreter, final int mutationRate) {
-        super(() -> interpreter.apply("Mutation"));
-
+    public MutationGene(final int mutationRate) {
         this.mutatioinRate = (float) mutationRate / 100;
     }
 
@@ -31,6 +26,11 @@ public class MutationGene extends AbstractGeneDescription {
             final int newGeneIndex = rand.nextInt(cell.getGenome().size());
             cell.mutateGene(position, newGeneIndex);
         }
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Mutation";
     }
 
 }

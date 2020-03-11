@@ -46,4 +46,10 @@ public class TestGenes {
 //        System.out.println(phot.getDescription() + "\n");
 //    }
 
+    @Test
+    public void toStringTest() {
+        Gene gene = new ChangeDirectionGene();
+        System.out.println(gene);
+        System.out.println(gene.getDescription());
+    }
 }

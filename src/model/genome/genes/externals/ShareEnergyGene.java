@@ -18,11 +18,10 @@ import model.world.World;
  */
 public class ShareEnergyGene extends AbstractExternalGene {
     /**
-     * @param interpreter transform the description key in correct description.
      * @param world       the current world of simulation.
      */
-    public ShareEnergyGene(final Function<String, String> interpreter, final World world) {
-        super(() -> interpreter.apply("Share energy"), world);
+    public ShareEnergyGene(final World world) {
+        super(world);
     }
 
     @Override
@@ -38,5 +37,10 @@ public class ShareEnergyGene extends AbstractExternalGene {
                 receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.); // aggiungere tipo
             }
         }
+    }
+
+    @Override
+    public String getDescription() {
+        return "Share energy";
     }
 }

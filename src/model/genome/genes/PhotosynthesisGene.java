@@ -1,6 +1,5 @@
 package model.genome.genes;
 
-import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
 import model.entity.cell.fields.EnergyTypeEnum;
@@ -14,16 +13,13 @@ public class PhotosynthesisGene extends AbstractGeneDescription {
     private final float sunPenetration;
 
     /**
-     * @param interpreter transform the description key in correct description.
      * @param worldHeight the world height.
      * @param sunPenetration at what depth cells can perform photosynthesis.
      * @param sunEnergy how effective is photosynthesis.
      */
-    public PhotosynthesisGene(final Function<String, String> interpreter,
-                                                    final int worldHeight,
-                                                    final int sunPenetration,
-                                                    final int sunEnergy) {
-        super(() -> interpreter.apply("Photosynthesis"));
+    public PhotosynthesisGene(final int worldHeight,
+                              final int sunPenetration,
+                              final int sunEnergy) {
         this.worldHeight = worldHeight;
         this.sunPenetration = (float) sunPenetration / 100; // cast
         this.sunEnergy = sunEnergy;
@@ -37,6 +33,11 @@ public class PhotosynthesisGene extends AbstractGeneDescription {
             final int energy = Math.round((1 -  relativeDepth) * this.sunEnergy);
             cell.incrementEnergy(energy, EnergyTypeEnum.PHOTOSYNTHESIS);
         }
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Photosynthesis";
     }
 
 }

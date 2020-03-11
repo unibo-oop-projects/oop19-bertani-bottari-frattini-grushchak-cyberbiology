@@ -1,7 +1,6 @@
 package model.genome.genes.externals;
 
 import java.util.Optional;
-import java.util.function.Function;
 
 import model.direction.Direction;
 import model.direction.DirectionDecryptor;
@@ -19,11 +18,10 @@ import model.world.World;
 public class EatAllGene extends AbstractExternalGene {
     private static final float ENERGY_PORTION = 0.5F;
     /**
-     * @param interpreter transform the description key in correct description.
      * @param world the current world of simulation.
      */
-    public EatAllGene(final Function<String, String> interpreter, final World world) {
-        super(() -> interpreter.apply("Eat all"), world);
+    public EatAllGene(final World world) {
+        super(world);
     }
 
     @Override
@@ -39,5 +37,10 @@ public class EatAllGene extends AbstractExternalGene {
             getWorld().removeCell(cellToAttack.get().getX(), cellToAttack.get().getY());
         } 
         // TO DO eat dead cell.
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Eat all";
     }
 }

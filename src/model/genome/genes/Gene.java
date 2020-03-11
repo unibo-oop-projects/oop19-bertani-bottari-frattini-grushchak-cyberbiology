@@ -15,8 +15,7 @@ public interface Gene {
     void launch(CellStandard cell);
 
     /**
-     * 
      * @return Description of gene.
      */
-    String toString();
+    String getDescription();
 }

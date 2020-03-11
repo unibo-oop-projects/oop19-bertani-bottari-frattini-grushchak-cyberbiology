@@ -26,7 +26,6 @@ import model.world.World;
  *
  */
 public class GenesFactoryImpl implements GenesFactory {
-    private final Function<String, String> interpreter;
     private final World world;
     private final int worldHeight;
     private final int sunPenetration;
@@ -40,8 +39,6 @@ public class GenesFactoryImpl implements GenesFactory {
      *                  for creating genes.
      */
     public GenesFactoryImpl(final GenesData genesData) {
-        this.interpreter = a -> a;
-
         this.world = genesData.getWorld();
         this.worldHeight = this.world.getWorldHeight();
         this.sunPenetration = genesData.getSunPenetration();
@@ -53,77 +50,77 @@ public class GenesFactoryImpl implements GenesFactory {
 
     @Override
     public final PhotosynthesisGene createPhotosynthesisGene() {
-        return new PhotosynthesisGene(interpreter, worldHeight, sunPenetration, sunEnergy);
+        return new PhotosynthesisGene(worldHeight, sunPenetration, sunEnergy);
     }
 
     @Override
     public final MutationGene createMutationGene() {
-        return new MutationGene(interpreter, mutationRate);
+        return new MutationGene(mutationRate);
     }
 
     @Override
     public final DeathGene createDeathGene() {
-        return new DeathGene(interpreter, world);
+        return new DeathGene(world);
     }
 
     @Override
     public final MineralsAbsorptionGene createMineralsAbsorptionGene() {
-        return new MineralsAbsorptionGene(interpreter, worldHeight, mineralsAbsorption, mineralsDepth);
+        return new MineralsAbsorptionGene(worldHeight, mineralsAbsorption, mineralsDepth);
     }
 
     @Override
     public final MovementGene createMovementGene() {
-        return new MovementGene(interpreter, world);
+        return new MovementGene(world);
     }
 
     @Override
     public final ChangeDirectionGene createChangeDirectionGene() {
-        return new ChangeDirectionGene(interpreter);
+        return new ChangeDirectionGene();
     }
 
     @Override
     public final DigestMineralsGene createDigestMineralsGene() {
-        return new DigestMineralsGene(interpreter);
+        return new DigestMineralsGene();
     }
 
     @Override
     public final HorizontallyAligningGene createHorizontallyAligningGene() {
-        return new HorizontallyAligningGene(interpreter);
+        return new HorizontallyAligningGene();
     }
 
     @Override
     public final EatAllGene createEatAllGene() {
-        return new EatAllGene(interpreter, world);
+        return new EatAllGene(world);
     }
 
     @Override
     public final ReproductionGene createReproductionGene() {
-        return new ReproductionGene(interpreter, world, createMutationGene());
+        return new ReproductionGene(world, createMutationGene());
     }
 
     @Override
     public final LookAheadGene createLookAheadGene() {
-        return new LookAheadGene(interpreter, world);
+        return new LookAheadGene(world);
     }
 
     @Override
     public final ControlSpaceAroundGene createControlSpaceAroundGene() {
-        return new ControlSpaceAroundGene(interpreter, world);
+        return new ControlSpaceAroundGene(world);
     }
 
     @Override
     public final ShareEnergyGene createShareEnergyGene() {
-        return new ShareEnergyGene(interpreter, world);
+        return new ShareEnergyGene(world);
     }
 
     @Override
     public final ShareMineralsGene createShareMineralsGene() {
-        return new ShareMineralsGene(interpreter, world);
+        return new ShareMineralsGene(world);
     }
 
     @Override
     public final GiveResourcesGene createGiveResourcesGene() {
-        return new GiveResourcesGene(interpreter, world);
+        return new GiveResourcesGene(world);
     }
 
 }

@@ -1,8 +1,6 @@
 package model.genome.genes.externals;
 
 import java.util.Optional;
-import java.util.function.Supplier;
-
 import model.direction.Direction;
 import model.entity.Entity;
 import model.entity.cell.CellStandard;
@@ -18,11 +16,9 @@ public abstract class AbstractExternalGene extends AbstractGeneDescription {
     private final World world;
 
     /**
-     * @param descriptor calls the interpreter to get the description of the key of a gene.
      * @param world  the current world of simulation.
      */
-    protected AbstractExternalGene(final Supplier<String> descriptor, final World world) {
-        super(descriptor);
+    protected AbstractExternalGene(final World world) {
         this.world = world;
     }
 

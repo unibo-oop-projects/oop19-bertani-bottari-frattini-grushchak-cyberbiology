@@ -1,7 +1,6 @@
 package model.genome.genes.externals;
 
 import java.util.Optional;
-import java.util.function.Function;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
@@ -16,11 +15,10 @@ import model.world.World;
  */
 public class GiveResourcesGene extends AbstractExternalGene {
     /**
-     * @param interpreter transform the description key in correct description.
      * @param world       the current world of simulation.
      */
-    public GiveResourcesGene(final Function<String, String> interpreter, final World world) {
-        super(() -> interpreter.apply("Give resources"), world);
+    public GiveResourcesGene(final World world) {
+        super(world);
     }
 
     @Override
@@ -41,6 +39,11 @@ public class GiveResourcesGene extends AbstractExternalGene {
             }
         }
 
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Give resources";
     }
 
 }

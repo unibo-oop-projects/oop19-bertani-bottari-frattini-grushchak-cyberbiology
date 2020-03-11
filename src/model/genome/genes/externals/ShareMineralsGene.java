@@ -1,7 +1,6 @@
 package model.genome.genes.externals;
 
 import java.util.Optional;
-import java.util.function.Function;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
@@ -16,11 +15,10 @@ import model.world.World;
  */
 public class ShareMineralsGene extends AbstractExternalGene {
     /**
-     * @param interpreter transform the description key in correct description.
      * @param world       the current world of simulation.
      */
-    public ShareMineralsGene(final Function<String, String> interpreter, final World world) {
-        super(() -> interpreter.apply("Share minerals"), world);
+    public ShareMineralsGene(final World world) {
+        super(world);
     }
 
     @Override
@@ -37,6 +35,11 @@ public class ShareMineralsGene extends AbstractExternalGene {
             }
         }
 
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Share minerals";
     }
 
 }

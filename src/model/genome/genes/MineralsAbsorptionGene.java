@@ -1,6 +1,5 @@
 package model.genome.genes;
 
-import java.util.function.Function;
 
 import model.entity.cell.CellStandard;
 import model.entity.cell.fields.EnergyTypeEnum;
@@ -14,16 +13,13 @@ public class MineralsAbsorptionGene extends AbstractGeneDescription {
     private final float mineralsDepth;
 
     /**
-     * @param interpreter transform the description key in correct description.
      * @param worldHeight  How effective is absorbing of minerals.
      * @param mineralsAbsorption how effective is absorbing of minerals.
      * @param mineralsDepth at what depth cells can start absorb minerals.
      */
-    public MineralsAbsorptionGene(final Function<String, String> interpreter,
-                                    final int worldHeight,
-                                    final int mineralsAbsorption,
-                                    final int mineralsDepth) {
-        super(() -> interpreter.apply("Mineral absorption"));
+    public MineralsAbsorptionGene(final int worldHeight,
+                                  final int mineralsAbsorption,
+                                  final int mineralsDepth) {
 
         this.mineralsAbsorption = mineralsAbsorption;
         this.worldHeight = worldHeight;
@@ -38,6 +34,11 @@ public class MineralsAbsorptionGene extends AbstractGeneDescription {
             final int energy = Math.round(relativeDepth * this.mineralsAbsorption);
             cell.incrementEnergy(energy, EnergyTypeEnum.CONVERTING_MINERAL);
         }
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Mineral absorption";
     }
 
 }

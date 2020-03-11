@@ -1,7 +1,6 @@
 package model.genome.genes.externals;
 
 import java.util.Optional;
-import java.util.function.Function;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
@@ -18,11 +17,10 @@ import model.world.World;
  */
 public class LookAheadGene extends AbstractExternalGene implements CellFamily {
     /**
-     * @param interpreter transform the description key in correct description.
-     * @param world       the current world of simulation.
+     * @param world the current world of simulation.
      */
-    public LookAheadGene(final Function<String, String> interpreter, final World world) {
-        super(() -> interpreter.apply("Look ahead"), world);
+    public LookAheadGene(final World world) {
+        super(world);
     }
 
     @Override
@@ -50,5 +48,10 @@ public class LookAheadGene extends AbstractExternalGene implements CellFamily {
             }
             cell.getGeneValueWithOffsetAndJump(step.getStep());
         }
+    }
+
+    @Override
+    public final String getDescription() {
+        return "Look ahead";
     }
 }

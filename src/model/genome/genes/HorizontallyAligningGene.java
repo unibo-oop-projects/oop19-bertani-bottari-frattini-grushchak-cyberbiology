@@ -1,6 +1,5 @@
 package model.genome.genes;
 
-import java.util.function.Function;
 
 import model.direction.DirectionEnum;
 import model.entity.cell.CellStandard;
@@ -13,13 +12,6 @@ import model.genome.genes.steps.GenomeStepEnum;
  */
 public class HorizontallyAligningGene extends AbstractGeneDescription {
 
-    /**
-     * @param interpreter transform the description key in correct description.
-     */
-    public HorizontallyAligningGene(final Function<String, String> interpreter) {
-        super(() -> interpreter.apply("Horizontally aligning"));
-    }
-
     @Override
     public final void launch(final CellStandard cell) {
         final int parameter = cell.getGeneValueWithOffsetAndJump(GenomeStepEnum.ONE.getStep());
@@ -28,7 +20,11 @@ public class HorizontallyAligningGene extends AbstractGeneDescription {
         } else {
             cell.setDirection(DirectionEnum.WEST);
         }
+    }
 
+    @Override
+    public final String getDescription() {
+        return "Horizontally aligning";
     }
 
 }
