@@ -73,7 +73,7 @@ public class FileGetSettingImpl implements FileGetSetting {
 
     @Override
     public final Filters getColorFilter() {
-        return new ColorfilterListImpl().getEnum(colorFilter);
+        return Filters.getEnum(colorFilter);
     }
 
     @Override

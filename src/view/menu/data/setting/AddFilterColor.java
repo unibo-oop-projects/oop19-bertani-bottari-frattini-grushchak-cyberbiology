@@ -2,13 +2,12 @@ package view.menu.data.setting;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Arrays;
 import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import color.filter.ColorfilterList;
-import color.filter.ColorfilterListImpl;
 import color.filter.Filters;
 import date.LanguageGet;
 
@@ -18,7 +17,7 @@ public class AddFilterColor extends JPanel implements AddElem<JPanel, Integer> {
      */
     private static final long serialVersionUID = 2751971486480470019L;
     private int value = Filters.AGE.getValue();
-    private ColorfilterList list = new ColorfilterListImpl();
+    //private ColorfilterList list = new ColorfilterListImpl();
 
     public AddFilterColor(final LanguageGet l) {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -39,7 +38,7 @@ public class AddFilterColor extends JPanel implements AddElem<JPanel, Integer> {
     private JPanel colorfilter() {
         final JPanel panel = new JPanel();
         JComboBox<String> combo = new JComboBox<>();
-        list.getList().forEach(filter -> combo.addItem(filter.getName()));
+        Arrays.asList(Filters.values()).forEach(filter -> combo.addItem(filter.getName()));
         panel.add(combo);
         combo.addActionListener(new ActionListener() {
                 public void actionPerformed(final ActionEvent event) {
