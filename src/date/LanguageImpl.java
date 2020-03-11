@@ -3,27 +3,45 @@ package date;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+import file.data.input.FileGetLanguage;
+import file.data.input.FileGetLanguageImpl;
+import file.data.input.FileSet;
+import file.data.input.FileSetImpl;
+
 public class LanguageImpl implements LanguageSet, LanguageGet {
 
     private ResourceBundle currentbundle;
-    private Locale local = Locale.ENGLISH;
+    private Locale local = null;
 
-    public final void setcurrentbundle(final String text) {
-        if (text.equals(Languages.ITALIAN.getName())) {
-            local = Locale.ITALIAN;
-            System.out.println(Languages.ITALIAN.getName());
-        }
-        if (text.equals(Languages.ENGLISH.getName())) {
-            local = Locale.ENGLISH;
-            System.out.println(Languages.ENGLISH.getName());
+    @Override
+    public final void setcurrentbundle(final int value) {
+        FileSet f = new FileSetImpl();
+        switch (Languages.getEnum(value)) {
+            case ITALIAN: f.addtoFile(Languages.ITALIAN); break;
+            case ENGLISH: f.addtoFile(Languages.ENGLISH); break;
+            default: throw new IllegalArgumentException();
         }
     }
 
     @Override
     public final String getkeyofbundle(final String key) {
-        currentbundle = ResourceBundle.getBundle("resource.i18n.Bundle", local);
-        //System.out.println(currentbundle.getString(key)+" "+local.toString());
+        if (local == null) {
+            setLocal();
+        }
+        //NO    currentbundle = ResourceBundle.getBundle("Bundle", local);
+        currentbundle = ResourceBundle.getBundle("resource.i18n", local);
+        //currentbundle = ResourceBundle.getBundle("resource.i18n.Bundle", local);
+        //currentbundle = ResourceBundle.getBundle("resource.i18n/Bundle", local);
         return currentbundle.getString(key);
     }
+
+    private void setLocal() {
+        FileGetLanguage f = new FileGetLanguageImpl();
+        switch (f.getLanguage()) {
+        case ITALIAN: local = Locale.ITALIAN; System.out.println("SET" + local.getLanguage()); break;
+        default: local = Locale.ENGLISH; System.out.println("SET" + local.getLanguage()); break;
+        }
+    }
+
 }
 

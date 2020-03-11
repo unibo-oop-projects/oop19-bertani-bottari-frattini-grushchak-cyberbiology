@@ -15,7 +15,7 @@ public class FileSetImpl implements FileSet {
 
     //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
     private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
-    private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.user.txt");
+    private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.language.txt");
     private static File f; 
 
     @Override
@@ -57,7 +57,7 @@ public class FileSetImpl implements FileSet {
                 new BufferedOutputStream(
                         new FileOutputStream(f)));) {
             dstream.flush();
-            dstream.writeChars(languages.getName());
+            dstream.writeInt(languages.getValue());
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {

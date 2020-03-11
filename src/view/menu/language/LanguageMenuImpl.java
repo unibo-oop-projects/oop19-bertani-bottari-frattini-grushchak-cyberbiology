@@ -3,6 +3,7 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.io.File;
 import java.net.URL;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -68,16 +69,16 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     }
 
     private JPanel addLanguage() {
-        List<String> languages = new LinkedList<>(List.of(Languages.ITALIAN.getName(), Languages.ENGLISH.getName()));
         JPanel panel = new JPanel(new GridLayout(2, 1));
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-        languages.forEach(l -> {
-            final URL iconURL = ClassLoader.getSystemResource("image" + File.separator + "language.flag." + l + ".png");
+        Arrays.asList(Languages.values()).forEach(l ->{
+            final URL iconURL = ClassLoader.getSystemResource("image" + File.separator + "language.flag." + l.getName() + ".png");
             final ImageIcon icon = new ImageIcon(iconURL);
-            JRadioButtonMenuItem jb = new JRadioButtonMenuItem("", icon);
+            
+            JRadioButtonMenuItem jb = new JRadioButtonMenuItem("" + (l.getValue()+1), icon);
             jb.setIcon(icon);
-            if (l.equals(Languages.ENGLISH.getName())) {
+            if (l.getValue() == Languages.ENGLISH.getValue()) {
                 jb.setSelected(true);
             }
             jb.addActionListener(a -> {
@@ -96,7 +97,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         JButton start = new JButton("START");
         start.addActionListener(a -> {
             LanguageSet l = new LanguageImpl();
-            l.setcurrentbundle(buttons.stream().filter(jb -> jb.isSelected()).findFirst().get().getText());
+            l.setcurrentbundle(Integer.parseInt(buttons.stream().filter(jb -> jb.isSelected()).findFirst().get().getText())-1);
             this.dispose();
             DataMenu secondMenu = new DataMenuImpl();
             secondMenu.showDataMenu();
