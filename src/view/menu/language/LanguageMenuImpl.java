@@ -40,7 +40,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
 
         this.setIconImage(Icon.LOGO.getIcon().getImage());
         this.setTitle("SELECT LANGUAGE");
-        this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        //this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         this.pack();
         this.setLocationRelativeTo(null);
 

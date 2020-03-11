@@ -29,8 +29,8 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
             setLocal();
         }
         //NO    currentbundle = ResourceBundle.getBundle("Bundle", local);
-        currentbundle = ResourceBundle.getBundle("resource.i18n", local);
-        //currentbundle = ResourceBundle.getBundle("resource.i18n.Bundle", local);
+        //NO    currentbundle = ResourceBundle.getBundle("resource.i18n", local);
+        currentbundle = ResourceBundle.getBundle("resource.i18n.Bundle", local);
         //currentbundle = ResourceBundle.getBundle("resource.i18n/Bundle", local);
         return currentbundle.getString(key);
     }
