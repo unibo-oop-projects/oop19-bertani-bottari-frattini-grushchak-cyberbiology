@@ -4,7 +4,6 @@ import java.nio.channels.IllegalBlockingModeException;
 import java.util.List;
 
 import model.direction.Direction;
-import model.direction.DirectionEnum;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.AbstractCell;
 import model.entity.cell.CellTypeNameEnum;
@@ -63,7 +62,16 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     private final ActionsManipulation actions;
 
     private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
-
+    
+    private int x;
+    private int y;
+    
+    public final int getX() {
+        return this.x;
+    }
+    public final int getY() {
+        return this.y;
+    }
     @Override
     public final void setX(final int x) {
         this.check();
