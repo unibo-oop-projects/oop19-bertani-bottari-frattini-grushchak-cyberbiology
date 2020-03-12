@@ -3,24 +3,23 @@ package model.entity.cell.standard;
 import java.util.List;
 
 import model.direction.Direction;
-import model.direction.DirectionEnum;
-import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.action.ActionsManipulation;
+import model.properties.cells.CellData;
 
 
 public interface CellStandardBuilder {
     CellStandard build();
 
-    CellStandardBuilderImpl  setDirection(Direction direction);
+    CellStandardBuilder setDirection(Direction direction);
 
-    CellStandardBuilderImpl setEnergy(int energy);
+    CellStandardBuilder setEnergy(int energy);
 
-    CellStandardBuilderImpl  setMineral(int mineral);
+    CellStandardBuilder setMineral(int mineral);
+    
+    CellStandardBuilder setCellData(CellData cellData);
 
-    CellStandardBuilderImpl setGenome(List<Integer> genome);
+    CellStandardBuilder setGenome(List<Integer> genome);
 
-    CellStandardBuilderImpl  setActions(ActionsManipulation actions);
-
-    CellStandardBuilderImpl  setCellTypeName(CellTypeNameEnum cellTypeName);
+    CellStandardBuilder setActions(ActionsManipulation actions);
 
 }

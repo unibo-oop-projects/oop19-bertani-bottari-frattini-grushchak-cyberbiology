@@ -7,14 +7,17 @@ public interface ActionsManipulation extends Action {
     /**
      * kill the cell, comunicate with the world and create a dead cell.
      */
-    void becomeDead();
+    void becomeDead(CellStandard cell);
     /**
      * 
      * @param cellStandardImpl
      * @return the copy of the cell
      */
     CellStandard dupicate(CellStandardImpl cellStandardImpl);
-    //TODO
-    void reproduce();
+    /**
+     * reproduce the current cell;
+     * @param cell
+     */
+    void reproduce(CellStandard cell);
 
 }

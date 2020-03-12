@@ -11,6 +11,7 @@ import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
+import model.entity.cell.standard.genome.Genome;
 import model.entity.cell.standard.genome.GenomeImpl;
 import model.entity.cell.standard.genome.GenomeManipulation;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
@@ -20,7 +21,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     public CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
             final CellTypeNameEnum cellTypeName, final Direction direction, final int energy, final int mineral,
-            final CellData cellData, final ActionsManipulation action) {
+            final CellData cellData, final ActionsManipulation action, final GenomeManipulation genome) {
         super(x, y, entityTypeName, cellTypeName);
         this.direction = direction;
         this.energy = energy;
@@ -28,8 +29,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.cellData = cellData;
         this.actions = action;
         this.age = new AgeImpl(this.cellData.getMaxAge());
-        this.genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
-                this.cellData.getNumberOfGenes());
+        this.genome = genome;
         this.active = true;
     }
 
@@ -129,13 +129,13 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             this.genome.startGene(this);
         }
         // reproduce
-        if (this.mineral == this.cellData.getMaxMinerals()) {
-            this.actions.reproduce();
+        if (this.energy == this.cellData.getMaxEnergy()) {
+            this.actions.reproduce(this);
         }
     }
 
     private void suicide() {
-        this.actions.becomeDead();
+        this.actions.becomeDead(this);
     }
 
     private boolean energyDrain() {
