@@ -29,47 +29,15 @@ import date.DataProgram;
  * _STONE_
  * DarkGray color 
  */
-public class AgeFilterImpl implements Filter {
 
-    private static final DataProgram data = new DataProgram();
+public class AgeFilterImpl extends FilterImpl implements Filter {
+
     private static final int maxAge = data.getMaxAge();
     private float hue = data.getHueColor();
 
     @Override
-    public final Color getColor(Optional<Entity> square) {
-        Color color;
-       if(square.isEmpty()) {
-           color = colorEntity(square.get());
-       } else {
-           color = Color.LIGHT_GRAY;
-       }
-        return color;
-
-    }
-
-    private Color colorEntity(Entity entity) {
-        Color entityColor;
-        switch(entity.getEntityType()) {
-            case CELL: entityColor = cellColor((Cell) entity); break;
-            case STONE: entityColor = Color.DARK_GRAY; break;
-            default: throw new IllegalStateException();         
-        }
-        return entityColor;
-    }
-
-    private Color cellColor(Cell cell) {
-        Color cellColor;
-        switch(cell.getCellTypeName()) {
-            case CELL_STANDARD_ALIVE: 
-                CellStandard cellstandard = (CellStandard) cell;
-                cellColor = Color.getHSBColor(hue, 1, brightness(cellstandard.getEnergy()));
-                break;
-            case CELL_DEAD:
-                cellColor = Color.LIGHT_GRAY;
-                break;
-            default: throw new IllegalStateException();
-        }
-        return cellColor;
+    protected Color getCellStandardColor(CellStandard cellstandard) {
+        return Color.getHSBColor(hue, 1, brightness(cellstandard.getAge()));
     }
 
     private float brightness(final int age) {
@@ -77,24 +45,3 @@ public class AgeFilterImpl implements Filter {
     }
 
 }
-
-/*private int hueColor = 0;
-private final int maxAgeCell = DataProgram.getMaxAge();
-
-@Override
-public final Color getColor(final Entony c) {
-    if(c.) {
-        return Color.LIGHT_GRAY;
-    }else {
-        return Color.getHSBColor(HUE_COLOR, 100, brightness(c.getAge()));
-    }
-
-}
-
-/** 
- * calculates the percentage of life left to the cell.
- * age : maxAge = X : 100
- * @param age
- * @return percentage of cell life
- */
-/**/
