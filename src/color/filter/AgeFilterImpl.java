@@ -5,7 +5,9 @@ import java.util.Random;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
+import model.entity.cell.CellTypeNameEnum;
 import model.world.Square;
+import model.world.SquareImp;
 import model.world.World;
 import model.world.WorldImp;
 import utilities.Pair;
@@ -18,17 +20,26 @@ import date.DataProgram;
  * DARK COLORS -> OLD CELLS
  */
 public class AgeFilterImpl implements Filter {
-    
+
     private Random rand = new Random();
     private static final DataProgram data = new DataProgram();
     private static final int maxAge = data.getMaxAge();
     private float hue = data.getHueColor();
     private static int cont = 0;
-    //private static final World w = new WorldImp(data.getWordlHeight(), data.getWordlWidth());
+    private static final World w = new WorldImp(data.getWordlHeight(), data.getWordlWidth());
 
     @Override
-    public final Color getColor(Pair<Integer, Integer> pos) {
-       /* Entity square = w.getCell(pos.getX(), pos.getY());
+    public final Color getColor(final Pair<Integer, Integer> pos) {
+       if(w.getSquare(pos.getX(), pos.getY()).getEntity().isEmpty()) {
+           
+            if( w.getCellType(pos.getX(), pos.getY()) == CellTypeNameEnum.CELL_STANDARD_ALIVE){
+                return 
+            }
+       }
+      
+       EntityTypeNameEnum.
+        
+        /*/
         if(!square.getEntity().
                 getEntity().isEmpty() && square.getEntity().....equal(EntityTypeNameEnum.CELL)) {
            /*switch(square.getEntity().get()) {
@@ -42,7 +53,7 @@ public class AgeFilterImpl implements Filter {
             //return Color.LIGHT_GRAY;
         }*/
         cont++;
-        System.out.print(cont + " ");
+        //System.out.print(cont + " ");
         return Color.getHSBColor(hue, 1, brightness(cont));
 
     }
