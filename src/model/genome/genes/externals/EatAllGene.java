@@ -5,8 +5,8 @@ import java.util.Optional;
 import model.direction.Direction;
 import model.direction.DirectionDecryptor;
 import model.entity.Entity;
-import model.entity.cell.CellStandard;
-import model.entity.cell.fields.EnergyTypeEnum;
+import model.entity.cell.standard.CellStandard;
+import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.genome.genes.steps.GenomeStepEnum;
 import model.world.World;
 

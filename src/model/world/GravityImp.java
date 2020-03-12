@@ -1,23 +1,24 @@
 package model.world;
-import java.util.Map;
+import java.util.Optional;
 
 import model.direction.*;
+import model.entity.Entity;
 import utilities.Pair;
 
 public class GravityImp implements Gravity {
     
     @Override
-    public void CellFallingDown(int x, int y, Map <Pair<Integer, Integer>, SquareImp> map) {
-       Direction direction= DirectionEnum.SOUTH;
-       tryMoveCell(x, y, direction, map);
+    public void cellFallingDown(int x, int y) {
+       DirectionEnum direction= DirectionEnum.SOUTH;
+       tryMoveCell(x, y, direction);
     }
     
-    private void tryMoveCell(int x, int y, Direction direction, Map <Pair<Integer, Integer>, SquareImp> map) {
+    private void tryMoveCell(int x, int y, Direction direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
-        if (map.get(new Pair <>(i, j)).getEntity()==null) {
-            Entity cell=map.get(new Pair <>(x, y)).getEntity();
-            map.get(new Pair<>(i, j)).setEntity(cell);
+        if (WorldImp.world.get(new Pair <>(i, j)).getEntity()==null) {
+            Entity cell=WorldImp.world.get(new Pair <>(x, y)).getEntity();
+            WorldImp.world.get(new Pair<>(i, j)).setEntity(cell);
         }
     }
 }

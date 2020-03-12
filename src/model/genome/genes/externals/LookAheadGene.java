@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 import model.genome.genes.steps.GenomeStep;
 import model.genome.genes.steps.GenomeStepEnum;
 import model.world.World;

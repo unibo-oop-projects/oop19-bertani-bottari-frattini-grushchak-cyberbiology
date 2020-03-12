@@ -1,21 +1,23 @@
-package model.entity.cell;
+package model.entity.cell.standard;
 
 import java.util.List;
 
-
+import model.direction.Direction;
 import model.direction.DirectionEnum;
 import model.entity.EntityTypeNameEnum;
-import model.entity.cell.fields.ActionsManipulation;
-import model.entity.cell.fields.AgeImpl;
-import model.entity.cell.fields.AgeManipulation;
-import model.entity.cell.fields.GenomeImpl;
-import model.entity.cell.fields.GenomeManipulation;
+import model.entity.cell.CellTypeNameEnum;
+import model.entity.cell.standard.action.ActionsImpl;
+import model.entity.cell.standard.action.ActionsManipulation;
+import model.entity.cell.standard.age.AgeImpl;
+import model.entity.cell.standard.age.AgeManipulation;
+import model.entity.cell.standard.genome.GenomeImpl;
+import model.entity.cell.standard.genome.GenomeManipulation;
 import model.properties.cells.CellData;
 
 public class CellStandardBuilderImpl implements CellStandardBuilder {
     private int x = 0;
     private int y = 0;
-    private DirectionEnum direction = DirectionEnum.NORTH;
+    private Direction direction = DirectionEnum.NORTH;
     /**
      * the energy of the cell.
      */
@@ -47,7 +49,7 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * @param direction the direction to set
      * @return the builder
      */
-    public CellStandardBuilderImpl setDirection(final DirectionEnum direction) {
+    public CellStandardBuilderImpl setDirection(final Direction direction) {
         this.direction = direction;
         return this;
     }
@@ -102,7 +104,7 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
     }
 
     @Override
-    public final CellStandardImpl build() {
+    public final CellStandard build() {
         if (this.genome == null) {
             this.genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
                     this.cellData.getNumberOfGenes());

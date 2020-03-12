@@ -4,7 +4,8 @@ import java.util.Optional;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
+import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.world.World;
 
 /**
@@ -35,7 +36,7 @@ public class GiveResourcesGene extends AbstractExternalGene {
 
                 final int energy = cell.getEnergy() / 4;
                 cell.decrementEnergy(-energy);
-                receiverCell.get().incrementEnergy(energy, energyType);
+                receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.);
             }
         }
 

@@ -1,7 +1,10 @@
 package model.world;
-import model.direction.*;
-import utilities.Pair;
 
+import model.direction.*;
+import model.entity.*;
+import model.entity.stone.*;
+import model.entity.cell.*;
+import utilities.Pair;
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
@@ -11,8 +14,8 @@ import java.util.Optional;
 public class WorldImp implements World {
     
     public static Map <Pair <Integer, Integer>, SquareImp> world = new HashMap<>();
-    protected int counterAliveCells=0;
-    protected int counterDeathCells=0;
+    protected static int counterAliveCells=0;
+    protected static int counterDeathCells=0;
     
     private Dimension size;
     
@@ -22,43 +25,41 @@ public class WorldImp implements World {
          for (int i=0; i<size.height; i++) {
             for (int j=0; j<size.width; j++) {
                 SquareImp sq=new SquareImp ();
-                //sq.setTerrain((i * size.height) / World.MAX_MINERAL, (World.MAX_LIGHT / size.height) * i);
                 world.put(new Pair <>(i, j), sq);
             }
         }
-        
-    }
-
-
-    @Override
-    public Optional <Entity> getCell(int x, int y) {
-        return Optional.ofNullable(world.get(new Pair<>(x, y)).getEntity());
-
+        for (int j=0; j<size.width; j++) {            
+            this.getSquare(0, j).setEntity(new Stone(0, j, EntityTypeNameEnum.STONE));
+            this.getSquare(0, size.width-1).setSquare(false);
+            this.getSquare(size.width-1, j).setEntity(new Stone(size.height-1, j, EntityTypeNameEnum.STONE));
+            this.getSquare(0, size.width-1).setSquare(false);
+        }
     }
 
     @Override
     public void makeCellDeath(int x, int y) {
         Square sq = world.get(new Pair<>(x, y));
-        sq.setEntity(new Entity.dead);
-        this.counterDeathCells++;
-        this.counterAliveCells--;
+        Entity celldead=new CellStandardImpl (y, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD, DirectionEnum.SOUTH, 0, 0, null, null);
+        sq.setEntity(celldead);
+        counterDeathCells++;
+        counterAliveCells--;
         
     }
 
     @Override
     public void removeCell(int x, int y) {
-        SquareImp sq=world.get(new Pair<>(x, y));
-        sq.entity=null;
-
+        this.getSquare(x, y).setSquare(true);
+        this.getSquare(x, y).setEntity(null);
     }
 
     @Override
     public void tryMoveCell(int x, int y, Direction direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
-        if (this.getCell(i, j)==null) {
-            Entity cell=this.getCell(x, y);
-            world.get(new Pair<>(i, j)).setEntity(cell);
+        if (this.getSquare(i, j).getFree()) {
+            Entity cell=this.getEntity(x, y);
+            this.getSquare(i, j).setEntity(cell);
+            this.getSquare(i, j).setSquare(false);
         }
     }
 
@@ -72,11 +73,10 @@ public class WorldImp implements World {
                     j=size.height-1;
                 else if (j==size.height)
                     j=0;
-                Pair <Integer, Integer>p=new Pair <>(i, j);
-                Square sq=world.get(p);
+                Square sq=this.getSquare(i, j);
                 if (sq==null)
                     throw new IllegalStateException();
-                if (sq.getEntity()==null)
+                if (sq.getFree())
                     return true;
             }
         }
@@ -84,26 +84,38 @@ public class WorldImp implements World {
     }
 
     @Override
-    public void PutCell(int x, int y, Entity Cell, Direction direction) {
+    public void putCell(int x, int y, Entity cell, Direction direction) {
         int i=x+direction.movementAlongX();
         int j=y+direction.movementAlongY();
-        if (this.getCell(i, j)==null) {
-            world.get(new Pair <>(i, j)).setEntity(Cell);
-            this.counterAliveCells++;
+        if (this.getSquare(i, j).getFree()) {
+            this.getSquare(i, j).setEntity(cell);
+            this.getSquare(i, j).setSquare(false);
+            counterAliveCells++;
         }
         else {
             Pair <Integer, Integer> p=SpaceAroundCell(x, y);
             if (p!=null) {
-                world.get(p).setEntity(Cell);
-                this.counterDeathCells++;
+                world.get(p).setEntity(cell);
+                world.get(p).setSquare(false);
+                counterAliveCells++;
             }
         }  
     }
 
     @Override
-    public Type getType(int x, int y) {
-       Entity entity=this.getCell(x, y);
-       return null;
+    public EntityTypeNameEnum getType(int x, int y) {
+       return this.getEntity(x, y).getEntityType();
+    }
+    
+    @Override
+    public CellTypeNameEnum getCellType (int x, int y) {
+        if (this.getType(x, y) == EntityTypeNameEnum.CELL) {
+            AbstractCell cell = (AbstractCell) this.getEntity(x, y);
+            return cell.getCellTypeName();
+        }
+        else
+            throw new IllegalStateException();
+            
     }
 
     private Pair<Integer, Integer> SpaceAroundCell (int x, int y) {
@@ -115,7 +127,7 @@ public class WorldImp implements World {
                     j=size.height-1;
                 else if (j==size.height)
                     j=0;
-                if (this.getCell(i, j)==null)
+                if (this.getSquare(x, y).getFree())
                     return new Pair<>(i, j);                             
             }
         }
@@ -141,8 +153,18 @@ public class WorldImp implements World {
     }
 
 
-    
+    @Override
+    public Entity getEntity(int x, int y) {
+        return this.getSquare(x, y).getEntity();
     }
+
+
+    @Override
+    public SquareImp getSquare(int x, int y) {
+        return world.get(new Pair<>(x, y));
+    }
+    
+}
 
 
 

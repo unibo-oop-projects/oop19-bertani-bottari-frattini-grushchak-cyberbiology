@@ -1,6 +1,6 @@
 package model.genome.genes.externals;
 
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 
 /**
  * 

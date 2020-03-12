@@ -1,7 +1,7 @@
 package model.genome.genes.externals;
 
 
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 import model.genome.genes.Gene;
 import model.world.World;
 
@@ -27,7 +27,7 @@ public class ReproductionGene extends AbstractExternalGene {
         if (getWorld().isThereFreeSpaceAround(cell.getX(), cell.getY())) {
             final CellStandard child = cell.makeChild();
             this.mutationGene.launch(child);
-            getWorld().PutCell(cell.getX(), cell.getY(), child, cell.getDirection());
+            getWorld().putCell(cell.getX(), cell.getY(), child, cell.getDirection());
         }
     }
 

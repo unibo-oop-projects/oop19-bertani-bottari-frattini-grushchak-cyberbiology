@@ -1,13 +1,11 @@
 package model.genome.genes.externals;
 
 import java.util.Optional;
-import java.util.function.Function;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
-import model.entity.cell.CellStandard;
-import model.entity.cell.fields.EnergyTypeEnum;
-import model.genome.genes.AbstractGeneDescription;
+import model.entity.cell.standard.CellStandard;
+import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.world.World;
 
 /**

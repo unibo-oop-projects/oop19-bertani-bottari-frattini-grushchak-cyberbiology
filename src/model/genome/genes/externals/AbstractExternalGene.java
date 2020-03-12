@@ -3,7 +3,7 @@ package model.genome.genes.externals;
 import java.util.Optional;
 import model.direction.Direction;
 import model.entity.Entity;
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 import model.genome.genes.AbstractGeneDescription;
 import model.world.World;
 
@@ -39,7 +39,7 @@ public abstract class AbstractExternalGene extends AbstractGeneDescription {
      * @return optional of entity that is in direction of the cell.
      */
     protected Optional<Entity> getEntityInDirection(final int x, final int y, final Direction direction) {
-        return getWorld().getCell(x + direction.movementAlongX(), y + direction.movementAlongY());
+        return getWorld().getEntity(x + direction.movementAlongX(), y + direction.movementAlongY());
     }
 
     /**

@@ -1,9 +1,9 @@
-package model.entity.cell.fields;
+package model.entity.cell.standard.genome;
 
 import java.util.List;
 import java.util.Random;
 
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 import model.genome.decryptor.GeneDecryptor;
 
 public class GenomeImpl implements GenomeManipulation {

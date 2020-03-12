@@ -22,16 +22,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class TestCellData {
     private CellDataBuilder builder;
 
-    /**
-     * Before each.
-     */
-    @BeforeEach
-    public void init() {
-        final GenesData genesData = new GenesDataBuilderImpl(new WorldImp(10, 10)).build();
-        final GeneDecryptor decryptor = new GeneDecryptorImpl(genesData, 36);
-        final GenesFactory factory = new GenesFactoryImpl(genesData);
-        this.builder =  new CellDataBuilderImpl(decryptor, factory);
-    }
+//    /**
+//     * Before each.
+//     */
+//    @BeforeEach
+//    public void init() {
+//        final GenesData genesData = new GenesDataBuilderImpl(new WorldImp(10, 10)).build();
+//        final GeneDecryptor decryptor = new GeneDecryptorImpl(genesData, );
+//        final GenesFactory factory = new GenesFactoryImpl(genesData);
+//        this.builder =  new CellDataBuilderImpl(decryptor, factory);
+//    }
 
     /**
      * Test correct working of the builder.

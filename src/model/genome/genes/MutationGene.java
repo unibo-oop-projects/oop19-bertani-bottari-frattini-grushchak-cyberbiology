@@ -1,7 +1,8 @@
 package model.genome.genes;
 
 import java.util.Random;
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
+
 
 /**
  * 

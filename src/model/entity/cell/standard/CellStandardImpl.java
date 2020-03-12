@@ -1,17 +1,19 @@
-package model.entity.cell;
+package model.entity.cell.standard;
 
-
+import java.nio.channels.IllegalBlockingModeException;
 import java.util.List;
 
 import model.direction.Direction;
+import model.direction.DirectionEnum;
 import model.entity.EntityTypeNameEnum;
-import model.entity.cell.fields.ActionsManipulation;
-import model.entity.cell.fields.AgeManipulation;
-import model.entity.cell.fields.AgeImpl;
-import model.entity.cell.fields.EnergyTypeEnum;
-import model.entity.cell.fields.Genome;
-import model.entity.cell.fields.GenomeManipulation;
-import model.entity.cell.fields.GenomeImpl;
+import model.entity.cell.AbstractCell;
+import model.entity.cell.CellTypeNameEnum;
+import model.entity.cell.standard.action.ActionsManipulation;
+import model.entity.cell.standard.age.AgeImpl;
+import model.entity.cell.standard.age.AgeManipulation;
+import model.entity.cell.standard.genome.GenomeImpl;
+import model.entity.cell.standard.genome.GenomeManipulation;
+import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.properties.cells.CellData;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
@@ -25,11 +27,13 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.mineral = mineral;
         this.cellData = cellData;
         this.actions = action;
-        age = new AgeImpl(this.cellData.getMaxAge());
-        genome = new GenomeImpl(this.cellData.getGenomeSize(),
-                this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes());
+        this.age = new AgeImpl(this.cellData.getMaxAge());
+        this.genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
+                this.cellData.getNumberOfGenes());
+        this.active = true;
     }
 
+    private boolean active = false;
     private final CellData cellData;
     /**
      * the direction of the cell.
@@ -62,11 +66,13 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final void setX(final int x) {
+        this.check();
         this.x = x;
     }
 
     @Override
     public final void setY(final int y) {
+        this.check();
         this.y = y;
     }
 
@@ -77,6 +83,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final void setDirection(final Direction direction) {
+        this.check();
         this.direction = direction;
     }
 
@@ -87,26 +94,31 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final void incrementMineral(final int value) {
+        this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
         this.mineral += value;
         if (this.mineral >= this.cellData.getMaxMinerals()) {
             this.mineral = this.cellData.getMaxMinerals();
-        } else if (this.mineral < 0) {
-            this.mineral = 0;
         }
     }
 
     @Override
     public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
+        this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
         this.energy += value;
         if (this.energy >= this.cellData.getMaxEnergy()) {
             this.energy = this.cellData.getMaxEnergy();
-        } else if (this.energy < 0) {
-            this.energy = 0;
         }
     }
 
     @Override
     public final void run() {
+        this.check();
         // age
         this.age.increment();
         if (this.age.isDead()) {
@@ -142,6 +154,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final void mutateGene(final int index, final int gene) {
+        this.check();
         this.genome.mutateGene(index, gene);
     }
 
@@ -162,6 +175,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final void setGene(final int index, final int value) {
+        this.check();
         this.genome.setGene(index, value);
     }
 
@@ -177,6 +191,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     @Override
     public final CellStandardImpl makeChild() {
+        this.check();
         this.energy = this.energy / 2;
         this.mineral = this.mineral / 2;
         var newCell = this.actions.dupicate(this);
@@ -189,4 +204,33 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         return this.genome.getGenome();
     }
 
+    private void check() {
+        if (!this.active) {
+            throw new IllegalBlockingModeException();
+        }
+    }
+
+    @Override
+    public final void decrementEnergy(final int value) {
+        this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.energy -= value;
+        if (this.energy < 0) {
+            this.energy = 0;
+        }
+    }
+
+    @Override
+    public final void decrementMineral(final int value) {
+        this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.energy -= value;
+        if (this.energy < 0) {
+            this.energy = 0;
+        }
+    }
 }
