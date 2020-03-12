@@ -120,7 +120,7 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
         }
         
 
-        return new CellStandardImpl(x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_STANDARD_ALIVE, direction,
+        return new CellStandardImpl(x, y, EntityTypeNameEnum.CELL, cellTypeName, direction,
                 energy, mineral, cellData, actions, genome);
     }
 
