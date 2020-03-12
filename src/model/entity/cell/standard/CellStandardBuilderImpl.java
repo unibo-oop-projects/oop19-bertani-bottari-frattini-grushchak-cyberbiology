@@ -43,13 +43,13 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
 
     private CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
 
-    private final CellData cellData = null;
+    private CellData cellData = null;
 
     /**
      * @param direction the direction to set
      * @return the builder
      */
-    public CellStandardBuilderImpl setDirection(final Direction direction) {
+    public CellStandardBuilder setDirection(final Direction direction) {
         this.direction = direction;
         return this;
     }
@@ -58,7 +58,7 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * @param energy the energy to set
      * @return the builder
      */
-    public CellStandardBuilderImpl setEnergy(final int energy) {
+    public CellStandardBuilder setEnergy(final int energy) {
         this.energy = energy;
         return this;
     }
@@ -67,7 +67,7 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * @param mineral the mineral to set
      * @return the builder
      */
-    public CellStandardBuilderImpl setMineral(final int mineral) {
+    public CellStandardBuilder setMineral(final int mineral) {
         this.mineral = mineral;
         return this;
     }
@@ -76,7 +76,7 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * @param genome the genome to set
      * @return the builder
      */
-    public CellStandardBuilderImpl setGenome(final List<Integer> genome) {
+    public CellStandardBuilder setGenome(final List<Integer> genome) {
         this.genome = new GenomeImpl(genome.size(), this.cellData.getGeneDecryptor(),
                 this.cellData.getNumberOfGenes());
         for (int i = 0; i < genome.size(); i++) {
@@ -89,22 +89,28 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * @param actions the actions to set
      * @return the builder
      */
-    public CellStandardBuilderImpl setActions(final ActionsManipulation actions) {
+    public CellStandardBuilder setActions(final ActionsManipulation actions) {
         this.actions = actions;
         return this;
     }
 
     /**
-     * @param cellTypeName the cellTypeName to set
+     * @param the cell data 
      * @return the builder
-     */
-    public CellStandardBuilderImpl setCellTypeName(final CellTypeNameEnum cellTypeName) {
-        this.cellTypeName = cellTypeName;
+     */ 
+    @Override
+    public CellStandardBuilder setCellData(CellData cellData) {
+        this.cellData= cellData;
         return this;
     }
 
+
     @Override
     public final CellStandard build() {
+        if (this.cellData == null || this.actions == null) {
+            throw new IllegalStateException();
+        }
+        
         if (this.genome == null) {
             this.genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
                     this.cellData.getNumberOfGenes());
@@ -112,9 +118,13 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
         if (this.age == null) {
             this.age = new AgeImpl(this.cellData.getMaxAge());
         }
+        
 
         return new CellStandardImpl(x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_STANDARD_ALIVE, direction,
-                energy, mineral, cellData, actions);
+                energy, mineral, cellData, actions, genome);
     }
+
+
+
 
 }
