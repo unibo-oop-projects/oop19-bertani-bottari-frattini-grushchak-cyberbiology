@@ -2,10 +2,11 @@ package color.filter;
 
 import java.awt.Color;
 
-import model.cell.Cell;
+import model.world.Square;
+import utilities.Pair;
 
 public interface Filter {
 
-    Color getColor(Cell c);
+    Color getColor(Pair<Integer, Integer> pos);
 
 }

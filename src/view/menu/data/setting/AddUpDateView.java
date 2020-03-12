@@ -10,15 +10,16 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
 import date.LanguageGet;
+import model.properties.defaultdata.ViewDefaultDataEnum;
 
-public class AddUpDateView extends JPanel implements AddElem {
+public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
 
     /**
      */
     private static final long serialVersionUID = -3059697665791907178L;
-    private int value = 1;                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue();      
     private LanguageGet l;
-    private JCheckBox cbDefault = new JCheckBox("" + value);                  /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private JCheckBox cbDefault = new JCheckBox("" + value);                 
     private JCheckBox cbOther;
 
     public AddUpDateView(final LanguageGet l) {
@@ -31,17 +32,12 @@ public class AddUpDateView extends JPanel implements AddElem {
     }
 
     @Override
-    public final void showElem() {
-        this.setVisible(true);
-    }
-
-    @Override
-    public final int getValue() {
+    public final Integer getValue() {
         return value;
     }
 
     @Override
-    public final JPanel getelem() {
+    public final JPanel getElem() {
         return this;
     }
 
@@ -76,6 +72,7 @@ public class AddUpDateView extends JPanel implements AddElem {
                     tempFrame();
                 } else {
                     updateValue(cb, Integer.parseInt(cb.getText()));
+                    cbOther.setText(" (" + l.getkeyofbundle("ClickChange") + ")");
                 }
             });
             panel.add(ckb);
@@ -95,6 +92,13 @@ public class AddUpDateView extends JPanel implements AddElem {
         boolean exceptionVerificate = false;
         try {
             value = Integer.parseInt(input); 
+            if(value < ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue() ||
+                    value > ViewDefaultDataEnum.UPDATE_VIEW.getData().getMaximumValue()) {
+                exceptionVerificate = true;
+                defaltvalue();
+            } else {
+                cbOther.setSelected(true);
+            }
         } catch (NumberFormatException e) {
             exceptionVerificate = true;
             defaltvalue();
@@ -107,6 +111,6 @@ public class AddUpDateView extends JPanel implements AddElem {
     }
 
     private void defaltvalue() {
-        updateValue(cbDefault, 1);                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
+        updateValue(cbDefault, ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue());
     }
 }
