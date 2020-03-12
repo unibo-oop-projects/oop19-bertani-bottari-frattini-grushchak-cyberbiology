@@ -7,11 +7,13 @@ import model.entity.stone.Stone;
 import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.cellDead.CellDeadImpl;
+import model.entity.cell.standard.CellStandardBuilderImpl;
 import utilities.Pair;
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
 
 
 public class WorldImp implements World {
@@ -34,6 +36,11 @@ public class WorldImp implements World {
      */
     private Dimension size;
 
+    /**
+     * start the world, add stones in the height borders and add some cells in random positions
+     * @param height
+     * @param width
+     */
     public WorldImp(final int height, final int width) {
         this.size.height = height;
         this.size.width = width;
@@ -47,6 +54,16 @@ public class WorldImp implements World {
             this.getSquare(0, j).setEntity(new Stone(0, j, EntityTypeNameEnum.STONE));
             this.getSquare(size.width - 1, j).setEntity(new Stone(size.height - 1, j, EntityTypeNameEnum.STONE));
         }
+
+         Random random = new Random();
+         int x = random.nextInt(this.size.height- 1 ) + 1;
+         int y = random.nextInt(this.size.width - 1) + 1;
+         if (this.getSquare(x, y).getEntity().isEmpty()) {
+             FirstCell cell = new FirstCell();
+             
+             
+             this.getSquare(x, y).setEntity((Entity) );
+         }
     }
 
     @Override
@@ -100,7 +117,7 @@ public class WorldImp implements World {
     public void putCell(final int x, final int y, final Entity cell, final Direction direction) {
         int i = x + direction.movementAlongX();
         int j = y + direction.movementAlongY();
-        if (this.getSquare(i, j).getEntity().isPresent()) {
+        if (this.getSquare(i, j).getEntity().isEmpty()) {
             this.getSquare(i, j).setEntity(cell);
             counterAliveCells++;
         }

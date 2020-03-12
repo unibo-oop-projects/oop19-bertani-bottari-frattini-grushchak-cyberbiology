@@ -12,8 +12,8 @@ public class DataProgram {
     private int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue();
     private int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue();
     private int upDateView = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue();
-    private int wordlHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue();
-    private int wordlWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue();
+    private int worldHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue();
+    private int worldWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue();
     private int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue();
     private Filters colorFilter = Filters.AGE;
     private float hueColor = 0;
@@ -80,21 +80,21 @@ public class DataProgram {
     /**
      * @return the wordlHeight
      */
-    public int getWordlHeight() {
-        if (wordlHeight != file.getHeightWorld()) {
-            wordlHeight = file.getHeightWorld();
+    public int getWorldHeight() {
+        if (worldHeight != file.getHeightWorld()) {
+            worldHeight = file.getHeightWorld();
         }
-        return wordlHeight;
+        return worldHeight;
     }
 
     /**
      * @return the wordlWidth
      */
-    public int getWordlWidth() {
-        if (wordlWidth != file.getWidthWorld()) {
-            wordlWidth = file.getWidthWorld();
+    public int getWorldWidth() {
+        if (worldWidth != file.getWidthWorld()) {
+            worldWidth = file.getWidthWorld();
         }
-        return wordlWidth;
+        return worldWidth;
     }
 
 }
