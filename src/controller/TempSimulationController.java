@@ -1,7 +1,10 @@
 package controller;
 
+import model.direction.DirectionDecryptor;
+import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandardBuilder;
 import model.entity.cell.standard.CellStandardBuilderImpl;
+import model.entity.cell.standard.FirstCellImpl;
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesEnum;
@@ -37,9 +40,11 @@ public class TempSimulationController {
         CellDataBuilder cellDataBuilder = new CellDataBuilderImpl(decryptor, genesTable);
         CellData cellData = cellDataBuilder.build();
         
+        Cell cell = new FirstCellImpl().build(world.getWorldHeight()/3, world.getWorldWidth()/2, cellData);
         
-        new Thread(new Start(/*world*/)).start();
+        world.putCell(cell.getX(), cell.getY(), cell,DirectionDecryptor.getDirection(4));
         
+        new Thread(new Start(world)).start();
     }
 
 }
