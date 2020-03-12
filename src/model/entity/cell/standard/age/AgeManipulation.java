@@ -11,8 +11,5 @@ public interface AgeManipulation extends Age {
      * @return <code>true</code> if is dead for old age.
      */
     boolean isDead();
-    /**reset the age of the cell.
-     * 
-     */
-    void resetAge();
+
 }
