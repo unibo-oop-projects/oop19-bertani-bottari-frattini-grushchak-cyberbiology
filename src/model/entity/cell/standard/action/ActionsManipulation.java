@@ -1,5 +1,6 @@
 package model.entity.cell.standard.action;
 
+import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.CellStandardImpl;
 
 public interface ActionsManipulation extends Action {
@@ -12,7 +13,7 @@ public interface ActionsManipulation extends Action {
      * @param cellStandardImpl
      * @return the copy of the cell
      */
-    CellStandardImpl dupicate(CellStandardImpl cellStandardImpl);
+    CellStandard dupicate(CellStandardImpl cellStandardImpl);
     //TODO
     void reproduce();
 
