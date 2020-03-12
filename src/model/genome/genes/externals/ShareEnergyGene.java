@@ -32,7 +32,7 @@ public class ShareEnergyGene extends AbstractExternalGene {
             if(receiverCell.isPresent() && cell.getEnergy() > receiverCell.get().getEnergy()) {
                 final int energy = (cell.getEnergy() - receiverCell.get().getEnergy()) / 2;
                 cell.decrementEnergy(energy); 
-                receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.); // aggiungere tipo
+                receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.ALTRUISM); // aggiungere tipo
             }
         }
     }

@@ -36,7 +36,7 @@ public class GiveResourcesGene extends AbstractExternalGene {
 
                 final int energy = cell.getEnergy() / 4;
                 cell.decrementEnergy(-energy);
-                receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.);
+                receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.ALTRUISM);
             }
         }
 
