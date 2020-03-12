@@ -4,7 +4,12 @@ import java.util.function.Function;
 
 import model.direction.Direction;
 import model.direction.DirectionDecryptor;
+<<<<<<< HEAD
 import model.entity.cell.CellStandard;
+=======
+import model.direction.DirectionDecryptorImpl;
+import model.entity.cell.standard.CellStandard;
+>>>>>>> Cells
 import model.genome.genes.steps.GenomeStepEnum;
 
 /**

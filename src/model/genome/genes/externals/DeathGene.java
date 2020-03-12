@@ -2,8 +2,12 @@ package model.genome.genes.externals;
 
 import java.util.function.Function;
 
+<<<<<<< HEAD:src/model/genome/genes/externals/DeathGene.java
 import model.entity.cell.CellStandard;
 import model.genome.genes.AbstractGeneDescription;
+=======
+import model.entity.cell.standard.CellStandard;
+>>>>>>> Cells:src/model/genome/genes/DeathGene.java
 import model.world.World;
 
 /**

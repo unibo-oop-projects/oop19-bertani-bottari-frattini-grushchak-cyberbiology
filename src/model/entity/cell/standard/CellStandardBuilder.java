@@ -1,9 +1,10 @@
-package model.entity.cell;
+package model.entity.cell.standard;
 
 import java.util.List;
 
 import model.direction.DirectionEnum;
-import model.entity.cell.fields.ActionsManipulation;
+import model.entity.cell.CellTypeNameEnum;
+import model.entity.cell.standard.action.ActionsManipulation;
 
 
 public interface CellStandardBuilder {

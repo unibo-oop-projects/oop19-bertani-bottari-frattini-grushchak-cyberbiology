@@ -1,6 +1,6 @@
-package model.entity.cell.fields;
+package model.entity.cell.standard.action;
 
-import model.entity.cell.CellStandardImpl;
+import model.entity.cell.standard.CellStandardImpl;
 
 public interface ActionsManipulation extends Action {
     /**

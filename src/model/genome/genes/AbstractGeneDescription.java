@@ -2,7 +2,7 @@ package model.genome.genes;
 
 import java.util.function.Supplier;
 
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 
 /**
  * 

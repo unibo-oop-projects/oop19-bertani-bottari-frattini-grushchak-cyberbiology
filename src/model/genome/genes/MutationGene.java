@@ -3,7 +3,7 @@ package model.genome.genes;
 import java.util.Random;
 import java.util.function.Function;
 
-import model.entity.cell.CellStandard;
+import model.entity.cell.standard.CellStandard;
 
 /**
  * 

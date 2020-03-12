@@ -1,4 +1,4 @@
-package model.entity.cell.fields;
+package model.entity.cell.standard.genome;
 
 import java.util.LinkedList;
 import java.util.List;

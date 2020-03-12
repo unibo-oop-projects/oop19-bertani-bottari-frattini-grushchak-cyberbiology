@@ -3,8 +3,12 @@ package model.genome.genes;
 import java.util.function.Function;
 
 import model.direction.DirectionEnum;
+<<<<<<< HEAD
 import model.entity.cell.CellStandard;
 import model.genome.genes.steps.GenomeStepEnum;
+=======
+import model.entity.cell.standard.CellStandard;
+>>>>>>> Cells
 
 /**
  * 
