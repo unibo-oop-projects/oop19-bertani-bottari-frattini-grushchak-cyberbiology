@@ -1,9 +1,12 @@
 package model.world;
 
-import model.direction.*;
-import model.entity.*;
-import model.entity.stone.*;
-import model.entity.cell.*;
+import model.direction.Direction;
+import model.entity.Entity;
+import model.entity.EntityTypeNameEnum;
+import model.entity.stone.Stone;
+import model.entity.cell.Cell;
+import model.entity.cell.CellTypeNameEnum;
+import model.entity.cell.cellDead.CellDeadImpl;
 import utilities.Pair;
 import java.awt.Dimension;
 import java.util.HashMap;
@@ -49,7 +52,7 @@ public class WorldImp implements World {
     @Override
     public void makeCellDeath(final int x, final int y) {
         Square sq = world.get(new Pair<>(x, y));
-        Entity celldead = new CellStandardImpl(y, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD, DirectionEnum.SOUTH, 0, 0, null, null);
+        Entity celldead = new CellDeadImpl(x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
         sq.setEntity(celldead);
         counterDeadCells++;
         counterAliveCells--;
@@ -102,7 +105,7 @@ public class WorldImp implements World {
             counterAliveCells++;
         }
         else {
-            Pair<Integer, Integer> p = SpaceAroundCell(x, y);
+            Pair<Integer, Integer> p = spaceAroundCell(x, y);
             if (p != null) {
                 world.get(p).setEntity(cell);
                 counterAliveCells++;
@@ -126,7 +129,7 @@ public class WorldImp implements World {
             throw new IllegalStateException();
     }
 
-    private Pair<Integer, Integer> SpaceAroundCell(final int x, final int y) {
+    private Pair<Integer, Integer> spaceAroundCell(final int x, final int y) {
         for (int i = x - 1; i <= x + 1; i++) {
             for (int j = y - 1; j <= y + 1; j++) {
                 if (i == x && j == y)

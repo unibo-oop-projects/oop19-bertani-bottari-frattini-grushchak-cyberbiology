@@ -1,6 +1,8 @@
 package model.world;
 
-import model.entity.cell.CellStandard;
+import model.entity.cell.Cell;
+import model.entity.cell.standard.CellStandard;
+
 import java.util.Optional;
 
 import model.entity.Entity;
@@ -20,7 +22,7 @@ public class SquareImp implements Square {
     
     public CellStandard getCell() {
         if (this.entity.isPresent())
-            return (CellStandard)this.getCell();
+            return (CellStandard) this.entity.get();
         return null;
     }
 

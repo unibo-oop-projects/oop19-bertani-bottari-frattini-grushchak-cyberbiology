@@ -3,7 +3,8 @@ package model.world;
 import java.util.Optional;
 
 import model.entity.Entity;
-import model.entity.cell.CellStandard;
+import model.entity.cell.Cell;
+import model.entity.cell.standard.CellStandard;
 
 public interface Square {
     
