@@ -1,7 +1,5 @@
 package model.genome.factory;
 
-import java.util.function.Function;
-
 import model.genome.genes.ChangeDirectionGene;
 import model.genome.genes.DigestMineralsGene;
 import model.genome.genes.HorizontallyAligningGene;
