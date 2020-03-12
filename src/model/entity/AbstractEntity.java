@@ -5,11 +5,11 @@ public abstract class AbstractEntity implements Entity {
     /**
      * the x of the entity.
      */
-    protected int x;
+    private int x;
     /**
      * the x of the entity.
      */
-    protected int y;
+    private int y;
     /**
      * the type of the entity.
      */

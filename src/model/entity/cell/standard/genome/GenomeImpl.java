@@ -32,10 +32,6 @@ public class GenomeImpl implements GenomeManipulation {
         this.size = genomeSize;
         this.geneDecryptor = geneDecryptor;
         this.numberOfGenes = numberOfGenes;
-        // TODO
-        for (int i = 0; i < size; i++) {
-            genome.add(this.geneDecryptor.getIndexOfGene(null));
-        }
     }
 
     @Override
@@ -116,6 +112,5 @@ public class GenomeImpl implements GenomeManipulation {
     public final List<Integer> getGenome() {
         return this.genome;
     }
-
 
 }
