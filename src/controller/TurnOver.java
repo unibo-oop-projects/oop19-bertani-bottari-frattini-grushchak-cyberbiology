@@ -3,12 +3,11 @@ import model.world.*;
 
 public class TurnOver {
     
-    WorldImp screen= new WorldImp(100, 80);
+    private WorldImp screen = new WorldImp(100, 80);
     
-    public void start () {
-        
+    public final void start() {
   
-        RunnerImp starter=new RunnerImp();
+        RunnerImp starter = new RunnerImp();
         while (true) {
             starter.aliveCells(screen);
             starter.deadCells(screen);

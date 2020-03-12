@@ -1,31 +1,28 @@
 package model.world;
 
-import model.entity.*;
+import java.util.Optional;
+
+import model.entity.Entity;
+import model.entity.cell.CellStandard;
 
 public interface Square {
     
     /**
      * 
-     * @return an optional with the cell if it's present in the square, or null
+     * @return an optional with the entity(cell or stone) if it's present in the square, or null
      */
-    Entity getEntity ();
+    Optional<Entity> getEntity();
+    
+    /**
+     * @return the cell if a certain square, elsewhere it return null
+     * @throws IllegalStateException if the square is empty
+     */
+    CellStandard getCell();
     
     /**
      * create a new cell (dead or alive) in that square
-     * @param cell
+     * @param entity
      */
-    void setEntity(Entity cell);
-    
-    /**
-     * chage the flag of the entity occupation of a single square
-     * @param assertion
-     */
-    void setSquare(boolean assertion);
-    
-    /**
-     * 
-     * @return flag of entity presence of a square
-     */
-    boolean getFree ();
+    void setEntity(Entity entity);
     
 }
