@@ -6,7 +6,6 @@ import model.direction.Direction;
 import model.direction.DirectionEnum;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.CellTypeNameEnum;
-import model.entity.cell.standard.action.ActionsImpl;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
@@ -39,7 +38,7 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
     /**
      * Actions are some action that the cell can do.
      */
-    private ActionsManipulation actions = new ActionsImpl();
+    private ActionsManipulation actions;
 
     private CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
 

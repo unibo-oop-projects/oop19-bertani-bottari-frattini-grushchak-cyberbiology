@@ -3,7 +3,6 @@ package model.entity.cell.standard.action;
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.CellStandardBuilderImpl;
 import model.entity.cell.standard.CellStandardImpl;
-import model.genome.factory.GenesEnum;
 import model.genome.genes.Gene;
 import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.ReproductionGene;
