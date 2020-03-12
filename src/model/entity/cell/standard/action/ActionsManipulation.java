@@ -2,6 +2,7 @@ package model.entity.cell.standard.action;
 
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.CellStandardImpl;
+import model.properties.cells.CellData;
 
 public interface ActionsManipulation extends Action {
     /**
@@ -13,7 +14,7 @@ public interface ActionsManipulation extends Action {
      * @param cellStandardImpl
      * @return the copy of the cell
      */
-    CellStandard dupicate(CellStandardImpl cellStandardImpl);
+    CellStandard dupicate(CellStandardImpl cellStandardImpl, CellData cellData);
     /**
      * reproduce the current cell;
      * @param cell

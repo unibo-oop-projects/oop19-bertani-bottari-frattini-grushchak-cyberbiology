@@ -6,6 +6,7 @@ import model.entity.cell.standard.CellStandardImpl;
 import model.genome.genes.Gene;
 import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.ReproductionGene;
+import model.properties.cells.CellData;
 
 public class ActionsImpl implements ActionsManipulation {
     
@@ -20,8 +21,8 @@ public class ActionsImpl implements ActionsManipulation {
     }
 
     @Override
-    public final CellStandard dupicate(final CellStandardImpl cell) {
-        return new CellStandardBuilderImpl()
+    public final CellStandard dupicate(final CellStandardImpl cell, CellData cellData) {
+        return new CellStandardBuilderImpl(cellData)
                 .setDirection(cell.getDirection())
                 .setEnergy(cell.getEnergy())
                 .setMineral(cell.getMineral())
