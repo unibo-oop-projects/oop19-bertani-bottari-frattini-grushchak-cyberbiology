@@ -12,6 +12,7 @@ import color.filter.AgeFilterImpl;
 import color.filter.Filter;
 import color.filter.Filters;
 import date.DataProgram;
+import model.world.World;
 import utilities.DimensionComponent;
 import utilities.Pair;
 import view.menu.data.setting.AddElem;
@@ -27,8 +28,10 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, 
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
+    private World world;
 
-    public ViewWorldImpl() {
+    public ViewWorldImpl(World world) {
+        this.world = world;
         this.add(grid());
         this.setPreferredSize(size);
     }
@@ -47,7 +50,7 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, 
     public final void updateStatus() {
         Filter filter = setectFilter();
         countUpDate++;
-        squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(pos)));
+        squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(world.getSquare(pos.getX(), pos.getY()).getEntity())));
     }
 
     public final int getCoutUpDate() {
