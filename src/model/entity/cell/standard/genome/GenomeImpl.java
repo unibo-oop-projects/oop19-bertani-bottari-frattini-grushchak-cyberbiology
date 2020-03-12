@@ -28,14 +28,15 @@ public class GenomeImpl implements GenomeManipulation {
 
     private final GeneDecryptor geneDecryptor;
 
-    public GenomeImpl(final int genomeSize, final GeneDecryptor geneDecryptor, final int numberOfGenes) {
-        this.size = genomeSize;
+    public GenomeImpl(final GeneDecryptor geneDecryptor, final int numberOfGenes, final List<Integer> list) {
+        
         this.geneDecryptor = geneDecryptor;
         this.numberOfGenes = numberOfGenes;
         
-        for (int i=0;i<this.size;i++) {
-            this.genome.add(0);
+        for (int i=0;i<list.size();i++) {
+            this.genome.add(list.get(i));
         }
+        this.size = this.genome.size();
     }
 
     @Override
