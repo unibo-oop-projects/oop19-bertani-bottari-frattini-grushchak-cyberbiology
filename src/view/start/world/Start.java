@@ -1,5 +1,6 @@
 package view.start.world;
 
+import controller.TurnOver;
 import model.world.World;
 import view.clock.ControlClockImpl;
 
@@ -13,6 +14,7 @@ public class Start implements Runnable {
 
     @Override
     public final void run() {
+        new TurnOver(world);
         ApplicationFrame f = new ApplicationFrameImpl(world);
         f.show();
         new ControlClockImpl().start(f.getClockView(), f.getWorld(), f.getButton());
