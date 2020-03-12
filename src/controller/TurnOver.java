@@ -1,13 +1,9 @@
 package controller;
-import date.DataProgram;
 import model.world.*;
 
 public class TurnOver {
 
-    private DataProgram data = new DataProgram();
-    private WorldImp screen = new WorldImp(data.getWorldHeight(), data.getWorldWidth());
-
-    public final void start() {
+    public final void start(final World screen) {
 
         RunnerImp starter = new RunnerImp();
         while (true) {
