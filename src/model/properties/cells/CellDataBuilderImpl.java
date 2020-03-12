@@ -26,7 +26,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
 
     /**
      * @param decryptor used for read the cell's genome.
-     * @param genesTable that can create the different genes.
+     * @param genesTable contains created genes.
      */
     public CellDataBuilderImpl(final GeneDecryptor decryptor, final GenesTable genesTable) {
         this.geneDecryptor = decryptor;
