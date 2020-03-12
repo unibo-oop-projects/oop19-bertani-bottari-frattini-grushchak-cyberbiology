@@ -18,6 +18,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import controller.TempSimulationController;
 import date.LanguageGet;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import utilities.DimensionComponent;
@@ -99,8 +100,10 @@ public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
         confirmBotton.addActionListener(a -> {
             checkisEnd = true;
             this.dispose();
-            Thread t = new Thread(new Start());
-            t.start();
+            //classe temporale
+            new TempSimulationController();
+//            Thread t = new Thread(new Start());
+//            t.start();
         });
         confirmBotton.setAlignmentX(CENTER_ALIGNMENT);
         panel.add(confirmBotton);
