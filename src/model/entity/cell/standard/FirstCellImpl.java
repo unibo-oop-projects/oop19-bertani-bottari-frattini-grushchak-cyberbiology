@@ -1,26 +1,39 @@
 package model.entity.cell.standard;
 
+import java.util.List;
 import java.util.Random;
 
 import model.direction.DirectionDecryptor;
 import model.entity.cell.standard.action.ActionsImpl;
+import model.entity.cell.standard.action.ActionsManipulation;
+import model.entity.cell.standard.genome.CircularLinkedList;
+import model.genome.factory.GenesEnum;
 import model.properties.cells.CellData;
 
 public class FirstCellImpl implements FirstCell {
-
+    
+    private final  CellStandardBuilder firstCell = new CellStandardBuilderImpl();
+    private final Random rand = new Random();
+    private final List<Integer> list = new CircularLinkedList<Integer>();
+    
     @Override
     public CellStandard build(int x, int y, CellData cellData) {
-        
-        CellStandardBuilder firstCell = new CellStandardBuilderImpl();
-        Random rand = new Random();
-        
         return firstCell.setMineral(0)
                 .setEnergy(cellData.getMaxEnergy())
                 .setMineral(0)
-                .setActions(new ActionsImpl())
+                .setActions(createAction(cellData))
                 .setDirection(DirectionDecryptor.getDirection(Math.abs(rand.nextInt())))
+                .setGenome(createGenoma(cellData))
                 .setCellData(cellData)
                 .build();
     }
-
+    private ActionsManipulation createAction(CellData cellData) {
+        return new ActionsImpl((cellData.getGenesTable().getGene(GenesEnum.DEATH)), (cellData.getGenesTable().getGene(GenesEnum.REPRODUCTION)));
+    }
+    private List<Integer> createGenoma(CellData cellData) {
+        for (int i=0;i<cellData.getGenomeSize();i++) {
+            this.list.add(cellData.getGeneDecryptor().getIndexOfGene(cellData.getGenesTable().getGene(GenesEnum.PHOTOSYNTHESIS)));
+        }
+        return this.list;
+    }
 }
