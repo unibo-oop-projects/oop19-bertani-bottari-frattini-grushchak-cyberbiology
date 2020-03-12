@@ -43,6 +43,16 @@ public interface World {
      * @return the square at the given position
      */
     SquareImp getSquare(int x, int y);
+    
+    /**
+     * @return number of alive cells in all the simulation
+     */
+    int getAliveCells();
+    
+    /**
+     * @return number of dead cells in all the simulation
+     */
+    int getDeadCells();
 
     /**
      * free the square at the given position

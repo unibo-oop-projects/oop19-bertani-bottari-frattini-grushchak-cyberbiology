@@ -7,7 +7,7 @@ import model.world.WorldImp;
 public class RunnerImp implements Runner {
 
     @Override
-    public void aliveCells(final WorldImp screen) {
+    public final void aliveCells(final WorldImp screen) {
         screen
         .getMap()
         .keySet()
@@ -18,7 +18,7 @@ public class RunnerImp implements Runner {
     }
 
     @Override
-    public void deadCells(final WorldImp screen) {
+    public final void deadCells(final WorldImp screen) {
         GravityImp gravity = new GravityImp();
         screen
         .getMap()

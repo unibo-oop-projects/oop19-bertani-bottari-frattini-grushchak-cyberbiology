@@ -5,7 +5,7 @@ public class TurnOver {
     
     private WorldImp screen = new WorldImp(100, 80);
     
-    public void start() {
+    public final void start() {
   
         RunnerImp starter = new RunnerImp();
         while (true) {
