@@ -15,7 +15,7 @@ class TestFileGet {
         final FileSet setterTest = new FileSetImpl();
         setterTest.addtoFile(10, 20, 30, 40, 50, 2);
 
-        FileGet getterTest = new FileGetImpl();
+        FileGetSetting getterTest = new FileGetSettingImpl();
         assertEquals(10, getterTest.getMaxEnery());
         assertEquals(20, getterTest.getSunLight());
         assertEquals(30, getterTest.getHeightWorld());
@@ -27,7 +27,7 @@ class TestFileGet {
 
         setterHueTest.addtoFile(60, 70, 80, 90, 100, 0, Optional.of((float) 0.2));
 
-        FileGet getterHueTest = new FileGetImpl();
+        FileGetSetting getterHueTest = new FileGetSettingImpl();
 
         assertEquals(60, getterHueTest.getMaxEnery());
         assertEquals(70, getterHueTest.getSunLight());
@@ -35,7 +35,7 @@ class TestFileGet {
         assertEquals(90, getterHueTest.getWidthWorld());
         assertEquals(100, getterHueTest.getUpDateFrame());
         assertEquals(Filters.AGE, getterHueTest.getColorFilter());
-        assertEquals((float) 0.2, getterHueTest.getHeu());
+        assertEquals((float) 0.2, getterHueTest.getHue());
     }
 
 }
