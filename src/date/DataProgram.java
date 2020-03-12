@@ -32,6 +32,7 @@ public class DataProgram {
     public float getHueColor() {
         if (hueColor != file.getHue()) {
             hueColor = file.getHue();
+            System.out.println("IN CHECK DATA: " + hueColor);
         }
         return hueColor;
     }

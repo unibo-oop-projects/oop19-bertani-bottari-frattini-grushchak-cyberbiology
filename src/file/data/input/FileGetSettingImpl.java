@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Optional;
 
-import color.filter.ColorfilterListImpl;
 import color.filter.Filters;
 
 public class FileGetSettingImpl implements FileGetSetting {
@@ -36,6 +35,7 @@ public class FileGetSettingImpl implements FileGetSetting {
             colorFilter = dstream.readInt();
             if (colorFilter == Filters.AGE.getValue()) {
                 hue = Optional.of(dstream.readFloat());
+                System.out.println("COLOR FILE GET: " + hue.get());
             } else {
                 hue = Optional.empty();
             }
