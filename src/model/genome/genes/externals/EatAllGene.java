@@ -5,6 +5,8 @@ import java.util.Optional;
 import model.direction.Direction;
 import model.direction.DirectionDecryptor;
 import model.entity.Entity;
+import model.entity.EntityTypeNameEnum;
+import model.entity.cell.cellDead.CellDead;
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.genome.genes.steps.GenomeStepEnum;
@@ -17,11 +19,13 @@ import model.world.World;
  */
 public class EatAllGene extends AbstractExternalGene {
     private static final float ENERGY_PORTION = 0.5F;
+    private final int nutritionOfDeadCell;
     /**
      * @param world the current world of simulation.
      */
-    public EatAllGene(final World world) {
+    public EatAllGene(final World world, final int nutritionOfDeadCell) {
         super(world);
+        this.nutritionOfDeadCell = nutritionOfDeadCell;
     }
 
     @Override
@@ -30,11 +34,18 @@ public class EatAllGene extends AbstractExternalGene {
         final Direction direction = DirectionDecryptor.getDirection(parameter);
         final Optional<Entity> something = getEntityInDirection(cell.getX(), cell.getY(), direction);
 
-        final Optional<CellStandard> cellToAttack = tryCastToCellStandard(something);
-        if (cellToAttack.isPresent()) {
-            final int energyToAdd = Math.round(ENERGY_PORTION * cellToAttack.get().getEnergy());
-            cell.incrementEnergy(energyToAdd, EnergyTypeEnum.EATING);
-            getWorld().removeCell(cellToAttack.get().getX(), cellToAttack.get().getY());
+        if(something.isPresent() && something.get().getEntityType().equals(EntityTypeNameEnum.CELL)) {
+            final Optional<CellStandard> cellToAttack = tryCastToCellStandard(something);
+            if (cellToAttack.isPresent()) {
+                final int energyToAdd = Math.round(ENERGY_PORTION * cellToAttack.get().getEnergy());
+                cell.incrementEnergy(energyToAdd, EnergyTypeEnum.EATING);
+                getWorld().removeCell(cellToAttack.get().getX(), cellToAttack.get().getY());
+            }else {
+               if(something.get() instanceof CellDead) {
+                   cell.incrementEnergy(nutritionOfDeadCell, EnergyTypeEnum.EATING);
+                   getWorld().removeCell(something.get().getX(), something.get().getY());
+               }
+            }
         }
     }
 

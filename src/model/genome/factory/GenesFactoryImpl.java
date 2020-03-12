@@ -31,6 +31,7 @@ public class GenesFactoryImpl implements GenesFactory {
     private final int mutationRate;
     private final int mineralsAbsorption;
     private final int mineralsDepth;
+    private final int nutritionOfDeadCell;
 
     /**
      * @param genesData {@link GenesData} is a instance with the genes data utilized
@@ -44,6 +45,7 @@ public class GenesFactoryImpl implements GenesFactory {
         this.mutationRate = genesData.getMutationRate();
         this.mineralsAbsorption = genesData.getMineralsAbsorption();
         this.mineralsDepth = genesData.getMineralsDepth();
+        this.nutritionOfDeadCell = genesData.getNutritionOfDeadCell();
     }
 
     @Override
@@ -88,7 +90,7 @@ public class GenesFactoryImpl implements GenesFactory {
 
     @Override
     public final EatAllGene createEatAllGene() {
-        return new EatAllGene(world);
+        return new EatAllGene(world, nutritionOfDeadCell);
     }
 
     @Override

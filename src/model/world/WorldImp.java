@@ -40,8 +40,7 @@ public class WorldImp implements World {
      * @param width
      */
     public WorldImp(final int height, final int width) {
-        this.size.height = height;
-        this.size.width = width;
+        this.size = new Dimension(height, width);
          for (int i = 0; i < size.height; i++) {
             for (int j = 0; j < size.width; j++) {
                 SquareImp sq = new SquareImp();
@@ -50,7 +49,7 @@ public class WorldImp implements World {
         }
          for (int j = 0; j < size.width; j++) {
             this.getSquare(0, j).setEntity(new Stone(0, j, EntityTypeNameEnum.STONE));
-            this.getSquare(size.width - 1, j).setEntity(new Stone(size.height - 1, j, EntityTypeNameEnum.STONE));
+            this.getSquare(size.height - 1, j).setEntity(new Stone(size.height - 1, j, EntityTypeNameEnum.STONE));
         }
     }
 
