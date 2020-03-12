@@ -40,8 +40,7 @@ public class WorldImp implements World {
      * @param width
      */
     public WorldImp(final int height, final int width) {
-        this.size.height = height;
-        this.size.width = width;
+        this.size = new Dimension(height, width);
          for (int i = 0; i < size.height; i++) {
             for (int j = 0; j < size.width; j++) {
                 SquareImp sq = new SquareImp();

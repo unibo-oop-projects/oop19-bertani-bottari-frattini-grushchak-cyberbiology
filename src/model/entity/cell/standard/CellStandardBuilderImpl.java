@@ -80,6 +80,9 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * @return the builder
      */
     public CellStandardBuilder setGenome(final List<Integer> genome) {
+        System.out.println("aaaaaaaaaaaaaaa" + genome.size());
+        System.out.println("gene Decryptor" + this.cellData);
+        
         this.genome = new GenomeImpl(genome.size(), this.cellData.getGeneDecryptor(),
                 this.cellData.getNumberOfGenes());
         for (int i = 0; i < genome.size(); i++) {
