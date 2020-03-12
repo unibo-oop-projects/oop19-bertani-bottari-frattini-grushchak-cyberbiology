@@ -7,13 +7,11 @@ import model.entity.stone.Stone;
 import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.cellDead.CellDeadImpl;
-import model.entity.cell.standard.CellStandardBuilderImpl;
 import utilities.Pair;
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Random;
 
 
 public class WorldImp implements World {
@@ -54,14 +52,6 @@ public class WorldImp implements World {
             this.getSquare(0, j).setEntity(new Stone(0, j, EntityTypeNameEnum.STONE));
             this.getSquare(size.width - 1, j).setEntity(new Stone(size.height - 1, j, EntityTypeNameEnum.STONE));
         }
-
-         Random random = new Random();
-         int x = random.nextInt(this.size.height- 1 ) + 1;
-         int y = random.nextInt(this.size.width - 1) + 1;
-         if (this.getSquare(x, y).getEntity().isEmpty()) {
-             FirstCell cell = new FirstCell();
-             this.getSquare(x, y).setEntity((Entity) );
-         }
     }
 
     @Override
@@ -82,7 +72,7 @@ public class WorldImp implements World {
     public void tryMoveCell(final int x, final int y, final Direction direction) {
         int i = x + direction.movementAlongX();
         int j = y + direction.movementAlongY();
-        if (this.getSquare(i, j).getEntity().isPresent()) {
+        if (this.getSquare(i, j).getEntity().isEmpty()) {
             Optional<Entity> cell = this.getSquare(x, y).getEntity();
             if (cell.isPresent())
                 this.getSquare(i, j).setEntity(cell.get());
@@ -125,6 +115,8 @@ public class WorldImp implements World {
                 world.get(p).setEntity(cell);
                 counterAliveCells++;
             }
+            else
+                throw new IllegalStateException();
         }
     }
 
@@ -153,7 +145,7 @@ public class WorldImp implements World {
                     j = size.height - 1;
                 else if (j == size.height)
                     j = 0;
-                if (this.getSquare(x, y).getEntity().isPresent())
+                if (this.getSquare(i, j).getEntity().isEmpty())
                     return new Pair<>(i, j);
                 }
         }

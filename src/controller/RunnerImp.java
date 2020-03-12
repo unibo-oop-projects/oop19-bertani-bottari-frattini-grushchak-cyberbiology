@@ -2,12 +2,12 @@ package controller;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.CellTypeNameEnum;
 import model.world.GravityImp;
-import model.world.WorldImp;
+import model.world.World;
 
 public class RunnerImp implements Runner {
 
     @Override
-    public final void aliveCells(final WorldImp screen) {
+    public final void aliveCells(final World screen) {
         screen
         .getMap()
         .keySet()
@@ -18,7 +18,7 @@ public class RunnerImp implements Runner {
     }
 
     @Override
-    public final void deadCells(final WorldImp screen) {
+    public final void deadCells(final World screen) {
         GravityImp gravity = new GravityImp();
         screen
         .getMap()
