@@ -1,7 +1,6 @@
 package model.properties.cells;
 
 import model.genome.decryptor.GeneDecryptor;
-import model.genome.factory.GenesFactory;
 import model.genome.factory.GenesTable;
 
 /**
