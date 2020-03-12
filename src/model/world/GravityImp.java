@@ -17,7 +17,7 @@ public class GravityImp implements Gravity {
         int i = x + direction.movementAlongX();
         int j = y + direction.movementAlongY();
         if (screen.getMap().get(new Pair<>(i, j)).getEntity().isEmpty()) {
-            Entity cell = WorldImp.world.get(new Pair<>(x, y)).getEntity().get();
+            Entity cell = screen.getSquare(x, y).getEntity().get();
             screen.getMap().get(new Pair<>(i, j)).setEntity(cell);
         }
     }

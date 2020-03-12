@@ -42,7 +42,7 @@ public class TempSimulationController {
         
         Cell cell = new FirstCellImpl().build(world.getWorldHeight()/3, world.getWorldWidth()/2, cellData);
         
-        world.putCell(cell.getX(), cell.getY(), cell,DirectionDecryptor.getDirection(4));
+        world.putCell(cell.getX(), cell.getY(), cell, DirectionDecryptor.getDirection(4));
         
         new Thread(new Start(world)).start();
     }
