@@ -18,7 +18,7 @@ public class WorldImp implements World {
     /**
      * the map that contains the grid with all the cells 
      */
-    protected static Map<Pair <Integer, Integer>, SquareImp> world = new HashMap<>();
+    private static Map<Pair <Integer, Integer>, SquareImp> map = new HashMap<>();
     /**
      * tracks number of alive cells in all the world
      */
@@ -40,23 +40,22 @@ public class WorldImp implements World {
      * @param width
      */
     public WorldImp(final int height, final int width) {
-        this.size.height = height;
-        this.size.width = width;
+        this.size = new Dimension (height, width);
          for (int i = 0; i < size.height; i++) {
             for (int j = 0; j < size.width; j++) {
                 SquareImp sq = new SquareImp();
-                world.put(new Pair<>(i, j), sq);
+                map.put(new Pair<>(i, j), sq);
             }
         }
          for (int j = 0; j < size.width; j++) {
             this.getSquare(0, j).setEntity(new Stone(0, j, EntityTypeNameEnum.STONE));
-            this.getSquare(size.width - 1, j).setEntity(new Stone(size.height - 1, j, EntityTypeNameEnum.STONE));
+            this.getSquare(size.height - 1, j).setEntity(new Stone(size.height - 1, j, EntityTypeNameEnum.STONE));
         }
     }
 
     @Override
     public void makeCellDeath(final int x, final int y) {
-        Square sq = world.get(new Pair<>(x, y));
+        Square sq = map.get(new Pair<>(x, y));
         Entity celldead = new CellDeadImpl(x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
         sq.setEntity(celldead);
         counterDeadCells++;
@@ -112,7 +111,7 @@ public class WorldImp implements World {
         else {
             Pair<Integer, Integer> p = spaceAroundCell(x, y);
             if (p != null) {
-                world.get(p).setEntity(cell);
+                map.get(p).setEntity(cell);
                 counterAliveCells++;
             }
             else
@@ -155,7 +154,7 @@ public class WorldImp implements World {
 
     @Override
     public  Map<Pair<Integer, Integer>, SquareImp> getMap() {
-        return WorldImp.world;
+        return WorldImp.map;
     }
 
 
@@ -171,8 +170,13 @@ public class WorldImp implements World {
     }
 
     @Override
-    public SquareImp getSquare(final int x, final int y) {
-        return world.get(new Pair<>(x, y));
+    public SquareImp getSquare(final int x, int y) {
+        if (x < this.size.height) {
+            if (y >= this.size.width)
+                y = y - this.size.width;
+        return map.get(new Pair<>(x, y));
+        }
+        throw new IllegalStateException();
     }
 
     @Override
