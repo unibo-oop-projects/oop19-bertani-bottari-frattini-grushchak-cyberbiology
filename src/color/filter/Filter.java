@@ -1,12 +1,12 @@
 package color.filter;
 
 import java.awt.Color;
+import java.util.Optional;
 
-import model.world.Square;
-import utilities.Pair;
+import model.entity.Entity;
 
 public interface Filter {
 
-    Color getColor(Pair<Integer, Integer> pos);
+    Color getColor(Optional<Entity> square);
 
 }

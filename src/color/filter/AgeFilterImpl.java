@@ -1,11 +1,14 @@
 package color.filter;
 
 import java.awt.Color;
+import java.util.Optional;
 import java.util.Random;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
+import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
+import model.entity.cell.standard.CellStandard;
 import model.world.Square;
 import model.world.SquareImp;
 import model.world.World;
@@ -14,48 +17,59 @@ import utilities.Pair;
 import date.DataProgram;
 
 /**
- * Calculates the color of a given cell based on age.
- * Starting from a shade (VIOLET) it decreases its brightness as the cell ages.
+ * Calculate the color of a given square by calculating the color of cells according to age.
+ * STANDARD_CELL
+ * Starting from a shade chosen by the user decreases its brightness as the cell ages.
  * LIGHT COLORS -> YOUNG CELLS
  * DARK COLORS -> OLD CELLS
+ * 
+ * _CELL_DEATH_
+ * LightGrey default color
+ *  
+ * _STONE_
+ * DarkGray color 
  */
 public class AgeFilterImpl implements Filter {
 
-    private Random rand = new Random();
     private static final DataProgram data = new DataProgram();
     private static final int maxAge = data.getMaxAge();
     private float hue = data.getHueColor();
-    private static int cont = 0;
-    private static final World w = new WorldImp(data.getWordlHeight(), data.getWordlWidth());
 
     @Override
-    public final Color getColor(final Pair<Integer, Integer> pos) {
-       if(w.getSquare(pos.getX(), pos.getY()).getEntity().isEmpty()) {
-           
-            if( w.getCellType(pos.getX(), pos.getY()) == CellTypeNameEnum.CELL_STANDARD_ALIVE){
-                return 
-            }
+    public final Color getColor(Optional<Entity> square) {
+        Color color;
+       if(square.isEmpty()) {
+           color = colorEntity(square.get());
+       } else {
+           color = Color.LIGHT_GRAY;
        }
-      
-       EntityTypeNameEnum.
-        
-        /*/
-        if(!square.getEntity().
-                getEntity().isEmpty() && square.getEntity().....equal(EntityTypeNameEnum.CELL)) {
-           /*switch(square.getEntity().get()) {
-                case EntityTypeNameEnum.CELL:
-                    return Color.getHSBColor(hue, 1, brightness(square.getEntity().get().));
-                case EntityTypeNameEnum.STONE:
-                    return Color.BLACK;
-                default :
-                    return Color.LIGHT_GRAY;
-            }
-            //return Color.LIGHT_GRAY;
-        }*/
-        cont++;
-        //System.out.print(cont + " ");
-        return Color.getHSBColor(hue, 1, brightness(cont));
+        return color;
 
+    }
+
+    private Color colorEntity(Entity entity) {
+        Color entityColor;
+        switch(entity.getEntityType()) {
+            case CELL: entityColor = cellColor((Cell) entity); break;
+            case STONE: entityColor = Color.DARK_GRAY; break;
+            default: throw new IllegalStateException();         
+        }
+        return entityColor;
+    }
+
+    private Color cellColor(Cell cell) {
+        Color cellColor;
+        switch(cell.getCellTypeName()) {
+            case CELL_STANDARD_ALIVE: 
+                CellStandard cellstandard = (CellStandard) cell;
+                cellColor = Color.getHSBColor(hue, 1, brightness(cellstandard.getEnergy()));
+                break;
+            case CELL_DEAD:
+                cellColor = Color.LIGHT_GRAY;
+                break;
+            default: throw new IllegalStateException();
+        }
+        return cellColor;
     }
 
     private float brightness(final int age) {
