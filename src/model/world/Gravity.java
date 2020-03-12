@@ -7,6 +7,6 @@ public interface Gravity {
      * @param x
      * @param y
      */
-    void cellFallingDown (int x, int y);
+    void cellFallingDown(WorldImp screen, int x, int y);
 
 }

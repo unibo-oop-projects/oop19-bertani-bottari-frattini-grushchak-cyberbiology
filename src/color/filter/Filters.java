@@ -1,5 +1,8 @@
 package color.filter;
 
+import java.util.Arrays;
+import java.util.Optional;
+
 /**
  *describes all possible color filters in the program.
  */
@@ -28,5 +31,31 @@ public enum Filters {
     }
     public int getValue() {
         return value;
+    }
+
+    /**
+     *@param name with name of enum Filters
+     *@return enum Filter corresponding to the string inserted
+    */
+    public static Filters getEnum(final String name) {
+       Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getName().equals(name)).findFirst();
+       if (filter.isPresent()) {
+           return filter.get();
+       } else {
+           throw new IllegalArgumentException();
+       }
+    }
+
+    /**
+     *@param value with value of enum Filters
+     *@return enum Filter corresponding to the value inserted
+    */
+    public static Filters getEnum(final int value) {
+        Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getValue() == value).findFirst();
+        if (filter.isPresent()) {
+            return filter.get();
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
 }
