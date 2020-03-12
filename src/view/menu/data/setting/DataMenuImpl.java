@@ -1,71 +1,74 @@
 package view.menu.data.setting;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Toolkit;
+import java.io.File;
+import java.util.Optional;
+
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-
+import color.filter.Filters;
 import date.LanguageGet;
 import date.LanguageImpl;
+import file.data.input.FileSet;
+import file.data.input.FileSetImpl;
+import model.properties.defaultdata.WorldDefaultDataEnum;
+import utilities.DimensionComponent;
+import utilities.Icon;
+import view.start.world.Start;
 
 public class DataMenuImpl extends JFrame implements DataMenu {
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private final Dimension frameSize = new Dimension(screenSize.width / 3, (int) ((int) screenSize.height / 1.3));
     private LanguageGet l = new LanguageImpl();
-    private AddElem menuDesc = new AddMenuDescriptrion(l, frameSize);
-    private AddElem maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 1, 100);
-    private AddElem maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 1, 100);
-    private AddElem worldSize = new AddWorldSize(l);
-    private AddElem upDateview = new AddUpDateView(l);
-    private AddElem filterColor = new AddFilterColor(l);
+    private AddElem<JPanel, Integer> menuDesc = new AddMenuDescriptrion(l);
+    private AddElem<JPanel, Integer> maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 1, 100);
+    private AddElem<JPanel, Integer> maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 1, 100);
+    private AddElem<JPanel, Integer> worldHSize = new AddWorldSize(l.getkeyofbundle("SizeHWorld"), WorldDefaultDataEnum.WORLD_HEIGHT.getData());
+    private AddElem<JPanel, Integer> worldWSize = new AddWorldSize(l.getkeyofbundle("SizeWWorld"), WorldDefaultDataEnum.WORLD_WIDTH.getData());
+    private AddElem<JPanel, Integer> upDateview = new AddUpDateView(l);
+    private AddElem<JPanel, Integer> filterColor = new AddFilterColor(l);
  
     public DataMenuImpl() {
+        this.setIconImage(Icon.SETTING.getIcon().getImage());
         this.setTitle(l.getkeyofbundle("TitleMenu"));
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setSize(frameSize);
+        this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension());
         this.setLocationRelativeTo(null);
-        this.add(addElem());
-        this.showElem();
+        this.addElem();
     }
 
 
     private void setValue() {
-        System.out.println(maxEnergy.getValue());
-        System.out.println(maxSunLight.getValue());
-        System.out.println(worldSize.getValue());
-        System.out.println(upDateview.getValue());
-        System.out.println(filterColor.getValue());
+        FileSet f = new FileSetImpl();
+        int filterValue = filterColor.getValue();
+        if (filterValue == Filters.AGE.getValue()) {
+            AddElem<JFrame, Float> frame = new AddColorChoose(l);
+            frame.getElem();
+            f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), worldHSize.getValue(),
+                    worldWSize.getValue(), upDateview.getValue(), filterValue, Optional.of(frame.getValue()));
+        } else {
+            f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), worldHSize.getValue(),
+                    worldWSize.getValue(), upDateview.getValue(), filterValue);
+        }
     }
-
-
-    private void showElem() {
-        menuDesc.showElem();
-        maxEnergy.showElem();
-        maxSunLight.showElem();
-        worldSize.showElem();
-        upDateview .showElem();
-        filterColor.showElem();
-    }
-
 
     private JPanel addElem() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         this.getContentPane().add(BorderLayout.CENTER, panel);
 
-        panel.add(menuDesc.getelem());
-        panel.add(maxEnergy.getelem());
-        panel.add(maxSunLight.getelem());
-        panel.add(worldSize.getelem());
-        panel.add(upDateview.getelem());
-        panel.add(filterColor.getelem());
+        panel.add(menuDesc.getElem());
+        panel.add(maxEnergy.getElem());
+        panel.add(maxSunLight.getElem());
+        panel.add(worldHSize.getElem());
+        panel.add(worldWSize.getElem());
+        panel.add(upDateview.getElem());
+        panel.add(filterColor.getElem());
         panel.add(new JSeparator());
         panel.add(startButton()); 
         return panel;
@@ -78,7 +81,6 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         jb.addActionListener(a -> {
             setValue();
             this.dispose();
-                                                        /*FAR PARTIRE WORDL*/
         });
         panel.add(jb);
         return panel;

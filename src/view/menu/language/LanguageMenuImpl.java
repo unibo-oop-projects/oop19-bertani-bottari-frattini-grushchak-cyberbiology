@@ -1,9 +1,9 @@
 package view.menu.language;
 import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Toolkit;
+import java.awt.GridLayout;
 import java.io.File;
 import java.net.URL;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -14,10 +14,13 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+import javax.swing.JRadioButtonMenuItem;
 
 import date.LanguageSet;
 import date.LanguageImpl;
 import date.Languages;
+import utilities.DimensionComponent;
+import utilities.Icon;
 import view.menu.data.setting.DataMenu;
 import view.menu.data.setting.DataMenuImpl;
 
@@ -26,21 +29,20 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private final Dimension frameSize = new Dimension(screenSize.width / 4, screenSize.height / 3);
-    private final Dimension iconSize = new Dimension(frameSize.width / 11, frameSize.height);
-    private final List<JRadioButton> buttons = new LinkedList<>();
+    private final List<JRadioButtonMenuItem> buttons = new LinkedList<>();
 
     public LanguageMenuImpl() {
-        this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-        this.setSize(frameSize);
-
         JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         this.getContentPane().add(BorderLayout.CENTER, panel);
+        panel.add(addAll());
+        panel.add(addButtonStart());
 
-        panel.add(addLogo());
-        panel.add(addLanguage());
+        this.setIconImage(Icon.LOGO.getIcon().getImage());
+        this.setTitle("SELECT LANGUAGE");
+        //this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        this.pack();
+        this.setLocationRelativeTo(null);
 
     }
 
@@ -49,23 +51,34 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         this.setVisible(true);
     }
 
+    private JPanel addAll() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
+        panel.add(addLogo());
+        panel.add(addLanguage());
+        return panel;
+    }
+
     private JPanel addLogo() {
         final URL imgURL = ClassLoader.getSystemResource("image" + File.separator + "genomy.logo.png");
         final ImageIcon icon = new ImageIcon(imgURL);
         JPanel panel = new JPanel();
-        panel.setSize(iconSize);
+        panel.setSize(DimensionComponent.LOGO_IMAGE.getDimension());
         panel.add(new JLabel(icon));
         return panel;
     }
 
     private JPanel addLanguage() {
-        List<String> languages = new LinkedList<>(List.of(Languages.ITALIAN.getName(), Languages.ENGLISH.getName()));
-        JPanel panel = new JPanel();
+        JPanel panel = new JPanel(new GridLayout(2, 1));
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-        languages.forEach(l -> {
-            JRadioButton jb = new JRadioButton(l);
-            if (l.equals(Languages.ENGLISH.getName())) {
+        Arrays.asList(Languages.values()).forEach(l ->{
+            final URL iconURL = ClassLoader.getSystemResource("image" + File.separator + "language.flag." + l.getName() + ".png");
+            final ImageIcon icon = new ImageIcon(iconURL);
+            
+            JRadioButtonMenuItem jb = new JRadioButtonMenuItem("" + (l.getValue()+1), icon);
+            jb.setIcon(icon);
+            if (l.getValue() == Languages.ENGLISH.getValue()) {
                 jb.setSelected(true);
             }
             jb.addActionListener(a -> {
@@ -73,26 +86,24 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
                 jb.setSelected(true);
             });
             buttons.add(jb);
+            panel.add(jb);
         });
-
-        panel.add(new JLabel("Select language: "));
-        buttons.forEach(jb -> panel.add(jb));
-
-        panel.add(addButtonStart());
 
         return panel;
     }
 
-    private JButton addButtonStart() {
-        LanguageSet l = new LanguageImpl();
+    private JPanel addButtonStart() {
+        JPanel panel = new JPanel();
         JButton start = new JButton("START");
         start.addActionListener(a -> {
-            l.setcurrentbundle(buttons.stream().filter(jb -> jb.isSelected()).findFirst().get().getText());
+            LanguageSet l = new LanguageImpl();
+            l.setcurrentbundle(Integer.parseInt(buttons.stream().filter(jb -> jb.isSelected()).findFirst().get().getText())-1);
             this.dispose();
             DataMenu secondMenu = new DataMenuImpl();
             secondMenu.showDataMenu();
         });
-        return start;
+        panel.add(start);
+        return panel;
     }
 
 }
