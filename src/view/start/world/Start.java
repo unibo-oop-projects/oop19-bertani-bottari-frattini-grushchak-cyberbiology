@@ -14,7 +14,7 @@ public class Start implements Runnable {
 
     @Override
     public final void run() {
-        new TurnOver(world);
+        new TurnOver().start(world);
         ApplicationFrame f = new ApplicationFrameImpl(world);
         f.show();
         new ControlClockImpl().start(f.getClockView(), f.getWorld(), f.getButton());
