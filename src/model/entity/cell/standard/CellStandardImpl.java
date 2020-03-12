@@ -190,12 +190,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     @Override
-    public final CellStandardImpl makeChild() {
+    public final CellStandard makeChild() {
         this.check();
         this.energy = this.energy / 2;
         this.mineral = this.mineral / 2;
         var newCell = this.actions.dupicate(this);
-        newCell.age.resetAge();
+        newCell.resetAge();
 
         return newCell;
     }
@@ -232,5 +232,10 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         if (this.energy < 0) {
             this.energy = 0;
         }
+    }
+
+    @Override
+    public void resetAge() {
+        this.age.resetAge();
     }
 }

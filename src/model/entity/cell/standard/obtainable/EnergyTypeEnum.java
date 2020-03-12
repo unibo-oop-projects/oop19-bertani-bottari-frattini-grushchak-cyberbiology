@@ -17,5 +17,9 @@ public enum EnergyTypeEnum {
     /**
      * by transforming minerals into energy through a specific and mysterious gene.
      */
-    CONVERTING_MINERAL
+    CONVERTING_MINERAL,
+    /**
+     * gifted for other near cells,
+     */
+    ALTRUISM
 }

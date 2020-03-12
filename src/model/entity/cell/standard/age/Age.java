@@ -6,4 +6,8 @@ public interface Age {
      * @return the age
      */
     int getAge();
+    /**reset the age of the cell.
+     * 
+     */
+    void resetAge();
 }
