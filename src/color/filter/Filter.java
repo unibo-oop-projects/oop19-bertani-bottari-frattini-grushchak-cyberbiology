@@ -7,6 +7,9 @@ import model.entity.Entity;
 
 public interface Filter {
 
+    /*
+     * TO DO
+     */
     Color getColor(Optional<Entity> square);
 
 }

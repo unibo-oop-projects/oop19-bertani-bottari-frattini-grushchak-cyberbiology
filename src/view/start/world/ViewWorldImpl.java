@@ -10,7 +10,6 @@ import javax.swing.border.EtchedBorder;
 
 import color.filter.AgeFilterImpl;
 import color.filter.Filter;
-import color.filter.Filters;
 import date.DataProgram;
 import model.world.World;
 import utilities.DimensionComponent;
@@ -23,14 +22,14 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, 
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private final DataProgram data = new DataProgram();
     private int countUpDate = 0;
-    private final int width = data.getWordlWidth();
-    private final int height =  data.getWordlHeight();
+    private final int width = data.getWorldWidth();
+    private final int height =  data.getWorldHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
     private World world;
 
-    public ViewWorldImpl(World world) {
+    public ViewWorldImpl(final World world) {
         this.world = world;
         this.add(grid());
         this.setPreferredSize(size);
