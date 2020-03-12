@@ -12,19 +12,19 @@ import model.properties.cells.CellData;
 
 public class FirstCellImpl implements FirstCell {
     
-    private final  CellStandardBuilder firstCell = new CellStandardBuilderImpl();
+    private CellStandardBuilder firstCell;
     private final Random rand = new Random();
     private final List<Integer> list = new CircularLinkedList<Integer>();
     
     @Override
     public CellStandard build(int x, int y, CellData cellData) {
+        firstCell = new CellStandardBuilderImpl(cellData);
         return firstCell.setMineral(0)
                 .setEnergy(cellData.getMaxEnergy())
                 .setMineral(0)
                 .setActions(createAction(cellData))
                 .setDirection(DirectionDecryptor.getDirection(Math.abs(rand.nextInt())))
                 .setGenome(createGenoma(cellData))
-                .setCellData(cellData)
                 .build();
     }
     private ActionsManipulation createAction(CellData cellData) {

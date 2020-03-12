@@ -64,13 +64,21 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void setX(final int x) {
         this.check();
+<<<<<<< HEAD
+        this.setX(x);
+=======
         setX(x);
+>>>>>>> develop
     }
 
     @Override
     public final void setY(final int y) {
         this.check();
+<<<<<<< HEAD
+        this.setY(y);
+=======
         setY(y);
+>>>>>>> develop
     }
 
     @Override
@@ -191,7 +199,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.check();
         this.energy = this.energy / 2;
         this.mineral = this.mineral / 2;
-        var newCell = this.actions.dupicate(this);
+        var newCell = this.actions.dupicate(this, this.cellData);
         newCell.resetAge();
 
         return newCell;

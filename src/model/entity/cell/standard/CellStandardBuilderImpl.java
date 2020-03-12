@@ -14,6 +14,7 @@ import model.entity.cell.standard.genome.GenomeManipulation;
 import model.properties.cells.CellData;
 
 public class CellStandardBuilderImpl implements CellStandardBuilder {
+    
     private int x = 0;
     private int y = 0;
     private Direction direction = DirectionEnum.NORTH;
@@ -42,8 +43,11 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
 
     private CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
 
-    private CellData cellData = null;
+    private final CellData cellData;
 
+    public CellStandardBuilderImpl(final CellData cellData){
+        this.cellData=cellData;
+    }
     /**
      * @param direction the direction to set
      * @return the builder
@@ -95,21 +99,9 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
         this.actions = actions;
         return this;
     }
-
-    /**
-     * @param the cell data 
-     * @return the builder
-     */ 
-    @Override
-    public CellStandardBuilder setCellData(CellData cellData) {
-        this.cellData= cellData;
-        return this;
-    }
-
-
     @Override
     public final CellStandard build() {
-        if (this.cellData == null || this.actions == null) {
+        if (this.actions == null) {
             throw new IllegalStateException();
         }
         

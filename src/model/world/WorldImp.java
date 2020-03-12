@@ -48,8 +48,8 @@ public class WorldImp implements World {
             }
         }
          for (int j = 0; j < size.width; j++) {
-            this.getSquare(0, j).setEntity(new Stone(0, j, EntityTypeNameEnum.STONE));
-            this.getSquare(size.height - 1, j).setEntity(new Stone(size.height - 1, j, EntityTypeNameEnum.STONE));
+            this.getSquare(0, j).setEntity(new Stone(0, j));
+            this.getSquare(size.height - 1, j).setEntity(new Stone(size.height - 1, j));
         }
     }
 

@@ -29,13 +29,12 @@ public class CircularLinkedList<E> extends LinkedList<E> implements List<E> {
 
     private int round(final int index) {
         int count = index;
-        if (isEmpty()) {
+        if (this.isEmpty()) {
             throw new IndexOutOfBoundsException("The list is empty");
         }
         while (count < 0) {
             count = this.size() + count;
         }
-
         return count % size();
     }
 }

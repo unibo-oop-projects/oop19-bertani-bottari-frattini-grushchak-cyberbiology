@@ -15,8 +15,6 @@ public interface CellStandardBuilder {
     CellStandardBuilder setEnergy(int energy);
 
     CellStandardBuilder setMineral(int mineral);
-    
-    CellStandardBuilder setCellData(CellData cellData);
 
     CellStandardBuilder setGenome(List<Integer> genome);
 
