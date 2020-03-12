@@ -129,13 +129,13 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             this.genome.startGene(this);
         }
         // reproduce
-        if (this.mineral == this.cellData.getMaxMinerals()) {
-            this.actions.reproduce();
+        if (this.energy == this.cellData.getMaxEnergy()) {
+            this.actions.reproduce(this);
         }
     }
 
     private void suicide() {
-        this.actions.becomeDead();
+        this.actions.becomeDead(this);
     }
 
     private boolean energyDrain() {

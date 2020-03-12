@@ -60,8 +60,6 @@ public class WorldImp implements World {
          int y = random.nextInt(this.size.width - 1) + 1;
          if (this.getSquare(x, y).getEntity().isEmpty()) {
              FirstCell cell = new FirstCell();
-             
-             
              this.getSquare(x, y).setEntity((Entity) );
          }
     }
