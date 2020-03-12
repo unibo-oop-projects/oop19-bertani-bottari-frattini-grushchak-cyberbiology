@@ -6,10 +6,12 @@ import model.entity.EntityTypeNameEnum;
 
 public class Stone extends AbstractEntity implements Entity {
 
-    private final EntityTypeNameEnum entityTypeName = EntityTypeNameEnum.STONE;
-
-    public Stone(final int x, final int y, final EntityTypeNameEnum entityTypeName) {
-        super(x, y, entityTypeName);
+    public Stone(final int x, final int y) {
+        super(x, y);
     }
 
+    @Override
+    public EntityTypeNameEnum getEntityType() {
+        return EntityTypeNameEnum.STONE;
+    }
 }

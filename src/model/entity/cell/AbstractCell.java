@@ -4,20 +4,16 @@ import model.entity.AbstractEntity;
 import model.entity.EntityTypeNameEnum;
 
 public abstract class AbstractCell extends AbstractEntity implements Cell {
-
-    private final CellTypeNameEnum cellTypeName;
-    private final EntityTypeNameEnum entityTypeName = EntityTypeNameEnum.CELL;
-
-    protected AbstractCell(final int x, final int y, final EntityTypeNameEnum entityTypeName,
-            final CellTypeNameEnum cellTypeName) {
-        super(x, y, entityTypeName);
-        this.cellTypeName = cellTypeName;
+    
+    protected AbstractCell(int x, int y) {
+        super(x, y);
     }
-
+    @Override
+    public EntityTypeNameEnum getEntityType() {
+        return EntityTypeNameEnum.CELL;
+    }
     /**
      * @return the cellTypeName
      */
-    public CellTypeNameEnum getCellTypeName() {
-        return this.cellTypeName;
-    }
+    public abstract CellTypeNameEnum getCellTypeName();
 }
