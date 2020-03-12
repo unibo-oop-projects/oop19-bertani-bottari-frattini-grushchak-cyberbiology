@@ -7,14 +7,16 @@ import date.DataProgram;
 import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
+/*
+ * TO DO
+ */
+public abstract class FilterImpl implements Filter {
+    protected static final DataProgram DATA = new DataProgram();
 
-public abstract class FilterImpl implements Filter{
-    protected static final DataProgram data = new DataProgram();
-   
     @Override
-    public final Color getColor(Optional<Entity> square) {
-        Color color;
-       if(square.isEmpty()) {
+    public final Color getColor(final Optional<Entity> square) {
+       Color color;
+       if (square.isEmpty()) {
            color = colorEntity(square.get());
        } else {
            color = Color.LIGHT_GRAY;
@@ -23,19 +25,19 @@ public abstract class FilterImpl implements Filter{
 
     }
 
-    protected Color colorEntity(Entity entity) {
+    protected final Color colorEntity(final Entity entity) {
         Color entityColor;
-        switch(entity.getEntityType()) {
+        switch (entity.getEntityType()) {
             case CELL: entityColor = cellColor((Cell) entity); break;
             case STONE: entityColor = Color.DARK_GRAY; break;
-            default: throw new IllegalStateException();         
+            default: throw new IllegalStateException();
         }
         return entityColor;
     }
 
-    protected Color cellColor(Cell cell) {
+    protected final Color cellColor(final Cell cell) {
         Color cellColor;
-        switch(cell.getCellTypeName()) {
+        switch (cell.getCellTypeName()) {
             case CELL_STANDARD_ALIVE: 
                 cellColor = getCellStandardColor((CellStandard) cell);
                 break;
@@ -46,11 +48,10 @@ public abstract class FilterImpl implements Filter{
         }
         return cellColor;
     }
-    
-    protected Color getCellStandardColor(CellStandard cellstandard) {
+
+    protected Color getCellStandardColor(final CellStandard cellstandard) {
         return Color.BLACK;
     }
-    
-    
 
 }
+
