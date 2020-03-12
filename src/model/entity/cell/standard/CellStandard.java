@@ -29,9 +29,6 @@ public interface CellStandard extends Cell, Genome, Age, Action, Obtainable {
      * @param y the new y
      */
     void setY(int y);
-    
-    int getX();
-    int getY();
 
     /**
      * a standard getter to take the direction.

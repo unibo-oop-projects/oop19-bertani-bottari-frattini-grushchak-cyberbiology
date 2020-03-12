@@ -11,20 +11,14 @@ public abstract class AbstractEntity implements Entity {
      */
     private int y;
     /**
-     * the type of the entity.
-     */
-    private final EntityTypeNameEnum entityTypeName;
-
-    /**
      * 
      * @param x              the x of the entity
      * @param y              the y of the entity
      * @param entityTypeName the type of the entity
      */
-    protected AbstractEntity(final int x, final int y, final EntityTypeNameEnum entityTypeName) {
+    protected AbstractEntity(final int x, final int y) {
         this.x = x;
         this.y = y;
-        this.entityTypeName = entityTypeName;
     }
 
     /**
@@ -41,28 +35,21 @@ public abstract class AbstractEntity implements Entity {
         return this.y;
     }
     /**
-     * some entity can move like stone, but u can overwrite ;).
-     * 
-     * @param x
-     * the x
+     * @param x the x to set
      */
-    public void setX(final int x) {
-        throw new IllegalCallerException();
+    protected void setX(int x) {
+        this.x = x;
     }
+
     /**
-     * some entity can move like stone, but u can overwrite ;).
-     * 
-     * @param y
-     * the y
+     * @param y the y to set
      */
-    public void setY(final int y) {
-        throw new IllegalCallerException();
+    protected void setY(int y) {
+        this.y = y;
     }
 
     /**
      * @return the entityTypeName
      */
-    public EntityTypeNameEnum getEntityType() {
-        return this.entityTypeName;
-    }
+    public abstract EntityTypeNameEnum getEntityType();
 }

@@ -10,8 +10,6 @@ import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
-import model.entity.cell.standard.genome.Genome;
-import model.entity.cell.standard.genome.GenomeImpl;
 import model.entity.cell.standard.genome.GenomeManipulation;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.properties.cells.CellData;
@@ -21,7 +19,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
             final CellTypeNameEnum cellTypeName, final Direction direction, final int energy, final int mineral,
             final CellData cellData, final ActionsManipulation action, final GenomeManipulation genome) {
-        super(x, y, entityTypeName, cellTypeName);
+        super(x, y);
         this.direction = direction;
         this.energy = energy;
         this.mineral = mineral;
@@ -63,25 +61,16 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
     
-    private int x;
-    private int y;
-    
-    public final int getX() {
-        return this.x;
-    }
-    public final int getY() {
-        return this.y;
-    }
     @Override
     public final void setX(final int x) {
         this.check();
-        this.x = x;
+        this.setX(x);
     }
 
     @Override
     public final void setY(final int y) {
         this.check();
-        this.y = y;
+        this.setY(y);
     }
 
     @Override
@@ -245,5 +234,10 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public void resetAge() {
         this.age.resetAge();
+    }
+
+    @Override
+    public CellTypeNameEnum getCellTypeName() {
+        return CellTypeNameEnum.CELL_STANDARD_ALIVE;
     }
 }
