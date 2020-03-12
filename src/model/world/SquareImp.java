@@ -1,10 +1,7 @@
 package model.world;
 
-import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
-
 import java.util.Optional;
-
 import model.entity.Entity;
 
 public class SquareImp implements Square {

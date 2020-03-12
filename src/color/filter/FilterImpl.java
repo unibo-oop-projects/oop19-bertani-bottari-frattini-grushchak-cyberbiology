@@ -1,0 +1,56 @@
+package color.filter;
+
+import java.awt.Color;
+import java.util.Optional;
+
+import date.DataProgram;
+import model.entity.Entity;
+import model.entity.cell.Cell;
+import model.entity.cell.standard.CellStandard;
+
+public abstract class FilterImpl implements Filter{
+    protected static final DataProgram data = new DataProgram();
+   
+    @Override
+    public final Color getColor(Optional<Entity> square) {
+        Color color;
+       if(square.isEmpty()) {
+           color = colorEntity(square.get());
+       } else {
+           color = Color.LIGHT_GRAY;
+       }
+        return color;
+
+    }
+
+    protected Color colorEntity(Entity entity) {
+        Color entityColor;
+        switch(entity.getEntityType()) {
+            case CELL: entityColor = cellColor((Cell) entity); break;
+            case STONE: entityColor = Color.DARK_GRAY; break;
+            default: throw new IllegalStateException();         
+        }
+        return entityColor;
+    }
+
+    protected Color cellColor(Cell cell) {
+        Color cellColor;
+        switch(cell.getCellTypeName()) {
+            case CELL_STANDARD_ALIVE: 
+                cellColor = getCellStandardColor((CellStandard) cell);
+                break;
+            case CELL_DEAD:
+                cellColor = Color.LIGHT_GRAY;
+                break;
+            default: throw new IllegalStateException();
+        }
+        return cellColor;
+    }
+    
+    protected Color getCellStandardColor(CellStandard cellstandard) {
+        return Color.BLACK;
+    }
+    
+    
+
+}
