@@ -59,8 +59,13 @@ public class GenomeImpl implements GenomeManipulation {
 
     @Override
     public final void startGene(final CellStandard currentCell) {
-        this.geneDecryptor.getGene(this.current).launch(currentCell);
-        this.current++;
+        if (this.geneDecryptor.isGenePresent(this.genome.get(this.current))) {
+            this.geneDecryptor.getGene(this.genome.get(this.current)).launch(currentCell);
+            this.current++;
+        }else {
+            this.current+=this.genome.get(this.current);
+        }
+        
     }
 
     @Override

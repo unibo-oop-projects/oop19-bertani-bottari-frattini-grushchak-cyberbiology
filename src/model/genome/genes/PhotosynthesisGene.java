@@ -31,6 +31,7 @@ public class PhotosynthesisGene extends AbstractGeneDescription {
         if (depth  <= this.sunPenetration) {
             final float relativeDepth = cell.getY() / this.sunPenetration;
             final int energy = Math.round((1 -  relativeDepth) * this.sunEnergy);
+            System.out.print("the energy is"+ energy);
             cell.incrementEnergy(energy, EnergyTypeEnum.PHOTOSYNTHESIS);
         }
     }
