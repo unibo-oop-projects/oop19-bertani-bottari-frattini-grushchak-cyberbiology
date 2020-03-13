@@ -32,14 +32,14 @@ public interface World {
 
     /**
      * create a new dead cell in the given position
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      */
     void makeCellDeath(int x, int y);
 
     /**
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      * @return the square at the given position
      */
     SquareImp getSquare(int x, int y);
@@ -56,24 +56,24 @@ public interface World {
 
     /**
      * free the square at the given position
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      */
     void removeCell(int x, int y);
 
     /**
      * move the cell in the given direction and update its position
      * if the position is already occupated, method is aborted
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      * @param direction
      */
     void tryMoveCell(int x, int y, Direction direction);
 
     /**
      * check if there's at least one position free around the cell we want to move
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      * @return TRUE if there's at least one position free around the cell, FALSE otherwise
      */
     boolean isThereFreeSpaceAround(int x, int y);
@@ -81,23 +81,23 @@ public interface World {
     /**
      * add the child cell of the cell in the position (x, y) in the given direction, 
      * if the position is already taken, it puts the cell in another place around the mother cell
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      * @param cell
      * @param direction
      */
     void putCell(int x, int y, Entity cell, Direction direction);
 
     /**
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      * @return the type of the entity (cell or stone) in the given position (live or dead)
      */
     EntityTypeNameEnum getType(int x, int y);
 
     /** 
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      * @return the cell type of the square in the given position
      * @throws IllegalStateException if in the given position there's a stone or is empty
      */

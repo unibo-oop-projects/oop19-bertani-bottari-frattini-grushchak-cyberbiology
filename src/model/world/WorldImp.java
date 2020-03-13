@@ -47,9 +47,9 @@ public class WorldImp implements World {
                 map.put(new Pair<>(i, j), sq);
             }
         }
-         for (int j = 0; j < size.width; j++) {
-            this.getSquare(0, j).setEntity(new Stone(0, j));
-            this.getSquare(size.height - 1, j).setEntity(new Stone(size.height - 1, j));
+         for (int w = 0; w < size.width; w++) {
+            this.getSquare(w, 0).setEntity(new Stone(w, 0));
+            this.getSquare(w, size.height - 1).setEntity(new Stone(w, size.height - 1));
         }
     }
 
@@ -69,31 +69,37 @@ public class WorldImp implements World {
 
     @Override
     public final void tryMoveCell(final int x, final int y, final Direction direction) {
-        int i = x + direction.movementAlongX();
-        int j = y + direction.movementAlongY();
-        if (this.getSquare(i, j).getEntity().isEmpty()) {
+        int w = x + direction.movementAlongX();
+        int h = y + direction.movementAlongY();
+        if (w >= this.size.width || w < 0) {
+            w = Math.abs(w - this.size.width);
+        }
+        if (h >= this.size.height || h < 0) {
+            return;
+        }
+        if (this.getSquare(w, h).getEntity().isEmpty()) {
             Optional<Entity> cell = this.getSquare(x, y).getEntity();
             if (cell.isPresent()) {
-                this.getSquare(i, j).setEntity(cell.get());
+                this.getSquare(w, h).setEntity(cell.get());
             } else {
-                this.getSquare(i, j).setEntity(null);
+                this.getSquare(w, h).setEntity(null);
             }
         }
     }
 
     @Override
     public final boolean isThereFreeSpaceAround(final int x, final int y) {
-        for (int i = x - 1; i <= x + 1; i++) {
-            for (int j = y - 1; j <= y + 1; j++) {
-                if (i == x && j == y) {
+        for (int w = x - 1; w <= x + 1; w++) {
+            for (int h = y - 1; h <= y + 1; h++) {  //non faccio controlli per la y perchè in alto ed in basso ho i sassi
+                if (w == x && h == y) {
                     continue;
                 }
-                if (j < 0) {
-                    j = size.height - 1;
-                } else if (j == size.height) {
-                    j = 0;
+                if (w < 0) {
+                    w = this.size.width - 1;
+                } else if (w >= this.size.width) {
+                    w = 0;
                 }
-                Square sq = this.getSquare(i, j);
+                Square sq = this.getSquare(w, h);
                 if (sq == null) {
                     throw new IllegalStateException();
                 }
@@ -107,19 +113,27 @@ public class WorldImp implements World {
 
     @Override
     public final void putCell(final int x, final int y, final Entity cell, final Direction direction) {
-        int i = x + direction.movementAlongX();
-        int j = y + direction.movementAlongY();
-        if (this.getSquare(i, j).getEntity().isEmpty()) {
-            this.getSquare(i, j).setEntity(cell);
-            counterAliveCells++;
+        int w = x + direction.movementAlongX();
+        if (w >= this.size.width || w < 0) {
+            w = Math.abs(w - this.size.width);
         }
-        else {
-            Pair<Integer, Integer> p = spaceAroundCell(x, y);
-            if (p != null) {
+        int h = y + direction.movementAlongY();
+        if (h >= this.size.height - 1 || h <= 0) {
+            Pair<Integer, Integer> p = this.spaceAroundCell(x, y);
+            if (p.getX() != x && p.getY() != y) {
                 map.get(p).setEntity(cell);
                 counterAliveCells++;
-            } else {
-                throw new IllegalStateException();
+            }
+            return;
+        }
+        if (this.getSquare(h, w).getEntity().isEmpty()) {
+            this.getSquare(h, w).setEntity(cell);
+            counterAliveCells++;
+        } else {
+            Pair<Integer, Integer> p = spaceAroundCell(x, y);
+            if (p.getX() != x && p.getY() != y) {
+                map.get(p).setEntity(cell);
+                counterAliveCells++;
             }
         }
     }
@@ -129,7 +143,7 @@ public class WorldImp implements World {
         if (this.getSquare(x, y).getEntity().isPresent()) {
             return this.getSquare(x, y).getEntity().get().getEntityType();
         }
-        throw new IllegalStateException();
+        return null;
     }
 
     @Override
@@ -138,26 +152,32 @@ public class WorldImp implements World {
             Cell cell = (Cell) this.getSquare(x, y).getEntity().get();
             return cell.getCellTypeName();
         }
-            throw new IllegalStateException();
+            throw new IllegalStateException("not a cell!");
     }
 
+    /** 
+     * @param x width
+     * @param y height
+     * @return the coordinates of the first free square found around the given cell position
+     * if it doesn't find anything, returns the given coordinates
+     */
     private Pair<Integer, Integer> spaceAroundCell(final int x, final int y) {
-        for (int i = x - 1; i <= x + 1; i++) {
-            for (int j = y - 1; j <= y + 1; j++) {
-                if (i == x && j == y) {
+        for (int w = x - 1; w <= x + 1; w++) {
+            for (int h = y - 1; h <= y + 1; h++) {
+                if (w == x && h == y) {
                     continue;
                 }
-                if (j < 0) {
-                    j = size.height - 1;
-                } else if (j == size.height) {
-                    j = 0;
+                if (h < 0) {
+                    h = size.height - 1;
+                } else if (h == size.height) {
+                    h = 0;
                 }
-                if (this.getSquare(i, j).getEntity().isEmpty()) {
-                    return new Pair<>(i, j);
+                if (this.getSquare(w, h).getEntity().isEmpty()) {
+                    return new Pair<>(w, h);
                 }
                 }
         }
-        return null; 
+        return new Pair<>(x, y); 
     }
 
 
@@ -179,14 +199,15 @@ public class WorldImp implements World {
     }
 
     @Override
-    public final SquareImp getSquare(final int x, int y) {
-        if (x < this.size.height) {
-            if (y >= this.size.width) {
-                y = y - this.size.width;
+    public final SquareImp getSquare(final int x, final int y) {
+        int w = x;
+        if (y < this.size.height) {
+            if (x >= this.size.width) {
+                w = x - this.size.width;
             }
-        return map.get(new Pair<>(x, y));
+        return map.get(new Pair<>(w, y));
         }
-        throw new IllegalStateException();
+        throw new IllegalStateException("no square in this position!");
     }
 
     @Override
