@@ -72,7 +72,7 @@ public class WorldImp implements World {
         int w = x + direction.movementAlongX();
         int h = y + direction.movementAlongY();
         if (w >= this.size.width || w < 0) {
-            w = Math.abs(w - this.size.width);
+            w = Math.abs(Math.abs(w) - this.size.width);
         }
         if (h >= this.size.height || h < 0) {
             return;
@@ -99,6 +99,12 @@ public class WorldImp implements World {
                 } else if (w >= this.size.width) {
                     w = 0;
                 }
+                if (h < 0) {
+                    h = 0;
+                }
+                if (h >= this.size.height) {
+                    h = this.size.height - 1;
+                }
                 Square sq = this.getSquare(w, h);
                 if (sq == null) {
                     throw new IllegalStateException();
@@ -115,7 +121,7 @@ public class WorldImp implements World {
     public final void putCell(final int x, final int y, final Entity cell, final Direction direction) {
         int w = x + direction.movementAlongX();
         if (w >= this.size.width || w < 0) {
-            w = Math.abs(w - this.size.width);
+            w = Math.abs(Math.abs(w) - this.size.width);
         }
         int h = y + direction.movementAlongY();
         if (h >= this.size.height - 1 || h <= 0) {
@@ -167,11 +173,15 @@ public class WorldImp implements World {
                 if (w == x && h == y) {
                     continue;
                 }
-                if (h < 0) {
-                    h = size.height - 1;
-                } else if (h == size.height) {
-                    h = 0;
+                if (w >= size.width || w < 0) {
+                    w = Math.abs(Math.abs(w) - this.size.width);
                 }
+                if (h < 0) {
+                    h = 0;
+                } else if (h == size.height) {
+                    h = size.height - 1;
+                }
+                System.out.println(" " + w + " " + h);
                 if (this.getSquare(w, h).getEntity().isEmpty()) {
                     return new Pair<>(w, h);
                 }
@@ -202,8 +212,8 @@ public class WorldImp implements World {
     public final SquareImp getSquare(final int x, final int y) {
         int w = x;
         if (y < this.size.height) {
-            if (x >= this.size.width) {
-                w = x - this.size.width;
+            if (x >= this.size.width || x < 0) {
+                w = Math.abs(Math.abs(w) - this.size.width);
             }
         return map.get(new Pair<>(w, y));
         }
