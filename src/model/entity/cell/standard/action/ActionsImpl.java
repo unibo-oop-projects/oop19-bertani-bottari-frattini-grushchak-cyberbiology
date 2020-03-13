@@ -27,6 +27,7 @@ public class ActionsImpl implements ActionsManipulation {
                 .setEnergy(cell.getEnergy())
                 .setMineral(cell.getMineral())
                 .setGenome(cell.getGenome())
+                .setActions(cell.getAction())
                 .build();
     }
 
@@ -38,5 +39,10 @@ public class ActionsImpl implements ActionsManipulation {
     @Override
     public void becomeDead(CellStandard cell) {
         this.deathGene.launch(cell);
+    }
+
+    @Override
+    public ActionsManipulation getAction() {
+        return this;
     }
 }

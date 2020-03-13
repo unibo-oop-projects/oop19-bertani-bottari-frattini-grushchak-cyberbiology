@@ -115,8 +115,6 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
     @Override
     public final CellStandard build() {
         if (this.actions == null || this.genome == null) {
-            System.out.println("action = "+this.actions.toString());
-            System.out.println("genome = "+this.genome.toString());
             throw new IllegalStateException();
         }
 

@@ -240,4 +240,9 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public CellTypeNameEnum getCellTypeName() {
         return CellTypeNameEnum.CELL_STANDARD_ALIVE;
     }
+
+    @Override
+    public ActionsManipulation getAction() {
+        return this.actions.getAction();
+    }
 }
