@@ -101,6 +101,18 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
     }
 
     @Override
+    public CellStandardBuilder setX(int x) {
+        this.x=x;
+        return this;
+    }
+
+    @Override
+    public CellStandardBuilder setY(int y) {
+        this.y=y;
+        return this;
+    }
+
+    @Override
     public final CellStandard build() {
         if (this.actions == null || this.genome == null) {
             throw new IllegalStateException();
@@ -113,5 +125,6 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
         return new CellStandardImpl(x, y, EntityTypeNameEnum.CELL, cellTypeName, direction, energy, mineral, cellData,
                 actions, genome);
     }
+
 
 }

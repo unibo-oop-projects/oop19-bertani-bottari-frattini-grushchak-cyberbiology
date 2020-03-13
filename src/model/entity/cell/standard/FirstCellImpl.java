@@ -20,6 +20,8 @@ public class FirstCellImpl implements FirstCell {
     public CellStandard build(int x, int y, CellData cellData) {
         firstCell = new CellStandardBuilderImpl(cellData);
         return firstCell.setMineral(0)
+                .setX(x)
+                .setY(y)
                 .setEnergy(cellData.getMaxEnergy())
                 .setMineral(0)
                 .setActions(createAction(cellData))
