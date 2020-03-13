@@ -41,10 +41,10 @@ public class WorldImp implements World {
      */
     public WorldImp(final int height, final int width) {
         this.size = new Dimension(height, width);
-         for (int i = 0; i < size.height; i++) {
-            for (int j = 0; j < size.width; j++) {
-                SquareImp sq = new SquareImp();
-                map.put(new Pair<>(i, j), sq);
+         for (int w = 0; w < size.width; w++) {
+            for (int h = 0; h < size.height; h++) {
+                SquareImp sq = new SquareImp(Optional.empty());
+                map.put(new Pair<>(w, h), sq);
             }
         }
          for (int w = 0; w < size.width; w++) {
@@ -125,7 +125,7 @@ public class WorldImp implements World {
                 counterAliveCells++;
             }
             return;
-        }
+        }        
         if (this.getSquare(h, w).getEntity().isEmpty()) {
             this.getSquare(h, w).setEntity(cell);
             counterAliveCells++;

@@ -10,14 +10,18 @@ public class SquareImp implements Square {
      * the occupant of each square
      */
     private Optional<Entity> entity;
+    
+    public SquareImp(final Optional<Entity> entity) {
+        this.entity = entity;
+    }
 
     
     @Override
-    public Optional<Entity> getEntity() {
+    public final Optional<Entity> getEntity() {
         return this.entity;
     }
     
-    public CellStandard getCell() {
+    public final CellStandard getCell() {
         if (this.entity.isPresent())
             return (CellStandard) this.entity.get();
         return null;

@@ -41,8 +41,6 @@ public class TempSimulationController {
         CellData cellData = cellDataBuilder.build();
         
         Cell cell = new FirstCellImpl().build(world.getWorldWidth()/2, world.getWorldHeight()/3, cellData);
-        System.out.println(" " + cell.getX() + " " + cell.getY());
-        System.out.println(" " + world.getWorldHeight() + " " + world.getWorldWidth());
         world.putCell(cell.getX(), cell.getY(), cell, DirectionDecryptor.getDirection(4));
         
         new Thread(new Start(world)).start();
