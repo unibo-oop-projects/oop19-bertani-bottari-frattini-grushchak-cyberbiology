@@ -181,7 +181,6 @@ public class WorldImp implements World {
                 } else if (h == size.height) {
                     h = size.height - 1;
                 }
-                System.out.println(" " + w + " " + h);
                 if (this.getSquare(w, h).getEntity().isEmpty()) {
                     return new Pair<>(w, h);
                 }
