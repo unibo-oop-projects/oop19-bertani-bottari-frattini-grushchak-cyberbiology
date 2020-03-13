@@ -105,7 +105,6 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
         this.check();
         if (value < 0) {
-            System.out.println("the energy is"+ value);
             throw new IllegalArgumentException();
         }
         this.energy += value;
