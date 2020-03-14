@@ -11,6 +11,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import color.filter.Filters;
+import controller.TempSimulationController;
 import date.LanguageGet;
 import date.LanguageImpl;
 import file.data.input.FileSet;
@@ -83,6 +84,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         jb.addActionListener(a -> {
             setValue();
             this.dispose();
+            new TempSimulationController();
         });
         panel.add(jb);
         return panel;
