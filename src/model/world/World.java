@@ -41,6 +41,7 @@ public interface World {
      * @param x width
      * @param y height
      * @return the square at the given position
+     * @throws NoSquareException if the square doesn't exist
      */
     SquareImp getSquare(int x, int y);
     
@@ -67,6 +68,7 @@ public interface World {
      * @param x width
      * @param y height
      * @param direction
+     * @throws CantMoveinDirectionException if all the position around the cell are occuped
      */
     void tryMoveCell(int x, int y, Direction direction);
 
@@ -86,7 +88,7 @@ public interface World {
      * @param cell
      * @param direction
      */
-    void putCell(int x, int y, Entity cell, Direction direction);
+    void putChild(int x, int y, Entity cell, Direction direction);
 
     /**
      * @param x width
@@ -102,6 +104,14 @@ public interface World {
      * @throws IllegalStateException if in the given position there's a stone or is empty
      */
     CellTypeNameEnum getCellType(int x, int y);
+    
+    /**
+     * put a cell in the given postion
+     * @param x
+     * @param y
+     * @param cell
+     */
+    void putCell(int x, int y, Entity cell);
 
  }
 
