@@ -28,7 +28,7 @@ public abstract class FilterImpl implements Filter {
         switch (entity.getEntityType()) {
             case CELL: entityColor = cellColor((Cell) entity); break;
             case STONE: entityColor = Color.DARK_GRAY; break;
-            default: throw new IllegalStateException();
+            default: throw new IllegalArgumentException ("TIPO DI ENTITY INESISTENTE");
         }
         return entityColor;
     }
@@ -42,7 +42,7 @@ public abstract class FilterImpl implements Filter {
             case CELL_DEAD:
                 cellColor = Color.LIGHT_GRAY;
                 break;
-            default: throw new IllegalStateException();
+            default: throw new IllegalArgumentException ("TIPO DI CELL INESISTENTE");
         }
         return cellColor;
     }
