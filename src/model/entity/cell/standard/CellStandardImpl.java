@@ -1,6 +1,5 @@
 package model.entity.cell.standard;
 
-import java.nio.channels.IllegalBlockingModeException;
 import java.util.List;
 
 import model.direction.Direction;
@@ -115,8 +114,10 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void run() {
         this.check();
         // age
+        System.out.println("my name is"+this.toString());
         this.age.increment();
         if (this.age.isDead()) {
+            System.out.println("i am dead at age: " + this.getAge());
             suicide();
         }else {
             // energy and gene
@@ -202,7 +203,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     private void check() {
         if (!this.active) {
-            throw new IllegalCellDeactive();
+            throw new IllegalCellDeactiveException("you can't call me, I'm dead, leave me alone!");
         }
     }
 
