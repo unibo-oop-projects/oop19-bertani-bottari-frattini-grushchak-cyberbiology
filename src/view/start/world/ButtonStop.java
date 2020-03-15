@@ -5,7 +5,7 @@ import javax.swing.JButton;
 
 import view.menu.data.setting.AddElem;
 
-public class ButtonStop extends JButton implements AddElem<JButton, Boolean> {
+public class ButtonStop extends JButton implements AddElem<Boolean> {
     /**
      */
     private static final long serialVersionUID = 8014170244013908482L;

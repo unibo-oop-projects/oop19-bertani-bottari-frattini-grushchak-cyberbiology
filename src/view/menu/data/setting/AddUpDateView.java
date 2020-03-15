@@ -12,14 +12,14 @@ import javax.swing.JSeparator;
 import date.LanguageGet;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 
-public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
+public class AddUpDateView extends JPanel implements AddElem<Integer> {
 
     /**
      */
     private static final long serialVersionUID = -3059697665791907178L;
-    private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue();      
+    private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue();
     private LanguageGet l;
-    private JCheckBox cbDefault = new JCheckBox("" + value);                 
+    private JCheckBox cbDefault = new JCheckBox("" + value);
     private JCheckBox cbOther;
 
     public AddUpDateView(final LanguageGet l) {
@@ -92,7 +92,7 @@ public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
         boolean exceptionVerificate = false;
         try {
             value = Integer.parseInt(input); 
-            if(value < ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue() ||
+            if (value < ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue() ||
                     value > ViewDefaultDataEnum.UPDATE_VIEW.getData().getMaximumValue()) {
                 exceptionVerificate = true;
                 defaltvalue();

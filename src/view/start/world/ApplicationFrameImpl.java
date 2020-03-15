@@ -13,9 +13,9 @@ import view.menu.data.setting.AddElem;
 
 public class ApplicationFrameImpl implements ApplicationFrame {
 
-    private AddElem<JButton, Boolean> stop = new ButtonStop();
-    private AddElem<JPanel, Integer> world;
-    private AddElem<JPanel, JLabel> clockPanel = new ViewClock();
+    private AddElem<Boolean> stop = new ButtonStop();
+    private AddElem<Integer> world;
+    private AddElem<JLabel> clockPanel = new ViewClock();
     private JFrame startFrame = new JFrame();
 
     public ApplicationFrameImpl(World worldImpl) {
@@ -36,12 +36,12 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     }
 
     @Override
-    public final AddElem<JButton, Boolean> getButton() {
+    public final AddElem<Boolean> getButton() {
         return stop;
     }
 
     @Override
-    public final AddElem<JPanel, JLabel> getClockView() {
+    public final AddElem<JLabel> getClockView() {
         return clockPanel;
     }
 

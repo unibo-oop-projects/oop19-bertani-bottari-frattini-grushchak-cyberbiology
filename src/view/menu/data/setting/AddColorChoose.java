@@ -1,31 +1,24 @@
 package view.menu.data.setting;
 
 import java.awt.Color;
-import java.awt.Dimension;
-import java.io.File;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import controller.TempSimulationController;
 import date.LanguageGet;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;
-import view.start.world.Start;
 
-public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
+public class AddColorChoose extends JFrame implements AddElem<Float> {
     /**
      * 
      */

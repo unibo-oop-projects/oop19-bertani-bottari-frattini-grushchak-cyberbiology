@@ -5,12 +5,9 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-import date.LanguageGet;
 import model.properties.defaultdata.DefaultDataContainer;
-import model.properties.defaultdata.WorldDefaultDataEnum;
 
-public class AddWorldSize extends JPanel implements AddElem<JPanel, Integer> {
-
+public class AddWorldSize extends JPanel implements AddElem<Integer> {
     /**
      */
     private static final long serialVersionUID = -4009059151616472243L;

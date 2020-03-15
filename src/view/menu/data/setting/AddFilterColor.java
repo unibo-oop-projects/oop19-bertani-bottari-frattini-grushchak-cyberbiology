@@ -9,24 +9,22 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import color.filter.Filters;
 import date.LanguageGet;
 
-public class AddFilterColor extends JPanel implements AddElem<JPanel, Integer> {
-
+public class AddFilterColor extends JPanel implements AddElem<Integer> {
     /**
      */
     private static final long serialVersionUID = 2751971486480470019L;
     private int value = Filters.AGE.getValue();
     private final JButton colorChoose = new JButton();
     private final LanguageGet l;
-    private final AddElem<JFrame, Float> frameColorChoose;
+    private final AddElem<Float> frameColorChoose;
 
-    public AddFilterColor(final LanguageGet l, final AddElem<JFrame, Float> frameColorChoose) {
+    public AddFilterColor(final LanguageGet l, final AddElem<Float> frameColorChoose) {
         this.frameColorChoose = frameColorChoose;
         this.l = l;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
