@@ -4,7 +4,7 @@ package model.entity.cell.standard;
  * when u call a standard cell for make some action and the cell is dead.
  *
  */
-public class IllegalCellDeactive extends RuntimeException {
+public class IllegalCellDeactiveException extends RuntimeException {
 
     /**
      * 
@@ -13,7 +13,10 @@ public class IllegalCellDeactive extends RuntimeException {
     
     /**
      * Constructs an instance of this class.
+     * @param string 
      */
-    public IllegalCellDeactive() { }
+    public IllegalCellDeactiveException(String string) {
+        super(string);
+    }
 
 }
