@@ -19,6 +19,7 @@ public class DeathGene extends AbstractExternalGene {
     @Override
     public final void launch(final CellStandard cell) {
         getWorld().makeCellDeath(cell.getX(), cell.getY());
+        cell.deactive();
     }
 
     @Override

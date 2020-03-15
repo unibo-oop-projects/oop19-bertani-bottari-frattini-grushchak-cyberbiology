@@ -9,11 +9,11 @@ public enum GenesDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains the minimum, maximum and default cost of cellular reproduction.
      */
-    REPRODUCTION_COST(new DefaultDataContainerImpl(0, 500, 200)),
+    REPRODUCTION_COST(new DefaultDataContainerImpl(0, 500, 100)),
     /**
      * Contains the minimum, maximum and default sun energy in simulation.
      */
-    SUN_ENERGY(new DefaultDataContainerImpl(0, 15, 8)),
+    SUN_ENERGY(new DefaultDataContainerImpl(0, 15, 14)),
     /**
      * Contains the minimum, maximum and default value of minerals that can be
      * absorbed by cell in one turn.
