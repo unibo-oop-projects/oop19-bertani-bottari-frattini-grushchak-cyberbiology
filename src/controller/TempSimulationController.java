@@ -1,7 +1,7 @@
 package controller;
 
 import model.entity.cell.Cell;
-import model.entity.cell.standard.FirstCellImpl;
+import model.entity.cell.standard.firstCell.FirstCellImpl;
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesFactory;
