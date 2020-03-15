@@ -7,6 +7,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
+import javax.xml.crypto.Data;
 
 import color.filter.Filters;
 import controller.TempSimulationController;
@@ -15,6 +16,7 @@ import date.LanguageImpl;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
+import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 import utilities.DimensionComponent;
@@ -24,10 +26,14 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
+    private final DefaultDataContainer sunRange = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
+    private final DefaultDataContainer energyRange = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
     private LanguageGet l = new LanguageImpl();
     private AddElem<Integer> menuDesc = new AddMenuDescriptrion(l);
-    private AddElem<Integer> maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 1, 100, CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue());
-    private AddElem<Integer> maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 1, 100, GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue());
+    private AddElem<Integer> maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 
+            energyRange.getMinimumValue(), energyRange.getMaximumValue(), energyRange.getDafaultValue());
+    private AddElem<Integer> maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 
+            sunRange.getMinimumValue(), sunRange.getMaximumValue(), sunRange.getDafaultValue());
     private AddElem<Integer> worldHSize = new AddWorldSize(l.getkeyofbundle("SizeHWorld"), WorldDefaultDataEnum.WORLD_HEIGHT.getData());
     private AddElem<Integer> worldWSize = new AddWorldSize(l.getkeyofbundle("SizeWWorld"), WorldDefaultDataEnum.WORLD_WIDTH.getData());
     private AddElem<Integer> upDateview = new AddUpDateView(l);

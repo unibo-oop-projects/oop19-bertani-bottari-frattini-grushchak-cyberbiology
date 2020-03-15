@@ -67,10 +67,9 @@ public class AddFilterColor extends JPanel implements AddElem<Integer> {
 
     private JPanel buttonColor() {
         final JPanel panel = new JPanel();
-        final JPanel panelLable = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panelLable.add(new JLabel(l.getkeyofbundle("Colorchoose")));
-        panel.add(panelLable);
+        final JLabel text = new JLabel(l.getkeyofbundle("Colorchoose"));
+        text.setAlignmentX(CENTER_ALIGNMENT);
+        panel.add(text);
         colorChoose.setText(l.getkeyofbundle("Click"));
         colorChoose.setAlignmentX(CENTER_ALIGNMENT);
         colorChoose.addActionListener(l -> frameColorChoose.getElem());
