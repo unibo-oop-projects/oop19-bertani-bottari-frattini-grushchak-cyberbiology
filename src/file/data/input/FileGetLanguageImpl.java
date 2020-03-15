@@ -7,7 +7,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
-import date.Languages;
+
+import data.Languages;
 
 public class FileGetLanguageImpl implements FileGetLanguage{
     private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.language.txt");

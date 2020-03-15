@@ -1,4 +1,4 @@
-package date;
+package data;
 
 import java.util.Locale;
 import java.util.ResourceBundle;

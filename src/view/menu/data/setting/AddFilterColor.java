@@ -13,7 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import color.filter.Filters;
-import date.LanguageGet;
+import data.LanguageGet;
 
 public class AddFilterColor extends JPanel implements AddElem<Integer> {
     /**

@@ -1,6 +1,6 @@
 package file.data.input;
 
-import date.Languages;
+import data.Languages;
 
 public interface FileGetLanguage {
 

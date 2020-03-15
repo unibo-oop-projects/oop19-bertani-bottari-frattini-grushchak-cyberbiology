@@ -11,7 +11,7 @@ import javax.swing.border.EtchedBorder;
 import color.filter.AgeFilter;
 import color.filter.EnergyFilter;
 import color.filter.Filter;
-import date.DataProgram;
+import data.DataProgramImpl;
 import model.world.World;
 import utilities.DimensionComponent;
 import utilities.Pair;
@@ -21,7 +21,7 @@ import view.menu.data.setting.AddElem;
 public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<Integer> {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
-    private final DataProgram data = new DataProgram();
+    private final DataProgramImpl data = new DataProgramImpl();
     private int countUpDate = 0;
     private final int width = data.getWorldWidth();
     private final int height =  data.getWorldHeight();

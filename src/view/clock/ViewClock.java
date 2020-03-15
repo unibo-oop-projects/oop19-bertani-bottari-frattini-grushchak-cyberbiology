@@ -7,8 +7,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import date.LanguageGet;
-import date.LanguageImpl;
+import data.LanguageGet;
+import data.LanguageImpl;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElem;
 

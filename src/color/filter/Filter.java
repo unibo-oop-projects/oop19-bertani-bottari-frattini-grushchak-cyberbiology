@@ -7,7 +7,8 @@ import model.entity.Entity;
 
 /**
  * Graphic object that allows to calculate the colors of the entities in the world 
- * according to the type of entities and their characteristics
+ * according to the type of entities and their characteristics.
+ * 
  */
 public interface Filter {
 
@@ -17,7 +18,7 @@ public interface Filter {
      * dead cell -> light grey
      * cell standard-> returns color according to the chosen filter and its characteristics
      * @param square the entity of which you want to know the color
-     * @returns the color of entity
+     * @return the color of entity
      * @throws IllegalArgumentException if the cell type is not one of the existing types 
      */
     Color getColor(Optional<Entity> square);

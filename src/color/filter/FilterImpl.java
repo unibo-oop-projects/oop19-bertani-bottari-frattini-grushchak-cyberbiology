@@ -3,13 +3,13 @@ package color.filter;
 import java.awt.Color;
 import java.util.Optional;
 
-import date.DataProgram;
+import data.DataProgramImpl;
 import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
 
 public abstract class FilterImpl implements Filter {
-    protected static final DataProgram DATA = new DataProgram();
+    protected static final DataProgramImpl DATA = new DataProgramImpl();
 
     @Override
     public final Color getColor(final Optional<Entity> square) {
@@ -28,7 +28,7 @@ public abstract class FilterImpl implements Filter {
         switch (entity.getEntityType()) {
             case CELL: entityColor = cellColor((Cell) entity); break;
             case STONE: entityColor = Color.DARK_GRAY; break;
-            default: throw new IllegalArgumentException ("TIPO DI ENTITY INESISTENTE");
+            default: throw new IllegalArgumentException("TIPO DI ENTITY INESISTENTE");
         }
         return entityColor;
     }
@@ -42,7 +42,7 @@ public abstract class FilterImpl implements Filter {
             case CELL_DEAD:
                 cellColor = Color.LIGHT_GRAY;
                 break;
-            default: throw new IllegalArgumentException ("TIPO DI CELL INESISTENTE");
+            default: throw new IllegalArgumentException("TIPO DI CELL INESISTENTE");
         }
         return cellColor;
     }

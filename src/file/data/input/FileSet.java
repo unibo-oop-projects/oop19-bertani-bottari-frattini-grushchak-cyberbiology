@@ -2,7 +2,7 @@ package file.data.input;
 
 import java.util.Optional;
 
-import date.Languages;
+import data.Languages;
 
 public interface FileSet {
 

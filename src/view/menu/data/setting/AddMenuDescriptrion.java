@@ -5,7 +5,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import date.LanguageGet;
+import data.LanguageGet;
 import utilities.DimensionComponent;
 
 public class AddMenuDescriptrion extends JPanel implements AddElem<Integer> {

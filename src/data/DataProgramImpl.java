@@ -1,4 +1,4 @@
-package date;
+package data;
 
 import color.filter.Filters;
 import file.data.input.FileGetSetting;
@@ -8,7 +8,7 @@ import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 
-public class DataProgram {
+public class DataProgramImpl implements DataProgram {
     private int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue();
     private int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue();
     private int upDateView = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue();
@@ -19,17 +19,11 @@ public class DataProgram {
     private float hueColor = 0;
     private FileGetSetting file = new FileGetSettingImpl();
 
-    /**
-     * @return the maxAge
-     */
-    public int getMaxAge() {
+    public final int getMaxAge() {
         return maxAge;
     }
 
-    /**
-     * @return the hueColor
-     */
-    public float getHueColor() {
+    public final float getHueColor() {
         if (hueColor != file.getHue()) {
             hueColor = file.getHue();
             System.out.println("IN CHECK DATA: " + hueColor);
@@ -37,60 +31,42 @@ public class DataProgram {
         return hueColor;
     }
 
-    /**
-     * @return the maxEnergy
-     */
-    public int getMaxEnergy() {
+    public final int getMaxEnergy() {
         if (maxAge != file.getMaxEnery()) {
             maxAge = file.getMaxEnery();
         }
         return maxEnergy;
     }
 
-    /**
-     * @return the maxLight
-     */
-    public int getMaxLight() {
+    public final int getMaxLight() {
         if (maxLight != file.getSunLight()) {
             maxLight = file.getSunLight();
         }
         return maxLight;
     }
 
-    /**
-     * @return the upDateView
-     */
-    public int getUpDateView() {
+    public final int getUpDateView() {
         if (upDateView != file.getUpDateFrame()) {
             upDateView = file.getUpDateFrame();
         }
         return upDateView;
     }
 
-    /**
-     * @return the colorFilter
-     */
-    public Filters getColorFilter() {
+    public final Filters getColorFilter() {
         if (colorFilter != file.getColorFilter()) {
             colorFilter = file.getColorFilter();
         }
         return colorFilter;
     }
 
-    /**
-     * @return the wordlHeight
-     */
-    public int getWorldHeight() {
+    public final int getWorldHeight() {
         if (worldHeight != file.getHeightWorld()) {
             worldHeight = file.getHeightWorld();
         }
         return worldHeight;
     }
 
-    /**
-     * @return the wordlWidth
-     */
-    public int getWorldWidth() {
+    public final int getWorldWidth() {
         if (worldWidth != file.getWidthWorld()) {
             worldWidth = file.getWidthWorld();
         }

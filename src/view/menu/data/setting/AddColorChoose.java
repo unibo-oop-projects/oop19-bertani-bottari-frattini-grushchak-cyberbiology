@@ -13,7 +13,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import date.LanguageGet;
+import data.LanguageGet;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;

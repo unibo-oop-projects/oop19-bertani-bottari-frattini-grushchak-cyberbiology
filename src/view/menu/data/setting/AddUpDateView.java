@@ -9,7 +9,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import date.LanguageGet;
+import data.LanguageGet;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 
 public class AddUpDateView extends JPanel implements AddElem<Integer> {

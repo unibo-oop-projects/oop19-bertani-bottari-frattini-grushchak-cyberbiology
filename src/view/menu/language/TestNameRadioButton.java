@@ -6,7 +6,7 @@ import java.util.Arrays;
 
 import org.junit.jupiter.api.Test;
 
-import date.Languages;
+import data.Languages;
 
 class TestNameRadioButton {
 

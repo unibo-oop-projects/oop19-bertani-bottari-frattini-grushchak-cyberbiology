@@ -6,6 +6,7 @@ import model.entity.cell.standard.CellStandard;
 /**
  * Calculates the color of a standard cell according to its age,
  * the hue is set by default or by the user.
+ * 
  */
 public class AgeFilter extends FilterImpl implements Filter {
 
