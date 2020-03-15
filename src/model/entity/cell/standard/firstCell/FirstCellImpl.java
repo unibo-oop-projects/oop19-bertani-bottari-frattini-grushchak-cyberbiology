@@ -1,9 +1,12 @@
-package model.entity.cell.standard;
+package model.entity.cell.standard.firstCell;
 
 import java.util.List;
 import java.util.Random;
 
 import model.direction.DirectionDecryptor;
+import model.entity.cell.standard.CellStandard;
+import model.entity.cell.standard.CellStandardBuilder;
+import model.entity.cell.standard.CellStandardBuilderImpl;
 import model.entity.cell.standard.action.ActionsImpl;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.genome.CircularLinkedList;

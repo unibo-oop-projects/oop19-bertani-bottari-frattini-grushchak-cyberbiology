@@ -38,6 +38,7 @@ public class ActionsImpl implements ActionsManipulation {
 
     @Override
     public void becomeDead(CellStandard cell) {
+        System.out.println("i want to die, pls my age");
         this.deathGene.launch(cell);
     }
 

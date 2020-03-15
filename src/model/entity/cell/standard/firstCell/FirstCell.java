@@ -1,5 +1,6 @@
-package model.entity.cell.standard;
+package model.entity.cell.standard.firstCell;
 
+import model.entity.cell.standard.CellStandard;
 import model.properties.cells.CellData;
 
 /**

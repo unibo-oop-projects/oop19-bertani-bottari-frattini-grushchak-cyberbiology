@@ -54,4 +54,14 @@ public interface CellStandard extends Cell, Genome, Age, Action, Obtainable {
      *  a copy of the cell
      */
     CellStandard makeChild();
+    /**
+     * 
+     * @return
+     * @true if the cell is active
+     */
+    boolean getState();
+    /**
+     * make the cell active = false
+     */
+    void deactive();
 }

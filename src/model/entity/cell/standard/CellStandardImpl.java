@@ -30,7 +30,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.active = true;
     }
 
-    private boolean active = false;
+    private boolean active = true;
     private final CellData cellData;
     /**
      * the direction of the cell.
@@ -58,8 +58,6 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * Actions are some action that the cell can do.
      */
     private final ActionsManipulation actions;
-
-    private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
     
     @Override
     public final void setX(final int x) {
@@ -120,14 +118,15 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.age.increment();
         if (this.age.isDead()) {
             suicide();
-        }
-        // energy and gene
-        if (energyDrain()) {
-            this.genome.startGene(this);
-        }
-        // reproduce
-        if (this.energy == this.cellData.getMaxEnergy()) {
-            this.actions.reproduce(this);
+        }else {
+            // energy and gene
+            if (energyDrain()) {
+                this.genome.startGene(this);
+            }
+            // reproduce
+            if (this.energy == this.cellData.getMaxEnergy()) {
+                this.actions.reproduce(this);
+            }
         }
     }
 
@@ -203,7 +202,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     private void check() {
         if (!this.active) {
-            throw new IllegalBlockingModeException();
+            throw new IllegalCellDeactive();
         }
     }
 
@@ -244,5 +243,15 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public ActionsManipulation getAction() {
         return this.actions.getAction();
+    }
+
+    @Override
+    public boolean getState() {
+        return this.active;
+    }
+
+    @Override
+    public void deactive() {
+        this.active=false;
     }
 }
