@@ -16,7 +16,7 @@ public abstract class FilterImpl implements Filter {
     @Override
     public final Color getColor(final Optional<Entity> square) {
        Color color;
-       if (square.isEmpty()) {
+       if (square.isPresent()) {
            color = colorEntity(square.get());
        } else {
            color = Color.LIGHT_GRAY;
