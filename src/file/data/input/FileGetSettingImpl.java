@@ -33,7 +33,7 @@ public class FileGetSettingImpl implements FileGetSetting {
             widthWorld = dstream.readInt();
             upDateFrame = dstream.readInt();
             colorFilter = dstream.readInt();
-            if (colorFilter == Filters.AGE.getValue()) {
+            if (colorFilter != Filters.NUTRITION.getValue()) {
                 hue = Optional.of(dstream.readFloat());
                 System.out.println("COLOR FILE GET: " + hue.get());
             } else {

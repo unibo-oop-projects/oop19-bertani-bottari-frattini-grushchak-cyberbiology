@@ -51,7 +51,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private void setValue() {
         FileSet f = new FileSetImpl();
         int filterValue = filterColor.getValue();
-        if (filterValue == Filters.AGE.getValue()) {
+        if (filterValue != Filters.NUTRITION.getValue()) {
             System.out.println("CLASS:: " + colorChoose.getValue());
             f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), worldHSize.getValue(),
                     worldWSize.getValue(), upDateview.getValue(), filterValue, Optional.of(colorChoose.getValue()));

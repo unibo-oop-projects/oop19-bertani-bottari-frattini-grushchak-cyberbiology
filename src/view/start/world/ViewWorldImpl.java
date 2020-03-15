@@ -8,7 +8,8 @@ import java.util.Map;
 import javax.swing.JPanel;
 import javax.swing.border.EtchedBorder;
 
-import color.filter.AgeFilterImpl;
+import color.filter.AgeFilter;
+import color.filter.EnergyFilter;
 import color.filter.Filter;
 import date.DataProgram;
 import model.world.World;
@@ -59,10 +60,10 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<Integer>
     private Filter setectFilter() {
         Filter filter = null;
         switch (data.getColorFilter()) {
-            case AGE:  filter = new AgeFilterImpl(); break;
-            case ENERGY: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
+            case AGE:  filter = new AgeFilter(); break;
+            case ENERGY: filter = new EnergyFilter(); break;
             case NUTRITION: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
-            default: filter = new AgeFilterImpl();
+            default: throw new IllegalStateException("ENUM NON ESISTENTE");
         }
         return filter;
     }
