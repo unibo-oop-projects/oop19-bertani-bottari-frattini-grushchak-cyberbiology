@@ -64,11 +64,15 @@ public class WorldImp implements World {
 
     @Override
     public final void removeCell(final int x, final int y) {
-        this.getSquare(x, y).setEntity(null);
+        if (this.getSquare(x, y).getEntity().isPresent()) {
+            this.getSquare(x, y).setEntity(null);
+        } else {
+            throw new IllegalStateException("no cell here!");
+        }
     }
 
     @Override
-    public final void tryMoveCell(final int x, final int y, final Direction direction) {
+    public final void tryMoveCell(final int x, final int y, final Direction direction) throws CantMoveinDirectionException {
         int w = x + direction.movementAlongX();
         int h = y + direction.movementAlongY();
         if (w >= this.size.width || w < 0) {
@@ -82,9 +86,10 @@ public class WorldImp implements World {
             if (cell.isPresent()) {
                 this.getSquare(w, h).setEntity(cell.get());
             } else {
-                this.getSquare(w, h).setEntity(null);
+                throw new IllegalStateException("no cell to move!");
             }
         }
+        throw new CantMoveinDirectionException("position occuped");
     }
 
     @Override
@@ -118,7 +123,10 @@ public class WorldImp implements World {
     }
 
     @Override
-    public final void putCell(final int x, final int y, final Entity cell, final Direction direction) {
+    public final void putChild(final int x, final int y, final Entity cell, final Direction direction) {
+        if (this.getSquare(x, y).getEntity().isEmpty()) {
+            throw new IllegalStateException("no cell mother");
+        }
         int w = x + direction.movementAlongX();
         if (w >= this.size.width || w < 0) {
             w = Math.abs(Math.abs(w) - this.size.width);
@@ -131,7 +139,7 @@ public class WorldImp implements World {
                 counterAliveCells++;
             }
             return;
-        }        
+        }
         if (this.getSquare(h, w).getEntity().isEmpty()) {
             this.getSquare(h, w).setEntity(cell);
             counterAliveCells++;
@@ -149,7 +157,7 @@ public class WorldImp implements World {
         if (this.getSquare(x, y).getEntity().isPresent()) {
             return this.getSquare(x, y).getEntity().get().getEntityType();
         }
-        return null;
+        throw new IllegalStateException("not an entity!");
     }
 
     @Override
@@ -201,14 +209,13 @@ public class WorldImp implements World {
         return size.height;
     }
 
-
     @Override
     public final  int getWorldWidth() {
         return size.width;
     }
 
     @Override
-    public final SquareImp getSquare(final int x, final int y) {
+    public final SquareImp getSquare(final int x, final int y) throws NoSquareException {
         int w = x;
         if (y < this.size.height) {
             if (x >= this.size.width || x < 0) {
@@ -216,7 +223,7 @@ public class WorldImp implements World {
             }
         return map.get(new Pair<>(w, y));
         }
-        throw new IllegalStateException("no square in this position!");
+        throw new NoSquareException("no square in this position!");
     }
 
     @Override
@@ -227,6 +234,15 @@ public class WorldImp implements World {
     @Override
     public final int getDeadCells() {
         return counterDeadCells;
+    }
+
+    @Override
+    public void putCell(int x, int y, Entity cell) throws OccupedSquareException {
+        if (this.getSquare(x, y).getEntity().isEmpty()) {
+            this.getSquare(x, y).setEntity(cell);
+        }   else {
+            throw new OccupedSquareException("position already taken");
+        }
     }
 
 }
