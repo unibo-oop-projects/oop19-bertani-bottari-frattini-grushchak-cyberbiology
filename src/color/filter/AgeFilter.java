@@ -5,20 +5,14 @@ import java.awt.Color;
 import model.entity.cell.standard.CellStandard;
 
 /**
- * Calculate the color of a given square by calculating the color of cells according to age.
- * STANDARD_CELL
- * Starting from a shade chosen by the user decreases its brightness as the cell ages.
+ * Calculates the color of the passed STANDARD_CELL as a parameter based on its age.
+ * Starting from a shade chosen by the user, its brightness decreases as the cell ages.
  * LIGHT COLORS -> YOUNG CELLS
  * DARK COLORS -> OLD CELLS
  * 
- * _CELL_DEATH_
- * LightGrey default color
- *
- * _STONE_
- * DarkGray color 
  */
 
-public class AgeFilterImpl extends FilterImpl implements Filter {
+public class AgeFilter extends FilterImpl implements Filter {
 
     private static final int MAX_AGE = DATA.getMaxAge();
     private float hue = DATA.getHueColor();
