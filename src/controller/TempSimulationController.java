@@ -21,30 +21,22 @@ import model.world.WorldImp;
 import view.start.world.Start;
 
 public class TempSimulationController {
-    
+
     public TempSimulationController() {
-        System.out.print("-9");
         World world = new WorldImp(WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue(),
                                    WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue());
-        System.out.print("-8");
         GenesDataBuilder genesDataBuilder = new GenesDataBuilderImpl(world);
-        System.out.print("-7");
         GenesData genesData = genesDataBuilder.build();
-        System.out.print("-6");
         GenesFactory genesFactory = new GenesFactoryImpl(genesData);
-        System.out.print("-5");
         GenesTable genesTable = new GenesTableImpl(genesFactory);
-        System.out.print("-4");
         GeneDecryptor decryptor = new GeneDecryptorImpl(CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue(),
                                                         genesTable);
-        System.out.print("-3");
+
         CellDataBuilder cellDataBuilder = new CellDataBuilderImpl(decryptor, genesTable);
         System.out.print("-2");
         CellData cellData = cellDataBuilder.build();
-        
         Cell cell = new FirstCellImpl().build(world.getWorldWidth() / 2, world.getWorldHeight() / 3, cellData);
         world.putCell(cell.getX(), cell.getY(), cell);
-        
         new Thread(new Start(world)).start();
     }
 

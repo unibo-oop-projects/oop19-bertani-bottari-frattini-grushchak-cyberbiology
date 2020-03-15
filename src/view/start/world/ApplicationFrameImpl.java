@@ -18,7 +18,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     private AddElem<JLabel> clockPanel = new ViewClock();
     private JFrame startFrame = new JFrame();
 
-    public ApplicationFrameImpl(World worldImpl) {
+    public ApplicationFrameImpl(final World worldImpl) {
         world = new ViewWorldImpl(worldImpl);
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));

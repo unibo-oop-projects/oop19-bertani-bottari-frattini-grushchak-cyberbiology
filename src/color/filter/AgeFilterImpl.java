@@ -25,10 +25,15 @@ public class AgeFilterImpl extends FilterImpl implements Filter {
 
     @Override
     protected final Color getCellStandardColor(final CellStandard cellstandard) {
-        return Color.getHSBColor(hue, 1, brightness(cellstandard.getAge()));
+        Color c = Color.getHSBColor(hue, 1, brightness(cellstandard.getAge()));
+        System.out.print("HUE " + hue);
+        System.out.print(" SATURATION " + 1);
+        System.out.println(" BRIGHRNESS " +  brightness(cellstandard.getAge()));
+        return c;
     }
 
     private float brightness(final int age) {
+        System.out.println("  ->AGE " +  age);
         return age / MAX_AGE;
     }
 
