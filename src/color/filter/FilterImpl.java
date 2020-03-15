@@ -7,9 +7,7 @@ import date.DataProgram;
 import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
-/*
- * TO DO
- */
+
 public abstract class FilterImpl implements Filter {
     protected static final DataProgram DATA = new DataProgram();
 

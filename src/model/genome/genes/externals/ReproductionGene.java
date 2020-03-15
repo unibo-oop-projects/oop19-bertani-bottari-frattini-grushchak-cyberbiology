@@ -27,7 +27,7 @@ public class ReproductionGene extends AbstractExternalGene {
         if (getWorld().isThereFreeSpaceAround(cell.getX(), cell.getY())) {
             final CellStandard child = cell.makeChild();
             this.mutationGene.launch(child);
-            getWorld().putCell(cell.getX(), cell.getY(), child, cell.getDirection());
+            getWorld().putChild(cell.getX(), cell.getY(), child, cell.getDirection());
         }
     }
 

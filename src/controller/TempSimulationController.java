@@ -35,7 +35,9 @@ public class TempSimulationController {
         CellDataBuilder cellDataBuilder = new CellDataBuilderImpl(decryptor, genesTable);
         System.out.print("-2");
         CellData cellData = cellDataBuilder.build();
-        Cell cell = new FirstCellImpl().build(world.getWorldWidth() / 2, world.getWorldHeight() / 3, cellData);
+
+        Cell cell = new FirstCellImpl().build(world.getWorldWidth() / 2, world.getWorldHeight() / 4, cellData);
+        
         world.putCell(cell.getX(), cell.getY(), cell);
         new Thread(new Start(world)).start();
     }

@@ -40,6 +40,7 @@ public class EatAllGene extends AbstractExternalGene {
                 final int energyToAdd = Math.round(ENERGY_PORTION * cellToAttack.get().getEnergy());
                 cell.incrementEnergy(energyToAdd, EnergyTypeEnum.EATING);
                 getWorld().removeCell(cellToAttack.get().getX(), cellToAttack.get().getY());
+                cellToAttack.get().deactive();
             }else {
                if(something.get() instanceof CellDead) {
                    cell.incrementEnergy(nutritionOfDeadCell, EnergyTypeEnum.EATING);

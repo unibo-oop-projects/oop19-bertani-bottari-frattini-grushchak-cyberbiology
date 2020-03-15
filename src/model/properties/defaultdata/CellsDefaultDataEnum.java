@@ -17,11 +17,11 @@ public enum CellsDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains the minimum, maximum and default number of energy that must be spend by cell every turn.
      */
-    TURN_COST(new DefaultDataContainerImpl(1, 10, 3)),
+    TURN_COST(new DefaultDataContainerImpl(1, 10, 2)),
     /**
      * Contains the minimum, maximum and default value of maximum age of a cell.
      */
-    MAX_AGE(new DefaultDataContainerImpl(500, 10000, 1000)),
+    MAX_AGE(new DefaultDataContainerImpl(500, 10000, 5000)),
     /**
      * Contains the minimum, maximum and default value of maximum age of a cell.
      */
