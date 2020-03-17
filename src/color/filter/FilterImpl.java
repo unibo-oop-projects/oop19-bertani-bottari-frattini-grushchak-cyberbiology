@@ -7,7 +7,11 @@ import data.DataProgramImpl;
 import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
-
+/**
+ * Graphic class that allows to calculate the colors of the entities in the world 
+ * according to the type of entities and their characteristics.
+ *
+ */
 public abstract class FilterImpl implements Filter {
     protected static final DataProgramImpl DATA = new DataProgramImpl();
 

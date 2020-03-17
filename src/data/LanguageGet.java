@@ -1,7 +1,7 @@
 package data;
 
 /**
- * Class that manages the return of the value of the language chosen by the user.
+ * Interface that manages the return of the value of the language chosen by the user.
  *
  */
 public interface LanguageGet {

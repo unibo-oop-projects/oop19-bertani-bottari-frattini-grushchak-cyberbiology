@@ -3,7 +3,10 @@ package file.data.input;
 import java.util.Optional;
 
 import data.Languages;
-
+/**
+ * Class that uploads data passed to file by topic.
+ *
+ */
 public interface FileSet {
 
     /**
@@ -30,11 +33,10 @@ public interface FileSet {
      */
     void addtoFile(int maxEnergy, int maxSunLight, int heightWorld, int widthWorld, int upDateFrame, int colorFilter,
             Optional<Float> hue);
-    
-    /**
-     * adds the language field, with which you want to translate the program, to a file.
-     * @param language chosen to translate the program of type Languages
-     */
-    void addtoFile(final Languages languages);
 
+    /**
+     * Adds the language field, with which you want to translate the program, to a file.
+     * @param languages chosen to translate the program of type Languages
+     */
+    void addtoFile(Languages languages);
 }

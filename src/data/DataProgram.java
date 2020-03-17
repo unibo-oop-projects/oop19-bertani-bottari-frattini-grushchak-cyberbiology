@@ -3,7 +3,7 @@ package data;
 import color.filter.Filters;
 
 /**
- * Class containing all the necessary values for the program entered by the user or taken by default.
+ * Interface containing all the necessary values for the program entered by the user or taken by default.
  * 
  */
 public interface DataProgram {

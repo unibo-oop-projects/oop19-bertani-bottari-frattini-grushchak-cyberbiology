@@ -1,6 +1,6 @@
 package data;
 /**
- * Class that manages the setting of the translation of the program in the chosen language.
+ * Interface that manages the setting of the translation of the program in the chosen language.
  *
  */
 public interface LanguageSet {

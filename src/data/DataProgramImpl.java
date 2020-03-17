@@ -7,7 +7,10 @@ import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
-
+/**
+ * Class containing all the necessary values for the program entered by the user or taken by default.
+ * 
+ */
 public class DataProgramImpl implements DataProgram {
     private int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue();
     private int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue();

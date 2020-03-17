@@ -24,6 +24,7 @@ public class FileGetSettingImpl implements FileGetSetting {
     private Optional<Float> hue;
 
     public FileGetSettingImpl() {
+        FileSet f = new FileSetImpl();
         try (DataInputStream dstream = new DataInputStream(
                 new BufferedInputStream(
                         new FileInputStream(new File(FILE_SETTINGS_URL.getFile()))));) {
@@ -35,9 +36,10 @@ public class FileGetSettingImpl implements FileGetSetting {
             colorFilter = dstream.readInt();
             if (colorFilter != Filters.NUTRITION.getValue()) {
                 hue = Optional.of(dstream.readFloat());
-                System.out.println("COLOR FILE GET: " + hue.get());
+                f.addtoFile(maxEnergy, maxSunLight, heightWorld, widthWorld, upDateFrame, colorFilter, hue);
             } else {
                 hue = Optional.empty();
+                f.addtoFile(maxEnergy, maxSunLight, heightWorld, widthWorld, upDateFrame, colorFilter);
             }
         } catch (FileNotFoundException e) {
             e.printStackTrace();

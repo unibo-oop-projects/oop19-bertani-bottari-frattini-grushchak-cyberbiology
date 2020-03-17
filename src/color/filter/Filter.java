@@ -6,7 +6,7 @@ import java.util.Optional;
 import model.entity.Entity;
 
 /**
- * Graphic object that allows to calculate the colors of the entities in the world 
+ * Graphic interface that allows to calculate the colors of the entities in the world 
  * according to the type of entities and their characteristics.
  * 
  */
