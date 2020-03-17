@@ -7,11 +7,11 @@ package model.properties.defaultdata;
  */
 public enum WorldDefaultDataEnum implements DefaultDataEnum {
     /**
-     * Contains the minimum, maximum and default integer world height size.
+     * Contains integer values of the minimum, maximum and default world height size.
      */
     WORLD_HEIGHT(new DefaultDataContainerImpl<Integer>(10, 150, 75)),
     /**
-     * Contains the minimum, maximum and default integer world width size.
+     * Contains integer values of the minimum, maximum and default world width size.
      */
     WORLD_WIDTH(new DefaultDataContainerImpl<Integer>(10, 200, 100));
 

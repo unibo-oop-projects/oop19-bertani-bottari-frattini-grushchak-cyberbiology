@@ -7,35 +7,35 @@ package model.properties.defaultdata;
  */
 public enum GenesDefaultDataEnum implements DefaultDataEnum {
     /**
-     * Contains the minimum, maximum and default cost of cellular reproduction.
+     * Contains integer values of the minimum, maximum and default cost of cellular reproduction.
      */
     REPRODUCTION_COST(new DefaultDataContainerImpl<Integer>(0, 500, 200)),
     /**
-     * Contains the minimum, maximum and default sun energy in simulation.
+     * Contains integer values of the minimum, maximum and default sun energy in simulation.
      */
     SUN_ENERGY(new DefaultDataContainerImpl<Integer>(0, 15, 8)),
     /**
-     * Contains the minimum, maximum and default value of minerals that can be
+     * Contains integer values of the minimum, maximum and default number of minerals that can be
      * absorbed by cell in one turn.
      */
     MINERALS_ABSORPTION(new DefaultDataContainerImpl<Integer>(0, 5, 3)),
     /**
-     * Contains the minimum, maximum and default number of energy that a cell
+     * Contains integer values of the minimum, maximum and default number of energy that a cell
      * receives if it ate a dead cell.
      */
     NUTRITION_OF_DEAD_CELL(new DefaultDataContainerImpl<Integer>(0, 1000, 300)),
     /**
-     * Contains the minimum, maximum and default sun depth that define the first n%
+     * Contains floats values of the minimum, maximum and default sun depth that define the first n%
      * of lines of world with possibility to photosynthesis.
      */
     SUN_PENETRATION(new DefaultDataContainerImpl<Float>(0F, 1F, 0.6F)),
     /**
-     * Contains the minimum, maximum and default minerals depth that define the last
+     * Contains floats values of the minimum, maximum and default minerals depth that define the last
      * n% of lines of world with possibility to receive minerals.
      */
     MINERALS_DEPTH(new DefaultDataContainerImpl<Float>(0F, 1F, 0.5F)),
     /**
-     * Contains the minimum, maximum and float default mutation rate.
+     * Contains floats values of the minimum, maximum and float default mutation rate.
      */
     MUTATION_RATE(new DefaultDataContainerImpl<Float>(0.05F, 1F, 0.25F));
 
