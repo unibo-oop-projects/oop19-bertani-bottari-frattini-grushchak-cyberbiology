@@ -9,20 +9,20 @@ public enum WorldDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains the minimum, maximum and default world height size.
      */
-    WORLD_HEIGHT(new DefaultDataContainerImpl(10, 150, 75)),
+    WORLD_HEIGHT(new DefaultDataContainerImpl<Integer>(10, 150, 75)),
     /**
      * Contains the minimum, maximum and default world width size.
      */
-    WORLD_WIDTH(new DefaultDataContainerImpl(10, 200, 100));
+    WORLD_WIDTH(new DefaultDataContainerImpl<Integer>(10, 200, 100));
 
-    private final DefaultDataContainer data;
+    private final DefaultDataContainer<? extends Number> data;
 
-    WorldDefaultDataEnum(final DefaultDataContainer data) {
+    WorldDefaultDataEnum(final DefaultDataContainer<? extends Number> data) {
         this.data = data;
     }
 
     @Override
-    public DefaultDataContainer getData() {
+    public DefaultDataContainer<? extends Number> getData() {
         return this.data;
     }
 }

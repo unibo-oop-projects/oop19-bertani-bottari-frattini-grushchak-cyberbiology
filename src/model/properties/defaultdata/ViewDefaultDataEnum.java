@@ -11,16 +11,16 @@ public enum ViewDefaultDataEnum implements DefaultDataEnum {
      * Contains the minimum, maximum and default number that represents after how
      * many cycles the world must be redesigned on screen.
      */
-    UPDATE_VIEW(new DefaultDataContainerImpl(1, 50, 5));
+    UPDATE_VIEW(new DefaultDataContainerImpl<Integer>(1, 50, 5));
 
-    private final DefaultDataContainer data;
+    private final DefaultDataContainer<? extends Number> data;
 
-    ViewDefaultDataEnum(final DefaultDataContainer data) {
+    ViewDefaultDataEnum(final DefaultDataContainer<? extends Number> data) {
         this.data = data;
     }
 
     @Override
-    public DefaultDataContainer getData() {
+    public DefaultDataContainer<? extends Number> getData() {
         return this.data;
     }
 }
