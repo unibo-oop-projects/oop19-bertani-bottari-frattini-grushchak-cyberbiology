@@ -13,9 +13,10 @@ import model.entity.cell.Cell;
 import model.entity.cell.standard.action.Action;
 import model.entity.cell.standard.age.Age;
 import model.entity.cell.standard.genome.Genome;
+import model.entity.cell.standard.history.History;
 import model.entity.cell.standard.obtainable.Obtainable;
 
-public interface CellStandard extends Cell, Genome, Age, Action, Obtainable {
+public interface CellStandard extends Cell, Genome, Age, Action, Obtainable, History {
     /**
      * a standard setter.
      * 

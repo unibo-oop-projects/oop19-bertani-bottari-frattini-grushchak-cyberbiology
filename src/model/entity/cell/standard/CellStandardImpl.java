@@ -10,6 +10,8 @@ import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
 import model.entity.cell.standard.genome.GenomeManipulation;
+import model.entity.cell.standard.history.HistoryImpl;
+import model.entity.cell.standard.history.HistoryManipulation;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.properties.cells.CellData;
 
@@ -57,6 +59,11 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * Actions are some action that the cell can do.
      */
     private final ActionsManipulation actions;
+    /**
+     * the hystory memory obj to store all the info
+     * 
+     */
+    private final HistoryManipulation history = new HistoryImpl();
     
     @Override
     public final void setX(final int x) {
@@ -105,6 +112,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             throw new IllegalArgumentException();
         }
         this.energy += value;
+        this.history.addEnergy(value, energyType);
         if (this.energy >= this.cellData.getMaxEnergy()) {
             this.energy = this.cellData.getMaxEnergy();
         }
@@ -254,5 +262,15 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public void deactive() {
         this.active=false;
+    }
+
+    @Override
+    public int getTotalEnergyGained() {
+        return this.history.getTotalEnergyGained();
+    }
+
+    @Override
+    public int getSpecificEnergyGained(EnergyTypeEnum energyType) {
+        return this.history.getSpecificEnergyGained(energyType);
     }
 }
