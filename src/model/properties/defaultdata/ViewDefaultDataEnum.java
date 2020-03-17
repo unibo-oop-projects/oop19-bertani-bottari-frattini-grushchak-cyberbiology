@@ -8,7 +8,7 @@ package model.properties.defaultdata;
  */
 public enum ViewDefaultDataEnum implements DefaultDataEnum {
     /**
-     * Contains the minimum, maximum and default number that represents after how
+     * Contains the minimum, maximum and default integer numbers that represents after how
      * many cycles the world must be redesigned on screen.
      */
     UPDATE_VIEW(new DefaultDataContainerImpl<Integer>(1, 50, 5));

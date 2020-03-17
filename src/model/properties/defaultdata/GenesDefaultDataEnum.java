@@ -35,7 +35,7 @@ public enum GenesDefaultDataEnum implements DefaultDataEnum {
      */
     MINERALS_DEPTH(new DefaultDataContainerImpl<Float>(0F, 1F, 0.5F)),
     /**
-     * Contains the minimum, maximum and default mutation rate.
+     * Contains the minimum, maximum and float default mutation rate.
      */
     MUTATION_RATE(new DefaultDataContainerImpl<Float>(0.05F, 1F, 0.25F));
 

@@ -16,8 +16,9 @@ public class MutationGene extends AbstractGeneDescription {
     /**
      * @param mutationRate a mutation rate during reproduction.
      */
-    public MutationGene(final int mutationRate) {
-        this.mutatioinRate = (float) mutationRate / 100;
+    public MutationGene(final float mutationRate) {
+        super();
+        this.mutatioinRate = mutationRate;
     }
 
     @Override

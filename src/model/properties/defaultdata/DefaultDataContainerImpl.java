@@ -1,6 +1,7 @@
 package model.properties.defaultdata;
 
-import java.math.BigDecimal;
+
+import model.properties.utilities.NumbersComparator;
 
 /**
  * 
@@ -44,12 +45,10 @@ public class DefaultDataContainerImpl<T extends Number> implements DefaultDataCo
     }
     
     private void checkValues(final T min, final T max, final T defaultValue) {
-        BigDecimal Bmin = new BigDecimal(min.byteValue());
-        BigDecimal Bmax = new BigDecimal(max.byteValue());
-        BigDecimal BdefaultValue = new BigDecimal(max.byteValue());
-        if (Bmin.compareTo(Bmax) < 0|| BdefaultValue.compareTo(Bmin) > 0 || BdefaultValue.compareTo(Bmax) < 0) {
+        if(NumbersComparator.isBiggerThan(min, max)
+                || NumbersComparator.isBiggerThan(defaultValue, max)
+                || NumbersComparator.isBiggerThan(min, defaultValue)) {
             throw new IllegalArgumentException("Illegal value of min, max or defaultValue.");
         }
     }
-
 }

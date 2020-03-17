@@ -2,6 +2,7 @@ package model.properties.genes;
 
 import model.properties.defaultdata.DefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
+import model.properties.utilities.NumbersComparator;
 import model.world.World;
 
 /**
@@ -15,9 +16,9 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     private int sunEnergy;
     private int mineralsAbsorption;
     private int nutritionOfDeadCell;
-    private int sunPenetration;
-    private int mineralsDepth;
-    private int mutationRate;
+    private float sunPenetration;
+    private float mineralsDepth;
+    private float mutationRate;
 
     private boolean isBuild;
 
@@ -27,13 +28,13 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     public GenesDataBuilderImpl(final World world) {
         this.world = world;
 
-        this.reproductionCost = GenesDefaultDataEnum.REPRODUCTION_COST.getData().getDafaultValue();
-        this.sunEnergy = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue();
-        this.mineralsAbsorption = GenesDefaultDataEnum.MINERALS_ABSORPTION.getData().getDafaultValue();
-        this.nutritionOfDeadCell = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL.getData().getDafaultValue();
-        this.sunPenetration = GenesDefaultDataEnum.SUN_PENETRATION.getData().getDafaultValue();
-        this.mineralsDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getData().getDafaultValue();
-        this.mutationRate = GenesDefaultDataEnum.MUTATION_RATE.getData().getDafaultValue();
+        this.reproductionCost = GenesDefaultDataEnum.REPRODUCTION_COST.getData().getDafaultValue().intValue();
+        this.sunEnergy = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue().intValue();
+        this.mineralsAbsorption = GenesDefaultDataEnum.MINERALS_ABSORPTION.getData().getDafaultValue().intValue();
+        this.nutritionOfDeadCell = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL.getData().getDafaultValue().intValue();
+        this.sunPenetration = GenesDefaultDataEnum.SUN_PENETRATION.getData().getDafaultValue().floatValue();
+        this.mineralsDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getData().getDafaultValue().floatValue();
+        this.mutationRate = GenesDefaultDataEnum.MUTATION_RATE.getData().getDafaultValue().floatValue();
     }
 
     private void controlIsBuilt() {
@@ -43,7 +44,8 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     }
 
     private void checkLimits(final int value, final DefaultDataEnum defaultData) {
-        if (value < defaultData.getData().getMinimumValue() || value > defaultData.getData().getMaximumValue()) {
+        if (NumbersComparator.isBiggerThan(defaultData.getData().getMinimumValue(), value)
+                || NumbersComparator.isBiggerThan(value, defaultData.getData().getMaximumValue())) {
             throw new IllegalArgumentException("The parameter " + value + " is out of limits");
         }
     }
@@ -121,7 +123,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
             }
 
             @Override
-            public int getSunPenetration() {
+            public float getSunPenetration() {
                 return sunPenetration;
             }
 
@@ -131,7 +133,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
             }
 
             @Override
-            public int getMineralsDepth() {
+            public float getMineralsDepth() {
                 return mineralsDepth;
             }
 
@@ -141,7 +143,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
             }
 
             @Override
-            public int getMutationRate() {
+            public float getMutationRate() {
                 return mutationRate;
             }
 

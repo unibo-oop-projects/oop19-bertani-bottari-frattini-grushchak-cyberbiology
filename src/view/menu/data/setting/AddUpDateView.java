@@ -17,7 +17,7 @@ public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
     /**
      */
     private static final long serialVersionUID = -3059697665791907178L;
-    private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue();      
+    private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();      
     private LanguageGet l;
     private JCheckBox cbDefault = new JCheckBox("" + value);                 
     private JCheckBox cbOther;
@@ -92,8 +92,8 @@ public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
         boolean exceptionVerificate = false;
         try {
             value = Integer.parseInt(input); 
-            if(value < ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue() ||
-                    value > ViewDefaultDataEnum.UPDATE_VIEW.getData().getMaximumValue()) {
+            if(value < ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue().intValue() ||
+                    value > ViewDefaultDataEnum.UPDATE_VIEW.getData().getMaximumValue().intValue()) {
                 exceptionVerificate = true;
                 defaltvalue();
             } else {
@@ -111,6 +111,6 @@ public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
     }
 
     private void defaltvalue() {
-        updateValue(cbDefault, ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue());
+        updateValue(cbDefault, ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue());
     }
 }

@@ -6,6 +6,7 @@ import model.genome.factory.GenesTable;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.DefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
+import model.properties.utilities.NumbersComparator;
 
 /**
  * 
@@ -32,12 +33,12 @@ public class CellDataBuilderImpl implements CellDataBuilder {
         this.geneDecryptor = decryptor;
         this.genesTable = genesTable;
 
-        this.turnCost = CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue();
-        this.genomeSize = CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue();
-        this.maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue();
-        this.maxMinerals = CellsDefaultDataEnum.MAX_CELL_MINERALS.getData().getDafaultValue();
-        this.maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue();
-        this.numberOfGenes = CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue();
+        this.turnCost = CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue().intValue();
+        this.genomeSize = CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue().intValue();
+        this.maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
+        this.maxMinerals = CellsDefaultDataEnum.MAX_CELL_MINERALS.getData().getDafaultValue().intValue();
+        this.maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue().intValue();
+        this.numberOfGenes = CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue();
     }
 
     private void controlIsBuilt() {
@@ -47,7 +48,8 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     }
 
     private void checkLimits(final int value, final DefaultDataEnum defaultData) {
-        check(value < defaultData.getData().getMinimumValue() || value > defaultData.getData().getMaximumValue());
+        check(NumbersComparator.isBiggerThan(defaultData.getData().getMinimumValue(), value)
+                || NumbersComparator.isBiggerThan(value, defaultData.getData().getMaximumValue()));
     }
 
     private void check(final boolean bool) {
@@ -99,9 +101,8 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setNumberOfGenes(final int number) {
         controlIsBuilt();
-        final DefaultDataEnum enu = GenesDefaultDataEnum.NUTRITION_OF_DEAD_CELL;
-        check(number < enu.getData().getMinimumValue() 
-                || number > enu.getData().getMaximumValue()
+        check(NumbersComparator.isBiggerThan(CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getMinimumValue(), number)
+                || NumbersComparator.isBiggerThan(number, CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getMaximumValue())
                 || number % CellsDefaultDataEnum.GENE_TYPES_MULTIPLE != 0);
         this.numberOfGenes = number;
         return this;

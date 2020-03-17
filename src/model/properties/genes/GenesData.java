@@ -21,7 +21,7 @@ public interface GenesData {
     /**
      * @return At what depth cells can perform photosynthesis.
      */
-    int getSunPenetration();
+    float getSunPenetration();
 
     /**
      * @return How effective is photosynthesis.
@@ -31,7 +31,7 @@ public interface GenesData {
     /**
      * @return At what depth cells can absorb minerals.
      */
-    int getMineralsDepth();
+    float getMineralsDepth();
 
     /**
      * @return How effective is absorbing of minerals.
@@ -41,7 +41,7 @@ public interface GenesData {
     /**
      * @return A mutation rate during reproduction.
      */
-    int getMutationRate();
+    float getMutationRate();
 
     /**
      * @return How much energy a cell receives if it ate a dead cell.
