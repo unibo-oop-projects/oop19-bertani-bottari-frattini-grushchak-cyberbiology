@@ -1,6 +1,6 @@
 package view.menu.data.setting;
 
-import date.LanguageImpl;
+import data.LanguageImpl;
 
 public class Test {
 

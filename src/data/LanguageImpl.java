@@ -1,4 +1,4 @@
-package date;
+package data;
 
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -7,7 +7,11 @@ import file.data.input.FileGetLanguage;
 import file.data.input.FileGetLanguageImpl;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
-
+/**
+ * Class that handles the setting of the chosen bundle and the return of a 
+ * string related to the set bundle key
+ *
+ */
 public class LanguageImpl implements LanguageSet, LanguageGet {
 
     private ResourceBundle currentbundle;

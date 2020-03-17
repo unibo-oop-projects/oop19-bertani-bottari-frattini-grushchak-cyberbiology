@@ -8,16 +8,17 @@ import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-public class AddSlider extends JPanel implements AddElem<JPanel, Integer> {
+public class AddSlider extends JPanel implements AddElem<Integer> {
 
     /*
      */
     private static final long serialVersionUID = -3677584699835834509L;
     private JSlider slider;
     private final JLabel text = new JLabel("" + 1); 
-    private int value = 50;                                             /*CAMBIARE MAGIC NUMBER CON ENUM*/
+    private int value;
 
-    public AddSlider(final String string, final int min, final int max) {
+    public AddSlider(final String string, final int min, final int max, final int valDefault) {
+        this.value = valDefault;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(text(string));
         this.add(setSlicer(min, max));

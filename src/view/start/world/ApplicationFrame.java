@@ -1,8 +1,6 @@
 package view.start.world;
 
-import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 
 import view.menu.data.setting.AddElem;
 
@@ -20,11 +18,11 @@ public interface ApplicationFrame {
     /*
      * @return object button of stop 
      */
-    AddElem<JButton, Boolean> getButton();
+    AddElem<Boolean> getButton();
 
     /*
      * @return object viewClock 
      */
-    AddElem<JPanel, JLabel> getClockView();
+    AddElem<JLabel> getClockView();
 
 }

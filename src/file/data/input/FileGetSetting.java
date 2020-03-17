@@ -1,16 +1,19 @@
 package file.data.input;
 
 import color.filter.Filters;
-
+/**
+ * Class that takes from file and returns user set values
+ *
+ */
 public interface FileGetSetting {
 
      /**
-     * @return the maxEnergy
+     * @return the maxEnergy of the cell
      */
     int getMaxEnery();
 
     /**
-     * @return the maxSunLight
+     * @return the maxSunLight of the cell
      */
     int getSunLight();
     /**
@@ -34,7 +37,7 @@ public interface FileGetSetting {
     Filters getColorFilter();
 
     /**
-     * @return the hueColor
+     * @return the hue of the filter 
      */
     float getHue();
 

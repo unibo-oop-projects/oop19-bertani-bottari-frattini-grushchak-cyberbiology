@@ -1,10 +1,7 @@
 package model.world;
 
-import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
-
 import java.util.Optional;
-
 import model.entity.Entity;
 
 public class SquareImp implements Square {
@@ -14,22 +11,24 @@ public class SquareImp implements Square {
      */
     private Optional<Entity> entity;
 
-    
+    public SquareImp(final Optional<Entity> entity) {
+        this.entity = entity;
+    }
+
     @Override
-    public Optional<Entity> getEntity() {
+    public final Optional<Entity> getEntity() {
         return this.entity;
     }
-    
-    public CellStandard getCell() {
-        if (this.entity.isPresent())
+
+    public final CellStandard getCell() {
+        if (this.entity.isPresent()) {
             return (CellStandard) this.entity.get();
+        }
         return null;
     }
 
     @Override
-    public void setEntity(final Entity entity) {
-        this.entity = Optional.of(entity);
+    public final void setEntity(final Entity entity) {
+        this.entity = Optional.ofNullable(entity);
     }
-
-        
 }

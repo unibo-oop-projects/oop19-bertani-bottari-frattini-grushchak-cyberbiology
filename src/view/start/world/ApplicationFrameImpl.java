@@ -6,18 +6,20 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import model.world.World;
 import utilities.Icon;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
 
 public class ApplicationFrameImpl implements ApplicationFrame {
 
-    private AddElem<JButton, Boolean> stop = new ButtonStop();
-    private AddElem<JPanel, Integer> world = new ViewWorldImpl();
-    private AddElem<JPanel, JLabel> clockPanel = new ViewClock();
+    private AddElem<Boolean> stop = new ButtonStop();
+    private AddElem<Integer> world;
+    private AddElem<JLabel> clockPanel = new ViewClock();
     private JFrame startFrame = new JFrame();
 
-    public ApplicationFrameImpl() {
+    public ApplicationFrameImpl(final World worldImpl) {
+        world = new ViewWorldImpl(worldImpl);
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());
@@ -34,12 +36,12 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     }
 
     @Override
-    public final AddElem<JButton, Boolean> getButton() {
+    public final AddElem<Boolean> getButton() {
         return stop;
     }
 
     @Override
-    public final AddElem<JPanel, JLabel> getClockView() {
+    public final AddElem<JLabel> getClockView() {
         return clockPanel;
     }
 

@@ -1,12 +1,12 @@
 package model.entity.cell.standard;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import model.direction.Direction;
 import model.direction.DirectionEnum;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.CellTypeNameEnum;
-import model.entity.cell.standard.action.ActionsImpl;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
@@ -15,6 +15,7 @@ import model.entity.cell.standard.genome.GenomeManipulation;
 import model.properties.cells.CellData;
 
 public class CellStandardBuilderImpl implements CellStandardBuilder {
+
     private int x = 0;
     private int y = 0;
     private Direction direction = DirectionEnum.NORTH;
@@ -39,11 +40,15 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
     /**
      * Actions are some action that the cell can do.
      */
-    private ActionsManipulation actions = new ActionsImpl();
+    private ActionsManipulation actions;
 
     private CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
 
-    private CellData cellData = null;
+    private final CellData cellData;
+
+    public CellStandardBuilderImpl(final CellData cellData) {
+        this.cellData = cellData;
+    }
 
     /**
      * @param direction the direction to set
@@ -77,11 +82,12 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * @return the builder
      */
     public CellStandardBuilder setGenome(final List<Integer> genome) {
-        this.genome = new GenomeImpl(genome.size(), this.cellData.getGeneDecryptor(),
-                this.cellData.getNumberOfGenes());
+        List<Integer> list = new ArrayList<Integer>();
         for (int i = 0; i < genome.size(); i++) {
-            this.genome.setGene(i, genome.get(i));
+            list.add(genome.get(i));
         }
+        this.genome = new GenomeImpl(this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes(), list);
+
         return this;
     }
 
@@ -94,37 +100,31 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
         return this;
     }
 
-    /**
-     * @param the cell data 
-     * @return the builder
-     */ 
     @Override
-    public CellStandardBuilder setCellData(CellData cellData) {
-        this.cellData= cellData;
+    public CellStandardBuilder setX(int x) {
+        this.x=x;
         return this;
     }
 
+    @Override
+    public CellStandardBuilder setY(int y) {
+        this.y=y;
+        return this;
+    }
 
     @Override
     public final CellStandard build() {
-        if (this.cellData == null || this.actions == null) {
+        if (this.actions == null || this.genome == null) {
             throw new IllegalStateException();
         }
-        
-        if (this.genome == null) {
-            this.genome = new GenomeImpl(this.cellData.getGenomeSize(), this.cellData.getGeneDecryptor(),
-                    this.cellData.getNumberOfGenes());
-        }
+
         if (this.age == null) {
             this.age = new AgeImpl(this.cellData.getMaxAge());
         }
-        
 
-        return new CellStandardImpl(x, y, EntityTypeNameEnum.CELL, cellTypeName, direction,
-                energy, mineral, cellData, actions, genome);
+        return new CellStandardImpl(x, y, EntityTypeNameEnum.CELL, cellTypeName, direction, energy, mineral, cellData,
+                actions, genome);
     }
-
-
 
 
 }

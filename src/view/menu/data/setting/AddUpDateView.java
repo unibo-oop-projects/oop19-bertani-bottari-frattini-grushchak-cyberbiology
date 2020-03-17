@@ -9,17 +9,17 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import date.LanguageGet;
+import data.LanguageGet;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 
-public class AddUpDateView extends JPanel implements AddElem<JPanel, Integer> {
+public class AddUpDateView extends JPanel implements AddElem<Integer> {
 
     /**
      */
     private static final long serialVersionUID = -3059697665791907178L;
     private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();      
     private LanguageGet l;
-    private JCheckBox cbDefault = new JCheckBox("" + value);                 
+    private JCheckBox cbDefault = new JCheckBox("" + value);
     private JCheckBox cbOther;
 
     public AddUpDateView(final LanguageGet l) {

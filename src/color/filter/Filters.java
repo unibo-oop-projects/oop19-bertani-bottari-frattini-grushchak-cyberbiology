@@ -4,19 +4,20 @@ import java.util.Arrays;
 import java.util.Optional;
 
 /**
- *describes all possible color filters in the program.
+ *Describes all types of color filters in the program.
+ *
  */
 public enum Filters {
     /**
-    *describes the filter that colors the cells according to their age.
-    */
+     *Describes the filter that returns the color of the cells according to their age.
+     */
     AGE("Age", 0), 
     /**
-    *describes the filter that colors the cells according to their energy.
+    *Describes the filter that returns the color of the cells based on their energy.
     */
     ENERGY("Energy", 1), 
     /**
-    *describes the filter that colors the cells according to their type of nutrition.
+    *Describes the filter that returns the color of the cells according to their nutrition.
     */
     NUTRITION("Nutrition", 2);
 
@@ -34,28 +35,32 @@ public enum Filters {
     }
 
     /**
-     *@param name with name of enum Filters
-     *@return enum Filter corresponding to the string inserted
+     * Calculate the enum Filters corresponding to name.
+     *@param name containing the name of the filter you want to search for
+     *@return enum Filter corresponding to the name inserted
+     *@throws IllegalArgumentException if the name entered does not correspond to any existing enum Filters
     */
     public static Filters getEnum(final String name) {
        Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getName().equals(name)).findFirst();
        if (filter.isPresent()) {
            return filter.get();
        } else {
-           throw new IllegalArgumentException();
+           throw new IllegalArgumentException("IL NOME INSERITO NON CORRISPONDE A NESSUN ENUM");
        }
     }
 
     /**
-     *@param value with value of enum Filters
+     *Calculate the enum Filters corresponding to value.
+     *@param value containing the int value of the filter you want to search for
      *@return enum Filter corresponding to the value inserted
+     *@throws IllegalArgumentException if the value entered does not correspond to any existing enum Filters
     */
     public static Filters getEnum(final int value) {
         Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getValue() == value).findFirst();
         if (filter.isPresent()) {
             return filter.get();
         } else {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("IL VALORE INSERITO NON CORRISPONDE A NESSUN ENUM");
         }
     }
 }

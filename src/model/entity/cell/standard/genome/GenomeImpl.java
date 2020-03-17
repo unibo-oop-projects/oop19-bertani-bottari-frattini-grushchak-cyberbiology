@@ -28,10 +28,15 @@ public class GenomeImpl implements GenomeManipulation {
 
     private final GeneDecryptor geneDecryptor;
 
-    public GenomeImpl(final int genomeSize, final GeneDecryptor geneDecryptor, final int numberOfGenes) {
-        this.size = genomeSize;
+    public GenomeImpl(final GeneDecryptor geneDecryptor, final int numberOfGenes, final List<Integer> list) {
+        
         this.geneDecryptor = geneDecryptor;
         this.numberOfGenes = numberOfGenes;
+        
+        for (int i=0;i<list.size();i++) {
+            this.genome.add(list.get(i));
+        }
+        this.size = this.genome.size();
     }
 
     @Override
@@ -54,8 +59,13 @@ public class GenomeImpl implements GenomeManipulation {
 
     @Override
     public final void startGene(final CellStandard currentCell) {
-        this.geneDecryptor.getGene(this.current).launch(currentCell);
-        this.current++;
+        if (this.geneDecryptor.isGenePresent(this.genome.get(this.current))) {
+            this.geneDecryptor.getGene(this.genome.get(this.current)).launch(currentCell);
+            this.current++;
+        }else {
+            this.current+=this.genome.get(this.current);
+        }
+        
     }
 
     @Override

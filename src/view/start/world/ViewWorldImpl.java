@@ -8,27 +8,30 @@ import java.util.Map;
 import javax.swing.JPanel;
 import javax.swing.border.EtchedBorder;
 
-import color.filter.AgeFilterImpl;
+import color.filter.AgeFilter;
+import color.filter.EnergyFilter;
 import color.filter.Filter;
-import color.filter.Filters;
-import date.DataProgram;
+import data.DataProgramImpl;
+import model.world.World;
 import utilities.DimensionComponent;
 import utilities.Pair;
 import view.menu.data.setting.AddElem;
 
 
-public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, Integer> {
+public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<Integer> {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
-    private final DataProgram data = new DataProgram();
+    private final DataProgramImpl data = new DataProgramImpl();
     private int countUpDate = 0;
-    private final int width = data.getWordlWidth();
-    private final int height =  data.getWordlHeight();
+    private final int width = data.getWorldWidth();
+    private final int height =  data.getWorldHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
+    private World world;
 
-    public ViewWorldImpl() {
+    public ViewWorldImpl(final World world) {
+        this.world = world;
         this.add(grid());
         this.setPreferredSize(size);
     }
@@ -47,7 +50,7 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, 
     public final void updateStatus() {
         Filter filter = setectFilter();
         countUpDate++;
-        squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(pos)));
+        squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(world.getSquare(pos.getX(), pos.getY()).getEntity())));
     }
 
     public final int getCoutUpDate() {
@@ -57,10 +60,10 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<JPanel, 
     private Filter setectFilter() {
         Filter filter = null;
         switch (data.getColorFilter()) {
-            case AGE:  filter = new AgeFilterImpl(); break;
-            case ENERGY: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
+            case AGE:  filter = new AgeFilter(); break;
+            case ENERGY: filter = new EnergyFilter(); break;
             case NUTRITION: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
-            default: filter = new AgeFilterImpl();
+            default: throw new IllegalStateException("ENUM NON ESISTENTE");
         }
         return filter;
     }

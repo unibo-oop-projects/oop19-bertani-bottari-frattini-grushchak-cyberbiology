@@ -7,20 +7,18 @@ import model.entity.stone.Stone;
 import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.cellDead.CellDeadImpl;
-import model.entity.cell.standard.CellStandardBuilderImpl;
 import utilities.Pair;
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Random;
 
 
 public class WorldImp implements World {
     /**
      * the map that contains the grid with all the cells 
      */
-    protected static Map<Pair <Integer, Integer>, SquareImp> world = new HashMap<>();
+    private static Map<Pair<Integer, Integer>, SquareImp> map = new HashMap<>();
     /**
      * tracks number of alive cells in all the world
      */
@@ -42,160 +40,209 @@ public class WorldImp implements World {
      * @param width
      */
     public WorldImp(final int height, final int width) {
-        this.size.height = height;
-        this.size.width = width;
-         for (int i = 0; i < size.height; i++) {
-            for (int j = 0; j < size.width; j++) {
-                SquareImp sq = new SquareImp();
-                world.put(new Pair<>(i, j), sq);
+        this.size = new Dimension(height, width);
+         for (int w = 0; w < size.width; w++) {
+            for (int h = 0; h < size.height; h++) {
+                SquareImp sq = new SquareImp(Optional.empty());
+                map.put(new Pair<>(w, h), sq);
             }
         }
-         for (int j = 0; j < size.width; j++) {
-            this.getSquare(0, j).setEntity(new Stone(0, j, EntityTypeNameEnum.STONE));
-            this.getSquare(size.width - 1, j).setEntity(new Stone(size.height - 1, j, EntityTypeNameEnum.STONE));
+         for (int w = 0; w < size.width; w++) {
+            this.getSquare(w, 0).setEntity(new Stone(w, 0));
+            this.getSquare(w, size.height - 1).setEntity(new Stone(w, size.height - 1));
         }
-
-         Random random = new Random();
-         int x = random.nextInt(this.size.height- 1 ) + 1;
-         int y = random.nextInt(this.size.width - 1) + 1;
-         if (this.getSquare(x, y).getEntity().isEmpty()) {
-             FirstCell cell = new FirstCell();
-             
-             
-             this.getSquare(x, y).setEntity((Entity) );
-         }
     }
 
     @Override
-    public void makeCellDeath(final int x, final int y) {
-        Square sq = world.get(new Pair<>(x, y));
-        Entity celldead = new CellDeadImpl(x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
+    public final void makeCellDeath(final int x, final int y) {
+        Square sq = map.get(new Pair<>(x, y));
+        final Entity celldead = new CellDeadImpl(x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
         sq.setEntity(celldead);
         counterDeadCells++;
         counterAliveCells--;
     }
 
     @Override
-    public void removeCell(final int x, final int y) {
-        this.getSquare(x, y).setEntity(null);
-    }
-
-    @Override
-    public void tryMoveCell(final int x, final int y, final Direction direction) {
-        int i = x + direction.movementAlongX();
-        int j = y + direction.movementAlongY();
-        if (this.getSquare(i, j).getEntity().isPresent()) {
-            Optional<Entity> cell = this.getSquare(x, y).getEntity();
-            if (cell.isPresent())
-                this.getSquare(i, j).setEntity(cell.get());
-            else
-                this.getSquare(i, j).setEntity(null);
+    public final void removeCell(final int x, final int y) {
+        if (this.getSquare(x, y).getEntity().isPresent()) {
+            this.getSquare(x, y).setEntity(null);
+        } else {
+            throw new IllegalStateException("no cell here!");
         }
     }
 
     @Override
-    public boolean isThereFreeSpaceAround(int x, int y) {
-        for (int i = x - 1; i <= x + 1; i++) {
-            for (int j = y - 1; j <= y + 1; j++) {
-                if (i == x && j == y)
+    public final void tryMoveCell(final int x, final int y, final Direction direction) throws CantMoveinDirectionException {
+        int w = x + direction.movementAlongX();
+        int h = y + direction.movementAlongY();
+        if (w >= this.size.width || w < 0) {
+            w = Math.abs(Math.abs(w) - this.size.width);
+        }
+        if (h >= this.size.height || h < 0) {
+            return;
+        }
+        if (this.getSquare(w, h).getEntity().isEmpty()) {
+            Optional<Entity> cell = this.getSquare(x, y).getEntity();
+            if (cell.isPresent()) {
+                this.getSquare(w, h).setEntity(cell.get());
+            } else {
+                throw new IllegalStateException("no cell to move!");
+            }
+        }
+        throw new CantMoveinDirectionException("position occuped");
+    }
+
+    @Override
+    public final boolean isThereFreeSpaceAround(final int x, final int y) {
+        for (int w = x - 1; w <= x + 1; w++) {
+            for (int h = y - 1; h <= y + 1; h++) {  //non faccio controlli per la y perchè in alto ed in basso ho i sassi
+                if (w == x && h == y) {
                     continue;
-                if (j < 0)    //per creare circolarita' nel mondo
-                    j=size.height-1;
-                else if (j==size.height)
-                    j = 0;
-                Square sq=this.getSquare(i, j);
-                if (sq == null)
+                }
+                if (w < 0) {
+                    w = this.size.width - 1;
+                } else if (w >= this.size.width) {
+                    w = 0;
+                }
+                if (h < 0) {
+                    h = 0;
+                }
+                if (h >= this.size.height) {
+                    h = this.size.height - 1;
+                }
+                Square sq = this.getSquare(w, h);
+                if (sq == null) {
                     throw new IllegalStateException();
-                if (sq.getEntity().isEmpty())
+                }
+                if (sq.getEntity().isEmpty()) {
                     return true;
+                }
             }
         }
         return false;
     }
 
     @Override
-    public void putCell(final int x, final int y, final Entity cell, final Direction direction) {
-        int i = x + direction.movementAlongX();
-        int j = y + direction.movementAlongY();
-        if (this.getSquare(i, j).getEntity().isEmpty()) {
-            this.getSquare(i, j).setEntity(cell);
-            counterAliveCells++;
+    public final void putChild(final int x, final int y, final Entity cell, final Direction direction) {
+        if (this.getSquare(x, y).getEntity().isEmpty()) {
+            throw new IllegalStateException("no cell mother");
         }
-        else {
+        int w = x + direction.movementAlongX();
+        if (w >= this.size.width || w < 0) {
+            w = Math.abs(Math.abs(w) - this.size.width);
+        }
+        int h = y + direction.movementAlongY();
+        if (h >= this.size.height - 1 || h <= 0) {
+            Pair<Integer, Integer> p = this.spaceAroundCell(x, y);
+            if (p.getX() != x && p.getY() != y) {
+                map.get(p).setEntity(cell);
+                counterAliveCells++;
+            }
+            return;
+        }
+        if (this.getSquare(h, w).getEntity().isEmpty()) {
+            this.getSquare(h, w).setEntity(cell);
+            counterAliveCells++;
+        } else {
             Pair<Integer, Integer> p = spaceAroundCell(x, y);
-            if (p != null) {
-                world.get(p).setEntity(cell);
+            if (p.getX() != x && p.getY() != y) {
+                map.get(p).setEntity(cell);
                 counterAliveCells++;
             }
         }
     }
 
     @Override
-    public EntityTypeNameEnum getType(final int x, final int y) {
-        if (this.getSquare(x, y).getEntity().isPresent())
+    public final EntityTypeNameEnum getType(final int x, final int y) {
+        if (this.getSquare(x, y).getEntity().isPresent()) {
             return this.getSquare(x, y).getEntity().get().getEntityType();
-        throw new IllegalStateException();
+        }
+        throw new IllegalStateException("not an entity!");
     }
 
     @Override
-    public CellTypeNameEnum getCellType(final int x, final int y) {
+    public final CellTypeNameEnum getCellType(final int x, final int y) {
         if (this.getType(x, y) == EntityTypeNameEnum.CELL) {
             Cell cell = (Cell) this.getSquare(x, y).getEntity().get();
             return cell.getCellTypeName();
         }
-            throw new IllegalStateException();
+            throw new IllegalStateException("not a cell!");
     }
 
+    /** 
+     * @param x width
+     * @param y height
+     * @return the coordinates of the first free square found around the given cell position
+     * if it doesn't find anything, returns the given coordinates
+     */
     private Pair<Integer, Integer> spaceAroundCell(final int x, final int y) {
-        for (int i = x - 1; i <= x + 1; i++) {
-            for (int j = y - 1; j <= y + 1; j++) {
-                if (i == x && j == y)
+        for (int w = x - 1; w <= x + 1; w++) {
+            for (int h = y - 1; h <= y + 1; h++) {
+                if (w == x && h == y) {
                     continue;
-                if (j < 0)    //per avere il mondo circolare
-                    j = size.height - 1;
-                else if (j == size.height)
-                    j = 0;
-                if (this.getSquare(x, y).getEntity().isPresent())
-                    return new Pair<>(i, j);
+                }
+                if (w >= size.width || w < 0) {
+                    w = Math.abs(Math.abs(w) - this.size.width);
+                }
+                if (h < 0) {
+                    h = 0;
+                } else if (h == size.height) {
+                    h = size.height - 1;
+                }
+                if (this.getSquare(w, h).getEntity().isEmpty()) {
+                    return new Pair<>(w, h);
+                }
                 }
         }
-        return null; 
+        return new Pair<>(x, y); 
     }
 
 
     @Override
-    public  Map<Pair<Integer, Integer>, SquareImp> getMap() {
-        return WorldImp.world;
+    public final Map<Pair<Integer, Integer>, SquareImp> getMap() {
+        return WorldImp.map;
     }
 
 
     @Override
-    public int getWorldHeight() {
+    public final int getWorldHeight() {
         return size.height;
     }
 
-
     @Override
-    public int getWorldWidth() {
+    public final  int getWorldWidth() {
         return size.width;
     }
 
     @Override
-    public SquareImp getSquare(final int x, final int y) {
-        return world.get(new Pair<>(x, y));
+    public final SquareImp getSquare(final int x, final int y) throws NoSquareException {
+        int w = x;
+        if (y < this.size.height) {
+            if (x >= this.size.width || x < 0) {
+                w = Math.abs(Math.abs(w) - this.size.width);
+            }
+        return map.get(new Pair<>(w, y));
+        }
+        throw new NoSquareException("no square in this position!");
     }
 
     @Override
-    public int getAliveCells() {
+    public final int getAliveCells() {
         return counterAliveCells;
     }
 
     @Override
-    public int getDeadCells() {
+    public final int getDeadCells() {
         return counterDeadCells;
     }
 
+    @Override
+    public void putCell(int x, int y, Entity cell) throws OccupedSquareException {
+        if (this.getSquare(x, y).getEntity().isEmpty()) {
+            this.getSquare(x, y).setEntity(cell);
+        }   else {
+            throw new OccupedSquareException("position already taken");
+        }
+    }
+
 }
-
-
-

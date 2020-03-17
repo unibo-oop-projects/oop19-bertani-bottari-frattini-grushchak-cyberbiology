@@ -1,18 +1,14 @@
 package model.entity.cell.standard;
 
-import java.nio.channels.IllegalBlockingModeException;
 import java.util.List;
 
 import model.direction.Direction;
-import model.direction.DirectionEnum;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.AbstractCell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
-import model.entity.cell.standard.genome.Genome;
-import model.entity.cell.standard.genome.GenomeImpl;
 import model.entity.cell.standard.genome.GenomeManipulation;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.properties.cells.CellData;
@@ -22,7 +18,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
             final CellTypeNameEnum cellTypeName, final Direction direction, final int energy, final int mineral,
             final CellData cellData, final ActionsManipulation action, final GenomeManipulation genome) {
-        super(x, y, entityTypeName, cellTypeName);
+        super(x, y);
         this.direction = direction;
         this.energy = energy;
         this.mineral = mineral;
@@ -33,7 +29,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.active = true;
     }
 
-    private boolean active = false;
+    private boolean active = true;
     private final CellData cellData;
     /**
      * the direction of the cell.
@@ -61,19 +57,17 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * Actions are some action that the cell can do.
      */
     private final ActionsManipulation actions;
-
-    private final CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
-
+    
     @Override
     public final void setX(final int x) {
         this.check();
-        this.x = x;
+        setX(x);
     }
 
     @Override
     public final void setY(final int y) {
         this.check();
-        this.y = y;
+        setY(y);
     }
 
     @Override
@@ -120,17 +114,20 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void run() {
         this.check();
         // age
+        System.out.println("my name is"+this.toString());
         this.age.increment();
         if (this.age.isDead()) {
+            System.out.println("i am dead at age: " + this.getAge());
             suicide();
-        }
-        // energy and gene
-        if (energyDrain()) {
-            this.genome.startGene(this);
-        }
-        // reproduce
-        if (this.energy == this.cellData.getMaxEnergy()) {
-            this.actions.reproduce(this);
+        }else {
+            // energy and gene
+            if (energyDrain()) {
+                this.genome.startGene(this);
+            }
+            // reproduce
+            if (this.energy == this.cellData.getMaxEnergy()) {
+                this.actions.reproduce(this);
+            }
         }
     }
 
@@ -194,7 +191,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.check();
         this.energy = this.energy / 2;
         this.mineral = this.mineral / 2;
-        var newCell = this.actions.dupicate(this);
+        var newCell = this.actions.dupicate(this, this.cellData);
         newCell.resetAge();
 
         return newCell;
@@ -206,7 +203,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
 
     private void check() {
         if (!this.active) {
-            throw new IllegalBlockingModeException();
+            throw new IllegalCellDeactiveException("you can't call me, I'm dead, leave me alone!");
         }
     }
 
@@ -237,5 +234,25 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public void resetAge() {
         this.age.resetAge();
+    }
+
+    @Override
+    public CellTypeNameEnum getCellTypeName() {
+        return CellTypeNameEnum.CELL_STANDARD_ALIVE;
+    }
+
+    @Override
+    public ActionsManipulation getAction() {
+        return this.actions.getAction();
+    }
+
+    @Override
+    public boolean getState() {
+        return this.active;
+    }
+
+    @Override
+    public void deactive() {
+        this.active=false;
     }
 }

@@ -1,21 +1,17 @@
 package view.clock;
 
-import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 
-import date.DataProgram;
+import data.DataProgramImpl;
 import view.menu.data.setting.AddElem;
-import view.start.world.ApplicationFrame;
-import view.start.world.ApplicationFrameImpl;
 import view.start.world.ViewWorld;
 
 public class ControlClockImpl implements ControlClock {
 
     private static LogicClock time;
-    private static int upDateFrame = new DataProgram().getUpDateView();
+    private static int upDateFrame = new DataProgramImpl().getUpDateView();
 
-    public final void start(final AddElem<JPanel, JLabel> clockPanel, final ViewWorld viewWorld, final AddElem<JButton, Boolean> stop) {
+    public final void start(final AddElem<JLabel> clockPanel, final ViewWorld viewWorld, final AddElem<Boolean> stop) {
         time = new LogicClockImpl();
         while (stop.getValue()) {
             clockPanel.getValue().setText(time.getMinute() + " : " + time.getSecond());

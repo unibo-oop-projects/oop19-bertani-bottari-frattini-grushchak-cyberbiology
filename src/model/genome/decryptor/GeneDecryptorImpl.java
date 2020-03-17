@@ -1,6 +1,7 @@
 package model.genome.decryptor;
 
 import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -85,7 +86,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
          * @return genome map.
          */
         public Map<Integer, Gene> createMap() {
-            final List<GenesEnum> enums = Arrays.asList(GenesEnum.values());
+            final List<GenesEnum> enums = new LinkedList(Arrays.asList(GenesEnum.values()));
             enums.remove(GenesEnum.DEATH);
             final List<Gene> list = table.getGenesList(enums);
             return list.stream().collect(Collectors.toMap(l -> getIndex(), g -> g));

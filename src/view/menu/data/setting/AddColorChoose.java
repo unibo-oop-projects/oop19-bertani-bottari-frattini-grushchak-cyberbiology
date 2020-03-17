@@ -1,40 +1,32 @@
 package view.menu.data.setting;
 
 import java.awt.Color;
-import java.awt.Dimension;
-import java.io.File;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import controller.TempSimulationController;
-import date.LanguageGet;
+import data.LanguageGet;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;
-import view.start.world.Start;
 
-public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
+public class AddColorChoose extends JFrame implements AddElem<Float> {
     /**
      * 
      */
     private static final long serialVersionUID = -7335472278869528332L;
     private Map<JButton, Float> buttons = new HashMap<>();
     private LanguageGet l;
-    private static Float hueColor = (float) 0;
+    private static Float value = (float) 0;
     private List<JButton> control = new LinkedList<JButton>();
-    private boolean checkisEnd = false;
 
 
     public AddColorChoose(final LanguageGet l) {
@@ -53,7 +45,7 @@ public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
 
     @Override
     public final synchronized Float getValue() {
-        return hueColor;
+        return value;
     }
 
     @Override
@@ -75,12 +67,8 @@ public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
         hue.forEach(h -> {
             JButton jb = new JButton();
             jb.addActionListener(a -> {
-                /*float [] hsbval = new float[3];
-                Color c = jb.getBackground();
-                Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(), hsbval); 
-                hueColor = hsbval[0];
-                control.forEach(b -> b.setBackground(Color.getHSBColor(hueColor, 1, 1)));*/
-                control.forEach(b -> b.setBackground(((JButton) a.getSource()).getBackground()));
+                value = buttons.get(a.getSource());
+                control.forEach(b -> b.setBackground(Color.getHSBColor(value, 1, 1)));
             });
             jb.setBorderPainted(false);
             jb.setMaximumSize(DimensionComponent.COLOR_CHOOSE_BUTTON.getDimension());
@@ -98,12 +86,7 @@ public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
         panel.add(control());
         JButton confirmBotton = new JButton(l.getkeyofbundle("ButtonConfirmd"));
         confirmBotton.addActionListener(a -> {
-            checkisEnd = true;
             this.dispose();
-            //classe temporale
-            new TempSimulationController();
-//            Thread t = new Thread(new Start());
-//            t.start();
         });
         confirmBotton.setAlignmentX(CENTER_ALIGNMENT);
         panel.add(confirmBotton);
@@ -119,8 +102,7 @@ public class AddColorChoose extends JFrame implements AddElem<JFrame, Float> {
         for (int i = 0; i < 2; i++) {
             control.add(new JButton());
             control.get(i).setPreferredSize(DimensionComponent.CONTROL_COLOR_BUTTON.getDimension());
-            System.out.println("COLOR IN: " + hueColor);
-            control.get(i).setBackground(Color.getHSBColor(hueColor, 1, 1));
+            control.get(i).setBackground(Color.getHSBColor(value, 1, 1));
             control.get(i).setEnabled(false);
             control.get(i).setBorderPainted(false);
         }

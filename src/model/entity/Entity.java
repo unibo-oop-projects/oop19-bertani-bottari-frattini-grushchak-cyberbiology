@@ -21,15 +21,4 @@ public interface Entity {
      * @return the Y of the word;
      */
     int getY();
-    /**
-     * a standard setter.
-     * 
-     * @param x
-     */
-    void setX(int x);
-    /**
-     *a standard setter.
-     * @param y
-     */
-    void setY(int y);
 }

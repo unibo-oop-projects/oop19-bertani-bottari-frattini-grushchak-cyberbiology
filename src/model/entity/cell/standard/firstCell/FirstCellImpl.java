@@ -1,9 +1,12 @@
-package model.entity.cell.standard;
+package model.entity.cell.standard.firstCell;
 
 import java.util.List;
 import java.util.Random;
 
 import model.direction.DirectionDecryptor;
+import model.entity.cell.standard.CellStandard;
+import model.entity.cell.standard.CellStandardBuilder;
+import model.entity.cell.standard.CellStandardBuilderImpl;
 import model.entity.cell.standard.action.ActionsImpl;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.genome.CircularLinkedList;
@@ -12,19 +15,21 @@ import model.properties.cells.CellData;
 
 public class FirstCellImpl implements FirstCell {
     
-    private final  CellStandardBuilder firstCell = new CellStandardBuilderImpl();
+    private CellStandardBuilder firstCell;
     private final Random rand = new Random();
     private final List<Integer> list = new CircularLinkedList<Integer>();
     
     @Override
     public CellStandard build(int x, int y, CellData cellData) {
+        firstCell = new CellStandardBuilderImpl(cellData);
         return firstCell.setMineral(0)
+                .setX(x)
+                .setY(y)
                 .setEnergy(cellData.getMaxEnergy())
                 .setMineral(0)
                 .setActions(createAction(cellData))
                 .setDirection(DirectionDecryptor.getDirection(Math.abs(rand.nextInt())))
                 .setGenome(createGenoma(cellData))
-                .setCellData(cellData)
                 .build();
     }
     private ActionsManipulation createAction(CellData cellData) {

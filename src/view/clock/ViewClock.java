@@ -1,20 +1,18 @@
 package view.clock;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Font;
-
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import date.LanguageGet;
-import date.LanguageImpl;
+import data.LanguageGet;
+import data.LanguageImpl;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElem;
 
-public class ViewClock extends JPanel implements AddElem<JPanel, JLabel> {
+public class ViewClock extends JPanel implements AddElem<JLabel> {
 
     /** 
      */

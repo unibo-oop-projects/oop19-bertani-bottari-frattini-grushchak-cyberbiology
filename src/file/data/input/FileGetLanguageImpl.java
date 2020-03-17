@@ -7,14 +7,15 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
-import date.Languages;
+
+import data.Languages;
 
 public class FileGetLanguageImpl implements FileGetLanguage{
     private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.language.txt");
     private Languages language;
-/*TO DO OR DELETE*/
+    
     @Override
-    public Languages getLanguage() {
+    public final Languages getLanguage() {
         try (DataInputStream dstream = new DataInputStream(
                 new BufferedInputStream(
                         new FileInputStream(new File(FILE_LANGUAGE_URL.getFile()))));) {
@@ -27,7 +28,6 @@ public class FileGetLanguageImpl implements FileGetLanguage{
         } catch (IOException e) {
             e.printStackTrace();
         }
-        System.out.println(language);
         return language;
     }
 }

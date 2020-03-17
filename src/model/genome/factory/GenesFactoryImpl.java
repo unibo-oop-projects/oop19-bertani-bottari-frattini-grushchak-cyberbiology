@@ -28,6 +28,7 @@ public class GenesFactoryImpl implements GenesFactory {
     private final int worldHeight;
     private final int sunEnergy;
     private final int mineralsAbsorption;
+    private final int nutritionOfDeadCell;
     private final float sunPenetration;
     private final float mutationRate;
     private final float mineralsDepth;
@@ -44,6 +45,7 @@ public class GenesFactoryImpl implements GenesFactory {
         this.mutationRate = genesData.getMutationRate();
         this.mineralsAbsorption = genesData.getMineralsAbsorption();
         this.mineralsDepth = genesData.getMineralsDepth();
+        this.nutritionOfDeadCell = genesData.getNutritionOfDeadCell();
     }
 
     @Override
@@ -88,7 +90,7 @@ public class GenesFactoryImpl implements GenesFactory {
 
     @Override
     public final EatAllGene createEatAllGene() {
-        return new EatAllGene(world);
+        return new EatAllGene(world, nutritionOfDeadCell);
     }
 
     @Override

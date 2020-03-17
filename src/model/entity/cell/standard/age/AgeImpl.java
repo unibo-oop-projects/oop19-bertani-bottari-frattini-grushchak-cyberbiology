@@ -1,12 +1,5 @@
-/**
- * 
- */
 package model.entity.cell.standard.age;
 
-/**
- * 
- *
- */
 public class AgeImpl implements AgeManipulation {
     /**
      * the age of the cell.

@@ -1,20 +1,20 @@
-package date;
+package data;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
 
 /**
- *describes the languages in which the program can be taught-in.
+ *Describes the possible languages into which the program can be translated.
+ *
  */
 public enum Languages {
 
      /**
-     *describes language English.
+     *Describes language English.
      */
      ENGLISH("English", 0),
     /**
-     *describes language Italian.
+     *Describes language Italian.
      */
      ITALIAN("Italiano", 1); 
 
@@ -31,6 +31,13 @@ public enum Languages {
      public int getValue() {
          return value;
      }
+
+     /**
+      * Calculates the Languages enum relating to the specified value.
+      * @param value the value relative to the enum you want to look for
+      * @return enum Languages related to the value entered
+      * @throws IllegalArgumentException if the value entered does not belong to any enum Languages
+      */
      public static Languages getEnum(final int value) {
          Optional<Languages> language = Arrays.asList(Languages.values()).stream().filter(l -> l.getValue() == value).findFirst();
          if (language.isPresent()) {

@@ -5,15 +5,13 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import date.LanguageGet;
+import data.LanguageGet;
 import utilities.DimensionComponent;
 
-public class AddMenuDescriptrion extends JPanel implements AddElem<JPanel, Integer> {
-
+public class AddMenuDescriptrion extends JPanel implements AddElem<Integer> {
     /**
      */
     private static final long serialVersionUID = -3347005479021142881L;
-
     public AddMenuDescriptrion(final LanguageGet l) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));

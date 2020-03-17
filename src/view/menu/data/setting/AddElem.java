@@ -1,22 +1,21 @@
 package view.menu.data.setting;
 
+import java.awt.Component;
+
 /**
- * interface for adding graphic elements.
- * @param <X> type of graphic element add (JPanel, JFrame..)
+ * interface for adding graphic elements and returning your own values.
  * @param <Y> type of value returned
  * 
  */
-public interface AddElem<X, Y> {
+public interface AddElem<Y> {
 
     /**
-     * @return the created item of type JPanel.
-     *
+     * @return the created item of type Component.
      */
-    X getElem();
+    Component getElem();
 
     /**
      * @return the value set by that particular element.
-     *
      */
     Y getValue();
 
