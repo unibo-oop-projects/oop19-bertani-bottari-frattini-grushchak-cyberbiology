@@ -3,7 +3,7 @@ package view.clock;
 import javax.swing.JLabel;
 
 import data.DataProgramImpl;
-import view.menu.data.setting.AddElem;
+import view.menu.data.setting.AddElemValue;
 import view.start.world.ViewWorld;
 
 public class ControlClockImpl implements ControlClock {
@@ -11,7 +11,7 @@ public class ControlClockImpl implements ControlClock {
     private static LogicClock time;
     private static int upDateFrame = new DataProgramImpl().getUpDateView();
 
-    public final void start(final AddElem<JLabel> clockPanel, final ViewWorld viewWorld, final AddElem<Boolean> stop) {
+    public final void start(final AddElemValue<JLabel> clockPanel, final ViewWorld viewWorld, final AddElemValue<Boolean> stop) {
         time = new LogicClockImpl();
         while (stop.getValue()) {
             clockPanel.getValue().setText(time.getMinute() + " : " + time.getSecond());

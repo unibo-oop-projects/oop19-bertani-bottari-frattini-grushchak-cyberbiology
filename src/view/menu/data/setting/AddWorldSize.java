@@ -7,7 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import model.properties.defaultdata.DefaultDataContainer;
 
-public class AddWorldSize extends JPanel implements AddElem<Integer> {
+public class AddWorldSize extends JPanel implements AddElemValue<Integer> {
     /**
      */
     private static final long serialVersionUID = -4009059151616472243L;

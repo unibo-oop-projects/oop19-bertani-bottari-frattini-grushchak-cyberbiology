@@ -12,7 +12,7 @@ import javax.swing.JSeparator;
 import data.LanguageGet;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 
-public class AddUpDateView extends JPanel implements AddElem<Integer> {
+public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
 
     /**
      */

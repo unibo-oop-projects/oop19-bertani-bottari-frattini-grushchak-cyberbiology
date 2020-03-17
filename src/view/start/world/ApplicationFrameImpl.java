@@ -10,12 +10,13 @@ import model.world.World;
 import utilities.Icon;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
+import view.menu.data.setting.AddElemValue;
 
 public class ApplicationFrameImpl implements ApplicationFrame {
 
-    private AddElem<Boolean> stop = new ButtonStop();
-    private AddElem<Integer> world;
-    private AddElem<JLabel> clockPanel = new ViewClock();
+    private AddElemValue<Boolean> stop = new ButtonStop();
+    private AddElem world;
+    private AddElemValue<JLabel> clockPanel = new ViewClock();
     private JFrame startFrame = new JFrame();
 
     public ApplicationFrameImpl(final World worldImpl) {
@@ -36,12 +37,12 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     }
 
     @Override
-    public final AddElem<Boolean> getButton() {
+    public final AddElemValue<Boolean> getButton() {
         return stop;
     }
 
     @Override
-    public final AddElem<JLabel> getClockView() {
+    public final AddElemValue<JLabel> getClockView() {
         return clockPanel;
     }
 
@@ -59,6 +60,5 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         panel.add(stoppanel);
         return panel;
     }
-
 
 }

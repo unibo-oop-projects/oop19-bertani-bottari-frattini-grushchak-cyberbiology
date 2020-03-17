@@ -2,7 +2,7 @@ package view.start.world;
 
 import javax.swing.JLabel;
 
-import view.menu.data.setting.AddElem;
+import view.menu.data.setting.AddElemValue;
 
 public interface ApplicationFrame {
     /*
@@ -18,11 +18,11 @@ public interface ApplicationFrame {
     /*
      * @return object button of stop 
      */
-    AddElem<Boolean> getButton();
+    AddElemValue<Boolean> getButton();
 
     /*
      * @return object viewClock 
      */
-    AddElem<JLabel> getClockView();
+    AddElemValue<JLabel> getClockView();
 
 }

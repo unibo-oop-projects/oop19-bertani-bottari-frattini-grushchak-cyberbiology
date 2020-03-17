@@ -10,9 +10,9 @@ import javax.swing.border.TitledBorder;
 import data.LanguageGet;
 import data.LanguageImpl;
 import utilities.DimensionComponent;
-import view.menu.data.setting.AddElem;
+import view.menu.data.setting.AddElemValue;
 
-public class ViewClock extends JPanel implements AddElem<JLabel> {
+public class ViewClock extends JPanel implements AddElemValue<JLabel> {
 
     /** 
      */

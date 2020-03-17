@@ -18,7 +18,7 @@ import utilities.Pair;
 import view.menu.data.setting.AddElem;
 
 
-public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<Integer> {
+public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private final DataProgramImpl data = new DataProgramImpl();
@@ -39,11 +39,6 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<Integer>
     @Override
     public final JPanel getElem() {
         return this;
-    }
-
-    @Override
-    public final Integer getValue() {
-        return null;
     }
 
     @Override
