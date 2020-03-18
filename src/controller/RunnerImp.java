@@ -12,6 +12,7 @@ public class RunnerImp implements Runner {
         .getMap()
         .keySet()
         .stream()
+        .filter(p -> screen.isThereAnything(p.getX(), p.getY()))
         .filter(p -> screen.getType(p.getX(), p.getY()) == EntityTypeNameEnum.CELL)
         .filter(p -> screen.getCellType(p.getX(), p.getY()) == CellTypeNameEnum.CELL_STANDARD_ALIVE)
         .forEach(p -> screen.getSquare(p.getX(), p.getY()).getCell().run());
@@ -24,6 +25,7 @@ public class RunnerImp implements Runner {
         .getMap()
         .keySet()
         .stream()
+        .filter(p -> screen.isThereAnything(p.getX(), p.getY()))
         .filter(p -> screen.getType(p.getX(), p.getY()) == EntityTypeNameEnum.CELL)
         .filter(p -> screen.getCellType(p.getX(), p.getY()) == CellTypeNameEnum.CELL_DEAD)
         .forEach(p -> gravity.cellFallingDown(screen, p.getX(), p.getY()));

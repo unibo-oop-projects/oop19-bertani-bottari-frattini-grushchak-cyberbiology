@@ -112,6 +112,13 @@ public interface World {
      * @param cell
      */
     void putCell(int x, int y, Entity cell);
+    
+    /**
+     * @param x
+     * @param y
+     * @return true if the square in the given position is occuped by an entity, false otherwise
+     */
+    boolean isThereAnything(int x, int y);
 
  }
 

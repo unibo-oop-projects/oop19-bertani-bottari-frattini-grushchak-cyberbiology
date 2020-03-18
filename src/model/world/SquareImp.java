@@ -10,6 +10,8 @@ public class SquareImp implements Square {
      * the occupant of each square
      */
     private Optional<Entity> entity;
+    
+    private CastClass cast = new CastClassImp();
 
     public SquareImp(final Optional<Entity> entity) {
         this.entity = entity;
@@ -22,7 +24,7 @@ public class SquareImp implements Square {
 
     public final CellStandard getCell() {
         if (this.entity.isPresent()) {
-            return (CellStandard) this.entity.get();
+            return cast.cellCast(this.entity.get());
         }
         return null;
     }
