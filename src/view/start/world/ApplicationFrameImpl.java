@@ -1,11 +1,12 @@
 package view.start.world;
 
 import javax.swing.BoxLayout;
-import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import data.LanguageGet;
+import data.LanguageImpl;
 import model.world.World;
 import utilities.Icon;
 import view.clock.ViewClock;
@@ -14,13 +15,15 @@ import view.menu.data.setting.AddElemValue;
 
 public class ApplicationFrameImpl implements ApplicationFrame {
 
+    private LanguageGet l = new LanguageImpl();
     private AddElemValue<Boolean> stop = new ButtonStop();
     private AddElem world;
-    private AddElemValue<JLabel> clockPanel = new ViewClock();
+    private AddElem specific = new SpecificWorld(l);
+    private AddElemValue<JLabel> clockPanel = new ViewClock(l);
     private JFrame startFrame = new JFrame();
 
     public ApplicationFrameImpl(final World worldImpl) {
-        world = new ViewWorldImpl(worldImpl);
+        world = new ViewWorldImpl(worldImpl, (UpdateSpecific) specific);
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());
@@ -32,8 +35,8 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     }
 
     @Override
-    public final ViewWorld getWorld() {
-        return (ViewWorld) world;
+    public final UpdateWorld getWorld() {
+        return (UpdateWorld) world;
     }
 
     @Override
@@ -56,7 +59,8 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         JPanel stoppanel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(clockPanel.getElem());
-        stoppanel.add(stop.getElem());
+        panel.add(specific.getElem());
+        panel.add(stop.getElem());
         panel.add(stoppanel);
         return panel;
     }

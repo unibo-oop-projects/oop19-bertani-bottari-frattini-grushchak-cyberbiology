@@ -13,7 +13,7 @@ public interface ApplicationFrame {
     /*
      * @return object wordl 
      */
-    ViewWorld getWorld();
+    UpdateWorld getWorld();
 
     /*
      * @return object button of stop 

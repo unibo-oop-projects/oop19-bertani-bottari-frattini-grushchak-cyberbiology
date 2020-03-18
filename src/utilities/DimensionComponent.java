@@ -8,31 +8,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the screen.
      */
-    SCREEN(1, 1),
-    /**
-     * Contains the width and height value of the screen.
-     */
     CLOCK_DISPLAY(9, 11),
-    /**
-     * Contains the width and height value of the DataMenu frame.
-     */
-    DATA_MENU_FRAME(3, 1.3),
-    /**
-     * Contains the width and height value of the MenuDescription panel.
-     */
-    MENU_DESCRIPTION_PANEL(3, 26),
-    /**
-     * Contains the width and height value of the LanguageMenu frame.
-     */
-    LANGUAGE_MENU_FRAME(4, 3),
-    /**
-     * Contains the width and height value of the Logo image.
-     */
-    LOGO_IMAGE(44, 3),
-    /**
-     * Contains the width and height value of the World frame.
-     */
-    WORLD_FRAME(1.7, 1.3),
     /**
      * Contains the width and height value of the color button.
      */
@@ -44,7 +20,35 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the color control button.
      */
-    CONTROL_COLOR_BUTTON(60, 35);
+    CONTROL_COLOR_BUTTON(60, 35),
+    /**
+     * Contains the width and height value of the DataMenu frame.
+     */
+    DATA_MENU_FRAME(3, 1.3),
+    /**
+     * Contains the width and height value of the LanguageMenu frame.
+     */
+    LANGUAGE_MENU_FRAME(4, 3),
+    /**
+     * Contains the width and height value of the Logo image.
+     */
+    LOGO_IMAGE(44, 3),
+    /**
+     * Contains the width and height value of the MenuDescription panel.
+     */
+    MENU_DESCRIPTION_PANEL(3, 26),
+    /**
+     * Contains the width and height value of the screen.
+     */
+    SCREEN(1, 1),
+    /**
+     * Contains the width and height value of the color control button.
+     */
+    SPECIFIC_DISPLAY(9, 3),
+    /**
+     * Contains the width and height value of the World frame.
+     */
+    WORLD_FRAME(1.7, 1.3);
 
     private Dimension size;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

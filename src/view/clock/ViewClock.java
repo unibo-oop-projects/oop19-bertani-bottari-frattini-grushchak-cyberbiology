@@ -18,9 +18,8 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel> {
      */
     private static final long serialVersionUID = 4501339558652460035L;
     private JLabel text = new JLabel();
-    private LanguageGet l = new LanguageImpl();
 
-    public ViewClock() {
+    public ViewClock(LanguageGet l) {
         JPanel panel = new JPanel();
         TitledBorder titleBorder = new TitledBorder(l.getkeyofbundle("Time"));
         panel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
