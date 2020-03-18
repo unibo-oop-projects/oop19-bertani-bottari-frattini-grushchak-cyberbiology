@@ -29,16 +29,16 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private final DefaultDataContainer sunRange = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
     private final DefaultDataContainer energyRange = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
     private LanguageGet l = new LanguageImpl();
-    private AddElem<Integer> menuDesc = new AddMenuDescriptrion(l);
-    private AddElem<Integer> maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 
+    private AddElem menuDesc = new AddMenuDescriptrion(l);
+    private AddElemValue<Integer> maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 
             energyRange.getMinimumValue(), energyRange.getMaximumValue(), energyRange.getDafaultValue());
-    private AddElem<Integer> maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 
+    private AddElemValue<Integer> maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 
             sunRange.getMinimumValue(), sunRange.getMaximumValue(), sunRange.getDafaultValue());
-    private AddElem<Integer> worldHSize = new AddWorldSize(l.getkeyofbundle("SizeHWorld"), WorldDefaultDataEnum.WORLD_HEIGHT.getData());
-    private AddElem<Integer> worldWSize = new AddWorldSize(l.getkeyofbundle("SizeWWorld"), WorldDefaultDataEnum.WORLD_WIDTH.getData());
-    private AddElem<Integer> upDateview = new AddUpDateView(l);
-    private AddElem<Float> colorChoose = new AddColorChoose(l);
-    private AddElem<Integer> filterColor = new AddFilterColor(l, colorChoose);
+    private AddElemValue<Integer> worldHSize = new AddWorldSize(l.getkeyofbundle("SizeHWorld"), WorldDefaultDataEnum.WORLD_HEIGHT.getData());
+    private AddElemValue<Integer> worldWSize = new AddWorldSize(l.getkeyofbundle("SizeWWorld"), WorldDefaultDataEnum.WORLD_WIDTH.getData());
+    private AddElemValue<Integer> upDateview = new AddUpDateView(l);
+    private AddElemValue<Float> colorChoose = new AddColorChoose(l);
+    private AddElemValue<Integer> filterColor = new AddFilterColor(l, colorChoose);
  
     public DataMenuImpl() {
         this.setIconImage(Icon.SETTING.getIcon().getImage());

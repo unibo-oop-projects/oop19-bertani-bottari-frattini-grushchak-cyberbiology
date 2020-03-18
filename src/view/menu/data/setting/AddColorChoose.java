@@ -18,7 +18,7 @@ import model.properties.defaultdata.CellsDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;
 
-public class AddColorChoose extends JFrame implements AddElem<Float> {
+public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     /**
      * 
      */

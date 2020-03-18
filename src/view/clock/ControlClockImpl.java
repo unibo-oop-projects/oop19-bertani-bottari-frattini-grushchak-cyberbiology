@@ -3,15 +3,15 @@ package view.clock;
 import javax.swing.JLabel;
 
 import data.DataProgramImpl;
-import view.menu.data.setting.AddElem;
-import view.start.world.ViewWorld;
+import view.menu.data.setting.AddElemValue;
+import view.start.world.UpdateWorld;
 
 public class ControlClockImpl implements ControlClock {
 
     private static LogicClock time;
     private static int upDateFrame = new DataProgramImpl().getUpDateView();
 
-    public final void start(final AddElem<JLabel> clockPanel, final ViewWorld viewWorld, final AddElem<Boolean> stop) {
+    public final void start(final AddElemValue<JLabel> clockPanel, final UpdateWorld viewWorld, final AddElemValue<Boolean> stop) {
         time = new LogicClockImpl();
         while (stop.getValue()) {
             clockPanel.getValue().setText(time.getMinute() + " : " + time.getSecond());
@@ -26,7 +26,7 @@ public class ControlClockImpl implements ControlClock {
         }
     }
 
-    private static void updateView(final ViewWorld viewWorld) {
+    private static void updateView(final UpdateWorld viewWorld) {
         viewWorld.updateStatus();
     }
 
