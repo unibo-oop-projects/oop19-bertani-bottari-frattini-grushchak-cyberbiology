@@ -5,6 +5,7 @@ import model.direction.Direction;
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.CellTypeNameEnum;
+import model.square.SquareImp;
 import utilities.Pair;
 
 
