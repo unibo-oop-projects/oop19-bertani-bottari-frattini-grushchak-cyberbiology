@@ -11,7 +11,11 @@ public enum ViewDefaultDataEnum implements DefaultDataEnum {
      * Contains integer values of the minimum, maximum and default number that represents after how
      * many cycles the world must be redesigned on screen.
      */
-    UPDATE_VIEW(new DefaultDataContainerImpl<Integer>(1, 50, 5));
+    UPDATE_VIEW(new DefaultDataContainerImpl<Integer>(1, 50, 5)),
+    /**
+     * Contains integer values of the minimum, maximum and default number of maximum age of a cell.
+     */
+    COLOR_HSB_RANGE(new DefaultDataContainerImpl<Integer>(0, 360, 0));
 
     private final DefaultDataContainer<? extends Number> data;
 

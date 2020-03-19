@@ -15,6 +15,7 @@ import javax.swing.JPanel;
 
 import data.LanguageGet;
 import model.properties.defaultdata.CellsDefaultDataEnum;
+import model.properties.defaultdata.ViewDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;
 
@@ -25,7 +26,7 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     private static final long serialVersionUID = -7335472278869528332L;
     private Map<JButton, Float> buttons = new HashMap<>();
     private LanguageGet l;
-    private static Float value = CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue();
+    private static Float value = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue();
     private List<JButton> control = new LinkedList<JButton>();
 
 
@@ -56,9 +57,9 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
 
     private JPanel colorButton() {
         final int range = 20; //25
-        final int minColor = CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getMinimumValue().intValue();
-        final int maxColor = CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getMaximumValue().intValue();
-        final int numberColor = (int) (maxColor/ range);
+        final int minColor = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getMinimumValue().intValue();
+        final int maxColor = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getMaximumValue().intValue();
+        final int numberColor = (int) (maxColor / range);
         List<Float> hue = Stream.iterate(minColor, h -> h + range)
                 .limit(numberColor).map(h -> (float) h / maxColor).collect(Collectors.toList());
 
