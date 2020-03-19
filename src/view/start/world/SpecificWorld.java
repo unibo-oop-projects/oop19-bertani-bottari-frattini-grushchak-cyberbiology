@@ -18,7 +18,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
     private static final long serialVersionUID = 745320494116267779L;
     private JLabel contUpdateFrame = new JLabel();
     private JLabel contCellAlive = new JLabel();
-    private JLabel contCellDeath= new JLabel();
+    private JLabel contCellDeath = new JLabel();
 
     public SpecificWorld(final LanguageGet l) {
         JPanel panel = new JPanel();
@@ -38,8 +38,10 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
     }
 
     @Override
-    public final void updateSpecific(final int contUpdateWorld, final int contCellAlive, final int conrCellDeath) {
+    public final void updateSpecific(final int contUpdateWorld, final int contAlive, final int contDeath) {
         contUpdateFrame.setText(" " + (contUpdateWorld - 1));
+        contCellAlive.setText(" " + contAlive);
+        contCellDeath.setText(" " + contDeath);
     }
 
     private JPanel addCont(final String string, final JLabel contLabel) {
