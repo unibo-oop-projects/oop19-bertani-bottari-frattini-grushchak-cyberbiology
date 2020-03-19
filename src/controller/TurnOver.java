@@ -1,16 +1,20 @@
 package controller;
-import model.world.*;
+import data.DataProgramImpl;
+import model.world.WorldImp;
 
 public class TurnOver {
 
     private final RunnerImp starter;
-    
-     TurnOver(final WorldImp screen) {
+    private static int upDateFrame = new DataProgramImpl().getUpDateView();
+
+     public TurnOver(final WorldImp screen) {
+         System.out.println("START TURN OVER");
          starter = new RunnerImp(screen);
      }
 
-    public final void start(final World screen) {
-        for (int i = 0; i < 20; i++) {
+    public final void start() {
+        System.out.println("UPDATE TURN OVER");
+        for (int i = 0; i < upDateFrame; i++) {
             starter.aliveCells();
             starter.deadCells();
         }
