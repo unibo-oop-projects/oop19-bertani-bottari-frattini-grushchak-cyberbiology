@@ -60,7 +60,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(clockPanel.getElem());
         panel.add(specific.getElem());
-        panel.add(stop.getElem());
+        stoppanel.add(stop.getElem());
         panel.add(stoppanel);
         return panel;
     }
