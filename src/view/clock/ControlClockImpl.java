@@ -18,11 +18,11 @@ public class ControlClockImpl implements ControlClock {
         while (stop.getValue()) {
             clockPanel.getValue().setText(time.getMinute() + " : " + time.getSecond());
             if (time.getIntSecond() % upDateFrame == 0) {
-                t.start();
                 updateView(viewWorld);
             }
+            t.start();
             try {
-                Thread.sleep(1000);
+                Thread.sleep(100);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
