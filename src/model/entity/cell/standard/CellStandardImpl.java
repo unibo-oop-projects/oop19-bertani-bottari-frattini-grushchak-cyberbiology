@@ -60,11 +60,11 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      */
     private final ActionsManipulation actions;
     /**
-     * the hystory memory obj to store all the info
+     * the hystory memory obj to store all the info.
      * 
      */
     private final HistoryManipulation history = new HistoryImpl();
-    
+
     @Override
     public final void setX(final int x) {
         this.check();
@@ -74,7 +74,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void setY(final int y) {
         this.check();
-        this.y= y;
+        this.y = y;
     }
 
     @Override
@@ -122,12 +122,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void run() {
         this.check();
         // age
-        System.out.println("my name is"+this.toString());
+        System.out.println("my name is" + this.toString());
         this.age.increment();
         if (this.age.isDead()) {
             System.out.println("i am dead at age: " + this.getAge());
             suicide();
-        }else {
+        } else {
             // energy and gene
             if (energyDrain()) {
                 this.genome.startGene(this);
@@ -240,37 +240,37 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     @Override
-    public void resetAge() {
+    public final void resetAge() {
         this.age.resetAge();
     }
 
     @Override
-    public CellTypeNameEnum getCellTypeName() {
+    public final CellTypeNameEnum getCellTypeName() {
         return CellTypeNameEnum.CELL_STANDARD_ALIVE;
     }
 
     @Override
-    public ActionsManipulation getAction() {
+    public final ActionsManipulation getAction() {
         return this.actions.getAction();
     }
 
     @Override
-    public boolean getState() {
+    public final boolean getState() {
         return this.active;
     }
 
     @Override
-    public void deactive() {
-        this.active=false;
+    public final void deactive() {
+        this.active = false;
     }
 
     @Override
-    public int getTotalEnergyGained() {
+    public final int getTotalEnergyGained() {
         return this.history.getTotalEnergyGained();
     }
 
     @Override
-    public int getSpecificEnergyGained(EnergyTypeEnum energyType) {
+    public final int getSpecificEnergyGained(final EnergyTypeEnum energyType) {
         return this.history.getSpecificEnergyGained(energyType);
     }
 }
