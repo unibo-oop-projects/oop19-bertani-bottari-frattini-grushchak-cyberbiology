@@ -16,4 +16,12 @@ public abstract class AbstractCell extends AbstractEntity implements Cell {
      * @return the cellTypeName
      */
     public abstract CellTypeNameEnum getCellTypeName();
+    /**
+     * a standard setter
+     */
+    public abstract void setX(int x);
+    /**
+     * a standard setter
+     */
+    public abstract void setY(int y);
 }

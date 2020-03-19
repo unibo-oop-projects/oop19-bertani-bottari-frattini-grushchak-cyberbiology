@@ -17,19 +17,6 @@ import model.entity.cell.standard.history.History;
 import model.entity.cell.standard.obtainable.Obtainable;
 
 public interface CellStandard extends Cell, Genome, Age, Action, Obtainable, History {
-    /**
-     * a standard setter.
-     * 
-     * @param x the new x.
-     */
-    void setX(int x);
-
-    /**
-     * a standard setter.
-     * 
-     * @param y the new y
-     */
-    void setY(int y);
 
     /**
      * a standard getter to take the direction.
