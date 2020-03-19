@@ -25,7 +25,7 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     private static final long serialVersionUID = -7335472278869528332L;
     private Map<JButton, Float> buttons = new HashMap<>();
     private LanguageGet l;
-    private static Float value = (float) 0;
+    private static Float value = CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue();
     private List<JButton> control = new LinkedList<JButton>();
 
 
@@ -55,11 +55,12 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     }
 
     private JPanel colorButton() {
-        final int range = 25;
-        final int numberColor = CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getMaximumValue() / range;
-        List<Float> hue = Stream.iterate(CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getMinimumValue(), h -> h + range)
-                .limit(numberColor).map(h -> (float) h / CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getMaximumValue())
-                .collect(Collectors.toList());
+        final int range = 20; //25
+        final int minColor = CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getMinimumValue().intValue();
+        final int maxColor = CellsDefaultDataEnum.COLOR_HSB_RANGE.getData().getMaximumValue().intValue();
+        final int numberColor = (int) (maxColor/ range);
+        List<Float> hue = Stream.iterate(minColor, h -> h + range)
+                .limit(numberColor).map(h -> (float) h / maxColor).collect(Collectors.toList());
 
         JPanel panel = new JPanel();
         panel.setAlignmentX(CENTER_ALIGNMENT);
