@@ -4,7 +4,6 @@ import model.direction.Direction;
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
 import model.entity.stone.Stone;
-import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.cellDead.CellDeadImpl;
 import model.entity.cell.standard.CellStandard;
@@ -73,6 +72,11 @@ public class WorldImp implements World {
     public final void removeCell(final int x, final int y) {
         if (this.isThereAnything(x, y)) {
             this.getSquare(x, y).setEntity(null);
+            if (this.getCellType(x, y).equals(CellTypeNameEnum.CELL_STANDARD_ALIVE)) {
+                counterAliveCells--;
+            }   else if (this.getCellType(x, y).equals(CellTypeNameEnum.CELL_DEAD)) {
+                counterDeadCells--;
+            }
         } else {
             throw new IllegalStateException("no cell here!");
         }
@@ -244,18 +248,20 @@ public class WorldImp implements World {
     }
 
     @Override
-    public void putCell(int x, int y, Entity cell) throws OccupedSquareException {
+    public final void putCell(final int x, final int y, final Entity cell) throws OccupedSquareException {
         if (!this.isThereAnything(x, y)) {
             this.getSquare(x, y).setEntity(cell);
+            counterAliveCells++;
         }   else {
             throw new OccupedSquareException("position already taken");
         }
     }
 
     @Override
-    public boolean isThereAnything(int x, int y) {
-        if (this.getSquare(x, y).getEntity().isPresent())
+    public final boolean isThereAnything(final int x, final int y) {
+        if (this.getSquare(x, y).getEntity().isPresent()) {
             return true;
+        }
         return false;
 
     }

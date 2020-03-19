@@ -1,5 +1,7 @@
 package model.world;
 
+import java.util.Optional;
+
 import model.entity.Entity;
 import model.entity.cell.standard.CellStandard;
 import model.entity.stone.Stone;
