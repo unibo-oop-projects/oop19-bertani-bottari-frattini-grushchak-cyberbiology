@@ -35,7 +35,7 @@ public class GiveResourcesGene extends AbstractExternalGene {
                 receiverCell.get().incrementMineral(minerals);
 
                 final int energy = cell.getEnergy() / 4;
-                cell.decrementEnergy(-energy);
+                cell.decrementEnergy(energy);
                 receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.ALTRUISM);
             }
         }

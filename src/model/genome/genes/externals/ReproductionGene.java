@@ -1,6 +1,9 @@
 package model.genome.genes.externals;
 
 
+import java.util.Random;
+
+import model.direction.DirectionDecryptor;
 import model.entity.cell.standard.CellStandard;
 import model.genome.genes.Gene;
 import model.world.World;
@@ -27,7 +30,8 @@ public class ReproductionGene extends AbstractExternalGene {
         if (getWorld().isThereFreeSpaceAround(cell.getX(), cell.getY())) {
             final CellStandard child = cell.makeChild();
             this.mutationGene.launch(child);
-            getWorld().putChild(cell.getX(), cell.getY(), child, cell.getDirection());
+            
+            getWorld().putChild(cell.getX(), cell.getY(), child, DirectionDecryptor.getDirection(new Random().nextInt(100)));
         }
     }
 

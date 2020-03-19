@@ -39,6 +39,7 @@ public class EatAllGene extends AbstractExternalGene {
             if (cellToAttack.isPresent()) {
                 final int energyToAdd = Math.round(ENERGY_PORTION * cellToAttack.get().getEnergy());
                 cell.incrementEnergy(energyToAdd, EnergyTypeEnum.EATING);
+                System.out.println("Cella che deve essere mangiata ha coordinate " +cellToAttack.get().getX() + " " + cellToAttack.get().getY());
                 getWorld().removeCell(cellToAttack.get().getX(), cellToAttack.get().getY());
                 cellToAttack.get().deactive();
             }else {
