@@ -34,7 +34,7 @@ public class EnergyFilter extends FilterImpl implements Filter {
     private float saturation(final int energy) {
 
         System.out.println("  ->ENERGY " +  energy);
-        return energy / MAX_ENERGY;
+        return (float) energy / MAX_ENERGY;
     }
 
 }
