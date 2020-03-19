@@ -26,14 +26,14 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
-    private final DefaultDataContainer sunRange = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
-    private final DefaultDataContainer energyRange = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
+    private final DefaultDataContainer<Integer> sunRange = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
+    private final DefaultDataContainer<Integer> energyRange = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
     private LanguageGet l = new LanguageImpl();
     private AddElem menuDesc = new AddMenuDescriptrion(l);
     private AddElemValue<Integer> maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 
-            energyRange.getMinimumValue(), energyRange.getMaximumValue(), energyRange.getDafaultValue());
+            energyRange.getMinimumValue().intValue(), energyRange.getMaximumValue().intValue(), energyRange.getDafaultValue().intValue());
     private AddElemValue<Integer> maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 
-            sunRange.getMinimumValue(), sunRange.getMaximumValue(), sunRange.getDafaultValue());
+            sunRange.getMinimumValue().intValue(), sunRange.getMaximumValue().intValue(), sunRange.getDafaultValue().intValue());
     private AddElemValue<Integer> worldHSize = new AddWorldSize(l.getkeyofbundle("SizeHWorld"), WorldDefaultDataEnum.WORLD_HEIGHT.getData());
     private AddElemValue<Integer> worldWSize = new AddWorldSize(l.getkeyofbundle("SizeWWorld"), WorldDefaultDataEnum.WORLD_WIDTH.getData());
     private AddElemValue<Integer> upDateview = new AddUpDateView(l);
