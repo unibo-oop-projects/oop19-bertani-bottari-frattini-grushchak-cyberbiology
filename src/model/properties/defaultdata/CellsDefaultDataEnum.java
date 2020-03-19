@@ -23,10 +23,6 @@ public enum CellsDefaultDataEnum implements DefaultDataEnum {
      */
     MAX_AGE(new DefaultDataContainerImpl<Integer>(500, 10000, 1000)),
     /**
-     * Contains integer values of the minimum, maximum and default number of maximum age of a cell.
-     */
-    COLOR_HSB_RANGE(new DefaultDataContainerImpl<Integer>(0, 360, 0)),
-    /**
      * Contains integer values of the minimum, maximum and default number of initial cell genome size.
      */
     GENOME_SIZE(new DefaultDataContainerImpl<Integer>(5, 100, 36)),
