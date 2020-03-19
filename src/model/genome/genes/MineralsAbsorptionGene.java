@@ -19,11 +19,11 @@ public class MineralsAbsorptionGene extends AbstractGeneDescription {
      */
     public MineralsAbsorptionGene(final int worldHeight,
                                   final int mineralsAbsorption,
-                                  final int mineralsDepth) {
-
+                                  final float mineralsDepth) {
+        super();
         this.mineralsAbsorption = mineralsAbsorption;
         this.worldHeight = worldHeight;
-        this.mineralsDepth = (float) mineralsDepth / 100;
+        this.mineralsDepth = mineralsDepth;
     }
 
     @Override

@@ -18,11 +18,12 @@ import utilities.Pair;
 import view.menu.data.setting.AddElem;
 
 
-public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<Integer> {
+public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private final DataProgramImpl data = new DataProgramImpl();
     private int countUpDate = 0;
+    private UpdateSpecific specific;
     private final int width = data.getWorldWidth();
     private final int height =  data.getWorldHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
@@ -30,7 +31,8 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<Integer>
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
     private World world;
 
-    public ViewWorldImpl(final World world) {
+    public ViewWorldImpl(final World world, final UpdateSpecific specific) {
+        this.specific = specific;
         this.world = world;
         this.add(grid());
         this.setPreferredSize(size);
@@ -42,14 +44,10 @@ public class ViewWorldImpl extends JPanel implements ViewWorld, AddElem<Integer>
     }
 
     @Override
-    public final Integer getValue() {
-        return null;
-    }
-
-    @Override
     public final void updateStatus() {
-        Filter filter = setectFilter();
         countUpDate++;
+        specific.updateSpecific(countUpDate, world.getAliveCells(), world.getDeadCells());
+        Filter filter = setectFilter();
         squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(world.getSquare(pos.getX(), pos.getY()).getEntity())));
     }
 

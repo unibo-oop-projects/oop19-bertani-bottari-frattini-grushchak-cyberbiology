@@ -1,12 +1,17 @@
 package model.world;
 
+import model.caster.CastClass;
+import model.caster.CastClassImp;
 import model.direction.Direction;
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
 import model.entity.stone.Stone;
+import model.square.Square;
+import model.square.SquareImp;
 import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.cellDead.CellDeadImpl;
+import model.entity.cell.standard.CellStandard;
 import utilities.Pair;
 import java.awt.Dimension;
 import java.util.HashMap;
@@ -15,6 +20,12 @@ import java.util.Optional;
 
 
 public class WorldImp implements World {
+    
+    /**
+     * used to cast classes
+     */
+    private static CastClass cast = new CastClassImp();
+    
     /**
      * the map that contains the grid with all the cells 
      */
@@ -44,7 +55,7 @@ public class WorldImp implements World {
          for (int w = 0; w < size.width; w++) {
             for (int h = 0; h < size.height; h++) {
                 SquareImp sq = new SquareImp(Optional.empty());
-                map.put(new Pair<>(w, h), sq);
+                WorldImp.map.put(new Pair<>(w, h), sq);
             }
         }
          for (int w = 0; w < size.width; w++) {
@@ -58,14 +69,19 @@ public class WorldImp implements World {
         Square sq = map.get(new Pair<>(x, y));
         final Entity celldead = new CellDeadImpl(x, y, EntityTypeNameEnum.CELL, CellTypeNameEnum.CELL_DEAD);
         sq.setEntity(celldead);
-        counterDeadCells++;
-        counterAliveCells--;
+        WorldImp.counterDeadCells++;
+        WorldImp.counterAliveCells--;
     }
 
     @Override
     public final void removeCell(final int x, final int y) {
-        if (this.getSquare(x, y).getEntity().isPresent()) {
+        if (this.isThereAnything(x, y)) {
             this.getSquare(x, y).setEntity(null);
+            if (this.getCellType(x, y).equals(CellTypeNameEnum.CELL_STANDARD_ALIVE)) {
+                WorldImp.counterAliveCells--;
+            }   else if (this.getCellType(x, y).equals(CellTypeNameEnum.CELL_DEAD)) {
+                WorldImp.counterDeadCells--;
+            }
         } else {
             throw new IllegalStateException("no cell here!");
         }
@@ -81,7 +97,7 @@ public class WorldImp implements World {
         if (h >= this.size.height || h < 0) {
             return;
         }
-        if (this.getSquare(w, h).getEntity().isEmpty()) {
+        if (!this.isThereAnything(w, h)) {
             Optional<Entity> cell = this.getSquare(x, y).getEntity();
             if (cell.isPresent()) {
                 this.getSquare(w, h).setEntity(cell.get());
@@ -135,26 +151,26 @@ public class WorldImp implements World {
         if (h >= this.size.height - 1 || h <= 0) {
             Pair<Integer, Integer> p = this.spaceAroundCell(x, y);
             if (p.getX() != x && p.getY() != y) {
-                map.get(p).setEntity(cell);
-                counterAliveCells++;
+                WorldImp.map.get(p).setEntity(cell);
+                WorldImp.counterAliveCells++;
             }
             return;
         }
-        if (this.getSquare(h, w).getEntity().isEmpty()) {
-            this.getSquare(h, w).setEntity(cell);
-            counterAliveCells++;
+        if (!this.isThereAnything(w, h)) {
+            this.getSquare(w, h).setEntity(cell);
+            WorldImp.counterAliveCells++;
         } else {
             Pair<Integer, Integer> p = spaceAroundCell(x, y);
             if (p.getX() != x && p.getY() != y) {
-                map.get(p).setEntity(cell);
-                counterAliveCells++;
+                WorldImp.map.get(p).setEntity(cell);
+                WorldImp.counterAliveCells++;
             }
         }
     }
 
     @Override
     public final EntityTypeNameEnum getType(final int x, final int y) {
-        if (this.getSquare(x, y).getEntity().isPresent()) {
+        if (this.isThereAnything(x, y)) {
             return this.getSquare(x, y).getEntity().get().getEntityType();
         }
         throw new IllegalStateException("not an entity!");
@@ -163,7 +179,7 @@ public class WorldImp implements World {
     @Override
     public final CellTypeNameEnum getCellType(final int x, final int y) {
         if (this.getType(x, y) == EntityTypeNameEnum.CELL) {
-            Cell cell = (Cell) this.getSquare(x, y).getEntity().get();
+            Cell cell = cast.cellCast(this.getSquare(x, y).getEntity().get());
             return cell.getCellTypeName();
         }
             throw new IllegalStateException("not a cell!");
@@ -181,15 +197,15 @@ public class WorldImp implements World {
                 if (w == x && h == y) {
                     continue;
                 }
-                if (w >= size.width || w < 0) {
+                if (w >= this.size.width || w < 0) {
                     w = Math.abs(Math.abs(w) - this.size.width);
                 }
                 if (h < 0) {
                     h = 0;
-                } else if (h == size.height) {
-                    h = size.height - 1;
+                } else if (h == this.size.height) {
+                    h = this.size.height - 1;
                 }
-                if (this.getSquare(w, h).getEntity().isEmpty()) {
+                if (!this.isThereAnything(w, h)) {
                     return new Pair<>(w, h);
                 }
                 }
@@ -206,12 +222,12 @@ public class WorldImp implements World {
 
     @Override
     public final int getWorldHeight() {
-        return size.height;
+        return this.size.height;
     }
 
     @Override
     public final  int getWorldWidth() {
-        return size.width;
+        return this.size.width;
     }
 
     @Override
@@ -221,28 +237,38 @@ public class WorldImp implements World {
             if (x >= this.size.width || x < 0) {
                 w = Math.abs(Math.abs(w) - this.size.width);
             }
-        return map.get(new Pair<>(w, y));
+        return WorldImp.map.get(new Pair<>(w, y));
         }
         throw new NoSquareException("no square in this position!");
     }
 
     @Override
     public final int getAliveCells() {
-        return counterAliveCells;
+        return WorldImp.counterAliveCells;
     }
 
     @Override
     public final int getDeadCells() {
-        return counterDeadCells;
+        return WorldImp.counterDeadCells;
     }
 
     @Override
-    public void putCell(int x, int y, Entity cell) throws OccupedSquareException {
-        if (this.getSquare(x, y).getEntity().isEmpty()) {
+    public final void putCell(final int x, final int y, final Entity cell) throws OccupedSquareException {
+        if (!this.isThereAnything(x, y)) {
             this.getSquare(x, y).setEntity(cell);
+            counterAliveCells++;
         }   else {
             throw new OccupedSquareException("position already taken");
         }
+    }
+
+    @Override
+    public final boolean isThereAnything(final int x, final int y) {
+        if (this.getSquare(x, y).getEntity().isPresent()) {
+            return true;
+        }
+        return false;
+
     }
 
 }

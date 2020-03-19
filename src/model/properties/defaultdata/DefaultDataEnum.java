@@ -11,6 +11,6 @@ public interface DefaultDataEnum {
      * 
      * @return container with data.
      */
-    DefaultDataContainer getData();
+    DefaultDataContainer<? extends Number> getData();
 
 }

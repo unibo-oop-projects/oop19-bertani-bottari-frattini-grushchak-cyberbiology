@@ -15,16 +15,16 @@ import javax.swing.JPanel;
 import color.filter.Filters;
 import data.LanguageGet;
 
-public class AddFilterColor extends JPanel implements AddElem<Integer> {
+public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
     /**
      */
     private static final long serialVersionUID = 2751971486480470019L;
     private int value = Filters.AGE.getValue();
     private final JButton colorChoose = new JButton();
     private final LanguageGet l;
-    private final AddElem<Float> frameColorChoose;
+    private final AddElemValue<Float> frameColorChoose;
 
-    public AddFilterColor(final LanguageGet l, final AddElem<Float> frameColorChoose) {
+    public AddFilterColor(final LanguageGet l, final AddElemValue<Float> frameColorChoose) {
         this.frameColorChoose = frameColorChoose;
         this.l = l;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));

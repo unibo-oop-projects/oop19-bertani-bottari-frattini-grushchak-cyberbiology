@@ -3,9 +3,9 @@ package view.start.world;
 import java.awt.Color;
 import javax.swing.JButton;
 
-import view.menu.data.setting.AddElem;
+import view.menu.data.setting.AddElemValue;
 
-public class ButtonStop extends JButton implements AddElem<Boolean> {
+public class ButtonStop extends JButton implements AddElemValue<Boolean> {
     /**
      */
     private static final long serialVersionUID = 8014170244013908482L;

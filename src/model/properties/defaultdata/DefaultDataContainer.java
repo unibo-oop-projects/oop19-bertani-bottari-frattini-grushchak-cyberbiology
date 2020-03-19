@@ -5,19 +5,19 @@ package model.properties.defaultdata;
  * A interface for a container for different possible values of data.
  *
  */
-public interface DefaultDataContainer {
+public interface DefaultDataContainer<T extends Number> {
     /**
      * @return a minimum value of enum.
      */
-    int getMinimumValue();
+    T getMinimumValue();
 
     /**
      * @return a maximum value of enum.
      */
-    int getMaximumValue();
+    T getMaximumValue();
 
     /**
      * @return a default value of enum.
      */
-    int getDafaultValue();
+    T getDafaultValue();
 }

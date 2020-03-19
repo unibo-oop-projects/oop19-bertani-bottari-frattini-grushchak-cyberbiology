@@ -9,15 +9,15 @@ import model.properties.defaultdata.ViewDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 /**
  * Class containing all the necessary values for the program entered by the user or taken by default.
- * 
  */
 public class DataProgramImpl implements DataProgram {
-    private int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue();
-    private int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue();
-    private int upDateView = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue();
-    private int worldHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue();
-    private int worldWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue();
-    private int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue();
+    private int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
+    private int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue().intValue();
+    private int upDateView = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
+    private int worldHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue().intValue();
+    private int worldWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue().intValue();
+    private int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue().intValue();
+
     private Filters colorFilter = Filters.AGE;
     private float hueColor = 0;
     private FileGetSetting file = new FileGetSettingImpl();

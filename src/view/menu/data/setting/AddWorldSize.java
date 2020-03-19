@@ -7,7 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import model.properties.defaultdata.DefaultDataContainer;
 
-public class AddWorldSize extends JPanel implements AddElem<Integer> {
+public class AddWorldSize extends JPanel implements AddElemValue<Integer> {
     /**
      */
     private static final long serialVersionUID = -4009059151616472243L;
@@ -19,7 +19,7 @@ public class AddWorldSize extends JPanel implements AddElem<Integer> {
     private JButton dinc = new JButton(">>");
 
     public AddWorldSize(final String description, final DefaultDataContainer data) {
-        this.value = data.getDafaultValue();
+        this.value = data.getDafaultValue().intValue();
         this.data = data;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         JPanel panel = new JPanel();
@@ -71,14 +71,14 @@ public class AddWorldSize extends JPanel implements AddElem<Integer> {
     }
 
     private void controll() {
-        inc.setEnabled(oneControll(1, data.getMaximumValue()));
-        dinc.setEnabled(oneControll(10, data.getMaximumValue()));
-        dec.setEnabled(oneControll(1, data.getMinimumValue()));
-        ddec.setEnabled(oneControll(10, data.getMinimumValue()));
+        inc.setEnabled(oneControll(1, data.getMaximumValue().intValue()));
+        dinc.setEnabled(oneControll(10, data.getMaximumValue().intValue()));
+        dec.setEnabled(oneControll(1, data.getMinimumValue().intValue()));
+        ddec.setEnabled(oneControll(10, data.getMinimumValue().intValue()));
     }
 
     private boolean oneControll(final int n, final int lim) {
-        if (lim == data.getMaximumValue()) {
+        if (lim == data.getMaximumValue().intValue()) {
             return (value + n <= lim);
         } else {
             return (value - n >= lim);

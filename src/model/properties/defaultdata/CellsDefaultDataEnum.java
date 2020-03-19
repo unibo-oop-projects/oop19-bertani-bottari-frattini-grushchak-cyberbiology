@@ -2,38 +2,38 @@ package model.properties.defaultdata;
 
 /**
  * 
- * Every enum contains a container with limits and default value of different utilities utilized by cells.
+ * Every enum contains a container with limits and default values of different utilities utilized by cells.
  *
  */
 public enum CellsDefaultDataEnum implements DefaultDataEnum {
     /**
-     *  Contains the minimum, maximum and default value of maximum cell energy.
+     *  Contains integer values of the minimum, maximum and default number of maximum cell energy.
      */
-    MAX_CELL_ENERGY(new DefaultDataContainerImpl(100, 2000, 1000)),
+    MAX_CELL_ENERGY(new DefaultDataContainerImpl<Integer>(100, 2000, 1000)),
     /**
-     * Contains the minimum, maximum and default value of maximum number of minerals that can be contained into cell.
+     *  Contains integer values of the minimum, maximum and default number of maximum minerals that can be contained into cell.
      */
-    MAX_CELL_MINERALS(new DefaultDataContainerImpl(100, 5000, 1000)),
+    MAX_CELL_MINERALS(new DefaultDataContainerImpl<Integer>(100, 5000, 1000)),
     /**
-     * Contains the minimum, maximum and default number of energy that must be spend by cell every turn.
+     * Contains integer values of the minimum, maximum and default number of energy that must be spend by cell every turn.
      */
-    TURN_COST(new DefaultDataContainerImpl(1, 10, 2)),
+    TURN_COST(new DefaultDataContainerImpl<Integer>(1, 10, 3)),
     /**
-     * Contains the minimum, maximum and default value of maximum age of a cell.
+     * Contains integer values of the minimum, maximum and default number of maximum age of a cell.
      */
-    MAX_AGE(new DefaultDataContainerImpl(500, 10000, 5000)),
+    MAX_AGE(new DefaultDataContainerImpl<Integer>(500, 10000, 1000)),
     /**
-     * Contains the minimum, maximum and default value of maximum age of a cell.
+     * Contains integer values of the minimum, maximum and default number of maximum age of a cell.
      */
-    COLOR_HSB_RANGE(new DefaultDataContainerImpl(0, 360, 0)),
+    COLOR_HSB_RANGE(new DefaultDataContainerImpl<Integer>(0, 360, 0)),
     /**
-     * Contains the minimum, maximum and default value of hue according to the HSB color scheme.
+     * Contains integer values of the minimum, maximum and default number of initial cell genome size.
      */
-    GENOME_SIZE(new DefaultDataContainerImpl(5, 100, 36)),
+    GENOME_SIZE(new DefaultDataContainerImpl<Integer>(5, 100, 36)),
     /**
-     * Contains the minimum, maximum and default number of different types of genes.
+     * Contains integer values of the minimum, maximum and default number of different types of genes.
      */
-    NUMBER_GENE_TYPES(new DefaultDataContainerImpl(CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 4, 
+    NUMBER_GENE_TYPES(new DefaultDataContainerImpl<Integer>(CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 4, 
                                                     CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 8,
                                                     CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 6));
 
@@ -42,14 +42,14 @@ public enum CellsDefaultDataEnum implements DefaultDataEnum {
      */
     public static final int GENE_TYPES_MULTIPLE = 8;
 
-    private final DefaultDataContainer data;
+    private final DefaultDataContainer<? extends Number> data;
 
-    CellsDefaultDataEnum(final DefaultDataContainer data) {
+    CellsDefaultDataEnum(final DefaultDataContainer<? extends Number> data) {
         this.data = data;
     }
 
     @Override
-    public DefaultDataContainer getData() {
+    public DefaultDataContainer<? extends Number> getData() {
         return this.data;
     }
 }

@@ -1,32 +1,48 @@
 package controller;
+import model.caster.CastClass;
+import model.caster.CastClassImp;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.CellTypeNameEnum;
-import model.world.GravityImp;
+import model.gravity.GravityImp;
 import model.world.World;
+import model.world.WorldImp;
 
 public class RunnerImp implements Runner {
-
-    @Override
-    public final void aliveCells(final World screen) {
-        screen
-        .getMap()
-        .keySet()
-        .stream()
-        .filter(p -> screen.getType(p.getX(), p.getY()) == EntityTypeNameEnum.CELL)
-        .filter(p -> screen.getCellType(p.getX(), p.getY()) == CellTypeNameEnum.CELL_STANDARD_ALIVE)
-        .forEach(p -> screen.getSquare(p.getX(), p.getY()).getCell().run());
+    
+    private final CastClass cast = new CastClassImp();
+    
+    private final World screen;
+    
+    RunnerImp(final WorldImp world) {
+        this.screen = world;
     }
 
     @Override
-    public final void deadCells(final World screen) {
-        GravityImp gravity = new GravityImp();
-        screen
-        .getMap()
-        .keySet()
-        .stream()
-        .filter(p -> screen.getType(p.getX(), p.getY()) == EntityTypeNameEnum.CELL)
-        .filter(p -> screen.getCellType(p.getX(), p.getY()) == CellTypeNameEnum.CELL_DEAD)
-        .forEach(p -> gravity.cellFallingDown(screen, p.getX(), p.getY()));
+    public final void aliveCells() {
+        screen.getMap().values().stream()
+        .map(m -> m.getEntity())
+        .filter(f -> f.isPresent())
+        .map(m -> m.get())
+        .filter(f -> f.getEntityType().equals(EntityTypeNameEnum.CELL))
+        .map(m -> cast.cellCast(m))
+        .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
+        .map(m -> cast.cellStandardCast(m))
+        .filter(f -> f.getState())
+        .forEach(c -> c.run());
+    }
+
+    @Override
+    public final void deadCells() {
+        GravityImp gravity = new GravityImp(this.screen);
+        screen.getMap().values().stream()
+        .map(m -> m.getEntity())
+        .filter(f -> f.isPresent())
+        .map(m -> m.get())
+        .filter(f -> f.getEntityType().equals(EntityTypeNameEnum.CELL))
+        .map(m -> cast.cellCast(m))
+        .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_DEAD))
+        .map(m -> cast.cellDeadCast(m))
+        .forEach(c -> gravity.cellFallingDown(c));
     }
 
 }

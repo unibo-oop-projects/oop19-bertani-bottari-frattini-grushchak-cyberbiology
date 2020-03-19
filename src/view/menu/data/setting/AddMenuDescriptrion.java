@@ -8,7 +8,7 @@ import javax.swing.JSeparator;
 import data.LanguageGet;
 import utilities.DimensionComponent;
 
-public class AddMenuDescriptrion extends JPanel implements AddElem<Integer> {
+public class AddMenuDescriptrion extends JPanel implements AddElem {
     /**
      */
     private static final long serialVersionUID = -3347005479021142881L;
@@ -20,11 +20,6 @@ public class AddMenuDescriptrion extends JPanel implements AddElem<Integer> {
         panel.add(new JSeparator());
         panel.add(new JSeparator());
         this.add(panel);
-    }
-
-    @Override
-    public final Integer getValue() {
-        return 0;
     }
 
     @Override

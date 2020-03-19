@@ -26,12 +26,12 @@ import model.world.World;
 public class GenesFactoryImpl implements GenesFactory {
     private final World world;
     private final int worldHeight;
-    private final int sunPenetration;
     private final int sunEnergy;
-    private final int mutationRate;
     private final int mineralsAbsorption;
-    private final int mineralsDepth;
     private final int nutritionOfDeadCell;
+    private final float sunPenetration;
+    private final float mutationRate;
+    private final float mineralsDepth;
 
     /**
      * @param genesData {@link GenesData} is a instance with the genes data utilized
