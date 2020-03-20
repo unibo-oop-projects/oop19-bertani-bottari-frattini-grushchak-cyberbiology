@@ -11,6 +11,10 @@ import java.util.Optional;
 
 import data.Languages;
 
+/**
+ * Class that uploads data passed to a file by argument.
+ *
+ */
 public class FileSetImpl implements FileSet {
 
     //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");

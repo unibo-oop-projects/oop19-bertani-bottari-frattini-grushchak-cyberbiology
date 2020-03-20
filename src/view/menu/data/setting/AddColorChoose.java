@@ -14,14 +14,17 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import data.LanguageGet;
-import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;
 
+/**
+ * Class that implements a frame that contains buttons of different shades to set the one 
+ * that will then be used by the color filter.
+ *
+ */
 public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     /**
-     * 
      */
     private static final long serialVersionUID = -7335472278869528332L;
     private Map<JButton, Float> buttons = new HashMap<>();
@@ -56,7 +59,7 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     }
 
     private JPanel colorButton() {
-        final int range = 20; //25
+        final int range = 20;
         final int minColor = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getMinimumValue().intValue();
         final int maxColor = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getMaximumValue().intValue();
         final int numberColor = (int) (maxColor / range);

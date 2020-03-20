@@ -24,6 +24,10 @@ import utilities.Icon;
 import view.menu.data.setting.DataMenu;
 import view.menu.data.setting.DataMenuImpl;
 
+/**
+ * Class that implements a window with the logo and the possibility to select the language.
+ *
+ */
 public class LanguageMenuImpl extends JFrame implements LanguageMenu {
 
     /** 

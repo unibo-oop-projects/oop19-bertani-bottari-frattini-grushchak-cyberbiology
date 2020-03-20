@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Arrays;
-
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -15,6 +14,11 @@ import javax.swing.JPanel;
 import color.filter.Filters;
 import data.LanguageGet;
 
+/**
+ * Class that implements a panel containing a ComboBox in which are set the types of color filters 
+ * that can be set in the program.
+ *
+ */
 public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
     /**
      */

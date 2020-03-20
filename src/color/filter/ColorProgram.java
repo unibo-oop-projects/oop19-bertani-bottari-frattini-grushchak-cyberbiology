@@ -1,6 +1,7 @@
 package color.filter;
 
 import java.awt.Color;
+
 /**
  * Enum contains the colors of entities belonging to the world that do not require filters.
  *
@@ -15,9 +16,9 @@ public enum ColorProgram {
      */
     CELL_DEATH_COLOR(192, 192, 192),
     /**
-     * Color of the rocks, DARK BROWN.
+     * Color of the rocks, GREY.
      */
-    STONE_COLOR(102, 51, 0);
+    STONE_COLOR(95, 95, 95);
 
     private Color c;
 

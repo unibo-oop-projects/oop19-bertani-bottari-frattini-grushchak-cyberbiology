@@ -5,6 +5,10 @@ import model.world.World;
 import model.world.WorldImp;
 import view.clock.ControlClockImpl;
 
+/**
+ * Class that launches the application.
+ *
+ */
 public class Start implements Runnable {
 
     private final World world;
@@ -19,6 +23,6 @@ public class Start implements Runnable {
     public final void run() {
         ApplicationFrame f = new ApplicationFrameImpl(world);
         f.show();
-        new ControlClockImpl().start(f.getClockView(), f.getWorld(), f.getButton(), t);
+        new ControlClockImpl(f).start(t);
     }
 }

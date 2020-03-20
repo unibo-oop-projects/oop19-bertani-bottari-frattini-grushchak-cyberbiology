@@ -8,13 +8,14 @@ import data.DataProgramImpl;
 import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
+
 /**
  * Graphic class that allows to calculate the colors of the entities in the world 
  * according to the type of entities and their characteristics.
  *
  */
 public abstract class FilterImpl implements Filter {
-    protected static final DataProgram DATA = new DataProgramImpl();
+    private static final DataProgram DATA = new DataProgramImpl();
 
     @Override
     public final Color getColor(final Optional<Entity> square) {
@@ -26,6 +27,10 @@ public abstract class FilterImpl implements Filter {
        }
         return color;
 
+    }
+
+    protected static final DataProgram getData() {
+        return DATA;
     }
 
     protected final Color colorEntity(final Entity entity) {
@@ -52,9 +57,7 @@ public abstract class FilterImpl implements Filter {
         return cellColor;
     }
 
-    protected Color getCellStandardColor(final CellStandard cellstandard) {
-        return Color.BLACK;
-    }
+    protected abstract Color getCellStandardColor(CellStandard cellstandard);
 
 }
 
