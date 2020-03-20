@@ -1,28 +1,26 @@
 package model.entity.cell.cellDead;
 
-import model.entity.EntityTypeNameEnum;
 import model.entity.cell.AbstractCell;
 import model.entity.cell.CellTypeNameEnum;
 
 public class CellDeadImpl extends AbstractCell implements CellDead {
 
-    public CellDeadImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
-            final CellTypeNameEnum cellTypeName) {
+    public CellDeadImpl(final int x, final int y) {
         super(x, y);
     }
 
     @Override
-    public CellTypeNameEnum getCellTypeName() {
+    public final CellTypeNameEnum getCellTypeName() {
         return CellTypeNameEnum.CELL_DEAD;
     }
 
     @Override
-    public void setX(int x) {
+    public final void setX(final int x) {
         this.x = x;
     }
 
     @Override
-    public void setY(int y) {
+    public final void setY(final int y) {
         this.y = y;
     }
 
