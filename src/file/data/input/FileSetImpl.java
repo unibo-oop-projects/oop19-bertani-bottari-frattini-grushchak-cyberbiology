@@ -34,7 +34,6 @@ public class FileSetImpl implements FileSet {
             dstream.writeInt(upDateFrame);
             dstream.writeInt(colorFilter);
             if (hue.isPresent()) {
-                System.out.println("COLOR FILE: " + hue.get());
                 dstream.writeFloat(hue.get());
             }
         } catch (FileNotFoundException e) {

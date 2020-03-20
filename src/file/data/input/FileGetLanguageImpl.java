@@ -10,18 +10,16 @@ import java.net.URL;
 
 import data.Languages;
 
-public class FileGetLanguageImpl implements FileGetLanguage{
+public class FileGetLanguageImpl implements FileGetLanguage {
     private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.language.txt");
     private Languages language;
-    
+
     @Override
     public final Languages getLanguage() {
         try (DataInputStream dstream = new DataInputStream(
                 new BufferedInputStream(
                         new FileInputStream(new File(FILE_LANGUAGE_URL.getFile()))));) {
-            int temp = dstream.readInt();
-            System.out.println("AA:" + temp);
-            language = Languages.getEnum(temp); 
+            language = Languages.getEnum(dstream.readInt()); 
             new FileSetImpl().addtoFile(language);
         } catch (FileNotFoundException e) {
             e.printStackTrace();

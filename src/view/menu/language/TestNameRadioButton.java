@@ -12,12 +12,12 @@ class TestNameRadioButton {
 
     @Test
     void test() {
-        Arrays.asList(Languages.values()).forEach(l ->{
-            if (l.equals(Languages.ENGLISH)){
-                assertEquals(1,(l.getValue()+1));
+        Arrays.asList(Languages.values()).forEach(l -> {
+            if (l.equals(Languages.ENGLISH)) {
+                assertEquals(1, (l.getValue() + 1));
             }
-            if (l.equals(Languages.ITALIAN)){
-                assertEquals(2,(l.getValue()+1));
+            if (l.equals(Languages.ITALIAN)) {
+                assertEquals(2, (l.getValue() + 1));
             }
 
         });
