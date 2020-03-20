@@ -29,7 +29,7 @@ public class ShareEnergyGene extends AbstractExternalGene {
         if(something.isPresent() && something.get().getEntityType().equals(EntityTypeNameEnum.CELL)) {
             final Optional<CellStandard> receiverCell  = tryCastToCellStandard(something);
             
-            if(receiverCell.isPresent() && cell.getEnergy() > receiverCell.get().getEnergy()) {
+            if(receiverCell.isPresent() && receiverCell.get().getState() && cell.getEnergy() > receiverCell.get().getEnergy()) {
                 final int energy = (cell.getEnergy() - receiverCell.get().getEnergy()) / 2;
                 cell.decrementEnergy(energy); 
                 receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.ALTRUISM); // aggiungere tipo

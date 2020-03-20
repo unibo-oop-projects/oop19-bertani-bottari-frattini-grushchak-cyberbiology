@@ -1,6 +1,7 @@
 package model.genome.genes.externals;
 
 import model.entity.cell.standard.CellStandard;
+import model.world.CantMoveinDirectionException;
 import model.world.World;
 
 /**
@@ -18,7 +19,11 @@ public class MovementGene extends AbstractExternalGene {
 
     @Override
     public final void launch(final CellStandard cell) {
-        getWorld().tryMoveCell(cell.getX(), cell.getY(), cell.getDirection());
+        try {
+            getWorld().tryMoveCell(cell.getX(), cell.getY(), cell.getDirection());
+        }catch(CantMoveinDirectionException e) {
+            //do nothing
+        }
     }
 
     @Override
