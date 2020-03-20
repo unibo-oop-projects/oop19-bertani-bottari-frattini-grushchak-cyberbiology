@@ -36,10 +36,10 @@ public enum Filters {
 
     /**
      * Calculate the enum Filters corresponding to name.
-     *@param name containing the name of the filter you want to search for
-     *@return enum Filter corresponding to the name inserted
-     *@throws IllegalArgumentException if the name entered does not correspond to any existing enum Filters
-    */
+     * @param name containing the name of the filter you want to search for
+     * @return enum Filter corresponding to the name inserted
+     * @throws IllegalArgumentException if the name entered does not correspond to any existing enum Filters
+     */
     public static Filters getEnum(final String name) {
        Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getName().equals(name)).findFirst();
        if (filter.isPresent()) {
@@ -50,11 +50,11 @@ public enum Filters {
     }
 
     /**
-     *Calculate the enum Filters corresponding to value.
-     *@param value containing the int value of the filter you want to search for
-     *@return enum Filter corresponding to the value inserted
-     *@throws IllegalArgumentException if the value entered does not correspond to any existing enum Filters
-    */
+     * Calculate the enum Filters corresponding to value.
+     * @param value containing the int value of the filter you want to search for
+     * @return enum Filter corresponding to the value inserted
+     * @throws IllegalArgumentException if the value entered does not correspond to any existing enum Filters
+     */
     public static Filters getEnum(final int value) {
         Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getValue() == value).findFirst();
         if (filter.isPresent()) {
