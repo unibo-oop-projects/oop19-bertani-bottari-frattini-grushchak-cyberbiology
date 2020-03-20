@@ -28,12 +28,12 @@ public enum GenesDefaultDataEnum implements DefaultDataEnum {
      * Contains floats values of the minimum, maximum and default sun depth that define the first n%
      * of lines of world with possibility to photosynthesis.
      */
-    SUN_PENETRATION(new DefaultDataContainerImpl<Float>(0F, 1F, 0.8F)),
+    SUN_PENETRATION(new DefaultDataContainerImpl<Float>(0F, 1F, 0.6F)),
     /**
      * Contains floats values of the minimum, maximum and default minerals depth that define the last
      * n% of lines of world with possibility to receive minerals.
      */
-    MINERALS_DEPTH(new DefaultDataContainerImpl<Float>(0F, 1F, 0.5F)),
+    MINERALS_DEPTH(new DefaultDataContainerImpl<Float>(0F, 1F, 0.7F)),
     /**
      * Contains floats values of the minimum, maximum and float default mutation rate.
      */

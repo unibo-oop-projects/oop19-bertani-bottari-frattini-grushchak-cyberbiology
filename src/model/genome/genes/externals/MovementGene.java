@@ -19,11 +19,7 @@ public class MovementGene extends AbstractExternalGene {
 
     @Override
     public final void launch(final CellStandard cell) {
-        try {
-            getWorld().tryMoveCell(cell.getX(), cell.getY(), cell.getDirection());
-        }catch(CantMoveinDirectionException e) {
-            //do nothing
-        }
+        getWorld().tryMoveCell(cell.getX(), cell.getY(), cell.getDirection());
     }
 
     @Override

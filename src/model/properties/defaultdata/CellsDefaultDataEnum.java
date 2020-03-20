@@ -9,7 +9,7 @@ public enum CellsDefaultDataEnum implements DefaultDataEnum {
     /**
      *  Contains integer values of the minimum, maximum and default number of maximum cell energy.
      */
-    MAX_CELL_ENERGY(new DefaultDataContainerImpl<Integer>(100, 2000, 1000)),
+    MAX_CELL_ENERGY(new DefaultDataContainerImpl<Integer>(100, 2000, 2000)),
     /**
      *  Contains integer values of the minimum, maximum and default number of maximum minerals that can be contained into cell.
      */
