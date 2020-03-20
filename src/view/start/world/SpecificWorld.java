@@ -11,6 +11,10 @@ import data.LanguageGet;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElem;
 
+/**
+ * Class that implements a panel with information about the world.
+ *
+ */
 public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
 
     /**
@@ -19,6 +23,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
     private JLabel contUpdateFrame = new JLabel();
     private JLabel contCellAlive = new JLabel();
     private JLabel contCellDeath = new JLabel();
+    private JLabel contDay = new JLabel();
 
     public SpecificWorld(final LanguageGet l) {
         JPanel panel = new JPanel();
@@ -27,6 +32,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
         panel.setPreferredSize(DimensionComponent.SPECIFIC_DISPLAY.getDimension());
         panel.setBorder(titleBorder);
         panel.add(addCont(l.getkeyofbundle("CountUpDate"), contUpdateFrame));
+        panel.add(addCont(l.getkeyofbundle("CountDay"), contDay));
         panel.add(addCont(l.getkeyofbundle("CountCellAlive"), contCellAlive));
         panel.add(addCont(l.getkeyofbundle("CountCellDeath"), contCellDeath));
         this.add(panel);
@@ -38,10 +44,11 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
     }
 
     @Override
-    public final void updateSpecific(final int contUpdateWorld, final int contAlive, final int contDeath) {
+    public final void updateSpecific(final int contUpdateWorld, final int contDayVal, final int contAlive, final int contDeath) {
         contUpdateFrame.setText(" " + (contUpdateWorld - 1));
         contCellAlive.setText(" " + contAlive);
         contCellDeath.setText(" " + contDeath);
+        contDay.setText(" " + contDayVal);
     }
 
     private JPanel addCont(final String string, final JLabel contLabel) {

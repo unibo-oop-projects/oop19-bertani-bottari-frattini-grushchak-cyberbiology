@@ -1,4 +1,5 @@
 package data;
+
 /**
  * Interface that manages the setting of the translation of the program in the chosen language.
  *

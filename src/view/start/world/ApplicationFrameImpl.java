@@ -14,6 +14,10 @@ import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
 import view.menu.data.setting.AddElemValue;
 
+/**
+ * Class that implements the main window of the program with the world, clock and world specifications.
+ *
+ */
 public class ApplicationFrameImpl implements ApplicationFrame {
 
     private LanguageGet l = new LanguageImpl();
@@ -24,7 +28,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     private JFrame startFrame = new JFrame();
 
     public ApplicationFrameImpl(final World worldImpl) {
-        world = new ViewWorldImpl(worldImpl, (UpdateSpecific) specific);
+        world = new ViewWorldImpl(worldImpl);
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());
@@ -53,6 +57,11 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     @Override
     public final void show() {
         startFrame.setVisible(true);
+    }
+
+    @Override
+    public final UpdateSpecific getSpecific() {
+        return (UpdateSpecific) specific;
     }
 
     private JPanel otherPanel() {

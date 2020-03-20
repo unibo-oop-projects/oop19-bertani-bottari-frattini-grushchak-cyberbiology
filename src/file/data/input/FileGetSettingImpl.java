@@ -11,6 +11,10 @@ import java.util.Optional;
 
 import color.filter.Filters;
 
+/**
+ * Classes that manage the loading of user-set from specific files.
+ *
+ */
 public class FileGetSettingImpl implements FileGetSetting {
 
     //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");

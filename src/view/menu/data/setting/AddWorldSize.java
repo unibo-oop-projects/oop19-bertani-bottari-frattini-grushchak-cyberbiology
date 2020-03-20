@@ -7,20 +7,25 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import model.properties.defaultdata.DefaultDataContainer;
 
+/**
+ * Class that implements one panel per sect the dimensions inherent to the world thanks to four buttons 
+ * that increase and decrease the value.
+ *
+ */
 public class AddWorldSize extends JPanel implements AddElemValue<Integer> {
     /**
      */
     private static final long serialVersionUID = -4009059151616472243L;
     private int value;
-    private DefaultDataContainer data;
+    private DefaultDataContainer<Integer> data;
     private JButton dec = new JButton("<");
     private JButton ddec = new JButton("<<");
     private JButton inc = new JButton(">");
     private JButton dinc = new JButton(">>");
 
-    public AddWorldSize(final String description, final DefaultDataContainer data) {
-        this.value = data.getDafaultValue().intValue();
-        this.data = data;
+    public AddWorldSize(final String description, final DefaultDataContainer<Integer> defaultDataContainer) {
+        this.value = defaultDataContainer.getDafaultValue().intValue();
+        this.data = defaultDataContainer;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         JPanel panel = new JPanel();
         panel.add(new JLabel(description));

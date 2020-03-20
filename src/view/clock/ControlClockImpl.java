@@ -5,20 +5,39 @@ import javax.swing.JLabel;
 import controller.TurnOver;
 import data.DataProgramImpl;
 import view.menu.data.setting.AddElemValue;
+import view.start.world.ApplicationFrame;
+import view.start.world.UpdateSpecific;
 import view.start.world.UpdateWorld;
-
+/**
+ * Controller class that manages the world update at predetermined times and stops when the stop button is pressed.
+ *
+ */
 public class ControlClockImpl implements ControlClock {
 
     private static LogicClock time;
     private static int upDateFrame = new DataProgramImpl().getUpDateView();
+    private AddElemValue<JLabel> clockPanel;
+    private UpdateWorld viewWorld;
+    private AddElemValue<Boolean> stop;
+    private UpdateSpecific specific;
 
-    public final void start(final AddElemValue<JLabel> clockPanel, final UpdateWorld viewWorld,
-            final AddElemValue<Boolean> stop, final TurnOver t) {
+    public ControlClockImpl(final ApplicationFrame mainFrame) {
+        this.stop = mainFrame.getButton();
+        this.viewWorld = mainFrame.getWorld();
+        this.clockPanel = mainFrame.getClockView();
+        this.specific = mainFrame.getSpecific();
+    }
+    public final void start(final TurnOver t) {
+        int thisSecond;
+        int lastSecond = 1;
         time = new LogicClockImpl();
         while (stop.getValue()) {
             clockPanel.getValue().setText(time.getMinute() + " : " + time.getSecond());
-            if (time.getIntSecond() % upDateFrame == 0) {
-                updateView(viewWorld);
+            thisSecond = time.getIntSecond();
+            if (thisSecond % upDateFrame == 0 && thisSecond != lastSecond) {
+                lastSecond = thisSecond;
+                thisSecond = time.getIntSecond();
+                updateFrame(t.getIteration());
             }
             t.start();
             try {
@@ -29,8 +48,9 @@ public class ControlClockImpl implements ControlClock {
         }
     }
 
-    private static void updateView(final UpdateWorld viewWorld) {
+    private void updateFrame(final int contDay) {
         viewWorld.updateStatus();
+        specific.updateSpecific(viewWorld.getCoutUpDate(), contDay, viewWorld.getCellAlive(), viewWorld.getCellDeath());
     }
 
 }

@@ -7,7 +7,10 @@ import javax.swing.JSeparator;
 import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-
+/**
+ * Class that implements a panel to set values between two extremes inserted in the constructor.
+ *
+ */
 public class AddSlider extends JPanel implements AddElemValue<Integer> {
 
     /*

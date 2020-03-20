@@ -3,6 +3,10 @@ package utilities;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
+/**
+ * Enumeration of the dimensions of the different graphic components of the program.
+ *
+ */
 public enum DimensionComponent {
 
     /**

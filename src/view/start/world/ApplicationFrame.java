@@ -4,14 +4,18 @@ import javax.swing.JLabel;
 
 import view.menu.data.setting.AddElemValue;
 
+/**
+ * Interface that will be implemented by the class that will generate the main window of the program.
+ *
+ */
 public interface ApplicationFrame {
     /*
-     * shows the main frame of the application
+     * Shows the main frame of the application
      */
     void show();
 
     /*
-     * @return object wordl 
+     * @return object world 
      */
     UpdateWorld getWorld();
 
@@ -24,5 +28,10 @@ public interface ApplicationFrame {
      * @return object viewClock 
      */
     AddElemValue<JLabel> getClockView();
+
+    /*
+     * @return object specific 
+     */
+    UpdateSpecific getSpecific();
 
 }
