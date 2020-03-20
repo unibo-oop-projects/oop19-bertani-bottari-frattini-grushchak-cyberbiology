@@ -11,7 +11,7 @@ import utilities.Pair;
 
 
 /**
- * a class that creates the world where the cells lives
+ * a class that creates the world where the cells lives.
  */
 
 
@@ -33,7 +33,7 @@ public interface World {
     Map<Pair<Integer, Integer>, SquareImp> getMap();
 
     /**
-     * create a new dead cell in the given position
+     * create a new dead cell in the given position.
      * @param x width
      * @param y height
      */
@@ -46,19 +46,19 @@ public interface World {
      * @throws NoSquareException if the square doesn't exist
      */
     SquareImp getSquare(int x, int y);
-    
+
     /**
      * @return number of alive cells in all the simulation
      */
     int getAliveCells();
-    
+
     /**
      * @return number of dead cells in all the simulation
      */
     int getDeadCells();
 
     /**
-     * free the square at the given position
+     * free the square at the given position.
      * @param x width
      * @param y height
      */
@@ -66,16 +66,15 @@ public interface World {
 
     /**
      * move the cell in the given direction and update its position
-     * if the position is already occupated, method is aborted
+     * if the position is already occupated, method is aborted.
      * @param x width
      * @param y height
      * @param direction
-     * @throws CantMoveinDirectionException if all the position around the cell are occuped
      */
     void tryMoveCell(int x, int y, Direction direction);
 
     /**
-     * check if there's at least one position free around the cell we want to move
+     * check if there's at least one position free around the cell we want to move.
      * @param x width
      * @param y height
      * @return TRUE if there's at least one position free around the cell, FALSE otherwise
@@ -83,8 +82,9 @@ public interface World {
     boolean isThereFreeSpaceAround(int x, int y);
 
     /**
-     * add the child cell of the cell in the position (x, y) in the given direction, 
-     * if the position is already taken, it puts the cell in another place around the mother cell
+     * add the child of the cell in position (x, y) in the given direction, 
+     * if the position is already occuped, it puts the cell in another place around the mother cell, if there's 
+     * something free.
      * @param x width
      * @param y height
      * @param cell
@@ -96,6 +96,7 @@ public interface World {
      * @param x width
      * @param y height
      * @return the type of the entity (cell or stone) in the given position (live or dead)
+     * @throw IllegalStateException if the given position is free
      */
     EntityTypeNameEnum getType(int x, int y);
 
@@ -106,15 +107,15 @@ public interface World {
      * @throws IllegalStateException if in the given position there's a stone or is empty
      */
     CellTypeNameEnum getCellType(int x, int y);
-    
+
     /**
-     * put a cell in the given postion
+     * put a cell in the given postion, if it's free.
      * @param x
      * @param y
      * @param cell
      */
     void putCell(int x, int y, Entity cell);
-    
+
     /**
      * @param x
      * @param y

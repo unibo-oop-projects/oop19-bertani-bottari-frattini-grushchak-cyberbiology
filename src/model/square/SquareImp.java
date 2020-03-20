@@ -20,7 +20,7 @@ public class SquareImp implements Square {
     }
 
     @Override
-    public final void setEntity(final Entity entity) {
-        this.entity = Optional.ofNullable(entity);
+    public final void setEntity(final Optional<Entity> entity) {
+        this.entity = entity;
     }
 }
