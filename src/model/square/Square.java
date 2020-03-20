@@ -14,5 +14,5 @@ public interface Square {
      * create a new cell (dead or alive) in that square
      * @param entity
      */
-    void setEntity(Entity entity);
+    void setEntity(Optional<Entity> entity);
 }
