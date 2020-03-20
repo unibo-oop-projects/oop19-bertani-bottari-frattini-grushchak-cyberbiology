@@ -29,11 +29,11 @@ public class GenomeImpl implements GenomeManipulation {
     private final GeneDecryptor geneDecryptor;
 
     public GenomeImpl(final GeneDecryptor geneDecryptor, final int numberOfGenes, final List<Integer> list) {
-        
+
         this.geneDecryptor = geneDecryptor;
         this.numberOfGenes = numberOfGenes;
-        
-        for (int i=0;i<list.size();i++) {
+
+        for (int i = 0; i < list.size(); i++) {
             this.genome.add(list.get(i));
         }
         this.size = this.genome.size();
@@ -62,10 +62,10 @@ public class GenomeImpl implements GenomeManipulation {
         if (this.geneDecryptor.isGenePresent(this.genome.get(this.current))) {
             this.geneDecryptor.getGene(this.genome.get(this.current)).launch(currentCell);
             this.current++;
-        }else {
-            this.current+=this.genome.get(this.current);
+        } else {
+            this.current += this.genome.get(this.current);
         }
-        
+
     }
 
     @Override

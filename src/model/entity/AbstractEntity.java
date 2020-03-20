@@ -14,7 +14,6 @@ public abstract class AbstractEntity implements Entity {
      * 
      * @param x              the x of the entity
      * @param y              the y of the entity
-     * @param entityTypeName the type of the entity
      */
     protected AbstractEntity(final int x, final int y) {
         this.x = x;
@@ -37,14 +36,14 @@ public abstract class AbstractEntity implements Entity {
     /**
      * @param x the x to set
      */
-    protected void setX(int x) {
+    protected void setX(final int x) {
         this.x = x;
     }
 
     /**
      * @param y the y to set
      */
-    protected void setY(int y) {
+    protected void setY(final int y) {
         this.y = y;
     }
 

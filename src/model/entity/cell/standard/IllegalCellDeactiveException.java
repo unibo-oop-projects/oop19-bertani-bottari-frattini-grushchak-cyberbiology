@@ -10,12 +10,11 @@ public class IllegalCellDeactiveException extends RuntimeException {
      * 
      */
     private static final long serialVersionUID = 1L;
-    
     /**
      * Constructs an instance of this class.
      * @param string 
      */
-    public IllegalCellDeactiveException(String string) {
+    public IllegalCellDeactiveException(final String string) {
         super(string);
     }
 

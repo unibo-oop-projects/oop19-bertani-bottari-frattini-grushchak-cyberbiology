@@ -4,12 +4,11 @@ import model.entity.AbstractEntity;
 import model.entity.EntityTypeNameEnum;
 
 public abstract class AbstractCell extends AbstractEntity implements Cell {
-    
-    protected AbstractCell(int x, int y) {
+    protected AbstractCell(final int x, final int y) {
         super(x, y);
     }
     @Override
-    public EntityTypeNameEnum getEntityType() {
+    public final EntityTypeNameEnum getEntityType() {
         return EntityTypeNameEnum.CELL;
     }
     /**
@@ -17,11 +16,13 @@ public abstract class AbstractCell extends AbstractEntity implements Cell {
      */
     public abstract CellTypeNameEnum getCellTypeName();
     /**
-     * a standard setter
+     * a standard setter.
+     * @param x
      */
     public abstract void setX(int x);
     /**
-     * a standard setter
+     * a standard setter.
+     * @param y
      */
     public abstract void setY(int y);
 }

@@ -9,19 +9,18 @@ import model.genome.genes.externals.ReproductionGene;
 import model.properties.cells.CellData;
 
 public class ActionsImpl implements ActionsManipulation {
-    
+
     private final DeathGene deathGene;
     private final ReproductionGene reproductionGene;
-    
-    
 
-    public ActionsImpl(Gene deathGene, Gene reproductionGene) {
+
+    public ActionsImpl(final Gene deathGene, final Gene reproductionGene) {
         this.deathGene = (DeathGene) deathGene;
         this.reproductionGene = (ReproductionGene) reproductionGene;
     }
 
     @Override
-    public final CellStandard dupicate(final CellStandardImpl cell, CellData cellData) {
+    public final CellStandard dupicate(final CellStandardImpl cell, final CellData cellData) {
         return new CellStandardBuilderImpl(cellData)
                 .setDirection(cell.getDirection())
                 .setEnergy(cell.getEnergy())
@@ -32,18 +31,18 @@ public class ActionsImpl implements ActionsManipulation {
     }
 
     @Override
-    public void reproduce(CellStandard cell) {
+    public final void reproduce(final CellStandard cell) {
         this.reproductionGene.launch(cell);
     }
 
     @Override
-    public void becomeDead(CellStandard cell) {
+    public final void becomeDead(final CellStandard cell) {
         System.out.println("i want to die, pls my age");
         this.deathGene.launch(cell);
     }
 
     @Override
-    public ActionsManipulation getAction() {
+    public final ActionsManipulation getAction() {
         return this;
     }
 }

@@ -271,5 +271,92 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final int getSpecificEnergyGained(final EnergyTypeEnum energyType) {
         return this.history.getSpecificEnergyGained(energyType);
+    } 
+    @Override
+    public final String toString() {
+        return "CellStandardImpl [active=" + active + ", direction=" + direction + ", energy=" + energy + ", mineral="
+                + mineral + ", age=" + age + ", genome=" + genome + "]";
+    }
+
+    @Override
+    public final int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((actions == null) ? 0 : actions.hashCode());
+        result = prime * result + (active ? 1231 : 1237);
+        result = prime * result + ((age == null) ? 0 : age.hashCode());
+        result = prime * result + ((cellData == null) ? 0 : cellData.hashCode());
+        result = prime * result + ((direction == null) ? 0 : direction.hashCode());
+        result = prime * result + energy;
+        result = prime * result + ((genome == null) ? 0 : genome.hashCode());
+        result = prime * result + ((history == null) ? 0 : history.hashCode());
+        result = prime * result + mineral;
+        return result;
+    }
+
+    @Override
+    public final boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        CellStandardImpl other = (CellStandardImpl) obj;
+        if (actions == null) {
+            if (other.actions != null) {
+                return false;
+            }
+        } else if (!actions.equals(other.actions)) {
+            return false;
+        }
+        if (active != other.active) {
+            return false;
+        }
+        if (age == null) {
+            if (other.age != null) {
+                return false;
+            }
+        } else if (!age.equals(other.age)) {
+            return false;
+        }
+        if (cellData == null) {
+            if (other.cellData != null) {
+                return false;
+            }
+        } else if (!cellData.equals(other.cellData)) {
+            return false;
+        }
+        if (direction == null) {
+            if (other.direction != null) {
+                return false;
+            }
+        } else if (!direction.equals(other.direction)) {
+            return false;
+        }
+        if (energy != other.energy) {
+            return false;
+        }
+        if (genome == null) {
+            if (other.genome != null) {
+                return false;
+            }
+        } else if (!genome.equals(other.genome)) {
+            return false;
+        }
+        if (history == null) {
+            if (other.history != null) {
+                return false;
+            }
+        } else if (!history.equals(other.history)) {
+            return false;
+        }
+        if (mineral != other.mineral) {
+            return false;
+        }
+        return true;
     }
 }
