@@ -40,10 +40,15 @@ public class NutritionFilter extends FilterImpl implements Filter {
         int g = cellstandard.getSpecificEnergyGained(EnergyTypeEnum.PHOTOSYNTHESIS);
         int b = cellstandard.getSpecificEnergyGained(EnergyTypeEnum.CONVERTING_MINERAL);
         int energyTot = r + g + b;
-
-        red = getValue(r, energyTot);
-        green = getValue(g, energyTot);
-        blue = getValue(b, energyTot);
+        if(energyTot == 0) {
+            red = MAX_RANGE_COLOR;
+            green = MAX_RANGE_COLOR;
+            blue = MAX_RANGE_COLOR;
+        } else {
+            red = getValue(r, energyTot);
+            green = getValue(g, energyTot);
+            blue = getValue(b, energyTot);
+        }
     }
 
     private int getValue(final int val, final int energyTot) {

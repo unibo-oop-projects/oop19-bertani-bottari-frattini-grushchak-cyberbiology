@@ -22,7 +22,7 @@ public abstract class FilterImpl implements Filter {
        if (square.isPresent()) {
            color = colorEntity(square.get());
        } else {
-           color = ColorProgram.BACKGROUND.getColor();
+           color = ColorProgram.BACKGROUND_COLOR.getColor();
        }
         return color;
 
@@ -30,9 +30,10 @@ public abstract class FilterImpl implements Filter {
 
     protected final Color colorEntity(final Entity entity) {
         Color entityColor;
+        System.out.println("ENTITY: " + entity.getEntityType().toString());
         switch (entity.getEntityType()) {
             case CELL: entityColor = cellColor((Cell) entity); break;
-            case STONE: entityColor = ColorProgram.STONE.getColor();
+            case STONE: entityColor = ColorProgram.STONE_COLOR.getColor(); break;
             default: throw new IllegalArgumentException("TIPO DI ENTITY INESISTENTE");
         }
         return entityColor;
@@ -45,7 +46,7 @@ public abstract class FilterImpl implements Filter {
                 cellColor = getCellStandardColor((CellStandard) cell);
                 break;
             case CELL_DEAD:
-                cellColor = ColorProgram.CELL_DEATH.getColor();
+                cellColor = ColorProgram.CELL_DEATH_COLOR.getColor();
                 break;
             default: throw new IllegalArgumentException("TIPO DI CELL INESISTENTE");
         }
