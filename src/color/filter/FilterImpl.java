@@ -30,7 +30,6 @@ public abstract class FilterImpl implements Filter {
 
     protected final Color colorEntity(final Entity entity) {
         Color entityColor;
-        System.out.println("ENTITY: " + entity.getEntityType().toString());
         switch (entity.getEntityType()) {
             case CELL: entityColor = cellColor((Cell) entity); break;
             case STONE: entityColor = ColorProgram.STONE_COLOR.getColor(); break;

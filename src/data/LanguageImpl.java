@@ -9,7 +9,7 @@ import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
 /**
  * Class that handles the setting of the chosen bundle and the return of a 
- * string related to the set bundle key
+ * string related to the set bundle key.
  *
  */
 public class LanguageImpl implements LanguageSet, LanguageGet {
@@ -42,8 +42,8 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
     private void setLocal() {
         FileGetLanguage f = new FileGetLanguageImpl();
         switch (f.getLanguage()) {
-        case ITALIAN: local = Locale.ITALIAN; System.out.println("SET" + local.getLanguage()); break;
-        default: local = Locale.ENGLISH; System.out.println("SET" + local.getLanguage()); break;
+        case ITALIAN: local = Locale.ITALIAN; break;
+        default: local = Locale.ENGLISH; break;
         }
     }
 

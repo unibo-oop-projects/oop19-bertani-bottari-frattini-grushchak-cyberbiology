@@ -40,7 +40,6 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
 
         this.setIconImage(Icon.LOGO.getIcon().getImage());
         this.setTitle("SELECT LANGUAGE");
-        //this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         this.pack();
         this.setLocationRelativeTo(null);
 
@@ -72,11 +71,10 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         JPanel panel = new JPanel(new GridLayout(2, 1));
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-        Arrays.asList(Languages.values()).forEach(l ->{
+        Arrays.asList(Languages.values()).forEach(l -> {
             final URL iconURL = ClassLoader.getSystemResource("image" + File.separator + "language.flag." + l.getName() + ".png");
             final ImageIcon icon = new ImageIcon(iconURL);
-            
-            JRadioButtonMenuItem jb = new JRadioButtonMenuItem("" + (l.getValue()+1), icon);
+            JRadioButtonMenuItem jb = new JRadioButtonMenuItem("" + (l.getValue() + 1), icon);
             jb.setIcon(icon);
             if (l.getValue() == Languages.ENGLISH.getValue()) {
                 jb.setSelected(true);
