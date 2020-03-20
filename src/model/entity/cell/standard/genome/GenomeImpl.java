@@ -60,6 +60,7 @@ public class GenomeImpl implements GenomeManipulation {
     @Override
     public final void startGene(final CellStandard currentCell) {
         if (this.geneDecryptor.isGenePresent(this.genome.get(this.current))) {
+            System.out.println("gene maledetto:" + this.geneDecryptor.getGene(this.genome.get(this.current)).toString());
             this.geneDecryptor.getGene(this.genome.get(this.current)).launch(currentCell);
             this.current++;
         } else {
