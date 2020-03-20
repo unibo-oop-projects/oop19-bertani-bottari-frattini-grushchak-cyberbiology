@@ -9,8 +9,10 @@ import javax.swing.JPanel;
 import javax.swing.border.EtchedBorder;
 
 import color.filter.AgeFilter;
+import color.filter.ColorProgram;
 import color.filter.EnergyFilter;
 import color.filter.Filter;
+import color.filter.NutritionFilter;
 import data.DataProgramImpl;
 import model.world.World;
 import utilities.DimensionComponent;
@@ -60,7 +62,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
         switch (data.getColorFilter()) {
             case AGE:  filter = new AgeFilter(); break;
             case ENERGY: filter = new EnergyFilter(); break;
-            case NUTRITION: throw new IllegalStateException("CLASSE NON ANCORA IMPLEMENTATA");
+            case NUTRITION: filter = new NutritionFilter(); break;
             default: throw new IllegalStateException("ENUM NON ESISTENTE");
         }
         return filter;
@@ -82,6 +84,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
             for (int x = 0; x < width; x++) {
                 final JPanel square = getSquare();
                 squares.put(square, new Pair<>(x, y));
+                square.setBackground(ColorProgram.BACKGROUND.getColor());
                 panel.add(square);
             }
         }
