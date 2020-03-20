@@ -84,7 +84,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
             for (int x = 0; x < width; x++) {
                 final JPanel square = getSquare();
                 squares.put(square, new Pair<>(x, y));
-                square.setBackground(ColorProgram.BACKGROUND.getColor());
+                square.setBackground(ColorProgram.BACKGROUND_COLOR.getColor());
                 panel.add(square);
             }
         }
