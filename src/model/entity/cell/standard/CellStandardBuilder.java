@@ -9,11 +9,8 @@ import model.properties.cells.CellData;
 
 public interface CellStandardBuilder {
     CellStandard build();
-    
     CellStandardBuilder setX(int x);
-    
     CellStandardBuilder setY(int y);
-    
     CellStandardBuilder setDirection(Direction direction);
 
     CellStandardBuilder setEnergy(int energy);

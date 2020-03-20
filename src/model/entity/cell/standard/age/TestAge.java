@@ -6,35 +6,33 @@ import org.junit.Test;
 
 public class TestAge {
 
-
     /**
      * Test correct working of the builder.
      */
     @Test
     public void testCellBuilder() {
         AgeManipulation age = new AgeImpl(100);
-        
-        //starting age
+
+        // starting age
         assertEquals(age.getAge(), 0);
-        
-        //adding age
+
+        // adding age
         age.increment();
         assertEquals(age.getAge(), 1);
-        
-        //testing reset
+
+        // testing reset
         age.resetAge();
         assertEquals(age.getAge(), 0);
-        
-        //testing die
-        for (int i=0;i<100;i++) {
+
+        // testing die
+        for (int i = 0; i < 100; i++) {
             age.increment();
-            assertEquals(age.isDead(),false);
+            assertEquals(age.isDead(), false);
         }
         age.increment();
-        assertEquals(age.isDead(),true);
+        assertEquals(age.isDead(), true);
         age.increment();
-        assertEquals(age.isDead(),true);
-        
-        
+        assertEquals(age.isDead(), true);
+
     }
 }

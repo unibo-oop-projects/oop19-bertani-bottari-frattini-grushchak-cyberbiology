@@ -45,7 +45,8 @@ public interface CellStandard extends Cell, Genome, Age, Action, Obtainable, His
     /**
      * 
      * @return
-     * @true if the cell is active
+     * true if the cell is active
+     * 
      */
     boolean getState();
     /**

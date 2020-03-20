@@ -19,7 +19,7 @@ public enum EnergyTypeEnum {
      */
     CONVERTING_MINERAL,
     /**
-     * gifted for other near cells,
+     * gifted for other near cells.
      */
     ALTRUISM
 }
