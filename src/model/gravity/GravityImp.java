@@ -27,6 +27,8 @@ public class GravityImp implements Gravity {
         int h = y + direction.movementAlongY();
         if (screen.getMap().get(new Pair<>(w, h)).getEntity().isEmpty()) {
             screen.getSquare(w, h).setEntity(cell);
+            cell.setX(w);
+            cell.setY(h);
         }
     }
 }

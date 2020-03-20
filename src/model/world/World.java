@@ -5,6 +5,7 @@ import model.direction.Direction;
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.CellTypeNameEnum;
+import model.entity.cell.standard.CellStandard;
 import model.square.SquareImp;
 import utilities.Pair;
 
@@ -89,7 +90,7 @@ public interface World {
      * @param cell
      * @param direction
      */
-    void putChild(int x, int y, Entity cell, Direction direction);
+    void putChild(int x, int y, CellStandard cell, Direction direction);
 
     /**
      * @param x width
