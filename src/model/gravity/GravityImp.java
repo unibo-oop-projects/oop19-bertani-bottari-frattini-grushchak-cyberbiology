@@ -1,5 +1,7 @@
 package model.gravity;
 
+import java.util.Optional;
+
 import model.direction.Direction;
 import model.direction.DirectionEnum;
 import model.entity.cell.cellDead.CellDead;
@@ -26,9 +28,10 @@ public class GravityImp implements Gravity {
         int w = x + direction.movementAlongX();
         int h = y + direction.movementAlongY();
         if (screen.getMap().get(new Pair<>(w, h)).getEntity().isEmpty()) {
-            screen.getSquare(w, h).setEntity(cell);
+            screen.getSquare(w, h).setEntity(Optional.of(cell));
             cell.setX(w);
             cell.setY(h);
+            screen.removeCell(x, y);
         }
     }
 }
