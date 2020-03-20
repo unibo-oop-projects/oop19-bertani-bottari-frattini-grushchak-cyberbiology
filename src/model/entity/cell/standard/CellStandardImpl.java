@@ -124,7 +124,6 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         // age
         this.age.increment();
         if (this.age.isDead()) {
-            System.out.println("i am dead at age: " + this.getAge());
             suicide();
         } else {
             // energy and gene
