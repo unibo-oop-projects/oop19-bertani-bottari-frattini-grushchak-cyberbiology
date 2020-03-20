@@ -6,5 +6,4 @@ public class Test {
         LanguageMenu firstMenu = new LanguageMenuImpl();
         firstMenu.showLanguageMenu();
     }
-
 }
