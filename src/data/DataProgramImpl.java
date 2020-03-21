@@ -7,6 +7,7 @@ import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
+
 /**
  * Class containing all the necessary values for the program entered by the user or taken by default.
  */

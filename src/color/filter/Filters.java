@@ -13,12 +13,12 @@ public enum Filters {
      */
     AGE("Age", 0), 
     /**
-    *Describes the filter that returns the color of the cells based on their energy.
-    */
+     *Describes the filter that returns the color of the cells based on their energy.
+     */
     ENERGY("Energy", 1), 
     /**
-    *Describes the filter that returns the color of the cells according to their nutrition.
-    */
+     *Describes the filter that returns the color of the cells according to their nutrition.
+     */
     NUTRITION("Nutrition", 2);
 
     private String name;

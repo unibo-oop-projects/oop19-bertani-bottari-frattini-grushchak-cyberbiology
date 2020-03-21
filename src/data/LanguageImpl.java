@@ -7,6 +7,7 @@ import file.data.input.FileGetLanguage;
 import file.data.input.FileGetLanguageImpl;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
+
 /**
  * Class that handles the setting of the chosen bundle and the return of a 
  * string related to the set bundle key.
@@ -14,8 +15,7 @@ import file.data.input.FileSetImpl;
  */
 public class LanguageImpl implements LanguageSet, LanguageGet {
 
-    private ResourceBundle currentbundle;
-    private Locale local = null;
+    private ResourceBundle currentbundle = null;
 
     @Override
     public final void setcurrentbundle(final int value) {
@@ -23,29 +23,38 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
         switch (Languages.getEnum(value)) {
             case ITALIAN: f.addtoFile(Languages.ITALIAN); break;
             case ENGLISH: f.addtoFile(Languages.ENGLISH); break;
-            default: throw new IllegalArgumentException();
+            case ESPANOL: f.addtoFile(Languages.ESPANOL); break;
+            default: throw new IllegalArgumentException("LINGUA NON SELEZIONATA NON ESISTE");
         }
     }
 
     @Override
     public final String getkeyofbundle(final String key) {
-        if (local == null) {
+        if (currentbundle == null) {
             setLocal();
         }
-        //NO    currentbundle = ResourceBundle.getBundle("Bundle", local);
-        //NO    currentbundle = ResourceBundle.getBundle("resource.i18n", local);
-        currentbundle = ResourceBundle.getBundle("resource.i18n.Bundle", local);
-        //currentbundle = ResourceBundle.getBundle("resource.i18n/Bundle", local);
         return currentbundle.getString(key);
     }
 
     private void setLocal() {
         FileGetLanguage f = new FileGetLanguageImpl();
-        switch (f.getLanguage()) {
-        case ITALIAN: local = Locale.ITALIAN; break;
-        default: local = Locale.ENGLISH; break;
-        }
+        setLocale(f.getLanguage());
     }
+    
+    private void setLocale(Languages l) {
+        switch (l) {
+        case ENGLISH: 
+                currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", Locale.US);
+                break;
+        case ITALIAN:
+            currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", Locale.ITALIAN);
+            break;
+        case ESPANOL:
+            currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", new Locale("es", "ES"));
+            break;
+        default: throw new IllegalArgumentException("LINGUA NON SELEZIONATA NON ESISTE");
+        }
+   }
 
 }
 

@@ -8,6 +8,10 @@ import javax.swing.JSeparator;
 import data.LanguageGet;
 import utilities.DimensionComponent;
 
+/**
+ * Class that implements a panel containing the description of the menu to set the parameters.
+ *
+ */
 public class AddMenuDescriptrion extends JPanel implements AddElem {
     /**
      */

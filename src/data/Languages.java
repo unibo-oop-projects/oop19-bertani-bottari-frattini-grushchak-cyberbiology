@@ -16,7 +16,11 @@ public enum Languages {
     /**
      *Describes language Italian.
      */
-     ITALIAN("Italiano", 1); 
+     ITALIAN("Italiano", 1),
+    /**
+     *Describes language Spanish.
+     */
+     ESPANOL("Español", 2); 
 
      private String name;
      private int value;

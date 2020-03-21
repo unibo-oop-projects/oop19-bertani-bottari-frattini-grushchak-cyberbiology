@@ -8,18 +8,22 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import data.LanguageGet;
-import data.LanguageImpl;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElemValue;
 
+/**
+ * Class that implements a panel that displays a clock screen in "00:00" format.
+ *
+ */
 public class ViewClock extends JPanel implements AddElemValue<JLabel> {
 
     /** 
      */
     private static final long serialVersionUID = 4501339558652460035L;
     private JLabel text = new JLabel();
+    private static final int SCALE_FONT = 5;
 
-    public ViewClock(LanguageGet l) {
+    public ViewClock(final LanguageGet l) {
         JPanel panel = new JPanel();
         TitledBorder titleBorder = new TitledBorder(l.getkeyofbundle("Time"));
         panel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
@@ -48,7 +52,7 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel> {
     }
 
     private int sizeText() {
-        return DimensionComponent.CLOCK_DISPLAY.getDimension().width / 5;
+        return DimensionComponent.CLOCK_DISPLAY.getDimension().width / SCALE_FONT;
     }
 
 }

@@ -3,8 +3,9 @@ package file.data.input;
 import java.util.Optional;
 
 import data.Languages;
+
 /**
- * Class that uploads data passed to file by topic.
+ * Interface that will be implemented classes that uploads data passed to file by argument.
  *
  */
 public interface FileSet {

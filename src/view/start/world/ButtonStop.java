@@ -5,6 +5,10 @@ import javax.swing.JButton;
 
 import view.menu.data.setting.AddElemValue;
 
+/**
+ * Class that implements the stop button that blocks the operation of the application
+ *
+ */
 public class ButtonStop extends JButton implements AddElemValue<Boolean> {
     /**
      */
@@ -12,7 +16,6 @@ public class ButtonStop extends JButton implements AddElemValue<Boolean> {
 
     public ButtonStop() {
         this.setText("STOP");
-        this.setBackground(new Color(204, 230, 255));
         this.addActionListener(a -> {
             this.setEnabled(false);
             this.setBackground(Color.LIGHT_GRAY);

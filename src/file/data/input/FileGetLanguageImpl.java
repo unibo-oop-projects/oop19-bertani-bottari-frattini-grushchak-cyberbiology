@@ -10,6 +10,10 @@ import java.net.URL;
 
 import data.Languages;
 
+/**
+ * Classes that manage the loading of the language set by the user from specific files.
+ * 
+ */
 public class FileGetLanguageImpl implements FileGetLanguage {
     private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.language.txt");
     private Languages language;
