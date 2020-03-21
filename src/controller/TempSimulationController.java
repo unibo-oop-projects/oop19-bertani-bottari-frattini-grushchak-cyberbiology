@@ -1,5 +1,7 @@
 package controller;
 
+import data.DataProgram;
+import data.DataProgramImpl;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.firstCell.FirstCellImpl;
 import model.genome.decryptor.GeneDecryptor;
@@ -23,8 +25,8 @@ import view.start.world.Start;
 public class TempSimulationController {
 
     public TempSimulationController() {
-        World world = new WorldImp(WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue().intValue(),
-                                   WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue().intValue());
+        DataProgram data = new DataProgramImpl();
+        World world = new WorldImp(data.getWorldWidth(), data.getWorldHeight());
         GenesDataBuilder genesDataBuilder = new GenesDataBuilderImpl(world);
         GenesData genesData = genesDataBuilder.build();
         GenesFactory genesFactory = new GenesFactoryImpl(genesData);
