@@ -13,7 +13,7 @@ public enum GenesDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains integer values of the minimum, maximum and default sun energy in simulation.
      */
-    SUN_ENERGY(new DefaultDataContainerImpl<Integer>(0, 25, 20)),
+    SUN_ENERGY(new DefaultDataContainerImpl<Integer>(0, 25, 15)),
     /**
      * Contains integer values of the minimum, maximum and default number of minerals that can be
      * absorbed by cell in one turn.

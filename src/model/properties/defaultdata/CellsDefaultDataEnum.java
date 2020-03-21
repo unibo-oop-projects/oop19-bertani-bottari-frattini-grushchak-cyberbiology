@@ -13,25 +13,25 @@ public enum CellsDefaultDataEnum implements DefaultDataEnum {
     /**
      *  Contains integer values of the minimum, maximum and default number of maximum minerals that can be contained into cell.
      */
-    MAX_CELL_MINERALS(new DefaultDataContainerImpl<Integer>(100, 5000, 1000)),
+    MAX_CELL_MINERALS(new DefaultDataContainerImpl<Integer>(100, 5000, 2000)),
     /**
      * Contains integer values of the minimum, maximum and default number of energy that must be spend by cell every turn.
      */
-    TURN_COST(new DefaultDataContainerImpl<Integer>(1, 10, 1)),
+    TURN_COST(new DefaultDataContainerImpl<Integer>(1, 10, 2)),
     /**
      * Contains integer values of the minimum, maximum and default number of maximum age of a cell.
      */
-    MAX_AGE(new DefaultDataContainerImpl<Integer>(500, 10000, 3000)),
+    MAX_AGE(new DefaultDataContainerImpl<Integer>(500, 10000, 5000)),
     /**
      * Contains integer values of the minimum, maximum and default number of initial cell genome size.
      */
-    GENOME_SIZE(new DefaultDataContainerImpl<Integer>(5, 100, 36)),
+    GENOME_SIZE(new DefaultDataContainerImpl<Integer>(5, 100, 50)),
     /**
      * Contains integer values of the minimum, maximum and default number of different types of genes.
      */
     NUMBER_GENE_TYPES(new DefaultDataContainerImpl<Integer>(CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 4, 
                                                     CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 8,
-                                                    CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 6));
+                                                    CellsDefaultDataEnum.GENE_TYPES_MULTIPLE * 8));
 
     /**
      * The number of types of genes must be multiple of this value.
