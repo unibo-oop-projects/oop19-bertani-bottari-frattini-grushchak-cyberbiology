@@ -11,6 +11,7 @@ public class TurnOver {
      }
 
     public final void start() {
+        iteration++;
         starter.aliveCells();
         starter.deadCells();
     }

@@ -53,7 +53,8 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
             currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", new Locale("es", "ES"));
             break;
         default: throw new IllegalArgumentException("LINGUA NON SELEZIONATA NON ESISTE");
-    }
+        }
+   }
 
 }
 
