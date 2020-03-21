@@ -9,7 +9,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import data.LanguageGet;
+import data.Language;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 
 /**
@@ -23,15 +23,13 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
      */
     private static final long serialVersionUID = -3059697665791907178L;
     private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
-    private LanguageGet l;
     private JCheckBox cbDefault = new JCheckBox("" + value);
     private JCheckBox cbOther;
 
-    public AddUpDateView(final LanguageGet l) {
-        this.l = l;
+    public AddUpDateView() {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.add(text(l.getkeyofbundle("FrequenceUpDateView")));
-        cbOther = new JCheckBox(l.getkeyofbundle("ClickSet"));
+        this.add(text(Language.getkeyofbundle("FrequenceUpDateView")));
+        cbOther = new JCheckBox(Language.getkeyofbundle("ClickSet"));
         this.add(addBox());
         this.add(new JSeparator());
     }
@@ -77,7 +75,7 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
                     tempFrame();
                 } else {
                     updateValue(cb, Integer.parseInt(cb.getText()));
-                    cbOther.setText(" (" + l.getkeyofbundle("ClickChange") + ")");
+                    cbOther.setText(" (" + Language.getkeyofbundle("ClickChange") + ")");
                 }
             });
             panel.add(ckb);
@@ -92,7 +90,7 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
 
     private void tempFrame() {
         String input;
-        input = JOptionPane.showInputDialog(null, l.getkeyofbundle("InfoMex"), l.getkeyofbundle("TitleInfo"),
+        input = JOptionPane.showInputDialog(null, Language.getkeyofbundle("InfoMex"), Language.getkeyofbundle("TitleInfo"),
                 JOptionPane.QUESTION_MESSAGE);
         boolean exceptionVerificate = false;
         try {
@@ -107,11 +105,11 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
         } catch (NumberFormatException e) {
             exceptionVerificate = true;
             defaltvalue();
-            JOptionPane.showMessageDialog(null, l.getkeyofbundle("ErrorMex"), l.getkeyofbundle("TitleError"),
+            JOptionPane.showMessageDialog(null, Language.getkeyofbundle("ErrorMex"), Language.getkeyofbundle("TitleError"),
                     JOptionPane.ERROR_MESSAGE);
         }
         if (!exceptionVerificate) {
-            cbOther.setText(input + " (" + l.getkeyofbundle("ClickChange") + ")");
+            cbOther.setText(input + " (" + Language.getkeyofbundle("ClickChange") + ")");
         }
     }
 

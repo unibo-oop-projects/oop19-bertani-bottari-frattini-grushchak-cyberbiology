@@ -7,29 +7,30 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import data.LanguageGet;
+import data.Language;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElemValue;
+import view.start.world.UpDateElem;
 
 /**
  * Class that implements a panel that displays a clock screen in "00:00" format.
  *
  */
-public class ViewClock extends JPanel implements AddElemValue<JLabel> {
+public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpDateElem {
 
     /** 
      */
     private static final long serialVersionUID = 4501339558652460035L;
     private JLabel text = new JLabel();
     private static final int SCALE_FONT = 5;
+    private final JPanel mainpanel = new JPanel();
 
-    public ViewClock(final LanguageGet l) {
-        JPanel panel = new JPanel();
-        TitledBorder titleBorder = new TitledBorder(l.getkeyofbundle("Time"));
-        panel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
-        panel.setBorder(titleBorder);
-        panel.add(setJLabel(), BorderLayout.CENTER);
-        this.add(panel);
+    public ViewClock() {
+        TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
+        mainpanel.setBorder(titleBorder);
+        mainpanel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
+        mainpanel.add(setJLabel(), BorderLayout.CENTER);
+        this.add(mainpanel);
     }
 
     @Override
@@ -40,6 +41,12 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel> {
     @Override
     public final JLabel getValue() {
         return text;
+    }
+
+    @Override
+    public final void updateElem() {
+        TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
+        mainpanel.setBorder(titleBorder);
     }
 
     private JPanel setJLabel() {

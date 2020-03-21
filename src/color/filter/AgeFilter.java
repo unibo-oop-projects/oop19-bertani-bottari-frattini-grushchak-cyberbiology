@@ -27,7 +27,7 @@ public class AgeFilter extends FilterImpl implements Filter {
     }
 
     private float brightness(final int age) {
-        return (float) age / MAX_AGE;
+        return (float) (MAX_AGE - age) / MAX_AGE;
     }
 
 }

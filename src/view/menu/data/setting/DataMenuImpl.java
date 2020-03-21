@@ -10,8 +10,7 @@ import javax.swing.JSeparator;
 
 import color.filter.Filters;
 import controller.TempSimulationController;
-import data.LanguageGet;
-import data.LanguageImpl;
+import data.Language;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
@@ -33,23 +32,22 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private final DefaultDataContainer<Integer> sunRange = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
     @SuppressWarnings("unchecked")
     private final DefaultDataContainer<Integer> energyRange = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
-    private LanguageGet l = new LanguageImpl();
-    private AddElem menuDesc = new AddMenuDescriptrion(l);
-    private AddElemValue<Integer> maxEnergy = new AddSlider(l.getkeyofbundle("MaxEnergy"), 
+    private AddElem menuDesc = new AddMenuDescriptrion();
+    private AddElemValue<Integer> maxEnergy = new AddSlider(Language.getkeyofbundle("MaxEnergy"), 
             energyRange.getMinimumValue().intValue(), energyRange.getMaximumValue().intValue(), energyRange.getDafaultValue().intValue());
-    private AddElemValue<Integer> maxSunLight = new AddSlider(l.getkeyofbundle("MaxSunLight"), 
+    private AddElemValue<Integer> maxSunLight = new AddSlider(Language.getkeyofbundle("MaxSunLight"), 
             sunRange.getMinimumValue().intValue(), sunRange.getMaximumValue().intValue(), sunRange.getDafaultValue().intValue());
     @SuppressWarnings("unchecked")
-    private AddElemValue<Integer> worldHSize = new AddWorldSize(l.getkeyofbundle("SizeHWorld"), (DefaultDataContainer<Integer>) WorldDefaultDataEnum.WORLD_HEIGHT.getData());
+    private AddElemValue<Integer> worldHSize = new AddWorldSize(Language.getkeyofbundle("SizeHWorld"), (DefaultDataContainer<Integer>) WorldDefaultDataEnum.WORLD_HEIGHT.getData());
     @SuppressWarnings("unchecked")
-    private AddElemValue<Integer> worldWSize = new AddWorldSize(l.getkeyofbundle("SizeWWorld"), (DefaultDataContainer<Integer>) WorldDefaultDataEnum.WORLD_WIDTH.getData());
-    private AddElemValue<Integer> upDateview = new AddUpDateView(l);
-    private AddElemValue<Float> colorChoose = new AddColorChoose(l);
-    private AddElemValue<Integer> filterColor = new AddFilterColor(l, colorChoose);
+    private AddElemValue<Integer> worldWSize = new AddWorldSize(Language.getkeyofbundle("SizeWWorld"), (DefaultDataContainer<Integer>) WorldDefaultDataEnum.WORLD_WIDTH.getData());
+    private AddElemValue<Integer> upDateview = new AddUpDateView();
+    private AddElemValue<Float> colorChoose = new AddColorChoose();
+    private AddElemValue<Integer> filterColor = new AddFilterColor(colorChoose);
  
     public DataMenuImpl() {
         this.setIconImage(Icon.SETTING.getIcon().getImage());
-        this.setTitle(l.getkeyofbundle("TitleMenu"));
+        this.setTitle(Language.getkeyofbundle("TitleMenu"));
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension());
         this.setLocationRelativeTo(null);
@@ -93,7 +91,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
 
     private JPanel startButton() {
         JPanel panel = new JPanel();
-        JButton jb = new JButton(l.getkeyofbundle("ButtonStart"));
+        JButton jb = new JButton(Language.getkeyofbundle("ButtonStart"));
         jb.addActionListener(a -> {
             setValue();
             this.dispose();

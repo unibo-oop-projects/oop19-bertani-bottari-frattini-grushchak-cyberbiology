@@ -1,14 +1,11 @@
 package view.menu.data.setting;
 
-import data.LanguageImpl;
+import data.Language;
 
 public class Test {
 
     public static void main(final String[] args) throws java.io.IOException {
-        //DataMenu firstMenu = new DataMenuImpl();
-        //firstMenu.showDataMenu();
-
-        AddColorChoose c = new AddColorChoose(new LanguageImpl());
+        AddColorChoose c = new AddColorChoose();
         c.getElem();
         System.out.println("FINE" + c.getValue());
     }
