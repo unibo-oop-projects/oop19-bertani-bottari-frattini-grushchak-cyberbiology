@@ -13,7 +13,7 @@ public enum WorldDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains integer values of the minimum, maximum and default world width size.
      */
-    WORLD_WIDTH(new DefaultDataContainerImpl<Integer>(10, 200, 100));
+    WORLD_WIDTH(new DefaultDataContainerImpl<Integer>(10, 200, 110));
 
     private final DefaultDataContainer<? extends Number> data;
 

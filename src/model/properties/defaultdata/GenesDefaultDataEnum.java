@@ -9,21 +9,21 @@ public enum GenesDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains integer values of the minimum, maximum and default cost of cellular reproduction.
      */
-    REPRODUCTION_COST(new DefaultDataContainerImpl<Integer>(0, 500, 50)),
+    REPRODUCTION_COST(new DefaultDataContainerImpl<Integer>(0, 500, 100)),
     /**
      * Contains integer values of the minimum, maximum and default sun energy in simulation.
      */
-    SUN_ENERGY(new DefaultDataContainerImpl<Integer>(0, 25, 25)),
+    SUN_ENERGY(new DefaultDataContainerImpl<Integer>(0, 25, 20)),
     /**
      * Contains integer values of the minimum, maximum and default number of minerals that can be
      * absorbed by cell in one turn.
      */
-    MINERALS_ABSORPTION(new DefaultDataContainerImpl<Integer>(0, 5, 3)),
+    MINERALS_ABSORPTION(new DefaultDataContainerImpl<Integer>(0, 50, 50)),
     /**
      * Contains integer values of the minimum, maximum and default number of energy that a cell
      * receives if it ate a dead cell.
      */
-    NUTRITION_OF_DEAD_CELL(new DefaultDataContainerImpl<Integer>(0, 1000, 300)),
+    NUTRITION_OF_DEAD_CELL(new DefaultDataContainerImpl<Integer>(0, 1000, 100)),
     /**
      * Contains floats values of the minimum, maximum and default sun depth that define the first n%
      * of lines of world with possibility to photosynthesis.
