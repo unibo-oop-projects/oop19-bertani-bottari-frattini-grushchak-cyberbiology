@@ -1,6 +1,5 @@
 package data;
 
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 import file.data.input.FileGetLanguage;
@@ -13,9 +12,10 @@ import file.data.input.FileSetImpl;
  * string related to the set bundle key.
  *
  */
-public class Language implements LanguageSet{
+public class Language implements LanguageSet {
 
     private static ResourceBundle currentbundle = null;
+    private static Languages currentLanguage = null;
 
     @Override
     public final void setcurrentbundle(final int value) {
@@ -40,20 +40,19 @@ public class Language implements LanguageSet{
         setLocale(f.getLanguage());
     }
 
-    private static void setLocale(final Languages l) {
-        switch (l) {
-        case ENGLISH: 
-                currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", Locale.US);
-                break;
-        case ITALIAN:
-            currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", Locale.ITALIAN);
-            break;
-        case ESPANOL:
-            currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", new Locale("es", "ES"));
-            break;
-        default: throw new IllegalArgumentException("LINGUA NON SELEZIONATA NON ESISTE");
-        }
+    public static void setLocale(final Languages l) {
+        currentLanguage = l;
+        currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", l.getLocale());
+        System.out.println("SET LANGUAGE_ " + l);
+        System.out.println("SET BUNDLE" + currentbundle.toString());
    }
+
+    public static final Languages getCurrentLanguage() {
+        if (currentLanguage == null) {
+            throw new IllegalStateException();
+        }
+        return currentLanguage;
+    }
 
 }
 

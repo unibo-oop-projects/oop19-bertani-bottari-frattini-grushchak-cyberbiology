@@ -10,7 +10,11 @@ import java.awt.Toolkit;
 public enum DimensionComponent {
 
     /**
-     * Contains the width and height value of the screen.
+     * Contains the width and height value of the language buttons menu.
+     */
+    BUTTON_LANGUAGE(10, 7),
+    /**
+     * Contains the width and height value of the clock display.
      */
     CLOCK_DISPLAY(9, 11),
     /**

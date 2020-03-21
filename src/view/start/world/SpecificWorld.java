@@ -15,14 +15,18 @@ import view.menu.data.setting.AddElem;
  * Class that implements a panel with information about the world.
  *
  */
-public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
+public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, UpDateElem {
 
     /**
      */
     private static final long serialVersionUID = 745320494116267779L;
+    private JLabel descUpdateFrame = new JLabel(Language.getkeyofbundle("CountUpDate"));
     private JLabel contUpdateFrame = new JLabel();
+    private JLabel descCellAlive = new JLabel(Language.getkeyofbundle("CountCellAlive"));
     private JLabel contCellAlive = new JLabel();
+    private JLabel descCellDeath = new JLabel(Language.getkeyofbundle("CountCellDeath"));
     private JLabel contCellDeath = new JLabel();
+    private JLabel descDay = new JLabel(Language.getkeyofbundle("CountDay"));
     private JLabel contDay = new JLabel();
 
     public SpecificWorld() {
@@ -31,10 +35,10 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
         TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Specific"));
         panel.setPreferredSize(DimensionComponent.SPECIFIC_DISPLAY.getDimension());
         panel.setBorder(titleBorder);
-        panel.add(addCont(Language.getkeyofbundle("CountUpDate"), contUpdateFrame));
-        panel.add(addCont(Language.getkeyofbundle("CountDay"), contDay));
-        panel.add(addCont(Language.getkeyofbundle("CountCellAlive"), contCellAlive));
-        panel.add(addCont(Language.getkeyofbundle("CountCellDeath"), contCellDeath));
+        panel.add(addCont(descUpdateFrame, contUpdateFrame));
+        panel.add(addCont(descDay, contDay));
+        panel.add(addCont(descCellAlive, contCellAlive));
+        panel.add(addCont(descCellDeath, contCellDeath));
         this.add(panel);
     }
 
@@ -51,12 +55,21 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
         contDay.setText(" " + contDayVal);
     }
 
-    private JPanel addCont(final String string, final JLabel contLabel) {
+    @Override
+    public final void updateElem() {
+        System.out.println(Language.getkeyofbundle("CountUpDate"));
+        descUpdateFrame.setText(Language.getkeyofbundle("CountUpDate"));
+        descCellAlive.setText(Language.getkeyofbundle("CountCellAlive"));
+        descCellDeath.setText(Language.getkeyofbundle("CountCellDeath"));
+        descDay.setText(Language.getkeyofbundle("CountDay"));
+    }
+
+
+    private JPanel addCont(final JLabel descLabel, final JLabel contLabel) {
         JPanel panel = new JPanel();
-        JLabel description = new JLabel(string);
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.setAlignmentX(LEFT_ALIGNMENT);
-        panel.add(description);
+        panel.add(descLabel);
         panel.add(contLabel);
         return panel;
     }
