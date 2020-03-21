@@ -41,7 +41,6 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         this.getContentPane().add(BorderLayout.CENTER, panel);
         panel.add(addAll());
         panel.add(addButtonStart());
-
         this.setIconImage(Icon.LOGO.getIcon().getImage());
         this.setTitle("SELECT LANGUAGE");
         this.pack();
@@ -56,6 +55,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
 
     private JPanel addAll() {
         JPanel panel = new JPanel();
+        panel.setAlignmentY(CENTER_ALIGNMENT);
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(addLogo());
         panel.add(addLanguage());

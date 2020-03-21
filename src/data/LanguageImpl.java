@@ -24,6 +24,7 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
         switch (Languages.getEnum(value)) {
             case ITALIAN: f.addtoFile(Languages.ITALIAN); break;
             case ENGLISH: f.addtoFile(Languages.ENGLISH); break;
+            case ESPANOL: f.addtoFile(Languages.ESPANOL); break;
             default: throw new IllegalArgumentException();
         }
     }
@@ -33,19 +34,19 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
         if (local == null) {
             setLocal();
         }
-        //NO    currentbundle = ResourceBundle.getBundle("Bundle", local);
-        //NO    currentbundle = ResourceBundle.getBundle("resource.i18n", local);
-        currentbundle = ResourceBundle.getBundle("resource.i18n.Bundle", local);
-        //currentbundle = ResourceBundle.getBundle("resource.i18n/Bundle", local);
         return currentbundle.getString(key);
     }
 
     private void setLocal() {
         FileGetLanguage f = new FileGetLanguageImpl();
         switch (f.getLanguage()) {
-        case ITALIAN: local = Locale.ITALIAN; break;
-        default: local = Locale.ENGLISH; break;
+            case ENGLISH: local = Locale.US; break;
+            case ITALIAN: local = Locale.ITALIAN; break;
+            case ESPANOL: local = new Locale("es", "ES"); break;
+            default: throw new IllegalArgumentException("LINGUA NON TROVATA");
         }
+        System.out.println("SET LOCALE: " + local);
+        currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", local);
     }
 
 }
