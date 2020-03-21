@@ -6,7 +6,7 @@ package view.menu.data.setting;
  *
  */
 public interface DataMenu {
-    
+
     /**
      * User interface to set the main program data.
      */
