@@ -87,7 +87,17 @@ public class GeneDecryptorImpl implements GeneDecryptor {
          */
         public Map<Integer, Gene> createMap() {
             final List<GenesEnum> enums = new LinkedList(Arrays.asList(GenesEnum.values()));
-            enums.remove(GenesEnum.DEATH);
+            enums.add(GenesEnum.MOVEMENT);
+            enums.add(GenesEnum.MOVEMENT);
+            enums.add(GenesEnum.MOVEMENT);
+            enums.add(GenesEnum.MOVEMENT);
+            enums.add(GenesEnum.MOVEMENT);
+            enums.add(GenesEnum.ATTACK_ALL);
+            enums.add(GenesEnum.ATTACK_ALL);
+            enums.add(GenesEnum.MINERALS_ABSORPTION);
+            enums.add(GenesEnum.CHANGE_DIRECTION);
+            enums.add(GenesEnum.HORIZONTALLY_ALIGNING);
+            enums.add(GenesEnum.LOOK_AHEAD);
             final List<Gene> list = table.getGenesList(enums);
             return list.stream().collect(Collectors.toMap(l -> getIndex(), g -> g));
         }

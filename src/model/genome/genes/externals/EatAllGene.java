@@ -17,7 +17,7 @@ import model.world.World;
  * A cell attack another cell in its direction.
  *
  */
-public class EatAllGene extends AbstractExternalGene {
+public class EatAllGene extends AbstractExternalGene implements CellFamily {
     private static final float ENERGY_PORTION = 0.5F;
     private final int nutritionOfDeadCell;
     /**
@@ -36,7 +36,7 @@ public class EatAllGene extends AbstractExternalGene {
 
         if(something.isPresent() && something.get().getEntityType().equals(EntityTypeNameEnum.CELL)) {
             final Optional<CellStandard> cellToAttack = tryCastToCellStandard(something);
-            if (cellToAttack.isPresent()) {
+            if (cellToAttack.isPresent() && !areRelative(cell, cellToAttack.get())) {
                 final int energyToAdd = Math.round(ENERGY_PORTION * cellToAttack.get().getEnergy());
                 cell.incrementEnergy(energyToAdd, EnergyTypeEnum.EATING);
                 //System.out.println("Cella che deve essere mangiata ha coordinate " +cellToAttack.get().getX() + " " + cellToAttack.get().getY());
@@ -48,6 +48,7 @@ public class EatAllGene extends AbstractExternalGene {
                    getWorld().removeCell(something.get().getX(), something.get().getY());
                }
             }
+            getWorld().tryMoveCell(cell.getX(), cell.getY(), direction);
         }
     }
 
