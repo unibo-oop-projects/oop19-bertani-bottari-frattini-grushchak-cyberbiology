@@ -128,6 +128,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         } else {
             // energy and gene
             if (energyDrain()) {
+                this.actions.absorbMinerals(this);
                 this.genome.startGene(this);
             }
             // reproduce

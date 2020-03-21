@@ -30,7 +30,8 @@ public class FirstCellImpl implements FirstCell {
 
     private ActionsManipulation createAction(final CellData cellData) {
         return new ActionsImpl((cellData.getGenesTable().getGene(GenesEnum.DEATH)),
-                (cellData.getGenesTable().getGene(GenesEnum.REPRODUCTION)));
+                (cellData.getGenesTable().getGene(GenesEnum.REPRODUCTION)),
+                (cellData.getGenesTable().getGene(GenesEnum.MINERALS_ABSORPTION)));
     }
 
     private List<Integer> createGenoma(final CellData cellData) {

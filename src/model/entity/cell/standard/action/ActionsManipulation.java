@@ -23,5 +23,12 @@ public interface ActionsManipulation extends Action {
      * @param cell
      */
     void reproduce(CellStandard cell);
+    /**
+     * absorb the mineral from the ground.
+     * @param cell
+     * the cell
+     * 
+     */
+    void absorbMinerals(CellStandard cell);
 
 }
