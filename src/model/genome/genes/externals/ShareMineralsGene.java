@@ -30,7 +30,7 @@ public class ShareMineralsGene extends AbstractExternalGene {
 
             if (receiverCell.isPresent() && cell.getMineral() > receiverCell.get().getMineral()) {
                 final int mineral = (cell.getMineral() - receiverCell.get().getMineral()) / 2;
-                cell.incrementMineral(-mineral);
+                cell.decrementMineral(mineral);
                 receiverCell.get().incrementMineral(mineral);
             }
         }

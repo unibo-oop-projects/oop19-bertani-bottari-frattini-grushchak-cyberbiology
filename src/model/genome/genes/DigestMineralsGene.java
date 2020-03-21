@@ -17,7 +17,7 @@ public class DigestMineralsGene extends AbstractGeneDescription {
     @Override
     public final  void launch(final CellStandard cell) {
         if (cell.getMineral() > MINERALS_TO_DIGEST) {
-            cell.incrementMineral(-MINERALS_TO_DIGEST);
+            cell.decrementMineral(MINERALS_TO_DIGEST);
             cell.incrementEnergy(MINERALS_TO_DIGEST, EnergyTypeEnum.CONVERTING_MINERAL);
         }
     }

@@ -35,20 +35,39 @@ public class EatAllGene extends AbstractExternalGene implements CellFamily {
         final Optional<Entity> something = getEntityInDirection(cell.getX(), cell.getY(), direction);
 
         if(something.isPresent() && something.get().getEntityType().equals(EntityTypeNameEnum.CELL)) {
-            final Optional<CellStandard> cellToAttack = tryCastToCellStandard(something);
-            if (cellToAttack.isPresent() && !areRelative(cell, cellToAttack.get())) {
-                final int energyToAdd = Math.round(ENERGY_PORTION * cellToAttack.get().getEnergy());
-                cell.incrementEnergy(energyToAdd, EnergyTypeEnum.EATING);
-                //System.out.println("Cella che deve essere mangiata ha coordinate " +cellToAttack.get().getX() + " " + cellToAttack.get().getY());
-                getWorld().removeCell(cellToAttack.get().getX(), cellToAttack.get().getY());
-                cellToAttack.get().deactive();
+            final Optional<CellStandard> opCellToAttack = tryCastToCellStandard(something);
+            if (opCellToAttack.isPresent() && !areRelative(cell, opCellToAttack.get())) {
+                final CellStandard victim = opCellToAttack.get();
+                
+                if(cell.getMineral() < victim.getMineral()) {
+                    cell.decrementMineral(victim.getMineral());
+                    victim.decrementMineral(cell.getMineral());
+                    if(cell.getEnergy()/2 < victim.getMineral()) {
+                        victim.decrementMineral(cell.getEnergy()/2);
+                        getWorld().removeCell(cell.getX(), cell.getY());
+                        cell.deactive();
+                    }else {
+                        cell.decrementEnergy(victim.getMineral()*2);
+                        final int energyToAdd = Math.round(ENERGY_PORTION * victim.getEnergy());
+                        cell.incrementEnergy(energyToAdd + nutritionOfDeadCell, EnergyTypeEnum.EATING);
+                        getWorld().removeCell(victim.getX(), victim.getY());
+                        victim.deactive();
+                    }
+                }else {
+                    cell.decrementMineral(victim.getMineral());
+                    final int energyToAdd = Math.round(ENERGY_PORTION * victim.getEnergy());
+                    cell.incrementEnergy(energyToAdd + nutritionOfDeadCell, EnergyTypeEnum.EATING);
+                    getWorld().removeCell(victim.getX(), victim.getY());
+                    victim.deactive();
+                }
+                
             }else {
                if(something.get() instanceof CellDead) {
                    cell.incrementEnergy(nutritionOfDeadCell, EnergyTypeEnum.EATING);
                    getWorld().removeCell(something.get().getX(), something.get().getY());
                }
             }
-            getWorld().tryMoveCell(cell.getX(), cell.getY(), direction);
+            //getWorld().tryMoveCell(cell.getX(), cell.getY(), direction);
         }
     }
 

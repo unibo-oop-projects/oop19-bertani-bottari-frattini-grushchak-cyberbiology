@@ -28,11 +28,11 @@ public class MineralsAbsorptionGene extends AbstractGeneDescription {
 
     @Override
     public final void launch(final CellStandard cell) {
-        final float depth = cell.getY() / this.worldHeight;
-        if (depth  >= this.mineralsDepth) {
+        final float depth = (float)cell.getY() / (float)this.worldHeight;
+        if (depth >= this.mineralsDepth) {
             final float relativeDepth = (1 - depth) / (1 - this.mineralsDepth);
-            final int energy = Math.round(relativeDepth * this.mineralsAbsorption);
-            cell.incrementEnergy(energy, EnergyTypeEnum.CONVERTING_MINERAL);
+            final int minerals = Math.round(relativeDepth * this.mineralsAbsorption);
+            cell.incrementMineral(minerals);
         }
     }
 

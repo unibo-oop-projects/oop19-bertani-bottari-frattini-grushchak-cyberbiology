@@ -29,12 +29,12 @@ public class ReproductionGene extends AbstractExternalGene {
 
     @Override
     public final void launch(final CellStandard cell) {
-        if(cell.getEnergy() > this.reproductionCost) {
+        if(cell.getEnergy() > this.reproductionCost*2) {
             if (getWorld().isThereFreeSpaceAround(cell.getX(), cell.getY())) {
                 cell.decrementEnergy(this.reproductionCost);
                 final CellStandard child = cell.makeChild();
                 this.mutationGene.launch(child);
-                //DirectionDecryptor.getDirection(new Random().nextInt(100))
+                child.setDirection(DirectionDecryptor.getDirection(new Random().nextInt(100)));
                 getWorld().putChild(cell.getX(), cell.getY(), child, cell.getDirection());
             }else{
                 getWorld().makeCellDeath(cell.getX(), cell.getY());
