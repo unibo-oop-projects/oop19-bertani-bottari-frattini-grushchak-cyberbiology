@@ -5,9 +5,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import controller.TurnOver;
-import data.LanguageGet;
-import data.LanguageImpl;
 import model.world.World;
 import utilities.Icon;
 import view.clock.ViewClock;
@@ -20,11 +17,10 @@ import view.menu.data.setting.AddElemValue;
  */
 public class ApplicationFrameImpl implements ApplicationFrame {
 
-    private LanguageGet l = new LanguageImpl();
     private AddElemValue<Boolean> stop = new ButtonStop();
     private AddElem world;
-    private AddElem specific = new SpecificWorld(l);
-    private AddElemValue<JLabel> clockPanel = new ViewClock(l);
+    private AddElem specific = new SpecificWorld();
+    private AddElemValue<JLabel> clockPanel = new ViewClock();
     private JFrame startFrame = new JFrame();
 
     public ApplicationFrameImpl(final World worldImpl) {

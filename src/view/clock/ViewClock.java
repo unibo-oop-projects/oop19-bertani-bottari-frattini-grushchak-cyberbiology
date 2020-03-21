@@ -7,7 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import data.LanguageGet;
+import data.Language;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElemValue;
 
@@ -23,9 +23,9 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel> {
     private JLabel text = new JLabel();
     private static final int SCALE_FONT = 5;
 
-    public ViewClock(final LanguageGet l) {
+    public ViewClock() {
         JPanel panel = new JPanel();
-        TitledBorder titleBorder = new TitledBorder(l.getkeyofbundle("Time"));
+        TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
         panel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
         panel.setBorder(titleBorder);
         panel.add(setJLabel(), BorderLayout.CENTER);

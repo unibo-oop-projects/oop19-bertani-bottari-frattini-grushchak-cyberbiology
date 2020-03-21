@@ -12,7 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import color.filter.Filters;
-import data.LanguageGet;
+import data.Language;
 
 /**
  * Class that implements a panel containing a ComboBox in which are set the types of color filters 
@@ -25,12 +25,10 @@ public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
     private static final long serialVersionUID = 2751971486480470019L;
     private int value = Filters.AGE.getValue();
     private final JButton colorChoose = new JButton();
-    private final LanguageGet l;
     private final AddElemValue<Float> frameColorChoose;
 
-    public AddFilterColor(final LanguageGet l, final AddElemValue<Float> frameColorChoose) {
+    public AddFilterColor(final AddElemValue<Float> frameColorChoose) {
         this.frameColorChoose = frameColorChoose;
-        this.l = l;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(text());
         this.add(colorfilter());
@@ -64,17 +62,17 @@ public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
     private JPanel text() {
         final JPanel textpanel = new JPanel();
         textpanel.setLayout(new BoxLayout(textpanel, BoxLayout.X_AXIS));
-        textpanel.add(new JLabel(l.getkeyofbundle("Colorfilter")));
+        textpanel.add(new JLabel(Language.getkeyofbundle("Colorfilter")));
 
         return textpanel;
     }
 
     private JPanel buttonColor() {
         final JPanel panel = new JPanel();
-        final JLabel text = new JLabel(l.getkeyofbundle("Colorchoose"));
+        final JLabel text = new JLabel(Language.getkeyofbundle("Colorchoose"));
         text.setAlignmentX(CENTER_ALIGNMENT);
         panel.add(text);
-        colorChoose.setText(l.getkeyofbundle("Click"));
+        colorChoose.setText(Language.getkeyofbundle("Click"));
         colorChoose.setAlignmentX(CENTER_ALIGNMENT);
         colorChoose.addActionListener(l -> frameColorChoose.getElem());
         enableColorChoose();

@@ -13,7 +13,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import data.LanguageGet;
+import data.Language;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;
@@ -28,20 +28,18 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
      */
     private static final long serialVersionUID = -7335472278869528332L;
     private Map<JButton, Float> buttons = new HashMap<>();
-    private LanguageGet l;
     private static Float value = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue();
     private List<JButton> control = new LinkedList<JButton>();
 
 
-    public AddColorChoose(final LanguageGet l) {
-        this.l = l;
+    public AddColorChoose() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(colorButton());
         panel.add(checkButton());
         this.setIconImage(Icon.COLOR.getIcon().getImage());
         this.setResizable(false);
-        this.setTitle(l.getkeyofbundle("TitleColor"));
+        this.setTitle(Language.getkeyofbundle("TitleColor"));
         this.add(panel);
         this.pack();
         this.setLocationRelativeTo(null);
@@ -89,7 +87,7 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
         panel.setAlignmentY(CENTER_ALIGNMENT);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(control());
-        JButton confirmBotton = new JButton(l.getkeyofbundle("ButtonConfirmd"));
+        JButton confirmBotton = new JButton(Language.getkeyofbundle("ButtonConfirmd"));
         confirmBotton.addActionListener(a -> {
             this.dispose();
         });
@@ -112,7 +110,7 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
             control.get(i).setBorderPainted(false);
         }
         panel.add(control.get(0));
-        panel.add(new JLabel("  " + l.getkeyofbundle("ConfirmdMex") + "  "));
+        panel.add(new JLabel("  " + Language.getkeyofbundle("ConfirmdMex") + "  "));
         panel.add(control.get(1));
         return panel;
     }

@@ -16,7 +16,7 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JRadioButtonMenuItem;
 
-import data.LanguageImpl;
+import data.Language;
 import data.LanguageSet;
 import data.Languages;
 import utilities.DimensionComponent;
@@ -98,7 +98,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         JPanel panel = new JPanel();
         JButton start = new JButton("START");
         start.addActionListener(a -> {
-            LanguageSet l = new LanguageImpl();
+            LanguageSet l = new Language();
             l.setcurrentbundle(Integer.parseInt(buttons.stream().filter(jb -> jb.isSelected()).findFirst().get().getText())-1);
             this.dispose();
             DataMenu secondMenu = new DataMenuImpl();

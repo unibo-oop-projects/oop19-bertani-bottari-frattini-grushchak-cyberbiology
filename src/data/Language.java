@@ -13,9 +13,9 @@ import file.data.input.FileSetImpl;
  * string related to the set bundle key.
  *
  */
-public class LanguageImpl implements LanguageSet, LanguageGet {
+public class Language implements LanguageSet{
 
-    private ResourceBundle currentbundle = null;
+    private static ResourceBundle currentbundle = null;
 
     @Override
     public final void setcurrentbundle(final int value) {
@@ -28,20 +28,19 @@ public class LanguageImpl implements LanguageSet, LanguageGet {
         }
     }
 
-    @Override
-    public final String getkeyofbundle(final String key) {
+    public static final String getkeyofbundle(final String key) {
         if (currentbundle == null) {
             setLocal();
         }
         return currentbundle.getString(key);
     }
 
-    private void setLocal() {
+    private static void setLocal() {
         FileGetLanguage f = new FileGetLanguageImpl();
         setLocale(f.getLanguage());
     }
-    
-    private void setLocale(Languages l) {
+
+    private static void setLocale(final Languages l) {
         switch (l) {
         case ENGLISH: 
                 currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", Locale.US);

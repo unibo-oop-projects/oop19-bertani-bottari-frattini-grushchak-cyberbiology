@@ -7,7 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import data.LanguageGet;
+import data.Language;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElem;
 
@@ -25,16 +25,16 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem {
     private JLabel contCellDeath = new JLabel();
     private JLabel contDay = new JLabel();
 
-    public SpecificWorld(final LanguageGet l) {
+    public SpecificWorld() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        TitledBorder titleBorder = new TitledBorder(l.getkeyofbundle("Specific"));
+        TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Specific"));
         panel.setPreferredSize(DimensionComponent.SPECIFIC_DISPLAY.getDimension());
         panel.setBorder(titleBorder);
-        panel.add(addCont(l.getkeyofbundle("CountUpDate"), contUpdateFrame));
-        panel.add(addCont(l.getkeyofbundle("CountDay"), contDay));
-        panel.add(addCont(l.getkeyofbundle("CountCellAlive"), contCellAlive));
-        panel.add(addCont(l.getkeyofbundle("CountCellDeath"), contCellDeath));
+        panel.add(addCont(Language.getkeyofbundle("CountUpDate"), contUpdateFrame));
+        panel.add(addCont(Language.getkeyofbundle("CountDay"), contDay));
+        panel.add(addCont(Language.getkeyofbundle("CountCellAlive"), contCellAlive));
+        panel.add(addCont(Language.getkeyofbundle("CountCellDeath"), contCellDeath));
         this.add(panel);
     }
 
