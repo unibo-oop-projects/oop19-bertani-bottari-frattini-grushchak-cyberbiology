@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
+import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.world.World;
@@ -27,7 +28,7 @@ public class ShareEnergyGene extends AbstractExternalGene {
         final Optional<Entity> something = getEntityInDirection(cell.getX(), cell.getY(), cell.getDirection());
         
         if(something.isPresent() && something.get().getEntityType().equals(EntityTypeNameEnum.CELL)) {
-            final Optional<CellStandard> receiverCell  = tryCastToCellStandard(something);
+            final Optional<CellStandard> receiverCell  = (Optional<CellStandard>)tryCastToSpecificCell(something.get(), CellTypeNameEnum.CELL_STANDARD_ALIVE);
             
             if(receiverCell.isPresent() && receiverCell.get().getState() && cell.getEnergy() > receiverCell.get().getEnergy()) {
                 final int energy = (cell.getEnergy() - receiverCell.get().getEnergy()) / 2;

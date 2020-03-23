@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import model.entity.Entity;
 import model.entity.EntityTypeNameEnum;
+import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.CellStandard;
 import model.genome.genes.steps.GenomeStep;
 import model.genome.genes.steps.GenomeStepEnum;
@@ -31,7 +32,8 @@ public class LookAheadGene extends AbstractExternalGene implements CellFamily {
             GenomeStep step;
             final EntityTypeNameEnum type = something.get().getEntityType();
             if (type.equals(EntityTypeNameEnum.CELL)) {
-                final Optional<CellStandard> cellToLook = tryCastToCellStandard(something);
+                @SuppressWarnings ("unchecked")
+                final Optional<CellStandard> cellToLook = (Optional<CellStandard>) tryCastToSpecificCell(something.get(), CellTypeNameEnum.CELL_STANDARD_ALIVE);
                 if (cellToLook.isEmpty()) {
                     step = GenomeStepEnum.ONE;
                 } else {
