@@ -126,14 +126,14 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         if (this.age.isDead()) {
             suicide();
         } else {
+            // reproduce
+            if (this.energy == this.cellData.getMaxEnergy()) {
+                this.actions.reproduce(this);
+            }
             // energy and gene
             if (energyDrain()) {
                 this.actions.absorbMinerals(this);
                 this.genome.startGene(this);
-            }
-            // reproduce
-            if (this.energy == this.cellData.getMaxEnergy()) {
-                this.actions.reproduce(this);
             }
         }
     }
