@@ -13,6 +13,7 @@ import javax.swing.JPanel;
 
 import color.filter.Filters;
 import data.Language;
+import data.Languages;
 
 /**
  * Class that implements a panel containing a ComboBox in which are set the types of color filters 
@@ -48,7 +49,7 @@ public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
     private JPanel colorfilter() {
         final JPanel panel = new JPanel();
         JComboBox<String> combo = new JComboBox<>();
-        Arrays.asList(Filters.values()).forEach(filter -> combo.addItem(filter.getName()));
+        Arrays.asList(Filters.values()).forEach(filter -> combo.addItem(Language.getkeyofbundle(filter.getName())));
         panel.add(combo);
         combo.addActionListener(new ActionListener() {
                 public void actionPerformed(final ActionEvent event) {

@@ -28,6 +28,14 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
         this.add(new JSeparator());
     }
 
+    public AddSlider(String string, float min, float max, float valDefault) {
+        this.value = (int) (valDefault * 100);
+        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.add(text(string));
+        this.add(setSlicer((int) (min * 100), (int) (max * 100)));
+        this.add(new JSeparator());
+    }
+
     @Override
     public final Integer getValue() {
         return value;

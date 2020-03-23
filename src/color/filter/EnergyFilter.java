@@ -2,6 +2,7 @@ package color.filter;
 
 import java.awt.Color;
 
+import data.DataProgramImpl;
 import model.entity.cell.standard.CellStandard;
 
 /**
@@ -11,8 +12,7 @@ import model.entity.cell.standard.CellStandard;
  */
 public class EnergyFilter extends FilterImpl implements Filter {
 
-    private static final int MAX_ENERGY = getData().getMaxEnergy();
-    private float hue = getData().getHueColor();
+    private static final int MAX_ENERGY = DataProgramImpl.getMaxEnergy();
 
     /**
      * Calculates the color of the STANDARD_CELL passed as a parameter based on its energy.
@@ -24,7 +24,7 @@ public class EnergyFilter extends FilterImpl implements Filter {
      */
     @Override
     protected final Color getCellStandardColor(final CellStandard cellstandard) {
-        return Color.getHSBColor(hue, saturation(cellstandard.getEnergy()), 1);
+        return Color.getHSBColor(getHue(), saturation(cellstandard.getEnergy()), 1);
     }
 
     private float saturation(final int energy) {

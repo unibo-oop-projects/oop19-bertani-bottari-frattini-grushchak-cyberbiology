@@ -12,6 +12,7 @@ import color.filter.AgeFilter;
 import color.filter.ColorProgram;
 import color.filter.EnergyFilter;
 import color.filter.Filter;
+import color.filter.Filters;
 import color.filter.NutritionFilter;
 import data.DataProgramImpl;
 import model.world.World;
@@ -35,6 +36,8 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
     private World world;
+    private Filter filter = null;
+    private Filter temfilter = null;
 
     public ViewWorldImpl(final World world) {
         this.world = world;
@@ -50,7 +53,12 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     @Override
     public final void updateStatus() {
         countUpDate++;
-        Filter filter = setectFilter();
+        if (filter == null) {
+            setectFilter(data.getColorFilter());
+        }
+        if (filter != temfilter) {
+            filter = temfilter;
+        }
         squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(world.getSquare(pos.getX(), pos.getY()).getEntity())));
     }
 
@@ -68,16 +76,19 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public final int getCoutUpDate() {
         return countUpDate;
     }
+    
+    @Override
+    public void updateFilter(final String name) {
+        setectFilter(Filters.getEnum(name));
+    }
 
-    private Filter setectFilter() {
-        Filter filter = null;
-        switch (data.getColorFilter()) {
-            case AGE:  filter = new AgeFilter(); break;
-            case ENERGY: filter = new EnergyFilter(); break;
-            case NUTRITION: filter = new NutritionFilter(); break;
+    private void setectFilter(final Filters filt) {
+        switch (filt) {
+            case AGE: temfilter = new AgeFilter(); break;
+            case ENERGY: temfilter = new EnergyFilter(); break;
+            case NUTRITION: temfilter = new NutritionFilter(); break;
             default: throw new IllegalStateException("ENUM NON ESISTENTE");
         }
-        return filter;
     }
 
     private JPanel getSquare() {

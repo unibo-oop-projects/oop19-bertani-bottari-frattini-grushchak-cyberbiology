@@ -126,14 +126,16 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         if (this.age.isDead()) {
             suicide();
         } else {
-            // energy and gene
-            if (energyDrain()) {
-                this.actions.absorbMinerals(this);
-                this.genome.startGene(this);
-            }
             // reproduce
             if (this.energy == this.cellData.getMaxEnergy()) {
                 this.actions.reproduce(this);
+            }
+            // energy and gene
+            if (this.active) {
+                if (energyDrain()) {
+                    this.actions.absorbMinerals(this);
+                    this.genome.startGene(this);
+                }
             }
         }
     }
@@ -252,7 +254,9 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final ActionsManipulation getAction() {
         return this.actions.getAction();
     }
-
+    // ______________________________________________________________
+    // STATE
+    // ______________________________________________________________
     @Override
     public final boolean getState() {
         return this.active;
@@ -262,7 +266,9 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void deactive() {
         this.active = false;
     }
-
+    // ______________________________________________________________
+    // HISTORY
+    // ______________________________________________________________
     @Override
     public final int getTotalEnergyGained() {
         return this.history.getTotalEnergyGained();
@@ -271,7 +277,10 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final int getSpecificEnergyGained(final EnergyTypeEnum energyType) {
         return this.history.getSpecificEnergyGained(energyType);
-    } 
+    }
+    // ______________________________________________________________
+    // AUTO GENERATED CODE
+    // ______________________________________________________________
     @Override
     public final String toString() {
         return "CellStandardImpl [active=" + active + ", direction=" + direction + ", energy=" + energy + ", mineral="
@@ -358,5 +367,10 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public final void changeSideLength(final int value) {
+        this.genome.changeSideLength(value);
     }
 }

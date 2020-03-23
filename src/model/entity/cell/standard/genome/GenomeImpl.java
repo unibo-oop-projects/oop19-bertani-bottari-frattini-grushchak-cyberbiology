@@ -17,10 +17,6 @@ public class GenomeImpl implements GenomeManipulation {
      */
     private int current = 0;
     /**
-     * the side of genome.
-     */
-    private int size;
-    /**
      * random for some function.
      */
     private final Random rand = new Random();
@@ -36,7 +32,6 @@ public class GenomeImpl implements GenomeManipulation {
         for (int i = 0; i < list.size(); i++) {
             this.genome.add(list.get(i));
         }
-        this.size = this.genome.size();
     }
 
     @Override
@@ -46,15 +41,21 @@ public class GenomeImpl implements GenomeManipulation {
 
     @Override
     public final void changeSideLength(final int value) {
-        this.size += value;
-        if (!(this.size > 0)) {
-            throw new IndexOutOfBoundsException();
-        }
-        if (value > 0) {
+        if (value >= 0) {
             for (int i = 0; i < value; i++) {
-                genome.add(generateRandomGene());
+                this.genome.add(generateRandomGene());
+            }
+        } else {
+            if (this.genome.size() - value < 1) {
+                throw new IndexOutOfBoundsException();
+            } else {
+                for (int i = 0; i < value; i++) {
+                    this.genome.remove(this.genome.size() - 1);
+                }
+
             }
         }
+
     }
 
     @Override
@@ -91,7 +92,7 @@ public class GenomeImpl implements GenomeManipulation {
 
     @Override
     public final int getSize() {
-        return this.size;
+        return this.genome.size();
     }
 
     @Override
