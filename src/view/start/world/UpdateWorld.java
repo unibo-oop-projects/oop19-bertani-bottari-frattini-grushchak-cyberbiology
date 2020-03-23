@@ -11,6 +11,12 @@ public interface UpdateWorld {
      *  and coloring them according to the color obtained by the filter itself.
      */
     void updateStatus();
+    
+    /**
+     * Updates the graphic interface of the world, analyzing one by one the entities contained in it
+     *  and coloring them according to the color obtained by the filter itself.
+     */
+    void updateFilter(String filtername);
 
     /**
      * 

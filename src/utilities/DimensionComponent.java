@@ -12,7 +12,16 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the language buttons menu.
      */
-    BUTTON_LANGUAGE(10, 7),
+    BUTTON_LANGUAGE(10, 8),
+    /**
+     * Contains the width and height value of the changed panel .
+     */
+    CHANGED_LANGUAGE(11.6, 3.2),
+    /**
+     * Contains the width and height value of the changed filter .
+     */
+    CHANGED_FILTER(11.6, 13),
+    /**
     /**
      * Contains the width and height value of the clock display.
      */
@@ -52,11 +61,11 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the color control button.
      */
-    SPECIFIC_DISPLAY(9, 3),
+    SPECIFIC_DISPLAY(9, 2),
     /**
      * Contains the width and height value of the World frame.
      */
-    WORLD_FRAME(1.7, 1.3);
+    WORLD_FRAME(1.2111, 1.1111);
 
     private Dimension size;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

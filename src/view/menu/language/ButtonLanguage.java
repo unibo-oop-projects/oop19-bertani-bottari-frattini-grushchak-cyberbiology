@@ -1,6 +1,5 @@
 package view.menu.language;
 
-import java.awt.Dimension;
 import java.io.File;
 import java.net.URL;
 import java.util.Arrays;
