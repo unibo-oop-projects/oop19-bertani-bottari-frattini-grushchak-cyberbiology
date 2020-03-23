@@ -3,7 +3,6 @@ package color.filter;
 import java.awt.Color;
 import java.util.Optional;
 
-import data.DataProgram;
 import data.DataProgramImpl;
 import model.entity.Entity;
 import model.entity.cell.Cell;
@@ -15,7 +14,7 @@ import model.entity.cell.standard.CellStandard;
  *
  */
 public abstract class FilterImpl implements Filter {
-    private static final DataProgram DATA = new DataProgramImpl();
+    private float hue = DataProgramImpl.getHueColor();
 
     @Override
     public final Color getColor(final Optional<Entity> square) {
@@ -29,8 +28,8 @@ public abstract class FilterImpl implements Filter {
 
     }
 
-    protected static final DataProgram getData() {
-        return DATA;
+    protected final float getHue() {
+        return hue;
     }
 
     protected final Color colorEntity(final Entity entity) {

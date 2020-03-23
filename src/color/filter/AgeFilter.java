@@ -1,6 +1,8 @@
 package color.filter;
 
 import java.awt.Color;
+
+import data.DataProgramImpl;
 import model.entity.cell.standard.CellStandard;
 
 /**
@@ -10,8 +12,7 @@ import model.entity.cell.standard.CellStandard;
  */
 public class AgeFilter extends FilterImpl implements Filter {
 
-    private static final int MAX_AGE = getData().getMaxAge();
-    private float hue = getData().getHueColor();
+    private static final int MAX_AGE = DataProgramImpl.getMaxAge();
 
     /**
      * Calculates the color of the passed STANDARD_CELL as a parameter based on its age.
@@ -23,7 +24,7 @@ public class AgeFilter extends FilterImpl implements Filter {
      */
     @Override
     protected final Color getCellStandardColor(final CellStandard cellstandard) {
-        return Color.getHSBColor(hue, 1, brightness(cellstandard.getAge()));
+        return Color.getHSBColor(getHue(), 1, brightness(cellstandard.getAge()));
     }
 
     private float brightness(final int age) {

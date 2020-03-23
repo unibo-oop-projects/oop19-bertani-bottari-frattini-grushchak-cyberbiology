@@ -11,70 +11,97 @@ import model.properties.defaultdata.WorldDefaultDataEnum;
 /**
  * Class containing all the necessary values for the program entered by the user or taken by default.
  */
-public class DataProgramImpl implements DataProgram {
-    private int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
-    private int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue().intValue();
-    private int upDateView = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
-    private int worldHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue().intValue();
-    private int worldWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue().intValue();
-    private int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue().intValue();
+public class DataProgramImpl {
+    private static int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
+    private static int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue().intValue();
+    private static int sizeGenoma = CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue();
+    private static int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue().intValue();
+    private static int upDateView = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
+    private static int worldHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue().intValue();
+    private static int worldWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue().intValue();
+    private static Filters colorFilter = Filters.AGE;
+    private static float hueColor = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().intValue();
+    private static float sunPenetration = GenesDefaultDataEnum.SUN_PENETRATION.getData().getDafaultValue().intValue();
+    private static float mineralDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getData().getDafaultValue().intValue();
+    private static FileGetSetting file = new FileGetSettingImpl();
 
-    private Filters colorFilter = Filters.AGE;
-    private float hueColor = 0;
-    private FileGetSetting file = new FileGetSettingImpl();
-
-    public final int getMaxAge() {
+    public static final int getMaxAge() {
+        if (maxAge != file.getMaxAge()) {
+            maxAge = file.getMaxAge();
+            System.out.println("MAX AGE: " + maxAge);
+        }
         return maxAge;
     }
 
-    public final float getHueColor() {
+    public static final float getHueColor() {
         if (hueColor != file.getHue()) {
             hueColor = file.getHue();
-            System.out.println("IN CHECK DATA: " + hueColor);
         }
         return hueColor;
     }
 
-    public final int getMaxEnergy() {
+    public static final int getMaxEnergy() {
         if (maxAge != file.getMaxEnery()) {
             maxAge = file.getMaxEnery();
         }
         return maxEnergy;
     }
 
-    public final int getMaxLight() {
+    public static final int getMaxLight() {
         if (maxLight != file.getSunLight()) {
             maxLight = file.getSunLight();
         }
         return maxLight;
     }
 
-    public final int getUpDateView() {
+    public static final int getUpDateView() {
         if (upDateView != file.getUpDateFrame()) {
             upDateView = file.getUpDateFrame();
+            System.out.println("UPDATE: " + colorFilter);
         }
         return upDateView;
     }
 
-    public final Filters getColorFilter() {
+    public static final Filters getColorFilter() {
         if (colorFilter != file.getColorFilter()) {
             colorFilter = file.getColorFilter();
         }
         return colorFilter;
     }
 
-    public final int getWorldHeight() {
+    public static final int getWorldHeight() {
         if (worldHeight != file.getHeightWorld()) {
             worldHeight = file.getHeightWorld();
         }
         return worldHeight;
     }
 
-    public final int getWorldWidth() {
+    public static final int getWorldWidth() {
         if (worldWidth != file.getWidthWorld()) {
             worldWidth = file.getWidthWorld();
         }
         return worldWidth;
+    }
+
+    public static float getSunPenetration() {
+        if (sunPenetration != file.getSunPenetration()) {
+            sunPenetration = file.getSunPenetration();
+        }
+        return sunPenetration;
+    }
+
+    public static int getSizeGenoma() {
+        if (sizeGenoma != file.getSizeGenoma()) {
+            sizeGenoma = file.getSizeGenoma();
+        }
+        return sizeGenoma;
+    }
+
+    public static float getMineralDepth() {
+        if (mineralDepth != file.getMineralDepth()) {
+            mineralDepth = file.getMineralDepth();
+        }
+        return mineralDepth;
     }
 
 }

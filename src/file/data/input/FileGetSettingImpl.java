@@ -21,10 +21,14 @@ public class FileGetSettingImpl implements FileGetSetting {
     private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
     private int maxEnergy;
     private int maxSunLight;
+    private int sizeGenoma;
+    private int maxAge;
     private int heightWorld;
     private int widthWorld;
     private int upDateFrame;
     private int colorFilter;
+    private float sunPenetration;
+    private float mineralDepth;
     private Optional<Float> hue;
 
     public FileGetSettingImpl() {
@@ -34,17 +38,21 @@ public class FileGetSettingImpl implements FileGetSetting {
                         new FileInputStream(new File(FILE_SETTINGS_URL.getFile()))));) {
             maxEnergy = dstream.readInt();
             maxSunLight = dstream.readInt();
+            sizeGenoma = dstream.readInt();
+            maxAge = dstream.readInt();
             heightWorld = dstream.readInt();
             widthWorld = dstream.readInt();
             upDateFrame = dstream.readInt();
             colorFilter = dstream.readInt();
+            sunPenetration = dstream.readFloat();
+            mineralDepth = dstream.readFloat();
             if (colorFilter != Filters.NUTRITION.getValue()) {
                 hue = Optional.of(dstream.readFloat());
-                f.addtoFile(maxEnergy, maxSunLight, heightWorld, widthWorld, upDateFrame, colorFilter, hue);
             } else {
                 hue = Optional.empty();
-                f.addtoFile(maxEnergy, maxSunLight, heightWorld, widthWorld, upDateFrame, colorFilter);
             }
+            f.addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, heightWorld, widthWorld, upDateFrame, colorFilter,
+                    sunPenetration, mineralDepth, hue);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -85,6 +93,26 @@ public class FileGetSettingImpl implements FileGetSetting {
     @Override
     public final float getHue() {
         return hue.get();
+    }
+
+    @Override
+    public final int getSizeGenoma() {
+        return sizeGenoma;
+    }
+
+    @Override
+    public final int getMaxAge() {
+        return maxAge;
+    }
+
+    @Override
+    public final float getSunPenetration() {
+        return sunPenetration;
+    }
+
+    @Override
+    public final float getMineralDepth() {
+        return mineralDepth;
     }
 
 }

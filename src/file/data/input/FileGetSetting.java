@@ -14,12 +14,12 @@ public interface FileGetSetting {
      * @return enum corresponding to the chosen filter
      */
     Filters getColorFilter();
-    
+
     /**
      * @return the the world height
      */
     int getHeightWorld();
-    
+
     /**
      * @return the hue of the filter 
      */
@@ -44,5 +44,13 @@ public interface FileGetSetting {
      * @return the the world width
      */
     int getWidthWorld();
+
+    float getMineralDepth();
+
+    float getSunPenetration();
+
+    int getMaxAge();
+
+    int getSizeGenoma();
 
 }
