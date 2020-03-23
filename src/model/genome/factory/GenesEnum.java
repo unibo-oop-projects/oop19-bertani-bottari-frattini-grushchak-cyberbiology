@@ -63,6 +63,10 @@ public enum GenesEnum {
      */
     GIVE_RESOURCES,
     /**
+     * Turn from current direction.
+     */
+    TURN_FROM_CURRENT_DIRECTION,
+    /**
      * Death.
      */
     DEATH;

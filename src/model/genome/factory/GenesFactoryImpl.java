@@ -6,6 +6,7 @@ import model.genome.genes.HorizontallyAligningGene;
 import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
+import model.genome.genes.TurnFromCurrentDirectionGene;
 import model.genome.genes.externals.EatAllGene;
 import model.genome.genes.externals.GiveResourcesGene;
 import model.genome.genes.externals.LookAheadGene;
@@ -123,6 +124,11 @@ public class GenesFactoryImpl implements GenesFactory {
     @Override
     public final GiveResourcesGene createGiveResourcesGene() {
         return new GiveResourcesGene(world);
+    }
+
+    @Override
+    public final TurnFromCurrentDirectionGene createTurnFromCurrentDirectionGene() {
+        return new TurnFromCurrentDirectionGene();
     }
 
 }

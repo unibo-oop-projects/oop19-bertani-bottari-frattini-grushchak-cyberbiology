@@ -6,6 +6,7 @@ import model.genome.genes.HorizontallyAligningGene;
 import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.MutationGene;
 import model.genome.genes.PhotosynthesisGene;
+import model.genome.genes.TurnFromCurrentDirectionGene;
 import model.genome.genes.externals.EatAllGene;
 import model.genome.genes.externals.GiveResourcesGene;
 import model.genome.genes.externals.LookAheadGene;
@@ -97,5 +98,10 @@ public interface GenesFactory {
      * @return a new {@link GiveResourcesGene}.
      */
     GiveResourcesGene createGiveResourcesGene();
+
+    /**
+     * @return a new {@link TurnFromCurrentDirectionGene}.
+     */
+    TurnFromCurrentDirectionGene createTurnFromCurrentDirectionGene();
 
 }
