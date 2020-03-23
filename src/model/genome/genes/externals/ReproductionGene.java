@@ -20,8 +20,9 @@ public class ReproductionGene extends AbstractExternalGene {
     /**
      * @param world of current simulation.
      * @param mutationGene a gene that can mutate a cell.
+     * @param reproductionCost amount of energy that cell spend trying reproduce.
      */
-    public ReproductionGene(final World world, final Gene mutationGene,final int reproductionCost) {
+    public ReproductionGene(final World world, final Gene mutationGene, final int reproductionCost) {
         super(world);
         this.mutationGene = mutationGene;
         this.reproductionCost = reproductionCost;
@@ -29,18 +30,19 @@ public class ReproductionGene extends AbstractExternalGene {
 
     @Override
     public final void launch(final CellStandard cell) {
-        if(cell.getEnergy() > this.reproductionCost*2) {
+        if (cell.getEnergy() > this.reproductionCost * 2) {
+            cell.decrementEnergy(this.reproductionCost);
             if (getWorld().isThereFreeSpaceAround(cell.getX(), cell.getY())) {
-                cell.decrementEnergy(this.reproductionCost);
                 final CellStandard child = cell.makeChild();
                 this.mutationGene.launch(child);
                 child.setDirection(DirectionDecryptor.getDirection(new Random().nextInt(100)));
                 getWorld().putChild(cell.getX(), cell.getY(), child, cell.getDirection());
-            }else{
-                getWorld().makeCellDeath(cell.getX(), cell.getY());
-                cell.deactive();
             }
-        }   
+//            else{
+//                getWorld().makeCellDeath(cell.getX(), cell.getY());
+//                cell.deactive();
+//            }
+        }
     }
 
     @Override
