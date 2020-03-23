@@ -22,21 +22,28 @@ public class FileSetImpl implements FileSet {
     private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.language.txt");
     private static File f; 
 
-    @Override
-    public final void addtoFile(final int maxEnergy, final int maxSunLight, final int heightWorld, final int widthWorld,
-            final int upDateFrame, final int colorFilter, final Optional<Float> hue) {
+    public FileSetImpl() {
         f = new File(FILE_SETTINGS_URL.getFile());
         checkFile(f);
+    }
+
+    @Override
+    public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize, final int worldWSize,
+            final int upDateview, final int filterValue, final float sunPenetration, final float mineralDepth, final Optional<Float> hue) {
         try (DataOutputStream dstream = new DataOutputStream(
                 new BufferedOutputStream(
                         new FileOutputStream(f)));) {
             dstream.flush();
             dstream.writeInt(maxEnergy);
             dstream.writeInt(maxSunLight);
-            dstream.writeInt(heightWorld);
-            dstream.writeInt(widthWorld);
-            dstream.writeInt(upDateFrame);
-            dstream.writeInt(colorFilter);
+            dstream.writeInt(sizeGenoma);
+            dstream.writeInt(maxAge);
+            dstream.writeInt(worldHSize);
+            dstream.writeInt(worldWSize);
+            dstream.writeInt(upDateview);
+            dstream.writeInt(filterValue);
+            dstream.writeFloat(sunPenetration);
+            dstream.writeFloat(mineralDepth);
             if (hue.isPresent()) {
                 dstream.writeFloat(hue.get());
             }
@@ -47,10 +54,13 @@ public class FileSetImpl implements FileSet {
         }
     }
 
+
+
     @Override
-    public final void addtoFile(final int maxEnergy, final int maxSunLight, final int heightWorld, final int wedthWorld,
-            final int upDateFrame, final int colorFilter) {
-        addtoFile(maxEnergy, maxSunLight, heightWorld, wedthWorld, upDateFrame, colorFilter, Optional.empty());
+    public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize,
+            final int worldWSize, final int upDateview, final int filterValue, final float sunPenetration, final float mineralDepth) {
+        addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, worldHSize, worldWSize, upDateview, filterValue,
+                sunPenetration, mineralDepth, Optional.empty());
     }
 
     @Override
