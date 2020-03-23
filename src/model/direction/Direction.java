@@ -17,5 +17,11 @@ public interface Direction {
      * @return movement along the Y axis.
      */
     int movementAlongY();
+    
+    /**
+     * 
+     * @return index of direction.
+     */
+    int getIndex();
 
 }

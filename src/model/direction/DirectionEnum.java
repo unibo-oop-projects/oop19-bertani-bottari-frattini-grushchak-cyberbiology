@@ -91,4 +91,9 @@ public enum DirectionEnum implements Direction {
         return this.y;
     }
 
+    @Override
+    public int getIndex() {
+        return this.ordinal();
+    }
+
 }

@@ -17,7 +17,8 @@ public class TestDirection {
     @Test
     public void testDirectionDecriptorImpl() {
         int i = 0;
-        assertEquals(DirectionDecryptor.getDirection(i), DirectionEnum.EAST);
+        assertEquals(DirectionDecryptor.getDirection(--i), DirectionEnum.SOUTHEAST);
+        assertEquals(DirectionDecryptor.getDirection(++i), DirectionEnum.EAST);
         i = i + DirectionEnum.SIZE;
         assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.EAST);
         assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.NORTHEAST);
@@ -29,15 +30,5 @@ public class TestDirection {
         assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.SOUTHEAST);
         assertEquals(DirectionDecryptor.getDirection(i), DirectionEnum.EAST);
 
-    }
-
-    /**
-     * Test correct exception lunch.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void testException() {
-        DirectionDecryptor.getDirection(-1);
-        DirectionEnum.getDirection(-1);
-        DirectionEnum.getDirection(DirectionEnum.SIZE + 1);
     }
 }
