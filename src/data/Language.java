@@ -43,8 +43,6 @@ public class Language implements LanguageSet {
     public static void setLocale(final Languages l) {
         currentLanguage = l;
         currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", l.getLocale());
-        System.out.println("SET LANGUAGE_ " + l);
-        System.out.println("SET BUNDLE" + currentbundle.toString());
    }
 
     public static final Languages getCurrentLanguage() {
