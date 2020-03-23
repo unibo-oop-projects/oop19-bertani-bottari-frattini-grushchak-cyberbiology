@@ -55,6 +55,12 @@ public interface Genome {
      * the genome list
      */
     List<Integer> getGenome();
+    /**
+     * this method change the length of the genome and help with some error.
+     * 
+     * @param value the change of the length of the genome
+     */
+    void changeSideLength(int value);
 
 
 }

@@ -368,4 +368,9 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         }
         return true;
     }
+
+    @Override
+    public final void changeSideLength(final int value) {
+        this.genome.changeSideLength(value);
+    }
 }
