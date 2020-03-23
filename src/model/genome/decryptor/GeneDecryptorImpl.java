@@ -20,7 +20,7 @@ import model.genome.genes.Gene;
  */
 public class GeneDecryptorImpl implements GeneDecryptor {
     /**
-     * A genome map from index to the corresponded Gene.
+     * A genome map from an index to the correspond gene.
      */
     private final Map<Integer, Gene> genomeMap;
 
@@ -29,7 +29,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
      * @param table that can give access to genes.
      */
     public GeneDecryptorImpl(final int numberOfGenes, final GenesTable table) {
-        genomeMap = new InitializeGenomeMap(numberOfGenes, table).createMap();
+        this.genomeMap = new InitializeGenomeMap(numberOfGenes, table).createMap();
     }
 
     @Override
@@ -60,7 +60,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
 
     /**
      * 
-     * A class for a genome map creation and initialization .
+     * A class for a genome map creation and initialization.
      *
      */
    private final class InitializeGenomeMap {
@@ -86,20 +86,19 @@ public class GeneDecryptorImpl implements GeneDecryptor {
          * @return genome map.
          */
         public Map<Integer, Gene> createMap() {
-            final List<GenesEnum> enums = new LinkedList(Arrays.asList(GenesEnum.values()));
-            enums.add(GenesEnum.MOVEMENT);
-            enums.add(GenesEnum.MOVEMENT);
-            enums.add(GenesEnum.MOVEMENT);
-            enums.add(GenesEnum.MOVEMENT);
-            enums.add(GenesEnum.MOVEMENT);
-            enums.add(GenesEnum.ATTACK_ALL);
-            enums.add(GenesEnum.ATTACK_ALL);
-            enums.add(GenesEnum.MINERALS_ABSORPTION);
-            enums.add(GenesEnum.CHANGE_DIRECTION);
-            enums.add(GenesEnum.HORIZONTALLY_ALIGNING);
-            enums.add(GenesEnum.LOOK_AHEAD);
-            final List<Gene> list = table.getGenesList(enums);
-            return list.stream().collect(Collectors.toMap(l -> getIndex(), g -> g));
+            final List<GenesEnum> enums = new LinkedList<>(Arrays.asList(GenesEnum.values()));
+
+            //make some genes to appear more frequently.
+            for (int i = 0; i < 2; i++) {
+                enums.add(GenesEnum.LOOK_AHEAD);
+                enums.add(GenesEnum.TURN_FROM_CURRENT_DIRECTION);
+                enums.add(GenesEnum.ATTACK_ALL);
+                enums.add(GenesEnum.MOVEMENT);
+            }
+
+            return this.table.getGenesList(enums)
+                            .stream()
+                            .collect(Collectors.toMap(l -> getIndex(), g -> g));
         }
 
         /**
