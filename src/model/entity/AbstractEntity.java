@@ -1,6 +1,11 @@
 
 package model.entity;
-
+/**
+ * 
+ * the basic entity core.
+ * 
+ *
+ */
 public abstract class AbstractEntity implements Entity {
     /**
      * the x of the entity.
