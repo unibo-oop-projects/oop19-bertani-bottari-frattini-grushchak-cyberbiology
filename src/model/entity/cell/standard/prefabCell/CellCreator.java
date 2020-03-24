@@ -1,7 +1,6 @@
 package model.entity.cell.standard.prefabCell;
 
 import model.entity.cell.standard.CellStandard;
-import model.properties.cells.CellData;
 
 /**
  * create the first cell to populate the word.
