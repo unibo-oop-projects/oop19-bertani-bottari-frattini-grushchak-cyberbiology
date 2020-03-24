@@ -27,7 +27,7 @@ public class RunnerImp implements Runner {
         .map(m -> cast.cellCast(m))
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
-        .filter(f -> f.getState())
+        .filter(f -> f.isActive())
         .forEach(c -> c.run());
     }
 

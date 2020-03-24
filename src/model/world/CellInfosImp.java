@@ -32,7 +32,7 @@ public class CellInfosImp implements CellInfos {
                 .map(m -> cast.cellCast(m))
                 .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
                 .map(m -> cast.cellStandardCast(m))
-                .filter(f -> f.getState())
+                .filter(f -> f.isActive())
                 .count();
         return (int) counter;
     }
@@ -49,7 +49,7 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellCast(m))
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
-        .filter(f -> f.getState())
+        .filter(f -> f.isActive())
         .forEach(c -> this.total = Math.addExact(this.total, c.getAge()));
 
         return this.total / this.counter;
@@ -67,7 +67,7 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellCast(m))
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
-        .filter(f -> f.getState())
+        .filter(f -> f.isActive())
         .forEach(c -> Math.addExact(this.total, c.getSpecificEnergyGained(EnergyTypeEnum.EATING)));
 
         return this.total / this.counter;
@@ -85,7 +85,7 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellCast(m))
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
-        .filter(f -> f.getState())
+        .filter(f -> f.isActive())
         .forEach(c -> Math.addExact(this.total, c.getSpecificEnergyGained(EnergyTypeEnum.PHOTOSYNTHESIS)));
 
         return this.total / this.counter;
@@ -103,7 +103,7 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellCast(m))
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
-        .filter(f -> f.getState())
+        .filter(f -> f.isActive())
         .forEach(c -> Math.addExact(this.total, c.getSpecificEnergyGained(EnergyTypeEnum.CONVERTING_MINERAL)));
 
         return this.total / this.counter;
@@ -121,7 +121,7 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellCast(m))
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
-        .filter(f -> f.getState())
+        .filter(f -> f.isActive())
         .forEach(c -> Math.addExact(this.total, c.getSpecificEnergyGained(EnergyTypeEnum.ALTRUISM)));
 
         return this.total / this.counter;
@@ -139,7 +139,7 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellCast(m))
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
-        .filter(f -> f.getState())
+        .filter(f -> f.isActive())
         .forEach(c -> Math.addExact(this.total, c.getEnergy()));
 
         return this.total / this.counter;
@@ -158,7 +158,7 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellCast(m))
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
-        .filter(f -> f.getState())
+        .filter(f -> f.isActive())
         .forEach(c -> Math.addExact(this.total, c.getNumberOfGenes()));
 
         return this.total / this.counter;

@@ -37,7 +37,7 @@ public class TempSimulationController {
         System.out.print("-2");
         CellData cellData = cellDataBuilder.build();
 
-        Cell cell = new CellCreatorImpl().build(world.getWorldWidth() / 2, world.getWorldHeight() / 4, cellData);
+        Cell cell = new CellCreatorImpl(cellData).newAllPhotosyntesisCell(world.getWorldWidth() / 2, world.getWorldHeight() / 4);
 
         world.putCell(cell.getX(), cell.getY(), cell);
         new Thread(new Start(world)).start();
