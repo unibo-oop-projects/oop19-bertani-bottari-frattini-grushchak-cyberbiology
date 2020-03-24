@@ -13,7 +13,6 @@ import model.properties.cells.CellData;
 import model.properties.cells.CellDataBuilder;
 import model.properties.cells.CellDataBuilderImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
-import model.properties.defaultdata.WorldDefaultDataEnum;
 import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilder;
 import model.properties.genes.GenesDataBuilderImpl;
