@@ -43,7 +43,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
         }
     }
 
-    private void checkLimits(final int value, final DefaultDataEnum defaultData) {
+    private void checkLimits(final Number value, final DefaultDataEnum defaultData) {
         if (NumbersComparator.isBiggerThan(defaultData.getData().getMinimumValue(), value)
                 || NumbersComparator.isBiggerThan(value, defaultData.getData().getMaximumValue())) {
             throw new IllegalArgumentException("The parameter " + value + " is out of limits");
@@ -59,7 +59,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     }
 
     @Override
-    public final GenesDataBuilder setSunPenetration(final int penetration) {
+    public final GenesDataBuilder setSunPenetration(final float penetration) {
         controlIsBuilt();
         checkLimits(penetration, GenesDefaultDataEnum.SUN_PENETRATION);
         this.sunPenetration = penetration;
@@ -67,7 +67,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     }
 
     @Override
-    public final GenesDataBuilder setMineralsDepth(final int depth) {
+    public final GenesDataBuilder setMineralsDepth(final float depth) {
         controlIsBuilt();
         checkLimits(depth, GenesDefaultDataEnum.MINERALS_DEPTH);
         this.mineralsDepth = depth;
@@ -91,7 +91,7 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
     }
 
     @Override
-    public final GenesDataBuilder setMutationRate(final int rate) {
+    public final GenesDataBuilder setMutationRate(final float rate) {
         controlIsBuilt();
         checkLimits(rate, GenesDefaultDataEnum.MUTATION_RATE);
         this.mutationRate = rate;

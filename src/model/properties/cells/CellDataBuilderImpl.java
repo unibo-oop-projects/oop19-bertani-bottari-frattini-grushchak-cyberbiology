@@ -4,7 +4,6 @@ import model.genome.decryptor.GeneDecryptor;
 import model.genome.factory.GenesTable;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.DefaultDataEnum;
-import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.utilities.NumbersComparator;
 
 /**
@@ -53,7 +52,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
 
     private void check(final boolean bool) {
         if (bool) {
-            throw new IllegalArgumentException("The parameter is out of limits");
+            throw new IllegalArgumentException("The parameter is out of limit");
         }
     }
 
@@ -100,9 +99,10 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setNumberOfGenes(final int number) {
         controlIsBuilt();
-        check(NumbersComparator.isBiggerThan(CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getMinimumValue(), number)
-                || NumbersComparator.isBiggerThan(number, CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getMaximumValue())
-                || number % CellsDefaultDataEnum.GENE_TYPES_MULTIPLE != 0);
+        checkLimits(number, CellsDefaultDataEnum.NUMBER_GENE_TYPES);
+        if((number % CellsDefaultDataEnum.GENE_TYPES_MULTIPLE != 0)) {
+            throw new IllegalArgumentException("The number of genes must be multple of " + CellsDefaultDataEnum.GENE_TYPES_MULTIPLE);
+        }
         this.numberOfGenes = number;
         return this;
     }

@@ -27,7 +27,7 @@ public interface GenesDataBuilder {
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#SUN_PENETRATION}
      */
-    GenesDataBuilder setSunPenetration(int penetration);
+    GenesDataBuilder setSunPenetration(float penetration);
 
     /**
      * From this depth cells can absorb minerals.
@@ -38,7 +38,7 @@ public interface GenesDataBuilder {
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#MINERALS_DEPTH}
      */
-    GenesDataBuilder setMineralsDepth(int depth);
+    GenesDataBuilder setMineralsDepth(float depth);
 
     /**
      * How effective is photosynthesis.
@@ -71,7 +71,7 @@ public interface GenesDataBuilder {
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#MUTATION_RATE}
      */
-    GenesDataBuilder setMutationRate(int rate);
+    GenesDataBuilder setMutationRate(float rate);
 
     /**
      * How much energy a cell receives if it ate a dead cell.
