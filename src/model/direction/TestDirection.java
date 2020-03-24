@@ -17,8 +17,11 @@ public class TestDirection {
     @Test
     public void testDirectionDecriptorImpl() {
         int i = 0;
-        assertEquals(DirectionDecryptor.getDirection(--i), DirectionEnum.SOUTHEAST);
-        assertEquals(DirectionDecryptor.getDirection(++i), DirectionEnum.EAST);
+        assertEquals(DirectionDecryptor.getDirection(i--), DirectionEnum.EAST);
+        assertEquals(DirectionDecryptor.getDirection(i), DirectionEnum.SOUTHEAST);
+        i = i  - DirectionEnum.SIZE;
+        assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.SOUTHEAST);
+        assertEquals(DirectionDecryptor.getDirection(i), DirectionEnum.EAST);
         i = i + DirectionEnum.SIZE;
         assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.EAST);
         assertEquals(DirectionDecryptor.getDirection(i++), DirectionEnum.NORTHEAST);

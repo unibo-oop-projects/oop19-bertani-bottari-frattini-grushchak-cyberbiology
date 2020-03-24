@@ -69,6 +69,7 @@ public enum DirectionEnum implements Direction {
     }
 
     /**
+     * Return direction of the index.
      * @param index of direction.
      * @return the direction of this index.
      * @throws IllegalArgumentException 
