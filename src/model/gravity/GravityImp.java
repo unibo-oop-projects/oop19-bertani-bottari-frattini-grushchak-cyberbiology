@@ -4,9 +4,8 @@ import java.util.Optional;
 
 import model.direction.Direction;
 import model.direction.DirectionEnum;
-import model.entity.cell.cellDead.CellDead;
+import model.entity.cell.cellDead.CellDeadImpl;
 import model.world.World;
-import utilities.Pair;
 
 public class GravityImp implements Gravity {
 
@@ -17,14 +16,14 @@ public class GravityImp implements Gravity {
     }
 
     @Override
-    public final void cellFallingDown(final CellDead cell) {
+    public final void cellFallingDown(final CellDeadImpl cell) {
        int x = cell.getX();
        int y = cell.getY();
        DirectionEnum direction = DirectionEnum.SOUTH;
        tryMoveCell(x, y, direction, cell);
     }
 
-    private void tryMoveCell(final int x, final int y, final Direction direction, final CellDead cell) {
+    private void tryMoveCell(final int x, final int y, final Direction direction, final CellDeadImpl cell) {
         int w = x + direction.movementAlongX();
         int h = y + direction.movementAlongY();
         if (!screen.isThereAnything(w, h)) {
