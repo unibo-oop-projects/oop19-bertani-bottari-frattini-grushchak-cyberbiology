@@ -51,6 +51,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         startFrame.setIconImage(Icon.APPLICATION.getIcon().getImage());
         startFrame.setTitle("GENOMY");
         startFrame.pack();
+        startFrame.setLocationRelativeTo(null);
     }
 
     @Override
