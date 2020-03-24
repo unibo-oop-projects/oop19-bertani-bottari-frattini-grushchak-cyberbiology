@@ -35,8 +35,7 @@ public class CellCreatorImpl implements CellCreator {
 
     private List<Integer> createAllPhotosyntesisGenoma() {
         for (int i = 0; i < this.cellData.getGenomeSize(); i++) {
-            this.list.add(this.cellData.getGeneDecryptor()
-                    .getIndexOfGene(this.cellData.getGenesTable().getGene(GenesEnum.PHOTOSYNTHESIS)));
+            this.list.add(this.cellData.getGeneDecryptor().getIndexOfGene(this.cellData.getGenesTable().getGene(GenesEnum.PHOTOSYNTHESIS)));
         }
         return this.list;
     }
