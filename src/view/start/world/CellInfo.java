@@ -1,7 +1,6 @@
 package view.start.world;
 
 import java.util.Optional;
-
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
@@ -17,6 +16,11 @@ import model.square.SquareImp;
 import utilities.Icon;
 import view.menu.data.setting.AddElem;
 
+/**
+ * Class that implements a graphic window related to a world location, specifying its content and properties and displaying 
+ * it in the center of the screen.
+ *
+ */
 public class CellInfo extends JFrame implements AddElem {
 
     /**
@@ -24,13 +28,17 @@ public class CellInfo extends JFrame implements AddElem {
     private static final long serialVersionUID = -3966652292876353602L;
     private final JPanel panel = new JPanel();
 
-    public CellInfo(final SquareImp squareImp) {
+    /**
+     * Constructor takes as parameter a world square from here will display the properties adding them to the new graphic window.
+     * @param square square belonging to the world
+     * @throws IllegalArgumentException if the type of entity or cell does not belong to those defined
+     */
+    public CellInfo(final SquareImp square) {
         this.setIconImage(Icon.INFO.getIcon().getImage());
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setAlignmentX(CENTER_ALIGNMENT);
         panel.setBorder(BorderFactory.createTitledBorder(Language.getkeyofbundle("TitleInfoCell")));
+        typeSquare(square.getEntity());
         this.add(panel);
-        typeSquare(squareImp.getEntity());
         this.pack();
         this.setLocationRelativeTo(null);
     }

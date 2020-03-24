@@ -1,14 +1,12 @@
 package view.start.world;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.HashMap;
 import java.util.Map;
-
-import javax.swing.JButton;
 import javax.swing.JPanel;
-import javax.swing.border.EtchedBorder;
 
 import color.filter.AgeFilter;
 import color.filter.ColorProgram;
@@ -23,13 +21,14 @@ import utilities.Pair;
 import view.menu.data.setting.AddElem;
 
 /**
- * Class that implements a panel in which is enclosed the interface of the world consisting of squares 
- * arranged close together as many as set by the user.
+ * Class that implements a panel that encloses the interface of the world made up of click-able squares at the end 
+ * of the application. Arranged in a grid number equal to the number set by the user. Each square represents a possible 
+ * entity of the implemented world.
  *
  */
 public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private static final long serialVersionUID = 1L;
-    private final Map<JButton, Pair<Integer, Integer>> squares = new HashMap<>();
+    private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private int countUpDate = 0;
     private final int width = DataProgramImpl.getWorldWidth();
     private final int height =  DataProgramImpl.getWorldHeight();
@@ -40,6 +39,11 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private Filter filter = null;
     private Filter temfilter = null;
 
+    /**
+     * Constructor that generates a panel that contains mxn entities (with m n chosen by the user) representing 
+     * the implemented world.
+     * @param world the world to represent.
+     */
     public ViewWorldImpl(final World world) {
         this.world = world;
         this.add(grid());
@@ -82,10 +86,17 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public final void updateFilter(final String name) {
         setectFilter(Filters.getEnum(name));
     }
-    
+
     @Override
     public final void enablePressCells() {
-        squares.forEach((sq, p) -> sq.setEnabled(true));
+        squares.forEach((sq, p) -> {
+            sq.addMouseListener(new MouseAdapter() { 
+                public  void mousePressed(final MouseEvent me) {
+                    Pair<Integer, Integer> pos = squares.get(me.getSource());
+                    new CellInfo(world.getSquare(pos.getX(), pos.getY())).getElem();
+                  } 
+                });
+        });
     }
 
     private void setectFilter(final Filters filt) {
@@ -97,16 +108,10 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
         }
     }
 
-    private JButton getSquare() {
-        JButton square = new JButton();
+    private JPanel getSquare() {
+        JPanel square = new JPanel();
         square.setBackground(ColorProgram.BACKGROUND_COLOR.getColor());
         square.setSize(new Dimension(sizeSquare, sizeSquare));
-        square.setBorderPainted(false);
-        square.setEnabled(false);
-        square.addActionListener(a -> {
-            Pair<Integer, Integer> pos = squares.get(a.getSource());
-            new CellInfo(world.getSquare(pos.getX(), pos.getY())).getElem();
-        });
         return square;
     }
 
@@ -114,10 +119,9 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(height, width));
         panel.setPreferredSize(size);
-        panel.setBorder(new EtchedBorder(EtchedBorder.RAISED));
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                final JButton square = getSquare();
+                final JPanel square = getSquare();
                 squares.put(square, new Pair<>(x, y));
                 panel.add(square);
             }

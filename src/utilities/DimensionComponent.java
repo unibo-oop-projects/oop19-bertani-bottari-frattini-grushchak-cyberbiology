@@ -20,7 +20,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the changed filter .
      */
-    CHANGED_FILTER(11.6, 13),
+    CHANGED_FILTER(11.6, 9),
     /**
     /**
      * Contains the width and height value of the clock display.

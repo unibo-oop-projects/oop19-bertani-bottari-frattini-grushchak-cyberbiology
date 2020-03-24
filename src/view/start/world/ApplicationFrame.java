@@ -10,27 +10,31 @@ import view.menu.data.setting.AddElemValue;
  */
 public interface ApplicationFrame {
     /*
-     * Shows the main frame of the application
+     * Shows the main frame of the application.
      */
     void show();
 
     /*
-     * @return object world 
+     * Method that returns the visible object of the world that will have to be updated.
+     * @return visible object of the world
      */
     UpdateWorld getWorld();
 
     /*
+     * Method that returns the button with which you can stop the application.
      * @return object button of stop 
      */
     AddElemValue<Boolean> getButton();
 
     /*
+     * Method that returns the JLabel for the time stamped watch.
      * @return object viewClock 
      */
-    AddElemValue<JLabel> getClockView();
+    JLabel getClockView();
 
     /*
-     * @return object specific 
+     * Method that returns an object that updates world specification counts.
+     * @return object that updates specification 
      */
     UpdateSpecific getSpecific();
 

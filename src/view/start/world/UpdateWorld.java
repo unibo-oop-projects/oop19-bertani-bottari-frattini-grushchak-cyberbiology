@@ -7,35 +7,38 @@ package view.start.world;
 public interface UpdateWorld {
 
     /**
-     * Updates the graphic interface of the world, analyzing one by one the entities contained in it
-     *  and coloring them according to the color obtained by the filter itself.
+     * Method that updates the graphic interface of the world, analyzing one by one the entities contained in it
+     * and coloring them according to the color obtained by the filter itself.
      */
     void updateStatus();
-    
+
     /**
-     * Updates the graphic interface of the world, analyzing one by one the entities contained in it
-     *  and coloring them according to the color obtained by the filter itself.
+     * Method that updates the type of filter used by the application to update the world, from the next iteration.
+     * @param filtername name of the new filter selected
      */
     void updateFilter(String filtername);
 
     /**
-     * 
-     * @return the number of living cells in the world.
+     * Method that returns the number of living cells within the world at a given time.
+     * @return the number of living cells.
      */
     int getCellAlive();
 
     /**
-     * 
-     * @return the number of dead cells in the world.
+     * Method that returns the number of dead cells within the world at a given time.
+     * @return the number of dead cells.
      */
     int getCellDeath();
 
     /**
-     * 
-     * @return the number of updates performed by the world interface.
+     * Method that returns the number of updates performed by the world interface.
+     * @return the number of updates.
      */
     int getCoutUpDate();
 
+    /**
+     * Method that enables the ability to click on any entity in the world to view its specifications.
+     */
     void enablePressCells();
 
 }
