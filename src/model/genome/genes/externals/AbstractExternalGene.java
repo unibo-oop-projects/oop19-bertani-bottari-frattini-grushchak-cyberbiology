@@ -6,7 +6,6 @@ import model.caster.CastClass;
 import model.caster.CastClassImp;
 import model.direction.Direction;
 import model.entity.Entity;
-import model.entity.EntityTypeNameEnum;
 import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.CellStandard;
@@ -43,6 +42,7 @@ public abstract class AbstractExternalGene extends AbstractGeneDescription {
     }
 
     /**
+     * Takes an entity in direction of the cell if it is present there.
      * @param x the coordinate of the x-axis
      * @param y the coordinate of the y-axis
      * @param direction in which the cell looks for an entity.
