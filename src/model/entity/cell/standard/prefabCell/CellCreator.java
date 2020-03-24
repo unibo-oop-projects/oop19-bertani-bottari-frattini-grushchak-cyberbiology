@@ -1,4 +1,4 @@
-package model.entity.cell.standard.firstCell;
+package model.entity.cell.standard.prefabCell;
 
 import model.entity.cell.standard.CellStandard;
 import model.properties.cells.CellData;
@@ -8,7 +8,7 @@ import model.properties.cells.CellData;
  * 
  * Good luck little cell!!!
  */
-public interface FirstCell {
+public interface CellCreator {
     /**
      * 
      * @param x

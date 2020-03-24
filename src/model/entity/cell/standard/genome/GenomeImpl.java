@@ -52,7 +52,6 @@ public class GenomeImpl implements GenomeManipulation {
                 for (int i = 0; i < value; i++) {
                     this.genome.remove(this.genome.size() - 1);
                 }
-
             }
         }
 

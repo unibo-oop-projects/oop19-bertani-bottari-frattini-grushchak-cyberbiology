@@ -1,4 +1,4 @@
-package model.entity.cell.standard.firstCell;
+package model.entity.cell.standard.prefabCell;
 
 import java.util.List;
 import java.util.Random;
@@ -13,7 +13,7 @@ import model.entity.cell.standard.genome.CircularLinkedList;
 import model.genome.factory.GenesEnum;
 import model.properties.cells.CellData;
 
-public class FirstCellImpl implements FirstCell {
+public class CellCreatorImpl implements CellCreator {
 
     private CellStandardBuilder firstCell;
     private final Random rand = new Random();

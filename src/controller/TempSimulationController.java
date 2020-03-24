@@ -2,7 +2,7 @@ package controller;
 
 import data.DataProgramImpl;
 import model.entity.cell.Cell;
-import model.entity.cell.standard.firstCell.FirstCellImpl;
+import model.entity.cell.standard.prefabCell.CellCreatorImpl;
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesFactory;
@@ -37,7 +37,7 @@ public class TempSimulationController {
         System.out.print("-2");
         CellData cellData = cellDataBuilder.build();
 
-        Cell cell = new FirstCellImpl().build(world.getWorldWidth() / 2, world.getWorldHeight() / 4, cellData);
+        Cell cell = new CellCreatorImpl().build(world.getWorldWidth() / 2, world.getWorldHeight() / 4, cellData);
 
         world.putCell(cell.getX(), cell.getY(), cell);
         new Thread(new Start(world)).start();
