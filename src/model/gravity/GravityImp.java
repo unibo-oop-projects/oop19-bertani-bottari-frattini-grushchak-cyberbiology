@@ -4,26 +4,25 @@ import java.util.Optional;
 
 import model.direction.Direction;
 import model.direction.DirectionEnum;
-import model.entity.cell.cellDead.CellDeadImpl;
+import model.entity.cell.cellDead.CellDead;
 import model.world.World;
 
 public class GravityImp implements Gravity {
 
     private final World screen;
 
+    private final DirectionEnum direction = DirectionEnum.SOUTH;
+
     public GravityImp(final World world) {
         this.screen = world;
     }
 
     @Override
-    public final void cellFallingDown(final CellDeadImpl cell) {
-       int x = cell.getX();
-       int y = cell.getY();
-       DirectionEnum direction = DirectionEnum.SOUTH;
-       tryMoveCell(x, y, direction, cell);
+    public final void cellFallingDown(final CellDead cell) {
+       tryMoveCell(cell.getX(), cell.getY(), direction, cell);
     }
 
-    private void tryMoveCell(final int x, final int y, final Direction direction, final CellDeadImpl cell) {
+    private void tryMoveCell(final int x, final int y, final Direction direction, final CellDead cell) {
         int w = x + direction.movementAlongX();
         int h = y + direction.movementAlongY();
         if (!screen.isThereAnything(w, h)) {

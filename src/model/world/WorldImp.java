@@ -90,20 +90,20 @@ public class WorldImp implements World {
     public final void tryMoveCell(final int x, final int y, final Direction direction) {
         int w = x + direction.movementAlongX();
         int h = y + direction.movementAlongY();
-        if (w >= this.size.width || w < 0) {
-            w = Math.abs(Math.abs(w) - this.size.width);
-        }
-        if (h >= this.size.height || h < 0) {
-            return;
-        }
-        if (!this.isThereAnything(w, h)) {
-            if (this.getSquare(x, y).getEntity().get() instanceof Cell) {
-                this.getSquare(w, h).setEntity(Optional.of(this.getSquare(x, y).getEntity().get()));
-                cast.cellCast(this.getSquare(w, h).getEntity().get()).setX(w);
-                cast.cellCast(this.getSquare(w, h).getEntity().get()).setY(h);
-                this.getSquare(x, y).setEntity(Optional.empty());
+        if (this.getSquare(x, y).getEntity().get() instanceof Cell) {
+            if (w >= this.size.width || w < 0) {
+                w = Math.abs(Math.abs(w) - this.size.width);
             }
-        } 
+            if (h >= this.size.height - 1 || h <= 0) {
+                return;
+            }
+            if (!this.isThereAnything(w, h)) {
+                    this.getSquare(w, h).setEntity(Optional.of(this.getSquare(x, y).getEntity().get()));
+                    cast.cellCast(this.getSquare(w, h).getEntity().get()).setX(w);
+                    cast.cellCast(this.getSquare(w, h).getEntity().get()).setY(h);
+                    this.getSquare(x, y).setEntity(Optional.empty());
+            } 
+        }
     }
 
     @Override
@@ -116,7 +116,8 @@ public class WorldImp implements World {
                 int w1 = w;
                 if (w1 < 0) {
                     w1 = this.size.width - 1;
-                } else if (w1 >= this.size.width) {
+                }
+                if (w1 >= this.size.width) {
                     w1 = 0;
                 }
                 if (WorldImp.map.containsKey(new Pair<>(w1, h))) {
@@ -135,19 +136,17 @@ public class WorldImp implements World {
             throw new IllegalStateException("no cell mother");
         }
         int w = x + direction.movementAlongX();
-        if (w >= this.size.width - 1 || w < 0) {
+        if (w > this.size.width - 1 || w < 0) {
             w = Math.abs(Math.abs(w) - this.size.width);
         }
         int h = y + direction.movementAlongY();
         if (h >= this.size.height - 1 || h <= 0) {
             Pair<Integer, Integer> p = this.spaceAroundCell(x, y);
-            if (p.getX() != x && p.getY() != y) {
-                if (!this.isThereAnything(p.getX(), p.getY())) {
+            if (WorldImp.map.containsKey(p)) {
                     WorldImp.map.get(p).setEntity(Optional.of(cell));
                     WorldImp.counterAliveCells++;
                     cell.setX(p.getX());
                     cell.setY(p.getY());
-                }
             }
             return;
         }
@@ -157,8 +156,8 @@ public class WorldImp implements World {
             cell.setY(h);
             WorldImp.counterAliveCells++;
         } else {
-            Pair<Integer, Integer> p = spaceAroundCell(x, y);
-            if (p.getX() != x && p.getY() != y) {
+            Pair<Integer, Integer> p = this.spaceAroundCell(x, y);
+            if (WorldImp.map.containsKey(p)) {
                 WorldImp.map.get(p).setEntity(Optional.of(cell));
                 WorldImp.counterAliveCells++;
                 cell.setX(p.getX());
@@ -195,6 +194,26 @@ public class WorldImp implements World {
                 if (w == x && h == y) {
                     continue;
                 }
+                int w1 = w;
+                if (w1 < 0) {
+                    w1 = this.size.width - 1;
+                } else if (w1 >= this.size.width) {
+                    w1 = 0;
+                }
+                if (WorldImp.map.containsKey(new Pair<>(w1, h))) {
+                    if (!this.isThereAnything(w1, h)) {
+                        return new Pair<>(w1, h);
+                    }
+                }
+            }
+        }
+        return null;
+    }
+        /*for (int w = x - 1; w <= x + 1; w++) {
+            for (int h = y - 1; h <= y + 1; h++) {
+                if (w == x && h == y) {
+                    continue;
+                }
                 if (w >= this.size.width || w < 0) {
                     w = Math.abs(Math.abs(w) - this.size.width);
                 }
@@ -209,7 +228,7 @@ public class WorldImp implements World {
                 }
         }
         return new Pair<>(x, y); 
-    }
+    }*/
 
 
     @Override

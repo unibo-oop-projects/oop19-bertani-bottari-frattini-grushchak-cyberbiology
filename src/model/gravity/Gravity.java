@@ -1,6 +1,6 @@
 package model.gravity;
 
-import model.entity.cell.cellDead.CellDeadImpl;
+import model.entity.cell.cellDead.CellDead;
 
 public interface Gravity {
 
@@ -8,6 +8,6 @@ public interface Gravity {
      * method that simulates gravity for dead cells.
      * @param cell the cell to move
      */
-    void cellFallingDown(CellDeadImpl cell);
+    void cellFallingDown(CellDead cell);
 
 }
