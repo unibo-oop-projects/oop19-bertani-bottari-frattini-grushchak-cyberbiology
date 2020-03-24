@@ -10,7 +10,7 @@ import javax.swing.JSeparator;
 import javax.swing.plaf.basic.BasicInternalFrameTitlePane.SizeAction;
 
 import color.filter.Filters;
-import controller.TempSimulationController;
+import controller.initialization.SimulationInitializator;
 import data.Language;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
@@ -122,7 +122,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         jb.addActionListener(a -> {
             setValue();
             this.dispose();
-            new TempSimulationController();
+            new SimulationInitializator();
         });
         panel.add(jb);
         return panel;
