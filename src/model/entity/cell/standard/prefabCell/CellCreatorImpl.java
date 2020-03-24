@@ -3,6 +3,7 @@ package model.entity.cell.standard.prefabCell;
 import java.util.List;
 import java.util.Random;
 
+import model.direction.Direction;
 import model.direction.DirectionDecryptor;
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.CellStandardBuilder;
@@ -15,29 +16,66 @@ import model.properties.cells.CellData;
 
 public class CellCreatorImpl implements CellCreator {
 
-    private CellStandardBuilder firstCell;
-    private final Random rand = new Random();
-    private final List<Integer> list = new CircularLinkedList<Integer>();
+    private final CellStandardBuilder firstCell;
+    private final Random rand;
+    private final List<Integer> list;
+    private final ActionsManipulation action;
+    private final CellData cellData;
+
+    public CellCreatorImpl(final CellData cellData) {
+        this.cellData = cellData;
+        this.firstCell = new CellStandardBuilderImpl(cellData);
+        this.rand = new Random();
+        this.list = new CircularLinkedList<Integer>();
+        this.action = new ActionsImpl((cellData.getGenesTable().getGene(GenesEnum.DEATH)),
+                        (cellData.getGenesTable().getGene(GenesEnum.REPRODUCTION)),
+                        (cellData.getGenesTable().getGene(GenesEnum.MINERALS_ABSORPTION)));
+    }
+
+
+    private List<Integer> createAllPhotosyntesisGenoma() {
+        for (int i = 0; i < this.cellData.getGenomeSize(); i++) {
+            this.list.add(this.cellData.getGeneDecryptor()
+                    .getIndexOfGene(this.cellData.getGenesTable().getGene(GenesEnum.PHOTOSYNTHESIS)));
+        }
+        return this.list;
+    }
+    private Direction getRandomDirection() {
+        return DirectionDecryptor.getDirection(Math.abs(rand.nextInt()));
+    }
 
     @Override
-    public final CellStandard build(final int x, final int y, final CellData cellData) {
-        firstCell = new CellStandardBuilderImpl(cellData);
-        return firstCell.setMineral(0).setX(x).setY(y).setEnergy(cellData.getMaxEnergy()).setMineral(0)
-                .setActions(createAction(cellData))
-                .setDirection(DirectionDecryptor.getDirection(Math.abs(rand.nextInt())))
-                .setGenome(createGenoma(cellData)).build();
+    public final CellStandard newAllPhotosyntesisCell(final int x, final int y) {
+        return this.firstCell
+                .setMineral(0)
+                .setX(x)
+                .setY(y)
+                .setEnergy(this.cellData.getMaxEnergy())
+                .setMineral(0)
+                .setActions(this.action)
+                .setDirection(getRandomDirection())
+                .setGenome(createAllPhotosyntesisGenoma())
+                .build();
     }
 
-    private ActionsManipulation createAction(final CellData cellData) {
-        return new ActionsImpl((cellData.getGenesTable().getGene(GenesEnum.DEATH)),
-                (cellData.getGenesTable().getGene(GenesEnum.REPRODUCTION)),
-                (cellData.getGenesTable().getGene(GenesEnum.MINERALS_ABSORPTION)));
+    @Override
+    public final CellStandard newAllRandomCell(final int x, final int y) {
+        return this.firstCell
+                .setMineral(0)
+                .setX(x)
+                .setY(y)
+                .setEnergy(this.cellData.getMaxEnergy())
+                .setMineral(0)
+                .setActions(this.action)
+                .setDirection(getRandomDirection())
+                .setGenome(createAllRandomGenoma())
+                .build();
     }
 
-    private List<Integer> createGenoma(final CellData cellData) {
-        for (int i = 0; i < cellData.getGenomeSize(); i++) {
-            this.list.add(cellData.getGeneDecryptor()
-                    .getIndexOfGene(cellData.getGenesTable().getGene(GenesEnum.PHOTOSYNTHESIS)));
+
+    private List<Integer> createAllRandomGenoma() {
+        for (int i = 0; i < this.cellData.getGenomeSize(); i++) {
+            this.list.add(this.rand.nextInt(this.cellData.getNumberOfGenes()));
         }
         return this.list;
     }

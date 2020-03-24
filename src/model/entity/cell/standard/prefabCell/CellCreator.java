@@ -15,10 +15,18 @@ public interface CellCreator {
      * the x
      * @param y
      * the y
-     * @param cellData
-     * the cell data of the world
      * @return
-     * the new first cell
+     * the new first cell with a genome full of photosyntesis.
      */
-    CellStandard build(int x, int y, CellData cellData);
+    CellStandard newAllPhotosyntesisCell(int x, int y);
+    /**
+     * 
+     * @param x
+     * the x
+     * @param y
+     * the y
+     * @return
+     * the new first cell with a genome full of random genes.
+     */
+    CellStandard newAllRandomCell(int x, int y);
 }
