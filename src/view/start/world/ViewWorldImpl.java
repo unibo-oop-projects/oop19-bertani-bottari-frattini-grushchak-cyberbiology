@@ -5,6 +5,8 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.util.HashMap;
 import java.util.Map;
+
+import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.border.EtchedBorder;
 
@@ -27,11 +29,10 @@ import view.menu.data.setting.AddElem;
  */
 public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private static final long serialVersionUID = 1L;
-    private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
-    private final DataProgramImpl data = new DataProgramImpl();
+    private final Map<JButton, Pair<Integer, Integer>> squares = new HashMap<>();
     private int countUpDate = 0;
-    private final int width = data.getWorldWidth();
-    private final int height =  data.getWorldHeight();
+    private final int width = DataProgramImpl.getWorldWidth();
+    private final int height =  DataProgramImpl.getWorldHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
     private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
@@ -54,7 +55,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public final void updateStatus() {
         countUpDate++;
         if (filter == null) {
-            setectFilter(data.getColorFilter());
+            setectFilter(DataProgramImpl.getColorFilter());
         }
         if (filter != temfilter) {
             filter = temfilter;
@@ -76,10 +77,15 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public final int getCoutUpDate() {
         return countUpDate;
     }
+
+    @Override
+    public final void updateFilter(final String name) {
+        setectFilter(Filters.getEnum(name));
+    }
     
     @Override
-    public void updateFilter(final String name) {
-        setectFilter(Filters.getEnum(name));
+    public final void enablePressCells() {
+        squares.forEach((sq, p) -> sq.setEnabled(true));
     }
 
     private void setectFilter(final Filters filt) {
@@ -87,14 +93,20 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
             case AGE: temfilter = new AgeFilter(); break;
             case ENERGY: temfilter = new EnergyFilter(); break;
             case NUTRITION: temfilter = new NutritionFilter(); break;
-            default: throw new IllegalStateException("ENUM NON ESISTENTE");
+            default: throw new IllegalArgumentException("IMPOSSIBILE RICONOSCERE FILTRO");
         }
     }
 
-    private JPanel getSquare() {
-        JPanel square = new JPanel();
+    private JButton getSquare() {
+        JButton square = new JButton();
+        square.setBackground(ColorProgram.BACKGROUND_COLOR.getColor());
         square.setSize(new Dimension(sizeSquare, sizeSquare));
-        square.setBackground(Color.LIGHT_GRAY);
+        square.setBorderPainted(false);
+        square.setEnabled(false);
+        square.addActionListener(a -> {
+            Pair<Integer, Integer> pos = squares.get(a.getSource());
+            new CellInfo(world.getSquare(pos.getX(), pos.getY())).getElem();
+        });
         return square;
     }
 
@@ -105,9 +117,8 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
         panel.setBorder(new EtchedBorder(EtchedBorder.RAISED));
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                final JPanel square = getSquare();
+                final JButton square = getSquare();
                 squares.put(square, new Pair<>(x, y));
-                square.setBackground(ColorProgram.BACKGROUND_COLOR.getColor());
                 panel.add(square);
             }
         }
