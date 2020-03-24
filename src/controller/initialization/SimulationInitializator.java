@@ -1,7 +1,6 @@
-package controller;
+package controller.initialization;
 
 import data.DataProgramImpl;
-import model.entity.cell.Cell;
 import model.entity.cell.standard.prefabCell.CellCreatorImpl;
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
@@ -18,28 +17,42 @@ import model.properties.genes.GenesDataBuilder;
 import model.properties.genes.GenesDataBuilderImpl;
 import model.world.World;
 import model.world.WorldImp;
+import model.world.initialization.Modality;
+import model.world.initialization.WorldInitialization;
 import view.start.world.Start;
 
-public class TempSimulationController {
+/**
+ * 
+ * Initialize and launch simulation.
+ *
+ */
+public class SimulationInitializator {
 
-    public TempSimulationController() {
-        World world = new WorldImp(DataProgramImpl.getWorldWidth(), DataProgramImpl.getWorldHeight());
-        GenesDataBuilder genesDataBuilder = new GenesDataBuilderImpl(world);
-        GenesData genesData = genesDataBuilder.build();
-        GenesFactory genesFactory = new GenesFactoryImpl(genesData);
-        GenesTable genesTable = new GenesTableImpl(genesFactory);
+    /**
+     * build and lunch simulation.
+     */
+    public SimulationInitializator() {
+        final World world = new WorldImp(DataProgramImpl.getWorldWidth(), DataProgramImpl.getWorldHeight());
+        final GenesDataBuilder genesDataBuilder = new GenesDataBuilderImpl(world);
+        final GenesData genesData = genesDataBuilder
+                                .setSunEnergy(DataProgramImpl.getMaxLight())
+                                .setSunPenetration(DataProgramImpl.getSunPenetration())
+                                .setMineralsDepth(DataProgramImpl.getMineralDepth())
+                                .build();
+        final GenesFactory genesFactory = new GenesFactoryImpl(genesData);
+        final GenesTable genesTable = new GenesTableImpl(genesFactory);
 
-        GeneDecryptor decryptor = new GeneDecryptorImpl(
+        final GeneDecryptor decryptor = new GeneDecryptorImpl(
                 CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue(),
                 genesTable);
 
-        CellDataBuilder cellDataBuilder = new CellDataBuilderImpl(decryptor, genesTable);
-        System.out.print("-2");
-        CellData cellData = cellDataBuilder.build();
+        final CellDataBuilder cellDataBuilder = new CellDataBuilderImpl(decryptor, genesTable);
+        final CellData cellData = cellDataBuilder
+                                .setMaxAge(DataProgramImpl.getMaxAge())
+                                .setGenomeSize(DataProgramImpl.getSizeGenoma())
+                                .build();
 
-        Cell cell = new CellCreatorImpl(cellData).newAllPhotosyntesisCell(world.getWorldWidth() / 2, world.getWorldHeight() / 4);
-
-        world.putCell(cell.getX(), cell.getY(), cell);
+        new WorldInitialization(world, new CellCreatorImpl(cellData), Modality.RANDOMS_GENOME_CELLS);
         new Thread(new Start(world)).start();
     }
 
