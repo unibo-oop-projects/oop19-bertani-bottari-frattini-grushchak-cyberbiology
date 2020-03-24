@@ -1,8 +1,22 @@
 package application;
 
-public class CyberBiology {
-    public static void main(String... arg) {
-        System.out.println("Hello World!");
-        view.start.world.StartMenu.showMenu();
+import view.menu.language.LanguageMenuImpl;
+
+/**
+ * 
+ * The main class of application.
+ *
+ */
+final class CyberBiology {
+
+    private CyberBiology() {
+        //unused
+    }
+
+    /**
+     * @param arg unused.
+     */
+    public static void main(final String... arg) {
+         new LanguageMenuImpl().showLanguageMenu();
     }
 }
