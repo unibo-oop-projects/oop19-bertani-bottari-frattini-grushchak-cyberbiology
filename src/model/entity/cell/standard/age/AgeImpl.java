@@ -4,7 +4,7 @@ public class AgeImpl implements AgeManipulation {
     /**
      * the age of the cell.
      */
-    private int age = 0;
+    private int age;
     /**
      * the max age of the cell.
      */

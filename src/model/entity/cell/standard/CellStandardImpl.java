@@ -258,7 +258,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     // STATE
     // ______________________________________________________________
     @Override
-    public final boolean getState() {
+    public final boolean isActive() {
         return this.active;
     }
 

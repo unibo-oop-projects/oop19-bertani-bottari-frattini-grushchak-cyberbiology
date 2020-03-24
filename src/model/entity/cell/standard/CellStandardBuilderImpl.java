@@ -101,14 +101,14 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
     }
 
     @Override
-    public CellStandardBuilder setX(int x) {
-        this.x=x;
+    public final CellStandardBuilder setX(final int x) {
+        this.x = x;
         return this;
     }
 
     @Override
-    public CellStandardBuilder setY(int y) {
-        this.y=y;
+    public final CellStandardBuilder setY(final int y) {
+        this.y = y;
         return this;
     }
 

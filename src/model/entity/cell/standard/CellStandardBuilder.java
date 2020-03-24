@@ -4,7 +4,6 @@ import java.util.List;
 
 import model.direction.Direction;
 import model.entity.cell.standard.action.ActionsManipulation;
-import model.properties.cells.CellData;
 
 
 public interface CellStandardBuilder {

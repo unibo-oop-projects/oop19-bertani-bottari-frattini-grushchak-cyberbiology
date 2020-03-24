@@ -48,10 +48,22 @@ public interface CellStandard extends Cell, Genome, Age, Action, Obtainable, His
      * true if the cell is active
      * 
      */
-    boolean getState();
+    boolean isActive();
     /**
      * make the cell active = false.
      * if is used @throw a exception.
      */
     void deactive();
+    /**
+     * hashcode.
+     * @return
+     * the hashcode.
+     */
+    int hashCode();
+    /**
+     * 
+     * @return
+     * the class to string for debug.
+     */
+    String toString();
 }
