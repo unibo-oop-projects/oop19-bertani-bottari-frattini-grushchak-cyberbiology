@@ -2,6 +2,7 @@ package model.entity.cell.standard;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import model.direction.Direction;
 import model.direction.DirectionEnum;
@@ -10,6 +11,7 @@ import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
+import model.entity.cell.standard.genome.CircularLinkedList;
 import model.entity.cell.standard.genome.GenomeImpl;
 import model.entity.cell.standard.genome.GenomeManipulation;
 import model.properties.cells.CellData;
@@ -82,11 +84,8 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * @return the builder
      */
     public CellStandardBuilder setGenome(final List<Integer> genome) {
-        List<Integer> list = new ArrayList<Integer>();
-        for (int i = 0; i < genome.size(); i++) {
-            list.add(genome.get(i));
-        }
-        this.genome = new GenomeImpl(this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes(), list);
+        List<Integer> clonedList = genome.stream().collect(Collectors.toList());
+        this.genome = new GenomeImpl(this.cellData.getGeneDecryptor(), this.cellData.getNumberOfGenes(), clonedList);
 
         return this;
     }
