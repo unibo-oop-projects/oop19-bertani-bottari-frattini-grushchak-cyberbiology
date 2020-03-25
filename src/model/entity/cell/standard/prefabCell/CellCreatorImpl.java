@@ -46,7 +46,6 @@ public class CellCreatorImpl implements CellCreator {
     @Override
     public final CellStandard newAllPhotosyntesisCell(final int x, final int y) {
         return this.firstCell
-                .setMineral(0)
                 .setX(x)
                 .setY(y)
                 .setEnergy(this.cellData.getMaxEnergy())
@@ -60,7 +59,6 @@ public class CellCreatorImpl implements CellCreator {
     @Override
     public final CellStandard newAllRandomCell(final int x, final int y) {
         return this.firstCell
-                .setMineral(0)
                 .setX(x)
                 .setY(y)
                 .setEnergy(this.cellData.getMaxEnergy())
