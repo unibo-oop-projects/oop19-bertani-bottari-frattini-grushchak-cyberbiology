@@ -1,13 +1,13 @@
 package view.start.world;
 
 /**
- * interface to update the interface elements after changing the language
+ * Interface to update the interface elements after changing the language.
  *
  */
 public interface UpDateElem {
 
     /**
-     * Method to update the text fields of graphic components
+     * Method that resets all the strings of the class it implements by setting them with the new chosen language.
      */
     void updateElem();
 

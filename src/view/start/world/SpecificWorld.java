@@ -1,7 +1,8 @@
 package view.start.world;
 
 import java.awt.Component;
-
+import java.util.HashMap;
+import java.util.Map;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -20,25 +21,25 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     /**
      */
     private static final long serialVersionUID = 745320494116267779L;
-    private JLabel descUpdateFrame = new JLabel(Language.getkeyofbundle("CountUpDate"));
     private JLabel contUpdateFrame = new JLabel();
-    private JLabel descCellAlive = new JLabel(Language.getkeyofbundle("CountCellAlive"));
     private JLabel contCellAlive = new JLabel();
-    private JLabel descCellDeath = new JLabel(Language.getkeyofbundle("CountCellDeath"));
     private JLabel contCellDeath = new JLabel();
-    private JLabel descDay = new JLabel(Language.getkeyofbundle("CountDay"));
     private JLabel contDay = new JLabel();
+    private Map<String, JLabel> labels = initMap();
 
+    /**
+     * Builder that generates a JPanel and adds the strings and values that you want to display in the specifications.
+     */
     public SpecificWorld() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Specific"));
         panel.setPreferredSize(DimensionComponent.SPECIFIC_DISPLAY.getDimension());
         panel.setBorder(titleBorder);
-        panel.add(addCont(descUpdateFrame, contUpdateFrame));
-        panel.add(addCont(descDay, contDay));
-        panel.add(addCont(descCellAlive, contCellAlive));
-        panel.add(addCont(descCellDeath, contCellDeath));
+        panel.add(addCont(labels.get("CountUpDate"), contUpdateFrame));
+        panel.add(addCont(labels.get("CountDay"), contDay));
+        panel.add(addCont(labels.get("CountCellAlive"), contCellAlive));
+        panel.add(addCont(labels.get("CountCellDeath"), contCellDeath));
         this.add(panel);
     }
 
@@ -57,11 +58,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
 
     @Override
     public final void updateElem() {
-        System.out.println(Language.getkeyofbundle("CountUpDate"));
-        descUpdateFrame.setText(Language.getkeyofbundle("CountUpDate"));
-        descCellAlive.setText(Language.getkeyofbundle("CountCellAlive"));
-        descCellDeath.setText(Language.getkeyofbundle("CountCellDeath"));
-        descDay.setText(Language.getkeyofbundle("CountDay"));
+        labels.forEach((s, jl) -> jl.setText(Language.getkeyofbundle(s)));
     }
 
 
@@ -74,4 +71,12 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         return panel;
     }
 
+    private Map<String, JLabel> initMap() {
+        Map<String, JLabel> map = new HashMap<>();
+        map.put("CountUpDate", new JLabel(Language.getkeyofbundle("CountUpDate")));
+        map.put("CountCellAlive", new JLabel(Language.getkeyofbundle("CountCellAlive")));
+        map.put("CountCellDeath", new JLabel(Language.getkeyofbundle("CountCellDeath")));
+        map.put("CountDay", new JLabel(Language.getkeyofbundle("CountDay")));
+        return map;
+    }
 }

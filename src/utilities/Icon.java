@@ -18,6 +18,10 @@ public enum Icon {
      */
     COLOR("image" + File.separator + "color.icon.png"),
     /**
+     * Enum relativa all'icona info del programma.
+     */
+    INFO("image" + File.separator + "info.icon.png"),
+    /**
      * Enum relativa all'icona logo del programma.
      */
     LOGO("image" + File.separator + "genomy.logo.png"),

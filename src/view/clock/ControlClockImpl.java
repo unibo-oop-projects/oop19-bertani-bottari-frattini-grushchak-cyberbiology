@@ -15,8 +15,8 @@ import view.start.world.UpdateWorld;
 public class ControlClockImpl implements ControlClock {
 
     private static LogicClock time;
-    private static int upDateFrame = new DataProgramImpl().getUpDateView();
-    private AddElemValue<JLabel> clockPanel;
+    private static int upDateFrame = DataProgramImpl.getUpDateView();
+    private JLabel clockPanel;
     private UpdateWorld viewWorld;
     private AddElemValue<Boolean> stop;
     private UpdateSpecific specific;
@@ -33,7 +33,7 @@ public class ControlClockImpl implements ControlClock {
         int lastSecond = 1;
         time = new LogicClockImpl();
         while (stop.getValue()) {
-            clockPanel.getValue().setText(time.getMinute() + " : " + time.getSecond());
+            clockPanel.setText(time.getMinute() + " : " + time.getSecond());
             thisSecond = time.getIntSecond();
             if (thisSecond % upDateFrame == 0 && thisSecond != lastSecond) {
                 lastSecond = thisSecond;
@@ -47,6 +47,7 @@ public class ControlClockImpl implements ControlClock {
                 e.printStackTrace();
             }
         }
+        viewWorld.enablePressCells();
     }
 
     private void updateFrame(final int contDay) {

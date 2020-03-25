@@ -1,56 +1,50 @@
 package view.start.world;
 
-import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.Arrays;
-
-import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import color.filter.Filters;
-import data.Language;
-import data.Languages;
 import model.world.World;
-import utilities.DimensionComponent;
 import utilities.Icon;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
 import view.menu.data.setting.AddElemValue;
-import view.menu.data.setting.AddFilterColor;
-import view.menu.language.ButtonLanguage;
 
 /**
- * Class that implements the main program window with world, clock and world specifications, 
- * and a menu to change the language settings.
+ * Class that implements the main window of the program with the specifications related to the world, the clock, button of stop,
+ * the world and the ability to reset the language and filter for updating the world.
  */
 public class ApplicationFrameImpl implements ApplicationFrame {
 
-    private AddElemValue<Boolean> stop = new ButtonStop();
+    private AddElemValue<Boolean> stop = stopButton();
     private AddElem world;
     private AddElem specific = new SpecificWorld();
     private AddElemValue<JLabel> clockPanel = new ViewClock();
     private JFrame startFrame = new JFrame();
 
+    /**
+     * Builder that creates a graphical window by entering the world view from the one passed by parameter and adding 
+     * the clock, the specifications always referred to wordImpl and the menu for setting the filters and language.
+     * @param worldImpl the implemented world containing the elements you want to display
+     */
     public ApplicationFrameImpl(final World worldImpl) {
         world = new ViewWorldImpl(worldImpl);
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
-        panel.setAlignmentY(Component.TOP_ALIGNMENT);
         panel.add(world.getElem());
         panel.add(otherPanel());
-        panel.add(new ChangeDate((ViewWorldImpl) world, (SpecificWorld) specific, (ViewClock) clockPanel).getElem());
+        AddElem menuUpdate = new ChangeDate((ViewWorldImpl) world, (SpecificWorld) specific, (ViewClock) clockPanel);
+        panel.add(menuUpdate.getElem());
         startFrame.add(panel);
         startFrame.setIconImage(Icon.APPLICATION.getIcon().getImage());
         startFrame.setTitle("GENOMY");
         startFrame.pack();
+        startFrame.setResizable(false);
+        startFrame.setLocationRelativeTo(null);
     }
 
     @Override
@@ -64,8 +58,8 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     }
 
     @Override
-    public final AddElemValue<JLabel> getClockView() {
-        return clockPanel;
+    public final JLabel getClockView() {
+        return clockPanel.getValue();
     }
 
     @Override
@@ -89,4 +83,22 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         return panel;
     }
 
+    private AddElemValue<Boolean> stopButton() {
+        JButton jb = new JButton("STOP");
+        jb.addActionListener(a -> {
+            jb.setEnabled(false);
+            jb.setBackground(Color.LIGHT_GRAY);
+        });
+        return new AddElemValue<Boolean>() {
+            @Override
+            public Component getElem() {
+                return jb;
+            }
+
+            @Override
+            public Boolean getValue() {
+                return jb.isEnabled();
+            }
+        };
+    }
 }
