@@ -19,10 +19,14 @@ public abstract class AbstractCell extends AbstractEntity implements Cell {
      * a standard setter.
      * @param x
      */
-    public abstract void setX(int x);
+    public void setX(final int x) {
+        super.setX(x);
+    }
     /**
      * a standard setter.
      * @param y
      */
-    public abstract void setY(int y);
+    public void setY(final int y) {
+        super.setY(y);
+    }
 }

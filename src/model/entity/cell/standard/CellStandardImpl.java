@@ -68,13 +68,13 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void setX(final int x) {
         this.check();
-        this.getX();
+        super.setX(x);
     }
 
     @Override
     public final void setY(final int y) {
         this.check();
-        this.getY();
+        super.setY(y);
     }
 
     @Override

@@ -16,12 +16,12 @@ public class CellDeadImpl extends AbstractCell implements CellDead {
 
     @Override
     public final void setX(final int x) {
-        this.getX();
+        super.setX(x);
     }
 
     @Override
     public final void setY(final int y) {
-        this.getY();
+        super.setY(y);
     }
 
 }
