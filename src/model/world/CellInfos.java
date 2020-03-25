@@ -45,4 +45,16 @@ public interface CellInfos {
      * @return medium number of genes of the cells still alive
      */
     int getMediumNumberofGenes();
+
+    /**
+     * 
+     * @return number of dead cells in the simulation
+     */
+    int getDeadCellsNumber();
+
+    /**
+     * 
+     * @return number of alive cells in the simulation
+     */
+    int getAliveCellsNumber();
 }

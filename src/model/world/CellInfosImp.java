@@ -164,4 +164,14 @@ public class CellInfosImp implements CellInfos {
         return this.total / this.counter;
     }
 
+    @Override
+    public final int getDeadCellsNumber() {
+        return world.getDeadCells();
+    }
+
+    @Override
+    public final int getAliveCellsNumber() {
+        return world.getAliveCells();
+    }
+
 }

@@ -12,19 +12,18 @@ import model.world.World;
 import model.world.WorldImp;
 
 public class RunnerImp implements Runner {
-    
+
     private final CastClass cast = new CastClassImp();
-    
+
     private final World screen;
-    
+
     private final Gravity gravity;
 
-    
     RunnerImp(final WorldImp world) {
         this.screen = world;
         this.gravity = new GravityImp(this.screen);
     }
-    
+
     private Stream<Cell> initialPart() {
         return screen.getMap().values().stream()
                 .map(m -> m.getEntity())
@@ -51,15 +50,5 @@ public class RunnerImp implements Runner {
         .map(m -> cast.cellDeadCast(m))
         .forEach(c -> gravity.cellFallingDown(c));
 
-        /*screen.getMap().values().stream()
-        .map(m -> m.getEntity())
-        .filter(f -> f.isPresent())
-        .map(m -> m.get())
-        .filter(f -> f.getEntityType().equals(EntityTypeNameEnum.CELL))
-        .map(m -> cast.cellCast(m))
-        .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_DEAD))
-        .map(m -> cast.cellDeadCast(m))
-        .forEach(c -> gravity.cellFallingDown(c));*/
     }
-
 }

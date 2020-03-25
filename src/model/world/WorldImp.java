@@ -59,7 +59,6 @@ public class WorldImp implements World {
             }
         }
          for (int w = 0; w < this.size.width; w++) {
-            this.getSquare(w, 0).setEntity(Optional.of(new Stone(w, 0)));
             this.getSquare(w, this.size.height - 1).setEntity(Optional.of(new Stone(w, this.size.height - 1)));
         }
     }
@@ -94,7 +93,7 @@ public class WorldImp implements World {
             if (w >= this.size.width || w < 0) {
                 w = Math.abs(Math.abs(w) - this.size.width);
             }
-            if (h >= this.size.height - 1 || h <= 0) {
+            if (!WorldImp.map.containsKey(new Pair<>(w, h))) {
                 return;
             }
             if (!this.isThereAnything(w, h)) {
@@ -111,6 +110,9 @@ public class WorldImp implements World {
         for (int w = x - 1; w <= x + 1; w++) {
             for (int h = y - 1; h <= y + 1; h++) {
                 if (w == x && h == y) {
+                    continue;
+                }
+                if (h < 0) {
                     continue;
                 }
                 int w1 = w;
@@ -140,7 +142,7 @@ public class WorldImp implements World {
             w = Math.abs(Math.abs(w) - this.size.width);
         }
         int h = y + direction.movementAlongY();
-        if (h >= this.size.height - 1 || h <= 0) {
+        if (h >= this.size.height - 1 || h < 0) {
             Pair<Integer, Integer> p = this.spaceAroundCell(x, y);
             if (WorldImp.map.containsKey(p)) {
                     WorldImp.map.get(p).setEntity(Optional.of(cell));
@@ -200,6 +202,9 @@ public class WorldImp implements World {
                 } else if (w1 >= this.size.width) {
                     w1 = 0;
                 }
+                if (h >= this.size.height - 1 || h < 0) {
+                    continue;
+                }
                 if (WorldImp.map.containsKey(new Pair<>(w1, h))) {
                     if (!this.isThereAnything(w1, h)) {
                         return new Pair<>(w1, h);
@@ -209,27 +214,6 @@ public class WorldImp implements World {
         }
         return null;
     }
-        /*for (int w = x - 1; w <= x + 1; w++) {
-            for (int h = y - 1; h <= y + 1; h++) {
-                if (w == x && h == y) {
-                    continue;
-                }
-                if (w >= this.size.width || w < 0) {
-                    w = Math.abs(Math.abs(w) - this.size.width);
-                }
-                if (h < 0) {
-                    h = 0;
-                } else if (h == this.size.height) {
-                    h = this.size.height - 1;
-                }
-                if (!this.isThereAnything(w, h)) {
-                    return new Pair<>(w, h);
-                }
-                }
-        }
-        return new Pair<>(x, y); 
-    }*/
-
 
     @Override
     public final Map<Pair<Integer, Integer>, SquareImp> getMap() {
