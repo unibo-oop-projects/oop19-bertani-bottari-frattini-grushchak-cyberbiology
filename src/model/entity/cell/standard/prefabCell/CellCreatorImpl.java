@@ -18,7 +18,6 @@ public class CellCreatorImpl implements CellCreator {
 
     private final CellStandardBuilder firstCell;
     private final Random rand;
-    private final List<Integer> list;
     private final ActionsManipulation action;
     private final CellData cellData;
 
@@ -34,10 +33,11 @@ public class CellCreatorImpl implements CellCreator {
 
 
     private List<Integer> createAllPhotosyntesisGenoma() {
+        List<Integer> list = new CircularLinkedList<Integer>();
         for (int i = 0; i < this.cellData.getGenomeSize(); i++) {
-            this.list.add(this.cellData.getGeneDecryptor().getIndexOfGene(this.cellData.getGenesTable().getGene(GenesEnum.PHOTOSYNTHESIS)));
+            list.add(this.cellData.getGeneDecryptor().getIndexOfGene(this.cellData.getGenesTable().getGene(GenesEnum.PHOTOSYNTHESIS)));
         }
-        return this.list;
+        return list;
     }
     private Direction getRandomDirection() {
         return DirectionDecryptor.getDirection(Math.abs(rand.nextInt()));
@@ -71,9 +71,10 @@ public class CellCreatorImpl implements CellCreator {
 
 
     private List<Integer> createAllRandomGenoma() {
+        List<Integer> list = new CircularLinkedList<Integer>();
         for (int i = 0; i < this.cellData.getGenomeSize(); i++) {
-            this.list.add(this.rand.nextInt(this.cellData.getNumberOfGenes()));
+            list.add(this.rand.nextInt(this.cellData.getNumberOfGenes()));
         }
-        return this.list;
+        return list;
     }
 }

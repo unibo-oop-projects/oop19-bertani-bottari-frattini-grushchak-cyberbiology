@@ -1,6 +1,5 @@
 package model.entity.cell.standard;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -11,7 +10,6 @@ import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
-import model.entity.cell.standard.genome.CircularLinkedList;
 import model.entity.cell.standard.genome.GenomeImpl;
 import model.entity.cell.standard.genome.GenomeManipulation;
 import model.properties.cells.CellData;
