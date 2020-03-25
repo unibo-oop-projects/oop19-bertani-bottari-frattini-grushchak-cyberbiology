@@ -25,7 +25,6 @@ public class CellCreatorImpl implements CellCreator {
         this.cellData = cellData;
         this.firstCell = new CellStandardBuilderImpl(cellData);
         this.rand = new Random();
-        this.list = new CircularLinkedList<Integer>();
         this.action = new ActionsImpl((cellData.getGenesTable().getGene(GenesEnum.DEATH)),
                         (cellData.getGenesTable().getGene(GenesEnum.REPRODUCTION)),
                         (cellData.getGenesTable().getGene(GenesEnum.MINERALS_ABSORPTION)));
