@@ -13,6 +13,8 @@ public class CellInfosImp implements CellInfos {
     private final CastClass cast = new CastClassImp();
 
     private int total = 0;
+
+    private int partial = 0;
     /**
      * number of cells used to get medium values.
      */
@@ -57,6 +59,7 @@ public class CellInfosImp implements CellInfos {
     @Override
     public final int getMediumPercEatingEnergies() {
         this.total = 0;
+        this.partial = 0;
 
         world.getMap().values().stream()
         .map(m -> m.getEntity())
@@ -68,14 +71,18 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
         .filter(c -> c.getTotalEnergyGained() !=  0)
-        .forEach(c -> this.total = Math.addExact(this.total, (c.getSpecificEnergyGained(EnergyTypeEnum.EATING) * 100) / c.getTotalEnergyGained()));
+        .forEach(c -> {
+            this.partial = Math.addExact(this.partial, c.getSpecificEnergyGained(EnergyTypeEnum.EATING));
+            this.total = Math.addExact(this.total, c.getTotalEnergyGained());
+        });
 
-        return this.total / this.counter;
+        return (this.partial * 100) / this.total;
     }
 
     @Override
     public final int getMediumPercPhotosyntesisEnergy() {
         this.total = 0;
+        this.partial = 0;
 
         world.getMap().values().stream()
         .map(m -> m.getEntity())
@@ -87,14 +94,18 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
         .filter(c -> c.getTotalEnergyGained() !=  0)
-        .forEach(c -> this.total = Math.addExact(this.total, (c.getSpecificEnergyGained(EnergyTypeEnum.PHOTOSYNTHESIS) * 100) / c.getTotalEnergyGained()));
+        .forEach(c -> {
+            this.total = Math.addExact(this.total, c.getSpecificEnergyGained(EnergyTypeEnum.PHOTOSYNTHESIS));
+            this.partial = Math.addExact(this.partial, c.getSpecificEnergyGained(EnergyTypeEnum.PHOTOSYNTHESIS));
+        });
 
-        return this.total / this.counter;
+        return (this.partial * 100) / this.total;
     }
 
     @Override
     public final int getMediumPercMineralEnergy() {
         this.total = 0;
+        this.partial = 0;
 
         world.getMap().values().stream()
         .map(m -> m.getEntity())
@@ -106,14 +117,18 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
         .filter(c -> c.getTotalEnergyGained() !=  0)
-        .forEach(c -> this.total = Math.addExact(this.total, (c.getSpecificEnergyGained(EnergyTypeEnum.CONVERTING_MINERAL) * 100) / c.getTotalEnergyGained()));
+        .forEach(c -> {
+            this.total = Math.addExact(this.total, c.getTotalEnergyGained());
+            this.partial = Math.addExact(this.partial, c.getSpecificEnergyGained(EnergyTypeEnum.CONVERTING_MINERAL));
+        });
 
-        return this.total / this.counter;
+        return (this.partial * 100) / this.total;
     }
 
     @Override
     public final int getMediumPercAltruismEnergy() {
         this.total = 0;
+        this.partial = 0;
 
         world.getMap().values().stream()
         .map(m -> m.getEntity())
@@ -125,9 +140,12 @@ public class CellInfosImp implements CellInfos {
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
         .filter(c -> c.getTotalEnergyGained() !=  0)
-        .forEach(c -> this.total = Math.addExact(this.total, (c.getSpecificEnergyGained(EnergyTypeEnum.ALTRUISM) * 100) / c.getTotalEnergyGained()));
+        .forEach(c -> {
+            this.partial = Math.addExact(this.partial, c.getSpecificEnergyGained(EnergyTypeEnum.ALTRUISM));
+            this.total = Math.addExact(this.total, c.getTotalEnergyGained());
+        });
 
-        return this.total / this.counter;
+        return (this.partial * 100) / this.total;
     }
 
     @Override
