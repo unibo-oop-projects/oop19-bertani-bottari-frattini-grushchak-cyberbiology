@@ -26,13 +26,25 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     private JLabel contCellAlive = new JLabel();
     private JLabel contCellDeath = new JLabel();
     private JLabel contDay = new JLabel();
+<<<<<<< HEAD
     private Map<String, JLabel> labels = initMap();
     private CellInfos worldInfo;
+=======
+    //private JLabel contAge = new JLabel();
+    //private JLabel contEnergy = new JLabel();
+    private final Map<String, JLabel> labels = initMap();
+    //private CellInfos worldInfo;
+>>>>>>> view
 
     /**
      * Builder that generates a JPanel and adds the strings and values that you want to display in the specifications.
+     * @param worldInfo
      */
+<<<<<<< HEAD
     public SpecificWorld(/*CellInfos worldInfo*/) {
+=======
+    public SpecificWorld(/*final CellInfos worldInfo*/) {
+>>>>>>> view
         //this.worldInfo = worldInfo;
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -43,6 +55,9 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         panel.add(addCont(labels.get("CountDay"), contDay));
         panel.add(addCont(labels.get("CountCellAlive"), contCellAlive));
         panel.add(addCont(labels.get("CountCellDeath"), contCellDeath));
+        //panel.add(addCont(labels.get("AgeMedium"), contCellAlive));
+        //panel.add(addCont(labels.get("CountCellDeath"), contCellDeath));
+
         this.add(panel);
     }
 
@@ -59,7 +74,19 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         //contCellDeath.setText(" " + worldInfo.getAliveCellsNumber());
         contCellDeath.setText(" " + contDeath);
         contDay.setText(" " + contDayVal);
+        //contAge.setText(" " + worldInfo.getMediumAge());
+        //contEnergy.setText(" " + worldInfo.getMediumTotalEnergy());
     }
+
+    /*@Override
+    public final void updateSpecific(final int contUpdateWorld, final int contDayVal) {
+        contUpdateFrame.setText(" " + (contUpdateWorld - 1));
+        contCellAlive.setText(" " + worldInfo.getMediumAge());
+        contCellDeath.setText(" " + worldInfo.getMediumAge());
+        contDay.setText(" " + contDayVal);
+        contAge.setText(" " + worldInfo.getMediumAge());
+        contEnergy.setText(" " + worldInfo.getMediumTotalEnergy());
+    }*/
 
     @Override
     public final void updateElem() {
@@ -82,6 +109,8 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         map.put("CountCellAlive", new JLabel(Language.getkeyofbundle("CountCellAlive")));
         map.put("CountCellDeath", new JLabel(Language.getkeyofbundle("CountCellDeath")));
         map.put("CountDay", new JLabel(Language.getkeyofbundle("CountDay")));
+        //map.put("AgeMedium", new JLabel(Language.getkeyofbundle("AgeMedium")));
+        //map.put("EnergyMedium", new JLabel(Language.getkeyofbundle("EnergyMedium")));
         return map;
     }
 }

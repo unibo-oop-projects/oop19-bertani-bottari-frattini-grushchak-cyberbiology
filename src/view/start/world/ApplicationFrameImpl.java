@@ -34,8 +34,13 @@ public class ApplicationFrameImpl implements ApplicationFrame {
      * @param worldImpl the implemented world containing the elements you want to display
      */
     public ApplicationFrameImpl(final World worldImpl) {
+<<<<<<< HEAD
         this.world = new ViewWorldImpl(worldImpl);
         this.specific = new SpecificWorld(/*new CellInfosImp(worldImpl)*/);
+=======
+        world = new ViewWorldImpl(worldImpl);
+        specific = new SpecificWorld(/*new CellInfosImp(worldImpl)*/);
+>>>>>>> view
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());
