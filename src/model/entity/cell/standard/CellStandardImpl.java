@@ -13,10 +13,13 @@ import model.entity.cell.standard.history.HistoryImpl;
 import model.entity.cell.standard.history.HistoryManipulation;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.properties.cells.CellData;
-
+/**
+ * 
+ * the core implementation of this game.
+ * all the cell data and action.
+ *
+ */
 public class CellStandardImpl extends AbstractCell implements CellStandard {
-
-
 
     private final CellData cellData;
     /**
@@ -67,6 +70,11 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     }
 
     @Override
+    public final CellTypeNameEnum getCellTypeName() {
+        return CellTypeNameEnum.CELL_STANDARD_ALIVE;
+    }
+
+    @Override
     public final void setX(final int x) {
         this.check();
         super.setX(x);
@@ -87,36 +95,6 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void setDirection(final Direction direction) {
         this.check();
         this.direction = direction;
-    }
-
-    @Override
-    public final int getEnergy() {
-        return this.energy;
-    }
-
-    @Override
-    public final void incrementMineral(final int value) {
-        this.check();
-        if (value < 0) {
-            throw new IllegalArgumentException();
-        }
-        this.mineral += value;
-        if (this.mineral >= this.cellData.getMaxMinerals()) {
-            this.mineral = this.cellData.getMaxMinerals();
-        }
-    }
-
-    @Override
-    public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
-        this.check();
-        if (value < 0) {
-            throw new IllegalArgumentException();
-        }
-        this.energy += value;
-        this.history.addEnergy(value, energyType);
-        if (this.energy >= this.cellData.getMaxEnergy()) {
-            this.energy = this.cellData.getMaxEnergy();
-        }
     }
 
     @Override
@@ -154,32 +132,27 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         return true;
     }
 
-    @Override
-    public final int getMineral() {
-        return this.mineral;
-    }
 
+    // ______________________________________________________________
+    // GENOME
+    // ______________________________________________________________
     @Override
     public final void mutateGene(final int index, final int gene) {
         this.check();
         this.genome.mutateGene(index, gene);
     }
-
     @Override
     public final int getGeneValue(final int index) {
         return this.genome.getGeneValue(index);
     }
-
     @Override
     public final int getGeneIndex(final int value) {
         return this.genome.getGeneIndex(value);
     }
-
     @Override
     public final int getGeneValueWithOffsetAndJump(final int offset) {
         return this.genome.getGeneValueWithOffsetAndJump(offset);
     }
-
     @Override
     public final void setGene(final int index, final int value) {
         this.check();
@@ -195,28 +168,17 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final int getNumberOfGenes() {
         return this.genome.getNumberOfGenes();
     }
-
-    @Override
-    public final CellStandard makeChild() {
-        this.check();
-        this.energy = this.energy / 2;
-        this.mineral = this.mineral / 2;
-        var newCell = this.actions.dupicate(this, this.cellData);
-        newCell.resetAge();
-
-        return newCell;
-    }
-
     public final List<Integer> getGenome() {
         return this.genome.getGenome();
     }
-
-    private void check() {
-        if (!this.active) {
-            throw new IllegalCellDeactiveException("you can't call me, I'm dead, leave me alone!");
-        }
+    @Override
+    public final void changeSideLength(final int value) {
+        this.genome.changeSideLength(value);
     }
 
+    // ______________________________________________________________
+    // OBTAINABLE
+    // ______________________________________________________________
     @Override
     public final void decrementEnergy(final int value) {
         this.check();
@@ -228,7 +190,6 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             this.energy = 0;
         }
     }
-
     @Override
     public final void decrementMineral(final int value) {
         this.check();
@@ -240,20 +201,64 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             this.energy = 0;
         }
     }
+    @Override
+    public final int getMineral() {
+        return this.mineral;
+    }
+    @Override
+    public final int getEnergy() {
+        return this.energy;
+    }
 
+    @Override
+    public final void incrementMineral(final int value) {
+        this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.mineral += value;
+        if (this.mineral >= this.cellData.getMaxMinerals()) {
+            this.mineral = this.cellData.getMaxMinerals();
+        }
+    }
+
+    @Override
+    public final void incrementEnergy(final int value, final EnergyTypeEnum energyType) {
+        this.check();
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.energy += value;
+        this.history.addEnergy(value, energyType);
+        if (this.energy >= this.cellData.getMaxEnergy()) {
+            this.energy = this.cellData.getMaxEnergy();
+        }
+    }
+
+    // ______________________________________________________________
+    // AGE
+    // ______________________________________________________________
     @Override
     public final void resetAge() {
         this.age.resetAge();
     }
-
-    @Override
-    public final CellTypeNameEnum getCellTypeName() {
-        return CellTypeNameEnum.CELL_STANDARD_ALIVE;
-    }
-
+    
+    // ______________________________________________________________
+    // ACTION
+    // ______________________________________________________________
     @Override
     public final ActionsManipulation getAction() {
         return this.actions.getAction();
+    }
+    @Override
+    public final CellStandard makeChild() {
+        this.check();
+        this.energy = this.energy / 2;
+        this.mineral = this.mineral / 2;
+        var newCell = this.actions.dupicate(this, this.cellData);
+        newCell.resetAge();
+
+        return newCell;
     }
     // ______________________________________________________________
     // STATE
@@ -267,6 +272,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void deactive() {
         this.active = false;
     }
+
+    private void check() {
+        if (!this.active) {
+            throw new IllegalCellDeactiveException("you can't call me, I'm dead, leave me alone!");
+        }
+    }
     // ______________________________________________________________
     // HISTORY
     // ______________________________________________________________
@@ -278,6 +289,10 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final int getSpecificEnergyGained(final EnergyTypeEnum energyType) {
         return this.history.getSpecificEnergyGained(energyType);
+    }
+    @Override
+    public final int getGeneration() {
+        return this.history.getGeneration();
     }
     // ______________________________________________________________
     // AUTO GENERATED CODE
@@ -368,15 +383,5 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
             return false;
         }
         return true;
-    }
-
-    @Override
-    public final void changeSideLength(final int value) {
-        this.genome.changeSideLength(value);
-    }
-
-    @Override
-    public int getGeneration() {
-        return this.history.getGeneration();
     }
 }
