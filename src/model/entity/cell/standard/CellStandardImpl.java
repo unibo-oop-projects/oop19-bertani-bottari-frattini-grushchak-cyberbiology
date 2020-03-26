@@ -196,9 +196,9 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         if (value < 0) {
             throw new IllegalArgumentException();
         }
-        this.energy -= value;
-        if (this.energy < 0) {
-            this.energy = 0;
+        this.mineral -= value;
+        if (this.mineral < 0) {
+            this.mineral = 0;
         }
     }
     @Override
@@ -242,7 +242,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final void resetAge() {
         this.age.resetAge();
     }
-    
+
     // ______________________________________________________________
     // ACTION
     // ______________________________________________________________
