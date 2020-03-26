@@ -10,6 +10,7 @@ import java.net.URL;
 import java.util.Optional;
 
 import color.filter.Filters;
+import model.world.initialization.Modality;
 
 /**
  * Classes that manage the loading of user-set from specific files.
@@ -27,6 +28,7 @@ public class FileGetSettingImpl implements FileGetSetting {
     private int widthWorld;
     private int upDateFrame;
     private int colorFilter;
+    private int mod;
     private float sunPenetration;
     private float mineralDepth;
     private Optional<Float> hue;
@@ -44,6 +46,7 @@ public class FileGetSettingImpl implements FileGetSetting {
             widthWorld = dstream.readInt();
             upDateFrame = dstream.readInt();
             colorFilter = dstream.readInt();
+            mod = dstream.readInt();
             sunPenetration = dstream.readFloat();
             mineralDepth = dstream.readFloat();
             if (colorFilter != Filters.NUTRITION.getValue()) {
@@ -51,12 +54,21 @@ public class FileGetSettingImpl implements FileGetSetting {
             } else {
                 hue = Optional.empty();
             }
-            f.addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, heightWorld, widthWorld, upDateFrame, colorFilter,
+            f.addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, heightWorld, widthWorld, upDateFrame, colorFilter, getMod(),
                     sunPenetration, mineralDepth, hue);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    @Override
+    public final Modality getMod() {
+        switch (mod) {
+            case 0: return Modality.RANDOMS_GENOME_CELLS;
+            case 1: return Modality.SINGLE_PHOTOSYNTHESIS_CELL;
+            default: throw new IllegalArgumentException("MODALITY NON ESISTENTE");
         }
     }
 

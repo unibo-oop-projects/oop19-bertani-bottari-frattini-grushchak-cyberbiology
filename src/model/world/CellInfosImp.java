@@ -67,7 +67,7 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
-        .filter(c -> c.getTotalEnergyGained()!= 0)
+        .filter(c -> c.getTotalEnergyGained() !=  0)
         .forEach(c -> this.total = Math.addExact(this.total, (c.getSpecificEnergyGained(EnergyTypeEnum.EATING) * 100) / c.getTotalEnergyGained()));
 
         return this.total / this.counter;
@@ -86,7 +86,7 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
-        .filter(c -> c.getTotalEnergyGained()!= 0)
+        .filter(c -> c.getTotalEnergyGained() !=  0)
         .forEach(c -> this.total = Math.addExact(this.total, (c.getSpecificEnergyGained(EnergyTypeEnum.PHOTOSYNTHESIS) * 100) / c.getTotalEnergyGained()));
 
         return this.total / this.counter;
@@ -105,7 +105,7 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
-        .filter(c -> c.getTotalEnergyGained()!= 0)
+        .filter(c -> c.getTotalEnergyGained() !=  0)
         .forEach(c -> this.total = Math.addExact(this.total, (c.getSpecificEnergyGained(EnergyTypeEnum.CONVERTING_MINERAL) * 100) / c.getTotalEnergyGained()));
 
         return this.total / this.counter;
@@ -124,7 +124,7 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
-        .filter(c -> c.getTotalEnergyGained()!= 0)
+        .filter(c -> c.getTotalEnergyGained() !=  0)
         .forEach(c -> this.total = Math.addExact(this.total, (c.getSpecificEnergyGained(EnergyTypeEnum.ALTRUISM) * 100) / c.getTotalEnergyGained()));
 
         return this.total / this.counter;

@@ -1,6 +1,7 @@
 package file.data.input;
 
 import color.filter.Filters;
+import model.world.initialization.Modality;
 
 /**
  * Interface that will be implemented classes that loads from file the language set for the translation of the program.
@@ -52,5 +53,7 @@ public interface FileGetSetting {
     int getMaxAge();
 
     int getSizeGenoma();
+
+    Modality getMod();
 
 }
