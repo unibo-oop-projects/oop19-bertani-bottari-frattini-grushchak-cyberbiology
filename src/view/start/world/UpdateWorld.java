@@ -19,18 +19,6 @@ public interface UpdateWorld {
     void updateFilter(String filtername);
 
     /**
-     * Method that returns the number of living cells within the world at a given time.
-     * @return the number of living cells.
-     */
-    int getCellAlive();
-
-    /**
-     * Method that returns the number of dead cells within the world at a given time.
-     * @return the number of dead cells.
-     */
-    int getCellDeath();
-
-    /**
      * Method that returns the number of updates performed by the world interface.
      * @return the number of updates.
      */

@@ -71,16 +71,6 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     }
 
     @Override
-    public final int getCellAlive() {
-        return world.getAliveCells();
-    }
-
-    @Override
-    public final int getCellDeath() {
-        return world.getDeadCells();
-    }
-
-    @Override
     public final int getCoutUpDate() {
         return countUpDate;
     }

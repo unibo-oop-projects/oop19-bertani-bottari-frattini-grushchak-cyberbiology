@@ -35,7 +35,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
      */
     public ApplicationFrameImpl(final World worldImpl) {
         this.world = new ViewWorldImpl(worldImpl);
-        this.specific = new SpecificWorld(/*new CellInfosImp(worldImpl)*/);
+        this.specific = new SpecificWorld(new CellInfosImp(worldImpl));
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());

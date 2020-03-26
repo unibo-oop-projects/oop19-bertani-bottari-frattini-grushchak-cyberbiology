@@ -52,7 +52,7 @@ public class ControlClockImpl implements ControlClock {
 
     private void updateFrame(final int contDay) {
         viewWorld.updateStatus();
-        specific.updateSpecific(viewWorld.getCoutUpDate(), contDay, viewWorld.getCellAlive(), viewWorld.getCellDeath());
+        specific.updateSpecific(viewWorld.getCoutUpDate(), contDay);
     }
 
 }
