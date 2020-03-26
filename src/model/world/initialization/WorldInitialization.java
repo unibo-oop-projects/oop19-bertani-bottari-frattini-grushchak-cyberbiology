@@ -21,7 +21,6 @@ public class WorldInitialization {
      * @param modality modality of initialization.
      */
     public WorldInitialization(final World world, final CellCreator creator, final Modality modality) {
-        System.out.println("start intilization");
         switch (modality) {
         case SINGLE_PHOTOSYNTHESIS_CELL:
             final Cell cell = creator.newAllPhotosyntesisCell(world.getWorldWidth() / 2, world.getWorldHeight() / 4);
@@ -33,11 +32,10 @@ public class WorldInitialization {
         default:
             throw new IllegalStateException("modality is not implemented");
         }
-        System.out.println("finish intilization");
     }
 
     private void randomicInitialization(final World world, final CellCreator creator) {
-        final int numCells = (world.getWorldHeight() * world.getWorldWidth()) / 20;
+        final int numCells = (world.getWorldHeight() * world.getWorldWidth()) / 10;
         final Random ran = new Random();
         System.out.println(numCells);
         Stream.generate(() -> new Pair<Integer, Integer>(ran.nextInt(world.getWorldWidth()), ran.nextInt(world.getWorldHeight())))

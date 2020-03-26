@@ -44,9 +44,7 @@ public class EatAllGene extends AbstractExternalGene implements CellFamily {
             case CELL_STANDARD_ALIVE:
                 CellStandard victim = 
                     (CellStandard) tryCastToSpecificCell(something.get(), CellTypeNameEnum.CELL_STANDARD_ALIVE).get(); //type was controlled, is not empty
-                if (!areRelative(cell, victim)) { //Do not attack relatives.
                     battle(cell, victim);
-                }
                 break;
             case CELL_DEAD:
                 cell.incrementEnergy(nutritionOfDeadCell, EnergyTypeEnum.EATING);

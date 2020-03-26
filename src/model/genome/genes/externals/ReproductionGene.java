@@ -38,11 +38,7 @@ public class ReproductionGene extends AbstractExternalGene {
                 child.setDirection(DirectionDecryptor.getDirection(new Random().nextInt(100)));
                 getWorld().putChild(cell.getX(), cell.getY(), child, cell.getDirection());
             }
-//            else{
-//                getWorld().makeCellDeath(cell.getX(), cell.getY());
-//                cell.deactive();
-//            }
-        }
+        } 
     }
 
     @Override
