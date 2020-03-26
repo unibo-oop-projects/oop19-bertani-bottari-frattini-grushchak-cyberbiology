@@ -28,18 +28,22 @@ public class WorldInitialization {
             world.putCell(cell.getX(), cell.getY(), cell);
             break;
         case RANDOMS_GENOME_CELLS:
-            final int numCells = (world.getWorldHeight() * world.getWorldWidth()) / 20;
-            final Random ran = new Random();
-            System.out.println(numCells);
-            Stream.generate(() -> new Pair<Integer, Integer>(ran.nextInt(world.getWorldWidth()), ran.nextInt(world.getWorldHeight())))
-                    .filter(f -> world.getSquare(f.getX(), f.getY()).getEntity().isEmpty())
-                    .limit(numCells)
-                    .forEach(e -> world.putCell(e.getX(), e.getY(), creator.newAllRandomCell(e.getX(), e.getY())));
+            randomicInitialization(world, creator);
             break;
         default:
             throw new IllegalStateException("modality is not implemented");
         }
         System.out.println("finish intilization");
+    }
+
+    private void randomicInitialization(final World world, final CellCreator creator) {
+        final int numCells = (world.getWorldHeight() * world.getWorldWidth()) / 20;
+        final Random ran = new Random();
+        System.out.println(numCells);
+        Stream.generate(() -> new Pair<Integer, Integer>(ran.nextInt(world.getWorldWidth()), ran.nextInt(world.getWorldHeight())))
+                .filter(f -> world.getSquare(f.getX(), f.getY()).getEntity().isEmpty())
+                .limit(numCells)
+                .forEach(e -> world.putCell(e.getX(), e.getY(), creator.newAllRandomCell(e.getX(), e.getY())));
     }
 
 }

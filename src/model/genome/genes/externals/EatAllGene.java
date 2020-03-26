@@ -65,7 +65,7 @@ public class EatAllGene extends AbstractExternalGene implements CellFamily {
             // if the cell has no more than double the energy than the victim has minerals
             if (cell.getEnergy() / 2 < victim.getMineral()) { 
                 victim.decrementMineral(cell.getEnergy() / 2); // victim lost its minerals in battle.
-                getWorld().removeCell(cell.getX(), cell.getY()); // cell lost the battle and died
+                getWorld().makeCellDeath(cell.getX(), cell.getY()); // cell lost the battle and died
                 cell.deactive();
             } else { //otherwise the cell kills and eats victim
                 cell.decrementEnergy(victim.getMineral() * 2); // cell lost energy in battle.
