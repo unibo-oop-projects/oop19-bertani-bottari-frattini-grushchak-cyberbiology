@@ -17,9 +17,8 @@ import model.properties.cells.CellData;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
 
-    public CellStandardImpl(final int x, final int y, final EntityTypeNameEnum entityTypeName,
-            final CellTypeNameEnum cellTypeName, final Direction direction, final int energy, final int mineral,
-            final CellData cellData, final ActionsManipulation action, final GenomeManipulation genome) {
+    public CellStandardImpl(final int x, final int y, final Direction direction, final int energy, final int mineral,
+            final CellData cellData, final ActionsManipulation action, final GenomeManipulation genome, final int generation) {
         super(x, y);
         this.direction = direction;
         this.energy = energy;
@@ -29,6 +28,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
         this.age = new AgeImpl(this.cellData.getMaxAge());
         this.genome = genome;
         this.active = true;
+        history = new HistoryImpl(generation);
     }
 
     private boolean active = true;
@@ -63,7 +63,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * the hystory memory obj to store all the info.
      * 
      */
-    private final HistoryManipulation history = new HistoryImpl();
+    private final HistoryManipulation history;
 
     @Override
     public final void setX(final int x) {
@@ -372,5 +372,10 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     @Override
     public final void changeSideLength(final int value) {
         this.genome.changeSideLength(value);
+    }
+
+    @Override
+    public int getGeneration() {
+        return this.history.getGeneration();
     }
 }

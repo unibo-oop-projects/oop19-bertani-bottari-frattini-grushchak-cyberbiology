@@ -5,28 +5,30 @@ import java.util.stream.Collectors;
 
 import model.direction.Direction;
 import model.direction.DirectionEnum;
-import model.entity.EntityTypeNameEnum;
-import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
 import model.entity.cell.standard.genome.GenomeImpl;
 import model.entity.cell.standard.genome.GenomeManipulation;
 import model.properties.cells.CellData;
-
+/**
+ * 
+ *the builder to create a cell.
+ *
+ */
 public class CellStandardBuilderImpl implements CellStandardBuilder {
 
-    private int x = 0;
-    private int y = 0;
+    private int x;
+    private int y;
     private Direction direction = DirectionEnum.NORTH;
     /**
      * the energy of the cell.
      */
-    private int energy = 0;
+    private int energy;
     /**
      * the mineral of the cell.
      */
-    private int mineral = 0;
+    private int mineral;
     /**
      * the age of the cell.
      */
@@ -41,10 +43,8 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * Actions are some action that the cell can do.
      */
     private ActionsManipulation actions;
-
-    private CellTypeNameEnum cellTypeName = CellTypeNameEnum.CELL_STANDARD_ALIVE;
-
     private final CellData cellData;
+    private int generation;
 
     public CellStandardBuilderImpl(final CellData cellData) {
         this.cellData = cellData;
@@ -108,6 +108,11 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
         this.y = y;
         return this;
     }
+    @Override
+    public final CellStandardBuilder setGeneration(final int generation) {
+        this.generation = generation;
+        return this;
+    }
 
     @Override
     public final CellStandard build() {
@@ -119,8 +124,8 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
             this.age = new AgeImpl(this.cellData.getMaxAge());
         }
 
-        return new CellStandardImpl(x, y, EntityTypeNameEnum.CELL, cellTypeName, direction, energy, mineral, cellData,
-                actions, genome);
+        return new CellStandardImpl(this.x, this.y, this.direction, this.energy, this.mineral, this.cellData,
+                this.actions, this.genome, this.generation);
     }
 
 
