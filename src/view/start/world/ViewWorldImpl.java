@@ -9,6 +9,7 @@ import java.util.Map;
 
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
+import javax.swing.border.EtchedBorder;
 
 import color.filter.AgeFilter;
 import color.filter.ColorProgram;
@@ -49,8 +50,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public ViewWorldImpl(final World world) {
         this.world = world;
         this.add(grid());
-        this.setBorder(BorderFactory.createLoweredBevelBorder ());
-        this.setPreferredSize(size);
+        this.setBorder(BorderFactory.createLoweredBevelBorder());
     }
 
     @Override

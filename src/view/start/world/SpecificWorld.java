@@ -26,25 +26,17 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     private JLabel contCellAlive = new JLabel();
     private JLabel contCellDeath = new JLabel();
     private JLabel contDay = new JLabel();
-<<<<<<< HEAD
-    private Map<String, JLabel> labels = initMap();
-    private CellInfos worldInfo;
-=======
     //private JLabel contAge = new JLabel();
     //private JLabel contEnergy = new JLabel();
     private final Map<String, JLabel> labels = initMap();
     //private CellInfos worldInfo;
->>>>>>> view
 
     /**
      * Builder that generates a JPanel and adds the strings and values that you want to display in the specifications.
      * @param worldInfo
      */
-<<<<<<< HEAD
-    public SpecificWorld(/*CellInfos worldInfo*/) {
-=======
+
     public SpecificWorld(/*final CellInfos worldInfo*/) {
->>>>>>> view
         //this.worldInfo = worldInfo;
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
