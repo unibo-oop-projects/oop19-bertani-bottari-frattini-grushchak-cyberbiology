@@ -41,7 +41,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the DataMenu frame.
      */
-    DATA_MENU_FRAME(3, 1.3),
+    DATA_MENU_FRAME(3, 1.2),
     /**
      * Contains the width and height value of the LanguageMenu frame.
      */
@@ -61,11 +61,11 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the color control button.
      */
-    SPECIFIC_DISPLAY(9, 2),
+    SPECIFIC_DISPLAY(8, 2),
     /**
      * Contains the width and height value of the World frame.
      */
-    WORLD_FRAME(1.2111, 1.1111);
+    WORLD_FRAME(1.2, 1.1);
 
     private Dimension size;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

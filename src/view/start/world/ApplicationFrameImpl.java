@@ -8,7 +8,9 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import model.world.CellInfosImp;
 import model.world.World;
+import model.world.WorldImp;
 import utilities.Icon;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
@@ -22,7 +24,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
 
     private AddElemValue<Boolean> stop = stopButton();
     private AddElem world;
-    private AddElem specific = new SpecificWorld();
+    private AddElem specific;
     private AddElemValue<JLabel> clockPanel = new ViewClock();
     private JFrame startFrame = new JFrame();
 
@@ -32,7 +34,8 @@ public class ApplicationFrameImpl implements ApplicationFrame {
      * @param worldImpl the implemented world containing the elements you want to display
      */
     public ApplicationFrameImpl(final World worldImpl) {
-        world = new ViewWorldImpl(worldImpl);
+        this.world = new ViewWorldImpl(worldImpl);
+        this.specific = new SpecificWorld(new CellInfosImp(worldImpl));
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());

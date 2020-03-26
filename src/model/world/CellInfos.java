@@ -15,25 +15,25 @@ public interface CellInfos {
      * 
      * @return medium quantity of energy obtained by all the cells from eating other cells
      */
-    int getMediumEatingEnergies();
+    int getMediumPercEatingEnergies();
 
     /**
      * 
      * @return medium quantity of energy obtained by all the cells from photosyntesis
      */
-    int getMediumPhotosyntesisEnergy();
+    int getMediumPercPhotosyntesisEnergy();
 
     /**
      * 
      * @return medium quantity of energy obtained by all the cells from absorbing minerals in the world
      */
-    int getMediumMineralEnergy();
+    int getMediumPercMineralEnergy();
 
     /**
      * 
      * @return medium quantity of energy obtained by all the cells from donation by other cells
      */
-    int getMediumAltruismEnergy();
+    int getMediumPercAltruismEnergy();
 
     /**
      * 

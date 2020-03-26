@@ -21,5 +21,11 @@ public interface History {
      * the total energy gained by the cell since its birth of a specific type.
      */
     int getSpecificEnergyGained(EnergyTypeEnum energyType);
+    /**
+     * the generation is the number of father to create the cell.
+     * @return
+     * a positive integer.
+     */
+    int getGeneration();
 
 }

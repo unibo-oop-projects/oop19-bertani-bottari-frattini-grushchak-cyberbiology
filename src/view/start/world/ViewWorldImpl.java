@@ -6,7 +6,10 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.HashMap;
 import java.util.Map;
+
+import javax.swing.BorderFactory;
 import javax.swing.JPanel;
+import javax.swing.border.EtchedBorder;
 
 import color.filter.AgeFilter;
 import color.filter.ColorProgram;
@@ -47,7 +50,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public ViewWorldImpl(final World world) {
         this.world = world;
         this.add(grid());
-        this.setPreferredSize(size);
+        this.setBorder(BorderFactory.createLoweredBevelBorder());
     }
 
     @Override
@@ -65,16 +68,6 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
             filter = temfilter;
         }
         squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(world.getSquare(pos.getX(), pos.getY()).getEntity())));
-    }
-
-    @Override
-    public final int getCellAlive() {
-        return world.getAliveCells();
-    }
-
-    @Override
-    public final int getCellDeath() {
-        return world.getDeadCells();
     }
 
     @Override

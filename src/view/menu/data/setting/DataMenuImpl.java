@@ -18,6 +18,7 @@ import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
+import model.world.initialization.Modality;
 import utilities.DimensionComponent;
 import utilities.Icon;
 
@@ -44,6 +45,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private final DefaultDataContainer<Integer> sizeGenData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.GENOME_SIZE.getData();
 
     private AddElem menuDesc = new AddMenuDescriptrion();
+    private AddElemValue<Modality> modProgram = new AddModality();
     private AddElemValue<Integer> maxEnergy = new AddSlider(Language.getkeyofbundle("MaxEnergy"), 
             energyRangeData.getMinimumValue().intValue(), energyRangeData.getMaximumValue().intValue(), energyRangeData.getDafaultValue().intValue());
     private AddElemValue<Integer> maxSunLight = new AddSlider(Language.getkeyofbundle("MaxSunLight"), 
@@ -85,12 +87,12 @@ public class DataMenuImpl extends JFrame implements DataMenu {
 
         if (filterValue != Filters.NUTRITION.getValue()) {
             f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), sizeGenoma.getValue(), maxAge.getValue(),
-                    worldHSize.getValue(), worldWSize.getValue(), upDateview.getValue(), filterValue,
-                    sunPenetration.getValue() / 100, mineralDepth.getValue() / 100, Optional.of(colorChoose.getValue()));
+                    worldHSize.getValue(), worldWSize.getValue(), upDateview.getValue(), filterValue, modProgram.getValue(),
+                    (float) sunPenetration.getValue() / 100, (float) mineralDepth.getValue() / 100, Optional.of(colorChoose.getValue()));
         } else {
             f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), sizeGenoma.getValue(), maxAge.getValue(),
-                    worldHSize.getValue(), worldWSize.getValue(), upDateview.getValue(), filterValue,
-                    sunPenetration.getValue() / 100, mineralDepth.getValue() / 100);
+                    worldHSize.getValue(), worldWSize.getValue(), upDateview.getValue(), filterValue, modProgram.getValue(),
+                    (float) sunPenetration.getValue() / 100, (float) mineralDepth.getValue() / 100);
         }
     }
 
@@ -100,6 +102,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         this.getContentPane().add(BorderLayout.CENTER, panel);
 
         panel.add(menuDesc.getElem());
+        panel.add(modProgram.getElem());
         panel.add(maxEnergy.getElem());
         panel.add(maxSunLight.getElem());
         panel.add(sunPenetration.getElem());

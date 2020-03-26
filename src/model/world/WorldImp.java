@@ -234,7 +234,7 @@ public class WorldImp implements World {
     @Override
     public final SquareImp getSquare(final int x, final int y) throws NoSquareException {
         int w = x;
-        if (y < this.size.height &&  y >= 0) {
+        if (y < this.size.height && y >= 0) {
             if (x >= this.size.width || x < 0) {
                 w = Math.abs(Math.abs(w) - this.size.width);
             }

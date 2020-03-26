@@ -7,6 +7,7 @@ import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
+import model.world.initialization.Modality;
 
 /**
  * Class containing all the necessary values for the program entered by the user or taken by default.
@@ -20,15 +21,22 @@ public class DataProgramImpl {
     private static int worldHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue().intValue();
     private static int worldWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue().intValue();
     private static Filters colorFilter = Filters.AGE;
+    private static Modality modProg = Modality.SINGLE_PHOTOSYNTHESIS_CELL;
     private static float hueColor = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().intValue();
     private static float sunPenetration = GenesDefaultDataEnum.SUN_PENETRATION.getData().getDafaultValue().intValue();
     private static float mineralDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getData().getDafaultValue().intValue();
     private static FileGetSetting file = new FileGetSettingImpl();
 
+    public static final Modality getModProg() {
+        if (modProg != file.getMod()) {
+            modProg = file.getMod();
+        }
+        return modProg;
+    }
+
     public static final int getMaxAge() {
         if (maxAge != file.getMaxAge()) {
             maxAge = file.getMaxAge();
-            System.out.println("MAX AGE: " + maxAge);
         }
         return maxAge;
     }

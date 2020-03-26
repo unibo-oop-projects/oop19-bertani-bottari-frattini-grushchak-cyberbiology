@@ -19,5 +19,6 @@ public interface CellStandardBuilder {
     CellStandardBuilder setGenome(List<Integer> genome);
 
     CellStandardBuilder setActions(ActionsManipulation actions);
+    CellStandardBuilder setGeneration(int generation);
 
 }

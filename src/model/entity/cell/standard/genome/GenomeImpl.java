@@ -46,10 +46,10 @@ public class GenomeImpl implements GenomeManipulation {
                 this.genome.add(generateRandomGene());
             }
         } else {
-            if (this.genome.size() - value < 1) {
+            if (this.genome.size() + value < 1) {
                 throw new IndexOutOfBoundsException();
             } else {
-                for (int i = 0; i < value; i++) {
+                for (int i = 0; i < -value; i++) {
                     this.genome.remove(this.genome.size() - 1);
                 }
             }
