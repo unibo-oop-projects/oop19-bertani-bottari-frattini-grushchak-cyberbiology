@@ -6,6 +6,8 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.HashMap;
 import java.util.Map;
+
+import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 
 import color.filter.AgeFilter;
@@ -47,6 +49,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public ViewWorldImpl(final World world) {
         this.world = world;
         this.add(grid());
+        this.setBorder(BorderFactory.createLoweredBevelBorder ());
         this.setPreferredSize(size);
     }
 

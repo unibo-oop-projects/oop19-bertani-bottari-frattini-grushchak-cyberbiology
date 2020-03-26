@@ -9,6 +9,7 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import data.Language;
+import model.world.CellInfos;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElem;
 
@@ -26,11 +27,13 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     private JLabel contCellDeath = new JLabel();
     private JLabel contDay = new JLabel();
     private Map<String, JLabel> labels = initMap();
+    private CellInfos worldInfo;
 
     /**
      * Builder that generates a JPanel and adds the strings and values that you want to display in the specifications.
      */
-    public SpecificWorld() {
+    public SpecificWorld(/*CellInfos worldInfo*/) {
+        //this.worldInfo = worldInfo;
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Specific"));
@@ -51,7 +54,9 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     @Override
     public final void updateSpecific(final int contUpdateWorld, final int contDayVal, final int contAlive, final int contDeath) {
         contUpdateFrame.setText(" " + (contUpdateWorld - 1));
+        //contCellAlive.setText(" " + worldInfo.getDeadCellsNumber());
         contCellAlive.setText(" " + contAlive);
+        //contCellDeath.setText(" " + worldInfo.getAliveCellsNumber());
         contCellDeath.setText(" " + contDeath);
         contDay.setText(" " + contDayVal);
     }

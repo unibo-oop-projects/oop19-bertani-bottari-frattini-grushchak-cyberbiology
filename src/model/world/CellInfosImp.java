@@ -18,7 +18,7 @@ public class CellInfosImp implements CellInfos {
      */
     private int counter = this.setCounter();
 
-    CellInfosImp(final WorldImp world) {
+    public CellInfosImp(final World world) {
         this.world = world;
     }
 
