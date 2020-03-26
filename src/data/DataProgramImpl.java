@@ -14,7 +14,7 @@ import model.properties.defaultdata.WorldDefaultDataEnum;
 public class DataProgramImpl {
     private static int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
     private static int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue().intValue();
-    private static int sizeGenoma = CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue();
+    private static int sizeGenoma = CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue().intValue();
     private static int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue().intValue();
     private static int upDateView = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
     private static int worldHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue().intValue();
