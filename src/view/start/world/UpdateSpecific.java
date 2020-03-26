@@ -13,6 +13,6 @@ public interface UpdateSpecific {
      * @param contCellAlive number of live cells
      * @param contCellDeath number of dead cells
      */
-    void updateSpecific(int contUpdateWorld, int contDay, int contCellAlive, int contCellDeath);
+    void updateSpecific(int contUpdateWorld, int contDay);
 
 }
