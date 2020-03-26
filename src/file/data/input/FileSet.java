@@ -4,6 +4,7 @@ import java.awt.Component;
 import java.util.Optional;
 
 import data.Languages;
+import model.world.initialization.Modality;
 
 /**
  * Interface that will be implemented classes that uploads data passed to file by argument.
@@ -43,10 +44,10 @@ public interface FileSet {
     void addtoFile(Languages languages);
 
 
-    void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize,
-            int upDateview, int filterValue, float sunPenetration, float mineralDepth, Optional<Float> hue);
+    void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
+             int filterValue, Modality mod, float sunPenetration, float mineralDepth, Optional<Float> hue);
 
 
-    void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize,
-            int upDateview, int filterValue, float sunPenetration, float mineralDepth);
+    void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
+             int filterValue, Modality mod, float sunPenetration, float mineralDepth);
 }

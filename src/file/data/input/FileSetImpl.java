@@ -10,6 +10,7 @@ import java.net.URL;
 import java.util.Optional;
 
 import data.Languages;
+import model.world.initialization.Modality;
 
 /**
  * Class that uploads data passed to a file by argument.
@@ -29,7 +30,8 @@ public class FileSetImpl implements FileSet {
 
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize, final int worldWSize,
-            final int upDateview, final int filterValue, final float sunPenetration, final float mineralDepth, final Optional<Float> hue) {
+            final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth,
+            final Optional<Float> hue) {
         try (DataOutputStream dstream = new DataOutputStream(
                 new BufferedOutputStream(
                         new FileOutputStream(f)));) {
@@ -42,6 +44,10 @@ public class FileSetImpl implements FileSet {
             dstream.writeInt(worldWSize);
             dstream.writeInt(upDateview);
             dstream.writeInt(filterValue);
+            switch(mod) {
+                case RANDOMS_GENOME_CELLS: dstream.writeInt(0);
+                case SINGLE_PHOTOSYNTHESIS_CELL: dstream.writeInt(1);
+            }
             dstream.writeFloat(sunPenetration);
             dstream.writeFloat(mineralDepth);
             if (hue.isPresent()) {
@@ -58,8 +64,8 @@ public class FileSetImpl implements FileSet {
 
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize,
-            final int worldWSize, final int upDateview, final int filterValue, final float sunPenetration, final float mineralDepth) {
-        addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, worldHSize, worldWSize, upDateview, filterValue,
+            final int worldWSize, final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth) {
+        addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, worldHSize, worldWSize, upDateview, filterValue, mod,
                 sunPenetration, mineralDepth, Optional.empty());
     }
 

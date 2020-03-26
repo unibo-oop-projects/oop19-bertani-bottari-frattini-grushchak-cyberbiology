@@ -35,7 +35,6 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     private JLabel contEnCar = new JLabel();
     private JLabel contEnMin = new JLabel();
     private JLabel contEnPh = new JLabel();
-    
 
     /**
      * Builder that generates a JPanel and adds the strings and values that you want to display in the specifications.
@@ -75,9 +74,10 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         contAge.setText(" " + worldInfo.getMediumAge());
         contEnergy.setText(" " + worldInfo.getMediumTotalEnergy());
         contNGenes.setText(" " + worldInfo.getMediumNumberofGenes());
-        
-        contEnAlt.setText(" " + worldInfo.getMediumEatingEnergies());
-        
+        contEnAlt.setText(" " + worldInfo.getMediumPercAltruismEnergy() + "%");
+        contEnCar.setText(" " + worldInfo.getMediumPercEatingEnergies() + "%");
+        contEnergy.setText(" " + worldInfo.getMediumPercMineralEnergy() + "%");
+        contEnPh.setText(" " + worldInfo.getMediumPercPhotosyntesisEnergy() + "%");
     }
 
     @Override
@@ -109,7 +109,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         map.put("EnergyAltr", new JLabel(Language.getkeyofbundle("EnergyAltr")));
         map.put("EnergyCarn", new JLabel(Language.getkeyofbundle("EnergyCarn")));
         map.put("EnergyMin", new JLabel(Language.getkeyofbundle("EnergyMin")));
-        map.put("EnergyPhot", new JLabel(Language.getkeyofbundle("EnergyPhot")));        
+        map.put("EnergyPhot", new JLabel(Language.getkeyofbundle("EnergyPhot")));
         return map;
     }
 }
