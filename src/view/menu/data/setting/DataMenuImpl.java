@@ -86,11 +86,11 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         if (filterValue != Filters.NUTRITION.getValue()) {
             f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), sizeGenoma.getValue(), maxAge.getValue(),
                     worldHSize.getValue(), worldWSize.getValue(), upDateview.getValue(), filterValue,
-                    sunPenetration.getValue() / 100, mineralDepth.getValue() / 100, Optional.of(colorChoose.getValue()));
+                    (float) sunPenetration.getValue() / 100, (float) mineralDepth.getValue() / 100, Optional.of(colorChoose.getValue()));
         } else {
             f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), sizeGenoma.getValue(), maxAge.getValue(),
                     worldHSize.getValue(), worldWSize.getValue(), upDateview.getValue(), filterValue,
-                    sunPenetration.getValue() / 100, mineralDepth.getValue() / 100);
+                    (float) sunPenetration.getValue() / 100, (float) mineralDepth.getValue() / 100);
         }
     }
 
