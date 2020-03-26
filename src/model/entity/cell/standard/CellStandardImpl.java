@@ -3,7 +3,6 @@ package model.entity.cell.standard;
 import java.util.List;
 
 import model.direction.Direction;
-import model.entity.EntityTypeNameEnum;
 import model.entity.cell.AbstractCell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.action.ActionsManipulation;
@@ -17,34 +16,9 @@ import model.properties.cells.CellData;
 
 public class CellStandardImpl extends AbstractCell implements CellStandard {
 
-    public CellStandardImpl(final int x, final int y, final Direction direction, final int energy, final int mineral,
-            final CellData cellData, final ActionsManipulation action, final GenomeManipulation genome, final int generation) {
-        super(x, y);
-        this.direction = direction;
-        this.energy = energy;
-        this.mineral = mineral;
-        this.cellData = cellData;
-        this.actions = action;
-        this.age = new AgeImpl(this.cellData.getMaxAge());
-        this.genome = genome;
-        this.active = true;
-        history = new HistoryImpl(generation);
-    }
 
-    private boolean active = true;
+
     private final CellData cellData;
-    /**
-     * the direction of the cell.
-     */
-    private Direction direction;
-    /**
-     * the energy of the cell.
-     */
-    private int energy;
-    /**
-     * the mineral of the cell.
-     */
-    private int mineral;
     /**
      * the age of the cell.
      */
@@ -64,6 +38,33 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * 
      */
     private final HistoryManipulation history;
+    /**
+     * the direction of the cell.
+     */
+    private Direction direction;
+    /**
+     * the energy of the cell.
+     */
+    private int energy;
+    /**
+     * the mineral of the cell.
+     */
+    private int mineral;
+    private boolean active = true;
+
+    public CellStandardImpl(final int x, final int y, final Direction direction, final int energy, final int mineral,
+            final CellData cellData, final ActionsManipulation action, final GenomeManipulation genome, final int generation) {
+        super(x, y);
+        this.direction = direction;
+        this.energy = energy;
+        this.mineral = mineral;
+        this.cellData = cellData;
+        this.actions = action;
+        this.age = new AgeImpl(this.cellData.getMaxAge());
+        this.genome = genome;
+        this.active = true;
+        history = new HistoryImpl(generation);
+    }
 
     @Override
     public final void setX(final int x) {

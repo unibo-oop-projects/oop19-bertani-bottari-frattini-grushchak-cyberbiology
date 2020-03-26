@@ -29,6 +29,7 @@ public class ActionsImpl implements ActionsManipulation {
                 .setMineral(cell.getMineral())
                 .setGenome(cell.getGenome())
                 .setActions(cell.getAction())
+                .setGeneration(cell.getGeneration() + 1)
                 .build();
     }
 
