@@ -14,7 +14,6 @@ import model.entity.cell.standard.CellStandard;
  *
  */
 public abstract class FilterImpl implements Filter {
-    private float hue = DataProgramImpl.getHueColor();
 
     @Override
     public final Color getColor(final Optional<Entity> square) {
@@ -26,10 +25,6 @@ public abstract class FilterImpl implements Filter {
        }
         return color;
 
-    }
-
-    protected final float getHue() {
-        return hue;
     }
 
     protected final Color colorEntity(final Entity entity) {
