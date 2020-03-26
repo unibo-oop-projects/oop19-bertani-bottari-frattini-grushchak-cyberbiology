@@ -2,6 +2,7 @@ package model.genome.genes;
 
 import java.util.Random;
 import model.entity.cell.standard.CellStandard;
+import model.genome.genes.steps.GenomeStepEnum;
 
 
 /**
@@ -10,6 +11,7 @@ import model.entity.cell.standard.CellStandard;
  *
  */
 public class MutationGene extends AbstractGeneDescription {
+    private static final float PROBABILITY_GENOME_SIZE_CHANGE = 0.2f;
     private final Random rand = new Random();
     private final float mutatioinRate;
 
@@ -24,9 +26,19 @@ public class MutationGene extends AbstractGeneDescription {
     @Override
     public final void launch(final CellStandard cell) {
         if (Math.random() < this.mutatioinRate) {
-            final int position = rand.nextInt(cell.getNumberOfGenes());
-            final int newGeneIndex = rand.nextInt(cell.getGenome().size());
-            cell.mutateGene(position, newGeneIndex);
+            if (Math.random() < PROBABILITY_GENOME_SIZE_CHANGE) {
+                //with the big genome will be big change.
+                final int numNewGenes = rand.nextInt((int) Math.round(Math.sqrt((float) cell.getGenome().size()))) + 1;
+                try {
+                    cell.changeSideLength(Math.random() < 0.5F ? numNewGenes : -numNewGenes);
+                } catch (IndexOutOfBoundsException e) {
+                   //do nothing
+                }
+            } else {
+                final int position = rand.nextInt(cell.getNumberOfGenes());
+                final int newGeneIndex = rand.nextInt(cell.getGenome().size());
+                cell.mutateGene(position, newGeneIndex);
+            }
         }
     }
 
