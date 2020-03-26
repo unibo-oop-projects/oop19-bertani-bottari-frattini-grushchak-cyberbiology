@@ -103,15 +103,14 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
 
     private JPanel getSquare() {
         JPanel square = new JPanel();
+        square.setPreferredSize(new Dimension(sizeSquare, sizeSquare));
         square.setBackground(ColorProgram.BACKGROUND_COLOR.getColor());
-        square.setSize(new Dimension(sizeSquare, sizeSquare));
         return square;
     }
 
     private JPanel grid() {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(height, width));
-        panel.setPreferredSize(size);
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 final JPanel square = getSquare();
