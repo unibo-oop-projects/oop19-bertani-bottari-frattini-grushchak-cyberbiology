@@ -16,15 +16,15 @@ public class CellInfosImp implements CellInfos {
     /**
      * number of cells used to get medium values.
      */
-    private int counter = this.setCounter();
+    private int counter;
 
     CellInfosImp(final WorldImp world) {
         this.world = world;
+        this.counter = this.setCounter();
     }
 
     private int setCounter() {
-        long counter = 
-                world.getMap().values().stream()
+        return (int) this.world.getMap().values().stream()
                 .map(m -> m.getEntity())
                 .filter(f -> f.isPresent())
                 .map(m -> m.get())
@@ -34,7 +34,6 @@ public class CellInfosImp implements CellInfos {
                 .map(m -> cast.cellStandardCast(m))
                 .filter(f -> f.isActive())
                 .count();
-        return (int) counter;
     }
 
     @Override
