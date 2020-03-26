@@ -44,7 +44,7 @@ public class FileSetImpl implements FileSet {
             dstream.writeInt(worldWSize);
             dstream.writeInt(upDateview);
             dstream.writeInt(filterValue);
-            switch(mod) {
+            switch (mod) {
                 case RANDOMS_GENOME_CELLS: dstream.writeInt(0);
                 case SINGLE_PHOTOSYNTHESIS_CELL: dstream.writeInt(1);
             }

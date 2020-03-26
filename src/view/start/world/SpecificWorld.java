@@ -76,7 +76,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         contNGenes.setText(" " + worldInfo.getMediumNumberofGenes());
         contEnAlt.setText(" " + worldInfo.getMediumPercAltruismEnergy() + "%");
         contEnCar.setText(" " + worldInfo.getMediumPercEatingEnergies() + "%");
-        contEnergy.setText(" " + worldInfo.getMediumPercMineralEnergy() + "%");
+        contEnMin.setText(" " + worldInfo.getMediumPercMineralEnergy() + "%");
         contEnPh.setText(" " + worldInfo.getMediumPercPhotosyntesisEnergy() + "%");
     }
 

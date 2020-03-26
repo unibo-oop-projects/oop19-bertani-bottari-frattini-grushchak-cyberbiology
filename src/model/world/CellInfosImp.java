@@ -76,6 +76,9 @@ public class CellInfosImp implements CellInfos {
             this.total = Math.addExact(this.total, c.getTotalEnergyGained());
         });
 
+        if (this.total == 0) {
+            return 0;
+    }
         return (this.partial * 100) / this.total;
     }
 
@@ -95,10 +98,13 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.isActive())
         .filter(c -> c.getTotalEnergyGained() !=  0)
         .forEach(c -> {
-            this.total = Math.addExact(this.total, c.getSpecificEnergyGained(EnergyTypeEnum.PHOTOSYNTHESIS));
+            this.total = Math.addExact(this.total, c.getTotalEnergyGained());
             this.partial = Math.addExact(this.partial, c.getSpecificEnergyGained(EnergyTypeEnum.PHOTOSYNTHESIS));
         });
 
+        if (this.total == 0) {
+            return 0;
+        }
         return (this.partial * 100) / this.total;
     }
 
@@ -116,12 +122,15 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
-        .filter(c -> c.getTotalEnergyGained() !=  0)
+        .filter(c -> c.getTotalEnergyGained() != 0)
         .forEach(c -> {
             this.total = Math.addExact(this.total, c.getTotalEnergyGained());
             this.partial = Math.addExact(this.partial, c.getSpecificEnergyGained(EnergyTypeEnum.CONVERTING_MINERAL));
         });
 
+        if (this.total == 0) {
+            return 0;
+        }
         return (this.partial * 100) / this.total;
     }
 
@@ -139,12 +148,15 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
-        .filter(c -> c.getTotalEnergyGained() !=  0)
+        .filter(c -> c.getTotalEnergyGained() != 0)
         .forEach(c -> {
             this.partial = Math.addExact(this.partial, c.getSpecificEnergyGained(EnergyTypeEnum.ALTRUISM));
             this.total = Math.addExact(this.total, c.getTotalEnergyGained());
         });
 
+        if (this.total == 0) {
+            return 0;
+        }
         return (this.partial * 100) / this.total;
     }
 
