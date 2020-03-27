@@ -24,14 +24,15 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     private static final long serialVersionUID = 745320494116267779L;
     private final Map<String, JLabel> labels = initMap();
     private final CellInfos worldInfo;
+    private final JPanel panel = new JPanel();
     private JLabel contUpdateFrame = new JLabel();
     private JLabel contCellAlive = new JLabel();
     private JLabel contCellDeath = new JLabel();
     private JLabel contDay = new JLabel();
     private JLabel contAge = new JLabel();
     private JLabel contEnergy = new JLabel();
-    /*private JLabel contNGenes = new JLabel();
-    private JLabel contEnAlt = new JLabel();
+    private JLabel contNGenes = new JLabel();
+    /*private JLabel contEnAlt = new JLabel();
     private JLabel contEnCar = new JLabel();
     private JLabel contEnMin = new JLabel();
     private JLabel contEnPh = new JLabel();*/
@@ -42,18 +43,16 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
      */
     public SpecificWorld(final CellInfos worldInfo) {
         this.worldInfo = worldInfo;
-        JPanel panel = new JPanel();
+        panel.setBorder(new TitledBorder(Language.getkeyofbundle("Specific")));
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Specific"));
         panel.setPreferredSize(DimensionComponent.SPECIFIC_DISPLAY.getDimension());
-        panel.setBorder(titleBorder);
         panel.add(addCont(labels.get("CountUpDate"), contUpdateFrame));
         panel.add(addCont(labels.get("CountDay"), contDay));
         panel.add(addCont(labels.get("CountCellAlive"), contCellAlive));
         panel.add(addCont(labels.get("CountCellDeath"), contCellDeath));
         panel.add(addCont(labels.get("AgeMedium"), contAge));
-        /*panel.add(addCont(labels.get("NGenesMedium"), contNGenes));
-        panel.add(addCont(labels.get("EnergyAltr"), contEnAlt));
+        panel.add(addCont(labels.get("NGenesMedium"), contNGenes));
+        /*panel.add(addCont(labels.get("EnergyAltr"), contEnAlt));
         panel.add(addCont(labels.get("EnergyCarn"), contEnCar));
         panel.add(addCont(labels.get("EnergyMin"), contEnMin));
         panel.add(addCont(labels.get("EnergyPhot"), contEnPh));*/
@@ -73,8 +72,8 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         contCellDeath.setText(" " + worldInfo.getDeadCellsNumber());
         contAge.setText(" " + worldInfo.getMediumAge());
         contEnergy.setText(" " + worldInfo.getMediumTotalEnergy());
-        /*contNGenes.setText(" " + worldInfo.getMediumNumberofGenes());
-        contEnAlt.setText(" " + worldInfo.getMediumPercAltruismEnergy() + "%");
+        contNGenes.setText(" " + worldInfo.getMediumNumberofGenes());
+        /*contEnAlt.setText(" " + worldInfo.getMediumPercAltruismEnergy() + "%");
         contEnCar.setText(" " + worldInfo.getMediumPercEatingEnergies() + "%");
         contEnMin.setText(" " + worldInfo.getMediumPercMineralEnergy() + "%");
         contEnPh.setText(" " + worldInfo.getMediumPercPhotosyntesisEnergy() + "%");*/
@@ -82,6 +81,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
 
     @Override
     public final void updateElem() {
+        panel.setBorder(new TitledBorder(Language.getkeyofbundle("Specific")));
         labels.entrySet().stream()
         .parallel()
         .forEach(l -> l.getValue().setText(Language.getkeyofbundle(l.getKey())));
@@ -107,7 +107,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         map.put("EnergyMedium", new JLabel(Language.getkeyofbundle("EnergyMedium")));
         map.put("AgeMedium", new JLabel(Language.getkeyofbundle("AgeMedium")));
         map.put("EnergyMedium", new JLabel(Language.getkeyofbundle("EnergyMedium")));
-        //map.put("NGenesMedium", new JLabel(Language.getkeyofbundle("NGenesMedium")));
+        map.put("NGenesMedium", new JLabel(Language.getkeyofbundle("NGenesMedium")));
         //map.put("EnergyAltr", new JLabel(Language.getkeyofbundle("EnergyAltr")));
         //map.put("EnergyCarn", new JLabel(Language.getkeyofbundle("EnergyCarn")));
         //map.put("EnergyMin", new JLabel(Language.getkeyofbundle("EnergyMin")));
