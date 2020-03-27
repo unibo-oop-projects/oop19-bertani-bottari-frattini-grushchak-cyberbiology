@@ -42,7 +42,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     @SuppressWarnings("unchecked")
     private final DefaultDataContainer<Integer> maxAgeData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.MAX_AGE.getData();
     @SuppressWarnings("unchecked")
-    private final DefaultDataContainer<Integer> sizeGenData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData();
+    private final DefaultDataContainer<Integer> sizeGenData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.GENOME_SIZE.getData();
 
     private AddElem menuDesc = new AddMenuDescriptrion();
     private AddElemValue<Modality> modProgram = new AddModality();
