@@ -97,10 +97,10 @@ public class CellInfo extends JFrame implements AddElem {
         panel.add(new JLabel(Language.getkeyofbundle("CellEnergy") + cell.getEnergy()));
         panel.add(new JLabel(Language.getkeyofbundle("CellNGenes") + cell.getNumberOfGenes()));
         panel.add(new JLabel(Language.getkeyofbundle("CellNutr")));
-        panel.add(new JLabel(Language.getkeyofbundle("CellCarn") + percEnergy(cell, EnergyTypeEnum.EATING) + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellAltr") + percEnergy(cell, EnergyTypeEnum.ALTRUISM) + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellMineral") + percEnergy(cell, EnergyTypeEnum.CONVERTING_MINERAL) + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellPhotos") + percEnergy(cell, EnergyTypeEnum.PHOTOSYNTHESIS) + "%"));
+        panel.add(new JLabel(Language.getkeyofbundle("CellCarn") + percEnergy(cell, EnergyTypeEnum.EATING) * 100 + "%"));
+        panel.add(new JLabel(Language.getkeyofbundle("CellAltr") + percEnergy(cell, EnergyTypeEnum.ALTRUISM) * 100 + "%"));
+        panel.add(new JLabel(Language.getkeyofbundle("CellMineral") + percEnergy(cell, EnergyTypeEnum.CONVERTING_MINERAL) * 100 + "%"));
+        panel.add(new JLabel(Language.getkeyofbundle("CellPhotos") + percEnergy(cell, EnergyTypeEnum.PHOTOSYNTHESIS) * 100 + "%"));
     }
 
     private float percEnergy(final CellStandard cell, final EnergyTypeEnum nutrition) {
