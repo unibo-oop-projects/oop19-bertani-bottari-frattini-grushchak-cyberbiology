@@ -1,5 +1,7 @@
 package view.start.world;
 
+import java.awt.Color;
+
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -24,6 +26,7 @@ public class SecondCulumn extends JPanel implements AddElem {
      */
     public SecondCulumn(final AddElemValue<JLabel> clockPanel, final AddElem specific) {
         JPanel panel = new JPanel();
+        panel.setBackground(Color.BLUE);
         JPanel stoppanel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(clockPanel.getElem());
