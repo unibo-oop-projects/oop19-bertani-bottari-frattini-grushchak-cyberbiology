@@ -61,7 +61,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the color control button.
      */
-    SPECIFIC_DISPLAY(8, 2),
+    SPECIFIC_DISPLAY(8, 1.5),
     /**
      * Contains the width and height value of the World frame.
      */
