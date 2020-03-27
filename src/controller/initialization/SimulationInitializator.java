@@ -52,7 +52,7 @@ public class SimulationInitializator {
                                 .setGenomeSize(DataProgramImpl.getSizeGenoma())
                                 .build();
 
-        new WorldInitialization(world, new CellCreatorImpl(cellData), Modality.RANDOMS_GENOME_CELLS);
+        new WorldInitialization(world, new CellCreatorImpl(cellData), DataProgramImpl.getModProg());
         new Thread(new Start(world)).start();
     }
 

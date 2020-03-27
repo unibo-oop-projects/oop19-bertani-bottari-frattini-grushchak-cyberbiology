@@ -30,11 +30,11 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     private JLabel contDay = new JLabel();
     private JLabel contAge = new JLabel();
     private JLabel contEnergy = new JLabel();
-    private JLabel contNGenes = new JLabel();
+    /*private JLabel contNGenes = new JLabel();
     private JLabel contEnAlt = new JLabel();
     private JLabel contEnCar = new JLabel();
     private JLabel contEnMin = new JLabel();
-    private JLabel contEnPh = new JLabel();
+    private JLabel contEnPh = new JLabel();*/
 
     /**
      * Builder that generates a JPanel and adds the strings and values that you want to display in the specifications.
@@ -51,12 +51,12 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         panel.add(addCont(labels.get("CountDay"), contDay));
         panel.add(addCont(labels.get("CountCellAlive"), contCellAlive));
         panel.add(addCont(labels.get("CountCellDeath"), contCellDeath));
-        panel.add(addCont(labels.get("AgeMedium"), contCellAlive));
-        panel.add(addCont(labels.get("NGenesMedium"), contNGenes));
+        panel.add(addCont(labels.get("AgeMedium"), contAge));
+        /*panel.add(addCont(labels.get("NGenesMedium"), contNGenes));
         panel.add(addCont(labels.get("EnergyAltr"), contEnAlt));
         panel.add(addCont(labels.get("EnergyCarn"), contEnCar));
         panel.add(addCont(labels.get("EnergyMin"), contEnMin));
-        panel.add(addCont(labels.get("EnergyPhot"), contEnPh));
+        panel.add(addCont(labels.get("EnergyPhot"), contEnPh));*/
         this.add(panel);
     }
 
@@ -68,16 +68,16 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     @Override
     public final void updateSpecific(final int contUpdateWorld, final int contDayVal) {
         contUpdateFrame.setText(" " + (contUpdateWorld - 1));
-        contCellAlive.setText(" " + worldInfo.getDeadCellsNumber());
-        contCellDeath.setText(" " + worldInfo.getAliveCellsNumber());
         contDay.setText(" " + contDayVal);
+        contCellAlive.setText(" " + worldInfo.getAliveCellsNumber());
+        contCellDeath.setText(" " + worldInfo.getDeadCellsNumber());
         contAge.setText(" " + worldInfo.getMediumAge());
         contEnergy.setText(" " + worldInfo.getMediumTotalEnergy());
-        contNGenes.setText(" " + worldInfo.getMediumNumberofGenes());
+        /*contNGenes.setText(" " + worldInfo.getMediumNumberofGenes());
         contEnAlt.setText(" " + worldInfo.getMediumPercAltruismEnergy() + "%");
         contEnCar.setText(" " + worldInfo.getMediumPercEatingEnergies() + "%");
         contEnMin.setText(" " + worldInfo.getMediumPercMineralEnergy() + "%");
-        contEnPh.setText(" " + worldInfo.getMediumPercPhotosyntesisEnergy() + "%");
+        contEnPh.setText(" " + worldInfo.getMediumPercPhotosyntesisEnergy() + "%");*/
     }
 
     @Override
@@ -105,11 +105,11 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         map.put("EnergyMedium", new JLabel(Language.getkeyofbundle("EnergyMedium")));
         map.put("AgeMedium", new JLabel(Language.getkeyofbundle("AgeMedium")));
         map.put("EnergyMedium", new JLabel(Language.getkeyofbundle("EnergyMedium")));
-        map.put("NGenesMedium", new JLabel(Language.getkeyofbundle("NGenesMedium")));
-        map.put("EnergyAltr", new JLabel(Language.getkeyofbundle("EnergyAltr")));
-        map.put("EnergyCarn", new JLabel(Language.getkeyofbundle("EnergyCarn")));
-        map.put("EnergyMin", new JLabel(Language.getkeyofbundle("EnergyMin")));
-        map.put("EnergyPhot", new JLabel(Language.getkeyofbundle("EnergyPhot")));
+        //map.put("NGenesMedium", new JLabel(Language.getkeyofbundle("NGenesMedium")));
+        //map.put("EnergyAltr", new JLabel(Language.getkeyofbundle("EnergyAltr")));
+        //map.put("EnergyCarn", new JLabel(Language.getkeyofbundle("EnergyCarn")));
+        //map.put("EnergyMin", new JLabel(Language.getkeyofbundle("EnergyMin")));
+        //map.put("EnergyPhot", new JLabel(Language.getkeyofbundle("EnergyPhot")));
         return map;
     }
 }
