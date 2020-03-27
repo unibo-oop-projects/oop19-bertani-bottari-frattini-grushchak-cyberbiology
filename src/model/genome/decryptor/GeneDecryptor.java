@@ -1,5 +1,6 @@
 package model.genome.decryptor;
 
+import model.genome.factory.GenesEnum;
 import model.genome.genes.Gene;
 
 /**
@@ -29,6 +30,11 @@ public interface GeneDecryptor {
      * @return index of given gene. If the gene has some indexes then first finded will be returned.
      * @throws IllegalArgumentException if the gene has not an index.
      */
-    int getIndexOfGene(Gene gene);
-    
+    int getIndexOfGene(GenesEnum gene);
+
+    /**
+     * @param geneEnum an enum that correspond to an gene.
+     * @return a gene that correspond  to the input enum.
+     */
+    Gene getGeneOfEnum(GenesEnum geneEnum);
 }

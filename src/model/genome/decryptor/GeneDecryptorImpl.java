@@ -23,12 +23,14 @@ public class GeneDecryptorImpl implements GeneDecryptor {
      * A genome map from an index to the correspond gene.
      */
     private final Map<Integer, Gene> genomeMap;
+    private final GenesTable genesTable;
 
     /**
      * @param numberOfGenes the number of possible genes.
      * @param table that can give access to genes.
      */
     public GeneDecryptorImpl(final int numberOfGenes, final GenesTable table) {
+        this.genesTable = table;
         this.genomeMap = new InitializeGenomeMap(numberOfGenes, table).createMap();
     }
 
@@ -45,11 +47,19 @@ public class GeneDecryptorImpl implements GeneDecryptor {
 
     // this method can be useful for creating a first cell
     @Override
-    public final int getIndexOfGene(final Gene gene) {
-        final Optional<Integer> index = genomeMap.entrySet().stream().filter(f -> f.getValue().equals(gene))
-                .map(m -> m.getKey()).findFirst();
+    public final int getIndexOfGene(final GenesEnum geneEnum) {
+        final Optional<Integer> index = genomeMap.entrySet()
+                                        .stream()
+                                        .filter(f -> f.getValue().equals(getGeneOfEnum(geneEnum)))
+                                        .map(m -> m.getKey())
+                                        .findFirst();
         check(index.isEmpty());
         return index.get();
+    }
+
+    @Override
+    public final Gene getGeneOfEnum(final GenesEnum geneEnum) {
+        return this.genesTable.getGene(geneEnum);
     }
 
     private void check(final boolean exception) {
@@ -89,10 +99,10 @@ public class GeneDecryptorImpl implements GeneDecryptor {
             final List<GenesEnum> enums = new LinkedList<>(Arrays.asList(GenesEnum.values()));
 
             //make some genes to appear more frequently.
+            enums.add(GenesEnum.ATTACK_ALL);
             for (int i = 0; i < 2; i++) {
                 enums.add(GenesEnum.LOOK_AHEAD);
                 enums.add(GenesEnum.TURN_FROM_CURRENT_DIRECTION);
-                enums.add(GenesEnum.ATTACK_ALL);
                 enums.add(GenesEnum.MOVEMENT);
             }
 
@@ -114,4 +124,5 @@ public class GeneDecryptorImpl implements GeneDecryptor {
         }
 
     }
+
 }

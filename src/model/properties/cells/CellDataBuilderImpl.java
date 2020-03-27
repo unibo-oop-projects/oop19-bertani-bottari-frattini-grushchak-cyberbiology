@@ -13,7 +13,6 @@ import model.properties.utilities.NumbersComparator;
  */
 public class CellDataBuilderImpl implements CellDataBuilder {
     private final GeneDecryptor geneDecryptor;
-    private final GenesTable genesTable; 
     private int turnCost;
     private int genomeSize;
     private int maxEnergy;
@@ -25,11 +24,9 @@ public class CellDataBuilderImpl implements CellDataBuilder {
 
     /**
      * @param decryptor used for read the cell's genome.
-     * @param genesTable contains created genes.
      */
-    public CellDataBuilderImpl(final GeneDecryptor decryptor, final GenesTable genesTable) {
+    public CellDataBuilderImpl(final GeneDecryptor decryptor) {
         this.geneDecryptor = decryptor;
-        this.genesTable = genesTable;
 
         this.turnCost = CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue().intValue();
         this.genomeSize = CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue().intValue();
@@ -100,7 +97,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     public final CellDataBuilder setNumberOfGenes(final int number) {
         controlIsBuilt();
         checkLimits(number, CellsDefaultDataEnum.NUMBER_GENE_TYPES);
-        if((number % CellsDefaultDataEnum.GENE_TYPES_MULTIPLE != 0)) {
+        if ((number % CellsDefaultDataEnum.GENE_TYPES_MULTIPLE != 0)) {
             throw new IllegalArgumentException("The number of genes must be multple of " + CellsDefaultDataEnum.GENE_TYPES_MULTIPLE);
         }
         this.numberOfGenes = number;
@@ -148,12 +145,6 @@ public class CellDataBuilderImpl implements CellDataBuilder {
             public int getNumberOfGenes() {
                 return numberOfGenes;
             }
-
-            @Override
-            public GenesTable getGenesTable() {
-                return genesTable;
-            }
-
         };
     }
 

@@ -48,10 +48,4 @@ public interface CellData {
      * @return a multiple of 8.
      */
     int getNumberOfGenes();
-
-    /**
-     * @return a {@link GenesTable}.
-     */
-    GenesTable getGenesTable();
-
 }

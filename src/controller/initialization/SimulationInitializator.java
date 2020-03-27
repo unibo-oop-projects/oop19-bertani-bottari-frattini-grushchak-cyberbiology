@@ -46,7 +46,7 @@ public class SimulationInitializator {
                 CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue(),
                 genesTable);
 
-        final CellDataBuilder cellDataBuilder = new CellDataBuilderImpl(decryptor, genesTable);
+        final CellDataBuilder cellDataBuilder = new CellDataBuilderImpl(decryptor);
         final CellData cellData = cellDataBuilder
                                 .setMaxAge(DataProgramImpl.getMaxAge())
                                 .setGenomeSize(DataProgramImpl.getSizeGenoma())

@@ -25,16 +25,16 @@ public class CellCreatorImpl implements CellCreator {
         this.cellData = cellData;
         this.firstCell = new CellStandardBuilderImpl(cellData);
         this.rand = new Random();
-        this.action = new ActionsImpl((cellData.getGenesTable().getGene(GenesEnum.DEATH)),
-                        (cellData.getGenesTable().getGene(GenesEnum.REPRODUCTION)),
-                        (cellData.getGenesTable().getGene(GenesEnum.MINERALS_ABSORPTION)));
+        this.action = new ActionsImpl((cellData.getGeneDecryptor().getGeneOfEnum(GenesEnum.DEATH)),
+                        (cellData.getGeneDecryptor().getGeneOfEnum(GenesEnum.REPRODUCTION)),
+                        (cellData.getGeneDecryptor().getGeneOfEnum(GenesEnum.MINERALS_ABSORPTION)));
     }
 
 
     private List<Integer> createAllPhotosyntesisGenoma() {
         List<Integer> list = new CircularLinkedList<Integer>();
         for (int i = 0; i < this.cellData.getGenomeSize(); i++) {
-            list.add(this.cellData.getGeneDecryptor().getIndexOfGene(this.cellData.getGenesTable().getGene(GenesEnum.PHOTOSYNTHESIS)));
+            list.add(this.cellData.getGeneDecryptor().getIndexOfGene(GenesEnum.PHOTOSYNTHESIS));
         }
         return list;
     }

@@ -35,7 +35,7 @@ public class TestCellData {
         final GenesFactory factory = new GenesFactoryImpl(genesData);
         final GenesTable table = new GenesTableImpl(factory);
         final GeneDecryptor decryptor = new GeneDecryptorImpl(NUM_GENES, table);
-        this.builder =  new CellDataBuilderImpl(decryptor, table);
+        this.builder =  new CellDataBuilderImpl(decryptor);
     }
 
     /**

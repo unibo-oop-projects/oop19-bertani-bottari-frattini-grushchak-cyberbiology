@@ -1,3 +1,4 @@
+
 package model.properties.cells;
 
 //The imported class utilized by the documentation references
