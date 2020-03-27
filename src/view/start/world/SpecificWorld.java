@@ -82,7 +82,9 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
 
     @Override
     public final void updateElem() {
-        labels.forEach((s, jl) -> jl.setText(Language.getkeyofbundle(s)));
+        labels.entrySet().stream()
+        .parallel()
+        .forEach(l -> l.getValue().setText(Language.getkeyofbundle(l.getKey())));
     }
 
 

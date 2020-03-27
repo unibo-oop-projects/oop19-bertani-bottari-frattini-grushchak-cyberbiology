@@ -37,7 +37,6 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private final int height =  DataProgramImpl.getWorldHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
-    private final Dimension size = new Dimension(sizeSquare * width, sizeSquare * height);
     private World world;
     private Filter filter = null;
     private Filter temfilter = null;
@@ -67,7 +66,9 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
         if (filter != temfilter) {
             filter = temfilter;
         }
-        squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(world.getSquare(pos.getX(), pos.getY()).getEntity())));
+        squares.entrySet().stream()
+        .parallel()
+        .forEach(s -> s.getKey().setBackground(filter.getColor(world.getSquare(s.getValue().getX(), s.getValue().getY()).getEntity())));
     }
 
     @Override
@@ -82,8 +83,9 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
 
     @Override
     public final void enablePressCells() {
-        squares.forEach((sq, p) -> {
-            sq.addMouseListener(new MouseAdapter() { 
+        squares.keySet().stream().parallel()
+        .forEach(s -> {
+            s.addMouseListener(new MouseAdapter() { 
                 public  void mousePressed(final MouseEvent me) {
                     Pair<Integer, Integer> pos = squares.get(me.getSource());
                     new CellInfo(world.getSquare(pos.getX(), pos.getY())).getElem();

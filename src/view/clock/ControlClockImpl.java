@@ -20,7 +20,7 @@ public class ControlClockImpl implements ControlClock {
     private UpdateWorld viewWorld;
     private AddElemValue<Boolean> stop;
     private UpdateSpecific specific;
-    private static final int MILLS_PAUSE = 20;
+    private static final int MILLS_PAUSE = 50;
 
     public ControlClockImpl(final ApplicationFrame mainFrame) {
         this.stop = mainFrame.getButton();
