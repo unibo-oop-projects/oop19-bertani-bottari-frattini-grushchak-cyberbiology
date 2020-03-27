@@ -13,14 +13,20 @@ import model.entity.cell.standard.action.ActionsManipulation;
 import model.entity.cell.standard.genome.CircularLinkedList;
 import model.genome.factory.GenesEnum;
 import model.properties.cells.CellData;
-
+/**
+ * impl to create any sort of specific cell to lounch at the start of the program.
+ */
 public class CellCreatorImpl implements CellCreator {
 
     private final CellStandardBuilder firstCell;
     private final Random rand;
     private final ActionsManipulation action;
     private final CellData cellData;
-
+    /**
+     * a classic constructor.
+     * @param cellData
+     * the data of the future cell of the world, more info in @CellData.
+     */
     public CellCreatorImpl(final CellData cellData) {
         this.cellData = cellData;
         this.firstCell = new CellStandardBuilderImpl(cellData);

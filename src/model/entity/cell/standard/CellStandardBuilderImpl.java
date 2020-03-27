@@ -45,7 +45,11 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
     private ActionsManipulation actions;
     private final CellData cellData;
     private int generation;
-
+    /**
+     * a classic and simple constructor.
+     * @param cellData
+     * the data to create the cell.
+     */
     public CellStandardBuilderImpl(final CellData cellData) {
         this.cellData = cellData;
     }
