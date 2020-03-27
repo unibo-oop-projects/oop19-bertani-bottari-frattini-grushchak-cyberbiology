@@ -71,7 +71,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         this.setIconImage(Icon.SETTING.getIcon().getImage());
         this.setTitle(Language.getkeyofbundle("TitleMenu"));
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension());
+        this.pack();
+        this.setSize(DimensionComponent.DATA_MENU_FRAME.getDimension().width, this.getHeight());
         this.setLocationRelativeTo(null);
         this.addElem();
     }
