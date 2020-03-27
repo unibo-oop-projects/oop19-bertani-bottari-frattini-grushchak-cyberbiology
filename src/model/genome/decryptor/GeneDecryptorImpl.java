@@ -31,7 +31,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
      */
     public GeneDecryptorImpl(final int numberOfGenes, final GenesTable table) {
         this.genesTable = table;
-        this.genomeMap = new InitializeGenomeMap(numberOfGenes, table).createMap();
+        this.genomeMap = new InitializeGenomeMap(numberOfGenes).createMap();
     }
 
     @Override
@@ -74,7 +74,6 @@ public class GeneDecryptorImpl implements GeneDecryptor {
      *
      */
    private final class InitializeGenomeMap {
-        private final GenesTable table;
         // The list with all possible indexes
         private final List<Integer> indexes;
         private final Random random = new Random();
@@ -83,8 +82,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
          * @param numberOfGenes the number of possible genes.
          * @param table that can give access to genes.
          */
-        private InitializeGenomeMap(final int numberOfGenes, final GenesTable table) {
-            this.table = table;
+        private InitializeGenomeMap(final int numberOfGenes) {
             this.indexes = Stream.iterate(0, i -> i + 1)
                             .limit(numberOfGenes)
                             .collect(Collectors.toList());
@@ -106,7 +104,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
                 enums.add(GenesEnum.MOVEMENT);
             }
 
-            return this.table.getGenesList(enums)
+            return genesTable.getGenesList(enums)
                             .stream()
                             .collect(Collectors.toMap(l -> getIndex(), g -> g));
         }
