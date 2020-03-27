@@ -15,7 +15,12 @@ import model.entity.cell.standard.age.Age;
 import model.entity.cell.standard.genome.Genome;
 import model.entity.cell.standard.history.History;
 import model.entity.cell.standard.obtainable.Obtainable;
-
+/**
+ * 
+ * core interface for cell standard methods.
+ * if u dont see a method, try in extended interfaces.
+ *
+ */
 public interface CellStandard extends Cell, Genome, Age, Action, Obtainable, History {
 
     /**

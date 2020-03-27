@@ -21,11 +21,11 @@ public enum CellsDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains integer values of the minimum, maximum and default number of maximum age of a cell.
      */
-    MAX_AGE(new DefaultDataContainerImpl<Integer>(500, 10000, 3000)),
+    MAX_AGE(new DefaultDataContainerImpl<Integer>(1000, 10000, 5000)),
     /**
      * Contains integer values of the minimum, maximum and default number of initial cell genome size.
      */
-    GENOME_SIZE(new DefaultDataContainerImpl<Integer>(5, 80, 30)),
+    GENOME_SIZE(new DefaultDataContainerImpl<Integer>(5, 50, 30)),
     /**
      * Contains integer values of the minimum, maximum and default number of different types of genes.
      */

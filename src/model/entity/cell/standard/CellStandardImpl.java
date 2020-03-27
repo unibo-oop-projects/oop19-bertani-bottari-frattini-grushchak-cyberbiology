@@ -54,7 +54,26 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      */
     private int mineral;
     private boolean active = true;
-
+    /**
+     * 
+     * @param x
+     * place in the world
+     * @param y
+     * place in the world
+     * @param direction
+     * @param energy
+     * the energy of the start
+     * @param mineral
+     * the minerals in the start
+     * @param cellData
+     * param to create future cell
+     * @param action
+     * param to make actions
+     * @param genome
+     * the genome of the cell with gene
+     * @param generation
+     * the generation in history of the cell
+     */
     public CellStandardImpl(final int x, final int y, final Direction direction, final int energy, final int mineral,
             final CellData cellData, final ActionsManipulation action, final GenomeManipulation genome, final int generation) {
         super(x, y);

@@ -2,9 +2,17 @@ package model.entity.cell.cellDead;
 
 import model.entity.cell.AbstractCell;
 import model.entity.cell.CellTypeNameEnum;
-
+/**
+ * 
+ * a easy class to create dead cells.
+ *
+ */
 public class CellDeadImpl extends AbstractCell implements CellDead {
-
+    /**
+     * a classic constructor.
+     * @param x
+     * @param y
+     */
     public CellDeadImpl(final int x, final int y) {
         super(x, y);
     }

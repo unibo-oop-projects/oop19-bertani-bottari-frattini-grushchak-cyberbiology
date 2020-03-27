@@ -49,7 +49,6 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public ViewWorldImpl(final World world) {
         this.world = world;
         this.add(grid());
-        this.setBorder(BorderFactory.createLoweredBevelBorder());
     }
 
     @Override
@@ -66,9 +65,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
         if (filter != temfilter) {
             filter = temfilter;
         }
-        squares.entrySet().stream()
-        .parallel()
-        .forEach(s -> s.getKey().setBackground(filter.getColor(world.getSquare(s.getValue().getX(), s.getValue().getY()).getEntity())));
+        squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(world.getSquare(pos.getX(), pos.getY()).getEntity())));
     }
 
     @Override
@@ -113,6 +110,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private JPanel grid() {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(height, width));
+        panel.setBorder(BorderFactory.createLoweredBevelBorder());
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 final JPanel square = getSquare();
