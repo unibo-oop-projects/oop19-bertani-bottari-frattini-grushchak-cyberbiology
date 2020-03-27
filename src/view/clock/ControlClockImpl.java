@@ -20,7 +20,7 @@ public class ControlClockImpl implements ControlClock {
     private UpdateWorld viewWorld;
     private AddElemValue<Boolean> stop;
     private UpdateSpecific specific;
-    private static final int MILLS_PAUSE = 50;
+    private static final int MILLS_PAUSE = 100;
 
     public ControlClockImpl(final ApplicationFrame mainFrame) {
         this.stop = mainFrame.getButton();
@@ -40,12 +40,12 @@ public class ControlClockImpl implements ControlClock {
                 thisSecond = time.getIntSecond();
                 updateFrame(t.getIteration());
             }
-            t.start();
             try {
                 Thread.sleep(MILLS_PAUSE);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
+            t.start();
         }
         viewWorld.enablePressCells();
     }
