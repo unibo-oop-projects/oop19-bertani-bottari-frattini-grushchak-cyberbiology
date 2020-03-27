@@ -13,27 +13,27 @@ public enum GenesDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains integer values of the minimum, maximum and default sun energy in simulation.
      */
-    SUN_ENERGY(new DefaultDataContainerImpl<Integer>(0, 25, 15)),
+    SUN_ENERGY(new DefaultDataContainerImpl<Integer>(5, 25, 15)),
     /**
      * Contains integer values of the minimum, maximum and default number of minerals that can be
      * absorbed by cell in one turn.
      */
-    MINERALS_ABSORPTION(new DefaultDataContainerImpl<Integer>(0, 50, 50)),
+    MINERALS_ABSORPTION(new DefaultDataContainerImpl<Integer>(1, 10, 4)),
     /**
      * Contains integer values of the minimum, maximum and default number of energy that a cell
      * receives if it ate a dead cell.
      */
-    NUTRITION_OF_DEAD_CELL(new DefaultDataContainerImpl<Integer>(0, 1000, 100)),
+    NUTRITION_OF_DEAD_CELL(new DefaultDataContainerImpl<Integer>(0, 1000, 120)),
     /**
      * Contains floats values of the minimum, maximum and default sun depth that define the first (100*n)%
      * of lines of world with possibility to photosynthesis.
      */
-    SUN_PENETRATION(new DefaultDataContainerImpl<Float>(0F, 1F, 1F)),
+    SUN_PENETRATION(new DefaultDataContainerImpl<Float>(0F, 1F, 0.6F)),
     /**
      * Contains floats values of the minimum, maximum and default minerals depth that define the last
      * (100*(1-n))% of lines of the world with possibility to receive minerals.
      */
-    MINERALS_DEPTH(new DefaultDataContainerImpl<Float>(0F, 1F, 0.4F)),
+    MINERALS_DEPTH(new DefaultDataContainerImpl<Float>(0F, 1F, 0.5F)),
     /**
      * Contains floats values of the minimum, maximum and float default mutation rate.
      */
