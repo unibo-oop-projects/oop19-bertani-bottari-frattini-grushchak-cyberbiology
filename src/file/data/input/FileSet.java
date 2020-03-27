@@ -1,8 +1,5 @@
 package file.data.input;
 
-import java.awt.Component;
-import java.util.Optional;
-
 import data.Languages;
 import model.world.initialization.Modality;
 
@@ -45,7 +42,7 @@ public interface FileSet {
 
 
     void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
-             int filterValue, Modality mod, float sunPenetration, float mineralDepth, Optional<Float> hue);
+             int filterValue, Modality mod, float sunPenetration, float mineralDepth, float hue);
 
 
     void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
