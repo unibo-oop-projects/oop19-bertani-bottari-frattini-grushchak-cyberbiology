@@ -46,6 +46,9 @@ public class NutritionFilter extends FilterImpl implements Filter {
     }
 
     private int getValue(final int val, final int energyTot) {
+        System.out.println("VAL" +  val );
+        System.out.println("TOT" + energyTot);
+        System.out.println("" +  val * MAX_RANGE_COLOR / energyTot);
         return val * MAX_RANGE_COLOR / energyTot;
     }
 }
