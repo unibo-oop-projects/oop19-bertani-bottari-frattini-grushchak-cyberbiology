@@ -38,7 +38,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     @SuppressWarnings("unchecked")
     private final DefaultDataContainer<Float> sunPenetrationData = (DefaultDataContainer<Float>) GenesDefaultDataEnum.SUN_PENETRATION.getData();
     @SuppressWarnings("unchecked")
-    private final DefaultDataContainer<Float> mineralDepthData = (DefaultDataContainer<Float>) GenesDefaultDataEnum.SUN_PENETRATION.getData();
+    private final DefaultDataContainer<Float> mineralDepthData = (DefaultDataContainer<Float>) GenesDefaultDataEnum.MINERALS_DEPTH.getData();
     @SuppressWarnings("unchecked")
     private final DefaultDataContainer<Integer> maxAgeData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.MAX_AGE.getData();
     @SuppressWarnings("unchecked")
