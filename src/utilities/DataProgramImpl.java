@@ -91,8 +91,8 @@ public final class DataProgramImpl {
      * @return number of seconds each time you want to update the graphical user interface
      */
     public static int getUpDateView() {
-        if (upDateView != file.getUpDateFrame()) {
-            upDateView = file.getUpDateFrame();
+        if (upDateView != file.getUpDateView()) {
+            upDateView = file.getUpDateView();
         }
         return upDateView;
     }

@@ -23,15 +23,12 @@ public class FileSetImpl implements FileSet {
     private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.language.txt");
     private static File f; 
 
-    public FileSetImpl() {
-        f = new File(FILE_SETTINGS_URL.getFile());
-        checkFile(f);
-    }
-
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize, final int worldWSize,
             final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth,
             final float hue) {
+        f = new File(FILE_SETTINGS_URL.getFile());
+        checkFile(f);
         try (DataOutputStream dstream = new DataOutputStream(
                 new BufferedOutputStream(
                         new FileOutputStream(f)));) {
