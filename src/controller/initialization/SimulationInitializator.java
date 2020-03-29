@@ -18,7 +18,7 @@ import model.world.World;
 import model.world.WorldImp;
 import model.world.initialization.Modality;
 import model.world.initialization.WorldInitialization;
-import utilities.DataProgramImpl;
+import utilities.DataProgramUtils;
 import view.start.world.Start;
 
 /**
@@ -32,12 +32,12 @@ public class SimulationInitializator {
      * build and lunch simulation.
      */
     public SimulationInitializator() {
-        final World world = new WorldImp(DataProgramImpl.getWorldWidth(), DataProgramImpl.getWorldHeight());
+        final World world = new WorldImp(DataProgramUtils.getWorldWidth(), DataProgramUtils.getWorldHeight());
         final GenesDataBuilder genesDataBuilder = new GenesDataBuilderImpl(world);
         final GenesData genesData = genesDataBuilder
-                                .setSunEnergy(DataProgramImpl.getMaxLight())
-                                .setSunPenetration(DataProgramImpl.getSunPenetration())
-                                .setMineralsDepth(DataProgramImpl.getMineralDepth())
+                                .setSunEnergy(DataProgramUtils.getMaxLight())
+                                .setSunPenetration(DataProgramUtils.getSunPenetration())
+                                .setMineralsDepth(DataProgramUtils.getMineralDepth())
                                 .build();
         final GenesFactory genesFactory = new GenesFactoryImpl(genesData);
         final GenesTable genesTable = new GenesTableImpl(genesFactory);
@@ -48,11 +48,11 @@ public class SimulationInitializator {
 
         final CellDataBuilder cellDataBuilder = new CellDataBuilderImpl(decryptor, genesTable);
         final CellData cellData = cellDataBuilder
-                                .setMaxAge(DataProgramImpl.getMaxAge())
-                                .setGenomeSize(DataProgramImpl.getSizeGenoma())
+                                .setMaxAge(DataProgramUtils.getMaxAge())
+                                .setGenomeSize(DataProgramUtils.getSizeGenoma())
                                 .build();
 
-        new WorldInitialization(world, new CellCreatorImpl(cellData), DataProgramImpl.getModProg());
+        new WorldInitialization(world, new CellCreatorImpl(cellData), DataProgramUtils.getModProg());
         new Thread(new Start(world)).start();
     }
 

@@ -12,7 +12,7 @@ import model.world.initialization.Modality;
 /**
  * Utility class containing all the values necessary for the operation of the program entered by the user or taken for default.
  */
-public final class DataProgramImpl {
+public final class DataProgramUtils {
     private static int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
     private static int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue().intValue();
     private static int sizeGenoma = CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue().intValue();
@@ -27,7 +27,7 @@ public final class DataProgramImpl {
     private static float mineralDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getData().getDafaultValue().intValue();
     private static FileGetSetting file = new FileGetSettingImpl();
 
-    private DataProgramImpl() {
+    private DataProgramUtils() {
     }
 
     /**

@@ -3,7 +3,7 @@ package color.filter;
 import java.awt.Color;
 
 import model.entity.cell.standard.CellStandard;
-import utilities.DataProgramImpl;
+import utilities.DataProgramUtils;
 
 /**
  * Class that manages the color of standard cells according to their age. Starting with the default or user-set tone and 
@@ -12,8 +12,8 @@ import utilities.DataProgramImpl;
  */
 public class AgeFilter extends FilterImpl {
 
-    private static final int MAX_AGE = DataProgramImpl.getMaxAge();
-    private static final float HUE = DataProgramImpl.getHueColor();
+    private static final int MAX_AGE = DataProgramUtils.getMaxAge();
+    private static final float HUE = DataProgramUtils.getHueColor();
 
     /**
      * Calculates the color of the passed STANDARD_CELL as a parameter based on its age.
