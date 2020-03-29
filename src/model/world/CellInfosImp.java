@@ -22,7 +22,6 @@ public class CellInfosImp implements CellInfos {
 
     public CellInfosImp(final World world) {
         this.world = world;
-        this.counter = this.setCounter();
     }
 
     private int setCounter() {
@@ -41,6 +40,7 @@ public class CellInfosImp implements CellInfos {
     @Override
     public final int getMediumAge() {
         this.total = 0;
+        this.counter = this.setCounter();
 
         world.getMap().values().stream()
         .map(m -> m.getEntity())
@@ -163,6 +163,7 @@ public class CellInfosImp implements CellInfos {
     @Override
     public final int getMediumTotalEnergy() {
         this.total = 0;
+        this.counter = this.setCounter();
 
         world.getMap().values().stream()
         .map(m -> m.getEntity())
@@ -182,6 +183,7 @@ public class CellInfosImp implements CellInfos {
     @Override
     public final int getMediumNumberofGenes() {
         this.total = 0;
+        this.counter = this.setCounter();
 
         world.getMap().values().stream()
         .map(m -> m.getEntity())

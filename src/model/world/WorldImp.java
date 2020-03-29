@@ -257,7 +257,11 @@ public class WorldImp implements World {
     public final void putCell(final int x, final int y, final Entity cell) throws OccupedSquareException {
         if (!this.isThereAnything(x, y)) {
             this.getSquare(x, y).setEntity(Optional.of(cell));
-            WorldImp.counterAliveCells++;
+            if (WorldImp.cast.cellCast(cell) instanceof CellDead) {
+                WorldImp.counterDeadCells++;
+            } else {
+                WorldImp.counterAliveCells++;
+            }
         }   else {
             throw new OccupedSquareException("position already taken");
         }
