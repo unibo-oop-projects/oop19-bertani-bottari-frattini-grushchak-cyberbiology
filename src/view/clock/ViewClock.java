@@ -25,6 +25,9 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpDateEle
     private static final int SCALE_FONT = 5;
     private final JPanel mainpanel = new JPanel();
 
+    /**
+     * Constructor initializing the clock display.
+     */
     public ViewClock() {
         TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
         mainpanel.setBorder(titleBorder);

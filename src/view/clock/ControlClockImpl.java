@@ -8,8 +8,10 @@ import view.menu.data.setting.AddElemValue;
 import view.start.world.ApplicationFrame;
 import view.start.world.UpdateSpecific;
 import view.start.world.UpdateWorld;
+
 /**
- * Controller class that manages the world update at predetermined times and stops when the stop button is pressed.
+ * Control class that manages the update of application window elements such as world, clock, specifications, 
+ * and stops the update as soon as the stop button is pressed.
  *
  */
 public class ControlClockImpl implements ControlClock {
@@ -22,12 +24,18 @@ public class ControlClockImpl implements ControlClock {
     private UpdateSpecific specific;
     private static final int MILLS_PAUSE = 100;
 
+    /**
+     * Builder that initializes all the elements of the application window that will be to be synchronized.
+     * @param mainFrame the main application window
+     */
     public ControlClockImpl(final ApplicationFrame mainFrame) {
         this.stop = mainFrame.getButton();
         this.viewWorld = mainFrame.getWorld();
         this.clockPanel = mainFrame.getClockView();
         this.specific = mainFrame.getSpecific();
     }
+
+    @Override
     public final void start(final TurnOver t) {
         int thisSecond;
         int lastSecond = 1;
