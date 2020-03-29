@@ -1,6 +1,7 @@
 package model.world;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import static org.junit.Assert.assertEquals;
 
 import java.util.Optional;
 
@@ -10,7 +11,7 @@ import model.entity.cell.cellDead.CellDeadImpl;
 
 public class Test {
 
-    @org.junit.jupiter.api.Test
+    @org.junit.Test
     void testWorld() {
 
         World world = new WorldImp(75, 60);
