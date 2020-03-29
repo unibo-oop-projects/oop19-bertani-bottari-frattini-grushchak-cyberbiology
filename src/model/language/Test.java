@@ -1,4 +1,4 @@
-package data;
+package model.language;
 
 import static org.junit.jupiter.api.Assertions.*;
 

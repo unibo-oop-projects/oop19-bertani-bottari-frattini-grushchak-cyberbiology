@@ -12,8 +12,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import color.filter.Filters;
-import data.Language;
-import data.Languages;
+import model.language.Language;
+import model.language.Languages;
 
 /**
  * Class that implements a panel containing a ComboBox in which are set the types of color filters 

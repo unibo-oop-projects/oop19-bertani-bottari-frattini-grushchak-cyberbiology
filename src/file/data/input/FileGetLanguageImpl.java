@@ -8,7 +8,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
 
-import data.Languages;
+import model.language.Languages;
 
 /**
  * Classes that manage the loading of the language set by the user from specific files.

@@ -1,6 +1,5 @@
 package controller.initialization;
 
-import data.DataProgramImpl;
 import model.entity.cell.standard.prefabCell.CellCreatorImpl;
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
@@ -19,6 +18,7 @@ import model.world.World;
 import model.world.WorldImp;
 import model.world.initialization.Modality;
 import model.world.initialization.WorldInitialization;
+import utilities.DataProgramImpl;
 import view.start.world.Start;
 
 /**

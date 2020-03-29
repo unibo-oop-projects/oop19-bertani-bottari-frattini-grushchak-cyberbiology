@@ -8,7 +8,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import data.Language;
+import model.language.Language;
 import model.world.CellInfos;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElem;

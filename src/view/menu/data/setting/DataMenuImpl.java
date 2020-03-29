@@ -11,9 +11,9 @@ import javax.swing.plaf.basic.BasicInternalFrameTitlePane.SizeAction;
 
 import color.filter.Filters;
 import controller.initialization.SimulationInitializator;
-import data.Language;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
+import model.language.Language;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultDataEnum;

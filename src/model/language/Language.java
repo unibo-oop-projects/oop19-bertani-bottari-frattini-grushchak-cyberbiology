@@ -1,4 +1,4 @@
-package data;
+package model.language;
 
 import java.util.ResourceBundle;
 

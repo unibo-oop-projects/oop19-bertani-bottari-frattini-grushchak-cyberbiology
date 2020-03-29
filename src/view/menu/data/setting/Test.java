@@ -1,6 +1,6 @@
 package view.menu.data.setting;
 
-import data.Language;
+import model.language.Language;
 
 public class Test {
 

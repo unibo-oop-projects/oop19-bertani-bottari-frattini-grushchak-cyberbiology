@@ -7,7 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import data.Language;
+import model.language.Language;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElemValue;
 import view.start.world.UpDateElem;

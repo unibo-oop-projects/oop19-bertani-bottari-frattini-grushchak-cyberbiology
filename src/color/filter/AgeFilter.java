@@ -2,8 +2,8 @@ package color.filter;
 
 import java.awt.Color;
 
-import data.DataProgramImpl;
 import model.entity.cell.standard.CellStandard;
+import utilities.DataProgramImpl;
 
 /**
  * Class that manages the color of standard cells according to their age. Starting with the default or user-set tone and 

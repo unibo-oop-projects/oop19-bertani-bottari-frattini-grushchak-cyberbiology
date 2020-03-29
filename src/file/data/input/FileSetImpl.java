@@ -8,7 +8,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
 
-import data.Languages;
+import model.language.Languages;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import model.world.initialization.Modality;
 

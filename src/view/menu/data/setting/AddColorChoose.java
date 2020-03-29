@@ -13,7 +13,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import data.Language;
+import model.language.Language;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;

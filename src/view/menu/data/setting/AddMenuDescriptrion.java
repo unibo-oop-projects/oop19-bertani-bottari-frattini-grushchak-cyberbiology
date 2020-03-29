@@ -5,7 +5,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import data.Language;
+import model.language.Language;
 import utilities.DimensionComponent;
 
 /**

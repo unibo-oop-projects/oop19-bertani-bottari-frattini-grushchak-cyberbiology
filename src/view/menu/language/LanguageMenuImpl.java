@@ -17,9 +17,9 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JRadioButtonMenuItem;
 
-import data.Language;
-import data.LanguageSet;
-import data.Languages;
+import model.language.Language;
+import model.language.LanguageSet;
+import model.language.Languages;
 import utilities.DimensionComponent;
 import utilities.Icon;
 import view.menu.data.setting.AddElemValue;

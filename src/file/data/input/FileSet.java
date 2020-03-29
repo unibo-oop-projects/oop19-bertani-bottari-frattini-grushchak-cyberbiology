@@ -1,6 +1,6 @@
 package file.data.input;
 
-import data.Languages;
+import model.language.Languages;
 import model.world.initialization.Modality;
 
 /**

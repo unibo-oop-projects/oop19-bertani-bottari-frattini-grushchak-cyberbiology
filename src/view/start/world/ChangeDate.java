@@ -12,8 +12,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import color.filter.Filters;
-import data.Language;
-import data.Languages;
+import model.language.Language;
+import model.language.Languages;
 import utilities.DimensionComponent;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;

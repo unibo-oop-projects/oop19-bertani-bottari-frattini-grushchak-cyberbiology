@@ -1,6 +1,6 @@
 package file.data.input;
 
-import data.Languages;
+import model.language.Languages;
 
 /**
  * Interface that will be implemented classes that load from file the data inherent to the parameters set by the user.

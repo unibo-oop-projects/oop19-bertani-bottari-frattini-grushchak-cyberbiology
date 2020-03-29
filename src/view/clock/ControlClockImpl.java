@@ -3,7 +3,7 @@ package view.clock;
 import javax.swing.JLabel;
 
 import controller.TurnOver;
-import data.DataProgramImpl;
+import utilities.DataProgramImpl;
 import view.menu.data.setting.AddElemValue;
 import view.start.world.ApplicationFrame;
 import view.start.world.UpdateSpecific;
