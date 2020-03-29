@@ -6,11 +6,11 @@ import data.DataProgramImpl;
 import model.entity.cell.standard.CellStandard;
 
 /**
- * Calculates the color of a standard cell according to its age,
- * the hue is set by default or by the user.
+ * Class that manages the color of standard cells according to their energy. Starting with the default or user-set hue 
+ * and changing the saturation according to energy.
  * 
  */
-public class EnergyFilter extends FilterImpl implements Filter {
+public class EnergyFilter extends FilterImpl {
 
     private static final int MAX_ENERGY = DataProgramImpl.getMaxEnergy();
     private static final float HUE = DataProgramImpl.getHueColor();

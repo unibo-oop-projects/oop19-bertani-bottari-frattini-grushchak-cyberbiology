@@ -3,7 +3,7 @@ package color.filter;
 import java.awt.Color;
 
 /**
- * Enum contains the colors of entities belonging to the world that do not require filters.
+ * Enumeration containing the types of colors of the entities belonging to the world that do not require filters.
  *
  */
 public enum ColorProgram {
@@ -12,7 +12,7 @@ public enum ColorProgram {
      */
     BACKGROUND_COLOR(225, 225, 225),
     /**
-     * Color of dead cells, LESS LIGHT GREY OF THE BALL.
+     * Color of dead cells, GREY A LITTLE DARKER THAT THE WORLD.
      */
     CELL_DEATH_COLOR(192, 192, 192),
     /**
@@ -26,6 +26,10 @@ public enum ColorProgram {
         c = new Color(r, g, b);
     }
 
+    /**
+     * Method that returns the color of the corresponding enum.
+     * @return enum color
+     */
     public Color getColor() {
         return c;
     }

@@ -6,18 +6,18 @@ import data.DataProgramImpl;
 import model.entity.cell.standard.CellStandard;
 
 /**
- * Calculates the color of a standard cell according to its age,
- * the hue is set by default or by the user.
+ * Class that manages the color of standard cells according to their age. Starting with the default or user-set tone and 
+ * changing the brightness according to age. 
  * 
  */
-public class AgeFilter extends FilterImpl implements Filter {
+public class AgeFilter extends FilterImpl {
 
     private static final int MAX_AGE = DataProgramImpl.getMaxAge();
     private static final float HUE = DataProgramImpl.getHueColor();
 
     /**
      * Calculates the color of the passed STANDARD_CELL as a parameter based on its age.
-     * Starting from a shade chosen by the user, its brightness decreases as the cell ages.
+     * Starting from a hue chosen by the user, its brightness decreases as the cell ages.
      * LIGHT COLORS -> YOUNG CELLS
      * DARK COLORS -> OLD CELLS
      * @param cellstandard standard cell of which you want to know the color
