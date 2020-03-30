@@ -1,7 +1,8 @@
-package model.genome.genes;
+package model.genome.genes.internals;
 
 import model.direction.DirectionEnum;
 import model.entity.cell.standard.CellStandard;
+import model.genome.genes.Gene;
 import model.genome.genes.steps.GenomeStepEnum;
 
 /**
@@ -9,7 +10,7 @@ import model.genome.genes.steps.GenomeStepEnum;
  * Change direction of cell in a horizontal direction.
  *
  */
-public class HorizontallyAligningGene extends AbstractGeneDescription {
+public class HorizontallyAligningGene implements Gene {
 
     @Override
     public final void launch(final CellStandard cell) {

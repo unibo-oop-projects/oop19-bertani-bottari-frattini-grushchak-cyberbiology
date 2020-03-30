@@ -1,10 +1,11 @@
-package model.genome.genes;
+package model.genome.genes.internals;
 
 
 import model.direction.Direction;
 import model.direction.DirectionDecryptor;
 
 import model.entity.cell.standard.CellStandard;
+import model.genome.genes.Gene;
 import model.genome.genes.steps.GenomeStepEnum;
 
 /**
@@ -12,7 +13,7 @@ import model.genome.genes.steps.GenomeStepEnum;
  * Change the direction of a cell.
  *
  */
-public class ChangeDirectionGene extends AbstractGeneDescription {
+public class ChangeDirectionGene implements Gene {
 
     @Override
     public final void launch(final CellStandard cell) {

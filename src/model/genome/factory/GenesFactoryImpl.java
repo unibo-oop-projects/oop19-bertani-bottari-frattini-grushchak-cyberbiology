@@ -1,12 +1,5 @@
 package model.genome.factory;
 
-import model.genome.genes.ChangeDirectionGene;
-import model.genome.genes.DigestMineralsGene;
-import model.genome.genes.HorizontallyAligningGene;
-import model.genome.genes.MineralsAbsorptionGene;
-import model.genome.genes.MutationGene;
-import model.genome.genes.PhotosynthesisGene;
-import model.genome.genes.TurnFromCurrentDirectionGene;
 import model.genome.genes.externals.EatAllGene;
 import model.genome.genes.externals.GiveResourcesGene;
 import model.genome.genes.externals.LookAheadGene;
@@ -16,6 +9,13 @@ import model.genome.genes.externals.MovementGene;
 import model.genome.genes.externals.ReproductionGene;
 import model.genome.genes.externals.ShareEnergyGene;
 import model.genome.genes.externals.ShareMineralsGene;
+import model.genome.genes.internals.ChangeDirectionGene;
+import model.genome.genes.internals.DigestMineralsGene;
+import model.genome.genes.internals.HorizontallyAligningGene;
+import model.genome.genes.internals.MineralsAbsorptionGene;
+import model.genome.genes.internals.MutationGene;
+import model.genome.genes.internals.PhotosynthesisGene;
+import model.genome.genes.internals.TurnFromCurrentDirectionGene;
 import model.properties.genes.GenesData;
 import model.world.World;
 

@@ -4,9 +4,9 @@ import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.CellStandardBuilderImpl;
 import model.entity.cell.standard.CellStandardImpl;
 import model.genome.genes.Gene;
-import model.genome.genes.MineralsAbsorptionGene;
 import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.ReproductionGene;
+import model.genome.genes.internals.MineralsAbsorptionGene;
 import model.properties.cells.CellData;
 
 public class ActionsImpl implements ActionsManipulation {

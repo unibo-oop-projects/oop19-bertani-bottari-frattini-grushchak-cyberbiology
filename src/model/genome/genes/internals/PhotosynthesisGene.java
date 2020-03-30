@@ -1,13 +1,14 @@
-package model.genome.genes;
+package model.genome.genes.internals;
 
 
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
+import model.genome.genes.Gene;
 
 /**
  * The photosynthesis gene give to a cell energy if it is in the sun penetration zone.
  */
-public class PhotosynthesisGene extends AbstractGeneDescription {
+public class PhotosynthesisGene implements Gene {
     private final int worldHeight;
     private final int sunEnergy;
     private final float sunPenetration;

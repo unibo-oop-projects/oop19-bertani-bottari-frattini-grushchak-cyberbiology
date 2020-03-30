@@ -1,9 +1,10 @@
-package model.genome.genes;
+package model.genome.genes.internals;
 
 
 
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
+import model.genome.genes.Gene;
 
 
 /**
@@ -11,7 +12,7 @@ import model.entity.cell.standard.obtainable.EnergyTypeEnum;
  * This instance transform minerals of cell to energy. 
  *
  */
-public class DigestMineralsGene extends AbstractGeneDescription {
+public class DigestMineralsGene implements Gene {
     private static final int MINERALS_TO_DIGEST = 100;
 
     @Override
