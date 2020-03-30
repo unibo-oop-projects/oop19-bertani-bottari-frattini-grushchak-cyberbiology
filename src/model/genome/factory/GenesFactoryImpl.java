@@ -5,6 +5,7 @@ import model.genome.genes.externals.GiveResourcesGene;
 import model.genome.genes.externals.LookAheadGene;
 import model.genome.genes.externals.ControlSpaceAroundGene;
 import model.genome.genes.externals.DeathGene;
+import model.genome.genes.externals.EatAllExceptRelativesGene;
 import model.genome.genes.externals.MovementGene;
 import model.genome.genes.externals.ReproductionGene;
 import model.genome.genes.externals.ShareEnergyGene;
@@ -97,6 +98,11 @@ public class GenesFactoryImpl implements GenesFactory {
     }
 
     @Override
+    public final EatAllExceptRelativesGene createEatAllExceptRelativesGene() {
+        return new EatAllExceptRelativesGene(world, nutritionOfDeadCell);
+    }
+
+    @Override
     public final ReproductionGene createReproductionGene() {
         return new ReproductionGene(world, createMutationGene(), reproductionCost);
     }
@@ -130,5 +136,4 @@ public class GenesFactoryImpl implements GenesFactory {
     public final TurnFromCurrentDirectionGene createTurnFromCurrentDirectionGene() {
         return new TurnFromCurrentDirectionGene();
     }
-
 }

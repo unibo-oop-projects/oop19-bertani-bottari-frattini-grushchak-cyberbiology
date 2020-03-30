@@ -29,7 +29,8 @@ public class GenesTableImpl implements GenesTable {
                 put(GenesEnum.MOVEMENT, factory.createMovementGene());
                 put(GenesEnum.CHANGE_DIRECTION, factory.createChangeDirectionGene());
                 put(GenesEnum.HORIZONTALLY_ALIGNING, factory.createHorizontallyAligningGene());
-                put(GenesEnum.ATTACK_ALL, factory.createEatAllGene());
+                put(GenesEnum.EAT_ALL, factory.createEatAllGene());
+                put(GenesEnum.EAT_ALL_EXCEPT_RELATIVES, factory.createEatAllExceptRelativesGene());
                 put(GenesEnum.LOOK_AHEAD, factory.createLookAheadGene());
                 put(GenesEnum.CONTROL_SPACE_AROUND, factory.createControlSpaceAroundGene());
                 put(GenesEnum.SHARE_ENERGY, factory.createShareEnergyGene());

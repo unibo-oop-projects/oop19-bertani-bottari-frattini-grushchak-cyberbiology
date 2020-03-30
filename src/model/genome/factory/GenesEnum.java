@@ -39,9 +39,13 @@ public enum GenesEnum {
      */
     HORIZONTALLY_ALIGNING,
     /**
-     * Attack all.
+     * Eat all.
      */
-    ATTACK_ALL,
+    EAT_ALL,
+    /**
+     * Eat all except relatives.
+     */
+    EAT_ALL_EXCEPT_RELATIVES,
     /**
      * Look ahead.
      */

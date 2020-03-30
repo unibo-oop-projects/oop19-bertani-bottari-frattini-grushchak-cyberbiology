@@ -5,6 +5,7 @@ import model.genome.genes.externals.GiveResourcesGene;
 import model.genome.genes.externals.LookAheadGene;
 import model.genome.genes.externals.ControlSpaceAroundGene;
 import model.genome.genes.externals.DeathGene;
+import model.genome.genes.externals.EatAllExceptRelativesGene;
 import model.genome.genes.externals.MovementGene;
 import model.genome.genes.externals.ReproductionGene;
 import model.genome.genes.externals.ShareEnergyGene;
@@ -19,7 +20,7 @@ import model.genome.genes.internals.TurnFromCurrentDirectionGene;
 
 /**
  * 
- * The Factory for create genes.
+ * The Factory for creating genes.
  *
  */
 public interface GenesFactory {
@@ -68,6 +69,11 @@ public interface GenesFactory {
      * @return a new {@link EatAllGene}.
      */
     EatAllGene createEatAllGene();
+
+    /**
+     * @return a new {@link EatAllExceptRelativesGene}.
+     */
+    EatAllExceptRelativesGene createEatAllExceptRelativesGene();
 
     /**
      * @return a new {@link ReproductionGene}.
