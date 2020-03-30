@@ -9,7 +9,7 @@ import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.CellStandard;
-import model.genome.genes.AbstractGeneDescription;
+import model.genome.genes.Gene;
 import model.world.NoSquareException;
 import model.world.World;
 
@@ -18,7 +18,7 @@ import model.world.World;
  * The abstract class that implements some common methods of genes that can communicate with the world.
  *
  */
-public abstract class AbstractExternalGene extends AbstractGeneDescription {
+public abstract class AbstractExternalGene implements Gene {
     private final World world;
     private final CastClass typeCast;
 

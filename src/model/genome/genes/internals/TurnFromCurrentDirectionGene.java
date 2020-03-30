@@ -1,8 +1,9 @@
-package model.genome.genes;
+package model.genome.genes.internals;
 
 import model.direction.Direction;
 import model.direction.DirectionDecryptor;
 import model.entity.cell.standard.CellStandard;
+import model.genome.genes.Gene;
 import model.genome.genes.steps.GenomeStepEnum;
 
 /**
@@ -10,7 +11,7 @@ import model.genome.genes.steps.GenomeStepEnum;
  * Turn cell direction in right or left respect its current direction.
  *
  */
-public class TurnFromCurrentDirectionGene extends AbstractGeneDescription {
+public class TurnFromCurrentDirectionGene implements Gene {
 
     @Override
     public final void launch(final CellStandard cell) {

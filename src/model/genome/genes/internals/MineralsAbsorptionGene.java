@@ -1,13 +1,14 @@
-package model.genome.genes;
+package model.genome.genes.internals;
 
 
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
+import model.genome.genes.Gene;
 
 /**
  * The minerals absorption gene give to a cell energy if it is in the minerals depth zone.
  */
-public class MineralsAbsorptionGene extends AbstractGeneDescription {
+public class MineralsAbsorptionGene implements Gene {
     private final int mineralsAbsorption;
     private final int worldHeight;
     private final float mineralsDepth;

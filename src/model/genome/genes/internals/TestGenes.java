@@ -1,9 +1,11 @@
-package model.genome.genes;
+package model.genome.genes.internals;
 
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 import org.junit.Test;
+
+import model.genome.genes.Gene;
 
 /**
  * 

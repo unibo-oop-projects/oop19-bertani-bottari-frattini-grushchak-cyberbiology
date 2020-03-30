@@ -1,7 +1,8 @@
-package model.genome.genes;
+package model.genome.genes.internals;
 
 import java.util.Random;
 import model.entity.cell.standard.CellStandard;
+import model.genome.genes.Gene;
 import model.genome.genes.steps.GenomeStepEnum;
 
 
@@ -10,7 +11,7 @@ import model.genome.genes.steps.GenomeStepEnum;
  * Mutation gene in some cases changes one gene in genome of cell.
  *
  */
-public class MutationGene extends AbstractGeneDescription {
+public class MutationGene implements Gene {
     private static final float PROBABILITY_GENOME_SIZE_CHANGE = 0.2f;
     private final Random rand = new Random();
     private final float mutatioinRate;
