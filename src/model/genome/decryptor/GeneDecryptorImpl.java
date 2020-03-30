@@ -15,14 +15,17 @@ import model.genome.genes.Gene;
 
 /**
  * 
- * A simple implementation of GeneDecryptor.
+ * GeneDecryptor offers access to the gene. Allow get the genes with the indexes or {@link GenesEnum}'s, 
  *
  */
 public class GeneDecryptorImpl implements GeneDecryptor {
     /**
-     * A genome map from an index to the correspond gene.
+     * A genome map from an index generated random to the correspond gene.
      */
     private final Map<Integer, Gene> genomeMap;
+    /**
+     * Allows get genes of GenesEnum's.
+     */
     private final GenesTable genesTable;
 
     /**
@@ -45,7 +48,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
         return this.genomeMap.containsKey(index);
     }
 
-    // this method can be useful for creating a first cell
+    // this method is useful for creating a first cell.
     @Override
     public final int getIndexOfGene(final GenesEnum geneEnum) {
         final Optional<Integer> index = genomeMap.entrySet()
@@ -80,7 +83,6 @@ public class GeneDecryptorImpl implements GeneDecryptor {
 
         /**
          * @param numberOfGenes the number of possible genes.
-         * @param table that can give access to genes.
          */
         private InitializeGenomeMap(final int numberOfGenes) {
             this.indexes = Stream.iterate(0, i -> i + 1)
@@ -94,9 +96,10 @@ public class GeneDecryptorImpl implements GeneDecryptor {
          * @return genome map.
          */
         public Map<Integer, Gene> createMap() {
+            // make the list with all possible genes enums.
             final List<GenesEnum> enums = new LinkedList<>(Arrays.asList(GenesEnum.values()));
 
-            //make some genes to appear more frequently.
+            //add some copies of genes enums. So some genes will be appear more frequently.
             enums.add(GenesEnum.ATTACK_ALL);
             for (int i = 0; i < 2; i++) {
                 enums.add(GenesEnum.LOOK_AHEAD);
@@ -106,7 +109,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
 
             return genesTable.getGenesList(enums)
                             .stream()
-                            .collect(Collectors.toMap(l -> getIndex(), g -> g));
+                            .collect(Collectors.toMap(l -> getRandomIndex(), g -> g));
         }
 
         /**
@@ -114,7 +117,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
          * 
          * @return index for a gene.
          */
-        private Integer getIndex() {
+        private Integer getRandomIndex() {
             if (indexes.isEmpty()) {
                 throw new IllegalStateException("There are not free indexes for genes");
             }

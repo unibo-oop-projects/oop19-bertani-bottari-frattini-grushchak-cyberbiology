@@ -5,8 +5,7 @@ import java.util.Map;
 
 /**
  * 
- * Implementation of interface for all possible directions. Each compass points
- * match a pair of integer.
+ * All possible directions. Each enum contains the relative coordinates of the direction.
  *
  */
 public enum DirectionEnum implements Direction {
