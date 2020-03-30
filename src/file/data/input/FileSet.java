@@ -1,6 +1,5 @@
 package file.data.input;
 
-import model.language.Languages;
 import model.world.initialization.Modality;
 
 /**
@@ -46,9 +45,4 @@ public interface FileSet {
      void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
              int filterValue, Modality mod, float sunPenetration, float mineralDepth);
 
-    /**
-     * Method that adds the language field, with which you want to translate the program, into a file.
-     * @param languages chosen to translate the program of type Languages
-     */
-    void addtoFile(Languages languages);
 }

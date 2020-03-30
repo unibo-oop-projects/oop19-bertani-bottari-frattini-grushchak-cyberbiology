@@ -8,7 +8,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
 
-import model.language.Languages;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import model.world.initialization.Modality;
 
@@ -20,7 +19,6 @@ public class FileSetImpl implements FileSet {
 
     //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
     private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
-    private static final URL FILE_LANGUAGE_URL = ClassLoader.getSystemResource("data/data.language.txt");
     private static File f; 
 
     @Override
@@ -56,29 +54,11 @@ public class FileSetImpl implements FileSet {
         }
     }
 
-
-
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize,
             final int worldWSize, final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth) {
         addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, worldHSize, worldWSize, upDateview, filterValue, mod,
                 sunPenetration, mineralDepth, ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue());
-    }
-
-    @Override
-    public final void addtoFile(final Languages languages) {
-        f = new File(FILE_LANGUAGE_URL.getFile());
-        checkFile(f);
-        try (DataOutputStream dstream = new DataOutputStream(
-                new BufferedOutputStream(
-                        new FileOutputStream(f)));) {
-            dstream.flush();
-            dstream.writeInt(languages.getValue());
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     private void checkFile(final File f) {

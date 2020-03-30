@@ -2,11 +2,6 @@ package model.language;
 
 import java.util.ResourceBundle;
 
-import file.data.input.FileGetLanguage;
-import file.data.input.FileGetLanguageImpl;
-import file.data.input.FileSet;
-import file.data.input.FileSetImpl;
-
 /**
  * Class that handles the setting of the chosen bundle and the return of a 
  * string related to the set bundle key.
@@ -19,25 +14,20 @@ public class Language implements LanguageSet {
 
     @Override
     public final void setcurrentbundle(final int value) {
-        FileSet f = new FileSetImpl();
-        switch (Languages.getEnum(value)) {
-            case ITALIAN: f.addtoFile(Languages.ITALIAN); break;
-            case ENGLISH: f.addtoFile(Languages.ENGLISH); break;
-            case ESPANOL: f.addtoFile(Languages.ESPANOL); break;
-            default: throw new IllegalArgumentException("LINGUA NON SELEZIONATA NON ESISTE");
-        }
+        setLocale(Languages.getEnum(value));
     }
 
+    /**
+     * Method that takes a bundle key returns the translated string in the set language.
+     * @param key bundle key
+     * @return key string
+     * @throws IllegalStateException if you have not yet set the language to translate it into
+     */
     public static final String getkeyofbundle(final String key) {
         if (currentbundle == null) {
-            setLocal();
+            throw new IllegalStateException("LINGUA NON ANCORA SELEZIONATA");
         }
         return currentbundle.getString(key);
-    }
-
-    private static void setLocal() {
-        FileGetLanguage f = new FileGetLanguageImpl();
-        setLocale(f.getLanguage());
     }
 
     public static void setLocale(final Languages l) {
