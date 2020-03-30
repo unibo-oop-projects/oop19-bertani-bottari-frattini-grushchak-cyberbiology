@@ -100,7 +100,6 @@ public class GeneDecryptorImpl implements GeneDecryptor {
             final List<GenesEnum> enums = new LinkedList<>(Arrays.asList(GenesEnum.values()));
 
             //add some copies of genes enums. So some genes will be appear more frequently.
-            enums.add(GenesEnum.ATTACK_ALL);
             for (int i = 0; i < 2; i++) {
                 enums.add(GenesEnum.LOOK_AHEAD);
                 enums.add(GenesEnum.TURN_FROM_CURRENT_DIRECTION);

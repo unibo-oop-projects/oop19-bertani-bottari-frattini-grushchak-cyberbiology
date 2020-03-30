@@ -19,7 +19,7 @@ public interface CellFamily {
      * @param cellB second cell.
      * @return true if cells are relatives to each other.
      */
-    default boolean areRelative(final CellStandard cellA, final CellStandard cellB) {
+    default boolean areRelatives(final CellStandard cellA, final CellStandard cellB) {
         if (cellA.getCellTypeName() != cellB.getCellTypeName()
                 || cellA.getGenome().size() != cellB.getGenome().size()) {
             return false;

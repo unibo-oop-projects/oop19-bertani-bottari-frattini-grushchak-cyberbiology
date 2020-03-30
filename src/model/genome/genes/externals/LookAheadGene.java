@@ -37,7 +37,7 @@ public class LookAheadGene extends AbstractExternalGene implements CellFamily {
                 if (cellToLook.isEmpty()) {
                     step = GenomeStepEnum.ONE;
                 } else {
-                    if (areRelative(cell, cellToLook.get())) {
+                    if (areRelatives(cell, cellToLook.get())) {
                         step = GenomeStepEnum.TWO;
                     } else {
                         step = GenomeStepEnum.THREE;
