@@ -31,7 +31,7 @@ public class FileGetSettingImpl implements FileGetSetting {
     private int mod;
     private float sunPenetration;
     private float mineralDepth;
-    private Optional<Float> hue;
+    private float hue;
 
     public FileGetSettingImpl() {
         FileSet f = new FileSetImpl();
@@ -49,11 +49,7 @@ public class FileGetSettingImpl implements FileGetSetting {
             mod = dstream.readInt();
             sunPenetration = dstream.readFloat();
             mineralDepth = dstream.readFloat();
-            if (colorFilter != Filters.NUTRITION.getValue()) {
-                hue = Optional.of(dstream.readFloat());
-            } else {
-                hue = Optional.empty();
-            }
+            hue = dstream.readFloat();
             f.addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, heightWorld, widthWorld, upDateFrame, colorFilter, getMod(),
                     sunPenetration, mineralDepth, hue);
         } catch (FileNotFoundException e) {
@@ -104,7 +100,7 @@ public class FileGetSettingImpl implements FileGetSetting {
 
     @Override
     public final float getHue() {
-        return hue.get();
+        return hue;
     }
 
     @Override

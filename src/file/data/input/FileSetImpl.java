@@ -7,9 +7,9 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Optional;
 
 import data.Languages;
+import model.properties.defaultdata.ViewDefaultDataEnum;
 import model.world.initialization.Modality;
 
 /**
@@ -31,7 +31,7 @@ public class FileSetImpl implements FileSet {
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize, final int worldWSize,
             final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth,
-            final Optional<Float> hue) {
+            final float hue) {
         try (DataOutputStream dstream = new DataOutputStream(
                 new BufferedOutputStream(
                         new FileOutputStream(f)));) {
@@ -45,14 +45,13 @@ public class FileSetImpl implements FileSet {
             dstream.writeInt(upDateview);
             dstream.writeInt(filterValue);
             switch (mod) {
-                case RANDOMS_GENOME_CELLS: dstream.writeInt(0);
-                case SINGLE_PHOTOSYNTHESIS_CELL: dstream.writeInt(1);
+                case RANDOMS_GENOME_CELLS: dstream.writeInt(0); break;
+                case SINGLE_PHOTOSYNTHESIS_CELL: dstream.writeInt(1); break;
+                default: throw new IllegalArgumentException("ENUM NON ESISTENTE");
             }
             dstream.writeFloat(sunPenetration);
             dstream.writeFloat(mineralDepth);
-            if (hue.isPresent()) {
-                dstream.writeFloat(hue.get());
-            }
+            dstream.writeFloat(hue);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -66,7 +65,7 @@ public class FileSetImpl implements FileSet {
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize,
             final int worldWSize, final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth) {
         addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, worldHSize, worldWSize, upDateview, filterValue, mod,
-                sunPenetration, mineralDepth, Optional.empty());
+                sunPenetration, mineralDepth, ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue());
     }
 
     @Override
