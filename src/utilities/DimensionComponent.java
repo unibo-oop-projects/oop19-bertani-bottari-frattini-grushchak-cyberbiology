@@ -53,7 +53,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the MenuDescription panel.
      */
-    MENU_DESCRIPTION_PANEL(3, 26),
+    MENU_DESCRIPTION_PANEL(3, 24),
     /**
      * Contains the width and height value of the screen.
      */

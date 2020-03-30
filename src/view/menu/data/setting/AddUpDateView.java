@@ -13,7 +13,7 @@ import model.language.Language;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 
 /**
- * Class that implements a panel containing checkBoxes and a button to set the number of frames 
+ * Class that manages a panel containing checkBoxes and a button to set the number of frames 
  * after which you want to update the view.
  *
  */
@@ -22,14 +22,17 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
     /**
      */
     private static final long serialVersionUID = -3059697665791907178L;
-    private int value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
+    private Integer value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
     private JCheckBox cbDefault = new JCheckBox("" + value);
-    private JCheckBox cbOther;
+    private JCheckBox cbOther = new JCheckBox(Language.getkeyofbundle("ClickSet"));
 
+    /**
+     * Constructor that implements a panel to set the seconds after which the view must be set. 
+     * Consisting of check box and the possibility to set a value chosen by keyboard provided that it is acceptable.
+     */
     public AddUpDateView() {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(text(Language.getkeyofbundle("FrequenceUpDateView")));
-        cbOther = new JCheckBox(Language.getkeyofbundle("ClickSet"));
         this.add(addBox());
         this.add(new JSeparator());
     }
@@ -51,7 +54,7 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
     }
 
     private JPanel addBox() {
-        List<Integer> numberFrame = new LinkedList<>(List.of(1, 2, 3, 5, 10, 15));
+        List<Integer> numberFrame = new LinkedList<>(List.of(1, 2, 3, 5, 10));
         JPanel panel = new JPanel();
         List<JCheckBox> checkboxs = new LinkedList<>();
 
@@ -83,24 +86,17 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
         return panel;
     }
 
-    private void updateValue(final JCheckBox cb, final int n) {
-        cb.setSelected(true);
-        value = n;
-    }
-
     private void tempFrame() {
-        String input;
-        input = JOptionPane.showInputDialog(null, Language.getkeyofbundle("InfoMex"), Language.getkeyofbundle("TitleInfo"),
+        String input = JOptionPane.showInputDialog(null, Language.getkeyofbundle("InfoMex"), Language.getkeyofbundle("TitleInfo"),
                 JOptionPane.QUESTION_MESSAGE);
         boolean exceptionVerificate = false;
         try {
             value = Integer.parseInt(input); 
-            if (value < ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue().intValue() ||
-                    value > ViewDefaultDataEnum.UPDATE_VIEW.getData().getMaximumValue().intValue()) {
-                exceptionVerificate = true;
-                defaltvalue();
-            } else {
+            if (value >= ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue().intValue() &&
+                    value <= ViewDefaultDataEnum.UPDATE_VIEW.getData().getMaximumValue().intValue()) {
                 cbOther.setSelected(true);
+            } else {
+                throw new NumberFormatException();
             }
         } catch (NumberFormatException e) {
             exceptionVerificate = true;
@@ -113,6 +109,11 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
         }
     }
 
+    private void updateValue(final JCheckBox cb, final int n) {
+        cb.setSelected(true);
+        value = n;
+    }
+    
     private void defaltvalue() {
         updateValue(cbDefault, ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue());
     }

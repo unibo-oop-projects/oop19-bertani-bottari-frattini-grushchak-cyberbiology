@@ -1,10 +1,8 @@
 package view.menu.data.setting;
 
-import java.awt.Component;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
-
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -12,14 +10,21 @@ import javax.swing.JSeparator;
 
 import model.world.initialization.Modality;
 
-public class AddModality extends JPanel implements AddElemValue<Modality>{
-    
+/**
+ * Class that manages a panel to set how the world will be initialized.
+ *
+ */
+public class AddModality extends JPanel implements AddElemValue<Modality> {
+
     /**
      */
     private static final long serialVersionUID = -411327285799347463L;
     private Modality modSelect = null;
     private List<JButton> buttons = new LinkedList<>();
 
+    /**
+     * Manufacturer that implements a panel containing as many keys as there are modes that you can set.
+     */
     public AddModality() {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(addButtons());

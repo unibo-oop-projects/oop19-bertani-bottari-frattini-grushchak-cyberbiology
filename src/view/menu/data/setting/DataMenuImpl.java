@@ -1,13 +1,11 @@
 package view.menu.data.setting;
 
 import java.awt.BorderLayout;
-import java.util.Optional;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-import javax.swing.plaf.basic.BasicInternalFrameTitlePane.SizeAction;
 
 import color.filter.Filters;
 import controller.initialization.SimulationInitializator;
@@ -19,12 +17,11 @@ import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
 import model.world.initialization.Modality;
-import utilities.DimensionComponent;
 import utilities.Icon;
 
 /**
- * Class that implements a frame containing all the panels to set the values by the user.
- * Once the values have been set, it calls the FileSet class and loads to file.
+ * Class that manages a frame containing all the panels to set the values by the user.
+ * Once you press the start button, call the FileSet class and upload the set data to file.
  *
  */
 public class DataMenuImpl extends JFrame implements DataMenu {
@@ -67,6 +64,9 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private AddElemValue<Float> colorChoose = new AddColorChoose();
     private AddElemValue<Integer> filterColor = new AddFilterColor(colorChoose);
  
+    /**
+     * constructor that adds all the elements to the window and sets its basic features.
+     */
     public DataMenuImpl() {
         this.setIconImage(Icon.SETTING.getIcon().getImage());
         this.setTitle(Language.getkeyofbundle("TitleMenu"));
@@ -88,7 +88,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
         if (filterValue != Filters.NUTRITION.getValue()) {
             f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), sizeGenoma.getValue(), maxAge.getValue(),
                     worldHSize.getValue(), worldWSize.getValue(), upDateview.getValue(), filterValue, modProgram.getValue(),
-                    (float) sunPenetration.getValue() / 100, (float) mineralDepth.getValue() / 100,colorChoose.getValue());
+                    (float) sunPenetration.getValue() / 100, (float) mineralDepth.getValue() / 100, colorChoose.getValue());
         } else {
             f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), sizeGenoma.getValue(), maxAge.getValue(),
                     worldHSize.getValue(), worldWSize.getValue(), upDateview.getValue(), filterValue, modProgram.getValue(),
