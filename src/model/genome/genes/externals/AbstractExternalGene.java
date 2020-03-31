@@ -46,7 +46,7 @@ public abstract class AbstractExternalGene implements Gene {
      * @param x the coordinate of the x-axis
      * @param y the coordinate of the y-axis
      * @param direction in which the cell looks for an entity.
-     * @return optional of entity that is in direction of the cell.
+     * @return entity is it is present in direction, otherwise Optional.empty().
      */
     protected Optional<Entity> getEntityInDirection(final int x, final int y, final Direction direction) {
         try {
@@ -82,6 +82,6 @@ public abstract class AbstractExternalGene implements Gene {
      * @return Optional of {@link Cell} if cast was successful, otherwise returns Optional.empty(). 
      */
     protected Cell castToCell(final Entity entity) {
-            return this.typeCast.cellCast(entity);
+        return this.typeCast.cellCast(entity);
     }
 }

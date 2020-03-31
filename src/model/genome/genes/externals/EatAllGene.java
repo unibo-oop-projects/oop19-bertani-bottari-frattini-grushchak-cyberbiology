@@ -75,14 +75,14 @@ public class EatAllGene extends AbstractExternalGene {
      * @param cell that want eat dead cell.
      * @param deadCell that  will be eaten.
      */
-    protected void eatDeadCell(final CellStandard cell, final CellDead deadCell) {
+    private void eatDeadCell(final CellStandard cell, final CellDead deadCell) {
         cell.incrementEnergy(nutritionOfDeadCell, EnergyTypeEnum.EATING);
         getWorld().removeCell(deadCell.getX(), deadCell.getY());
     }
 
     /**
      * Battle between the cells.
-     * @param cell that attack.
+     * @param cell that attacks.
      * @param victim that defends.
      */
     protected void battle(final CellStandard cell, final CellStandard victim) {

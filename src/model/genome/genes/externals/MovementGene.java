@@ -1,7 +1,6 @@
 package model.genome.genes.externals;
 
 import model.entity.cell.standard.CellStandard;
-import model.world.CantMoveinDirectionException;
 import model.world.World;
 
 /**
