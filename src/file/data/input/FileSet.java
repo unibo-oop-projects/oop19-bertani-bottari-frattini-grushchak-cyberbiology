@@ -1,6 +1,5 @@
 package file.data.input;
 
-import data.Languages;
 import model.world.initialization.Modality;
 
 /**
@@ -10,41 +9,40 @@ import model.world.initialization.Modality;
 public interface FileSet {
 
     /**
-     * adds fields maxEnergy maxSunLight heightWorld wedthWorld upDateFrame colorFilterfinal to a file.
-     * @param maxEnergy energy max of a cell
-     * @param maxSunLight energy of Sun max
-     * @param heightWorld height of World 
-     * @param widthWorld width of World
-     * @param upDateFrame number of frames after which the graphical user interface must be updated
-     * @param colorFilterfinal value of color filter
+     * Method that takes all the parameters passed by topic and writes them to a certain file.
+     * @param maxEnergy maxEnergy energy max of a cell
+     * @param maxSunLight maxSunLight energy of Sun max
+     * @param sizeGenoma genome length
+     * @param maxAge maximum cell age
+     * @param worldHSize heightWorld height of World 
+     * @param worldWSize widthWorld width of World
+     * @param upDateview number of frames after which the graphical user interface must be updated
+     * @param filterValue type of color filter
+     * @param mod program execution modalities
+     * @param sunPenetration sun penetration percentage
+     * @param mineralDepth percentage depth of minerals
+     * @param hue shade used by color filters
+     * 
      */
-    /*void addtoFile(int maxEnergy, int maxSunLight, int heightWorld, int widthWorld, int upDateFrame,
-            int colorFilterfinal);*/
-
-    /**
-     * adds fields maxEnergy maxSunLight heightWorld wedthWorld upDateFrame colorFilterfinal to a file.
-     * @param maxEnergy energy max of a cell
-     * @param maxSunLight energy of Sun max
-     * @param heightWorld height of World
-     * @param widthWorld width of World
-     * @param upDateFrame number of frames after which the graphical user interface must be updated
-     * @param colorFilter value of color filter
-     * @param hue hue of color filter
-     */
-    /*void addtoFile(int maxEnergy, int maxSunLight, int heightWorld, int widthWorld, int upDateFrame, int colorFilter,
-            Optional<Float> hue);*/
-
-    /**
-     * Adds the language field, with which you want to translate the program, to a file.
-     * @param languages chosen to translate the program of type Languages
-     */
-    void addtoFile(Languages languages);
-
-
-    void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
+     void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
              int filterValue, Modality mod, float sunPenetration, float mineralDepth, float hue);
 
-
-    void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
+    /**
+     * Method that takes all the parameters passed by topic and writes them to a given file with the default color shade.
+     * @param maxEnergy maxEnergy energy max of a cell
+     * @param maxSunLight maxSunLight energy of Sun max
+     * @param sizeGenoma genome length
+     * @param maxAge maximum cell age
+     * @param worldHSize heightWorld height of World 
+     * @param worldWSize widthWorld width of World
+     * @param upDateview number of frames after which the graphical user interface must be updated
+     * @param filterValue type of color filter
+     * @param mod program execution modalities
+     * @param sunPenetration sun penetration percentage
+     * @param mineralDepth percentage depth of minerals
+     * 
+     */
+     void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
              int filterValue, Modality mod, float sunPenetration, float mineralDepth);
+
 }

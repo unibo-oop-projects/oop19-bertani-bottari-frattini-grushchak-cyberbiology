@@ -2,18 +2,18 @@ package color.filter;
 
 import java.awt.Color;
 
-import data.DataProgramImpl;
 import model.entity.cell.standard.CellStandard;
+import utilities.DataProgramUtils;
 
 /**
- * Calculates the color of a standard cell according to its age,
- * the hue is set by default or by the user.
+ * Class that manages the color of standard cells according to their energy. Starting with the default or user-set hue 
+ * and changing the saturation according to energy.
  * 
  */
-public class EnergyFilter extends FilterImpl implements Filter {
+public class EnergyFilter extends FilterImpl {
 
-    private static final int MAX_ENERGY = DataProgramImpl.getMaxEnergy();
-    private static final float HUE = DataProgramImpl.getHueColor();
+    private static final int MAX_ENERGY = DataProgramUtils.getMaxEnergy();
+    private static final float HUE = DataProgramUtils.getHueColor();
 
     /**
      * Calculates the color of the STANDARD_CELL passed as a parameter based on its energy.

@@ -3,14 +3,13 @@ package color.filter;
 import java.awt.Color;
 import java.util.Optional;
 
-import data.DataProgramImpl;
 import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
 
 /**
- * Graphic class that allows to calculate the colors of the entities in the world 
- * according to the type of entities and their characteristics.
+ * Abstract class that manages the colors of entities that are not standard cells and therefore with colors common to all 
+ * filters, according to their type.
  *
  */
 public abstract class FilterImpl implements Filter {
@@ -23,11 +22,11 @@ public abstract class FilterImpl implements Filter {
        } else {
            color = ColorProgram.BACKGROUND_COLOR.getColor();
        }
-        return color;
+       return color;
 
     }
 
-    protected final Color colorEntity(final Entity entity) {
+    private Color colorEntity(final Entity entity) {
         Color entityColor;
         switch (entity.getEntityType()) {
             case CELL: entityColor = cellColor((Cell) entity); break;
@@ -37,7 +36,7 @@ public abstract class FilterImpl implements Filter {
         return entityColor;
     }
 
-    protected final Color cellColor(final Cell cell) {
+    private Color cellColor(final Cell cell) {
         Color cellColor;
         switch (cell.getCellTypeName()) {
             case CELL_STANDARD_ALIVE: 
@@ -51,6 +50,11 @@ public abstract class FilterImpl implements Filter {
         return cellColor;
     }
 
+    /**
+     * Abstract method that calculates the color of standard cells according to their characteristics.
+     * @param cellstandard cell whose color you want to know the color
+     * @return cell color
+     */
     protected abstract Color getCellStandardColor(CellStandard cellstandard);
 
 }

@@ -4,15 +4,17 @@ import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Class that implements a clock starting from the instant of the selected instantiation 
- * and initializing at 0 seconds 0 minutes...
- *
+ * Class that implements a clock from the instant of instantiation to 00:00 .
+ * 
  */
 public class LogicClockImpl implements LogicClock {
 
     private LocalTime start;
     private static final int SECONDS_IN_MINUTE = 60;
 
+    /**
+     * Builder that initializes the clock from the current instant to 00:00.
+     */
     public LogicClockImpl() {
         start = LocalTime.now();
     }

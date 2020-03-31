@@ -13,7 +13,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import data.Language;
+import model.language.Language;
 import model.properties.defaultdata.ViewDefaultDataEnum;
 import utilities.DimensionComponent;
 import utilities.Icon;
@@ -32,6 +32,9 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     private List<JButton> control = new LinkedList<JButton>();
 
 
+    /**
+     * Builder that sets all the elements inside the JFrame that will then be returned.
+     */
     public AddColorChoose() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -65,7 +68,6 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
                 .limit(numberColor).map(h -> (float) h / maxColor).collect(Collectors.toList());
 
         JPanel panel = new JPanel();
-        panel.setAlignmentX(CENTER_ALIGNMENT);
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         hue.forEach(h -> {
             JButton jb = new JButton();

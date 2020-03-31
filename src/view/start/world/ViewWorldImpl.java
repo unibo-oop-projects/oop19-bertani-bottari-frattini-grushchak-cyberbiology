@@ -17,8 +17,8 @@ import color.filter.EnergyFilter;
 import color.filter.Filter;
 import color.filter.Filters;
 import color.filter.NutritionFilter;
-import data.DataProgramImpl;
 import model.world.World;
+import utilities.DataProgramUtils;
 import utilities.DimensionComponent;
 import utilities.Pair;
 import view.menu.data.setting.AddElem;
@@ -33,8 +33,8 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private int countUpDate = 0;
-    private final int width = DataProgramImpl.getWorldWidth();
-    private final int height =  DataProgramImpl.getWorldHeight();
+    private final int width = DataProgramUtils.getWorldWidth();
+    private final int height =  DataProgramUtils.getWorldHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
     private World world;
@@ -60,7 +60,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public final void updateStatus() {
         countUpDate++;
         if (filter == null) {
-            setectFilter(DataProgramImpl.getColorFilter());
+            setectFilter(DataProgramUtils.getColorFilter());
         }
         if (filter != temfilter) {
             filter = temfilter;

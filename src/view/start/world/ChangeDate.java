@@ -12,8 +12,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import color.filter.Filters;
-import data.Language;
-import data.Languages;
+import model.language.Language;
+import model.language.Languages;
 import utilities.DimensionComponent;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
@@ -91,8 +91,8 @@ public class ChangeDate extends JPanel implements AddElem {
         jb.setAlignmentX(Component.CENTER_ALIGNMENT);
         jb.addActionListener(a -> {
             Language.setLocale(buttonLanguage.getValue());
-            clockPanel.updateElem();
-            specific.updateElem();
+            clockPanel.updateLanguageElem();
+            specific.updateLanguageElem();
             changeLangDesc.setText(Language.getkeyofbundle("ChangeL"));
             changeFiltDesc.setText(Language.getkeyofbundle("ChangeF"));
             updateNameFilter();
