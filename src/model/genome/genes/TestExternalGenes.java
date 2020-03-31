@@ -19,10 +19,8 @@ import model.genome.factory.GenesTableImpl;
 import model.genome.genes.externals.CellFamily;
 import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.ReproductionGene;
-import model.properties.cells.CellData;
 import model.properties.cells.CellDataBuilderImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
-import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilderImpl;
 import model.world.World;
 import model.world.WorldImp;
@@ -42,22 +40,15 @@ public class TestExternalGenes implements CellFamily {
      */
     @BeforeEach
     public void init() {
-        final World world = new WorldImp(10, 10);
-        this.world = world;
-        //create the data needed for creating genes by GenesFactory
-        final GenesData genesData = new GenesDataBuilderImpl(world).build();
+        this.world = new WorldImp(10, 10);
 
-        //create a gene decryptor needed for creating CellData. 
-        final GeneDecryptor decryptor = new GeneDecryptorImpl(
+        this.decryptor = new GeneDecryptorImpl(
                 CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue(),
-                new GenesTableImpl(new GenesFactoryImpl(genesData)));
-        this.decryptor = decryptor;
-        //create cell data needed for creating a first cell.
-        final CellData cellData = new CellDataBuilderImpl(decryptor).build();
+                new GenesTableImpl(
+                        new GenesFactoryImpl(
+                                new GenesDataBuilderImpl(this.world).build())));
 
-        this.creator = new CellCreatorImpl(cellData);
-        //initialize world with the first cells.
-        //new WorldInitialization(world, new CellCreatorImpl(cellData), DataProgramImpl.getModProg());
+        this.creator = new CellCreatorImpl(new CellDataBuilderImpl(this.decryptor).build());
     }
 
     /**
