@@ -8,7 +8,7 @@ import javax.swing.JSeparator;
 import model.properties.defaultdata.DefaultDataContainer;
 
 /**
- * Class that implements one panel per sect the dimensions inherent to the world thanks to four buttons 
+ * Class that manages one panel per sect the dimensions inherent to the world thanks to four buttons 
  * that increase and decrease the value.
  *
  */
@@ -16,6 +16,8 @@ public class AddWorldSize extends JPanel implements AddElemValue<Integer> {
     /**
      */
     private static final long serialVersionUID = -4009059151616472243L;
+    private static final int LITTLE_RANGE = 1;
+    private static final int BIG_RANGE = 10;
     private int value;
     private DefaultDataContainer<Integer> data;
     private JButton dec = new JButton("<");
@@ -23,13 +25,19 @@ public class AddWorldSize extends JPanel implements AddElemValue<Integer> {
     private JButton inc = new JButton(">");
     private JButton dinc = new JButton(">>");
 
+    /**
+     * constructor that implements the panel with passed title and with the keys to increase and decrease the value 
+     * within the range passed for parameter.
+     * @param description title
+     * @param defaultDataContainer range of permissible and default values
+     */
     public AddWorldSize(final String description, final DefaultDataContainer<Integer> defaultDataContainer) {
         this.value = defaultDataContainer.getDafaultValue().intValue();
         this.data = defaultDataContainer;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        JPanel panel = new JPanel();
-        panel.add(new JLabel(description));
-        this.add(panel);
+        JLabel title = new JLabel(description);
+        title.setAlignmentX(CENTER_ALIGNMENT);
+        this.add(title);
         this.add(display());
         this.add(new JSeparator());
     }
@@ -47,26 +55,10 @@ public class AddWorldSize extends JPanel implements AddElemValue<Integer> {
     private JPanel display() {
         JPanel panel = new JPanel();
         JLabel text = new JLabel("" + value);
-        dec.addActionListener(a -> {
-            value--;
-            controll();
-            text.setText("" + value);
-        });
-        ddec.addActionListener(a -> {
-            value = value - 10;
-            controll();
-            text.setText("" + value);
-        });
-        inc.addActionListener(a -> {
-            value++;
-            controll();
-            text.setText("" + value);
-        });
-        dinc.addActionListener(a -> {
-            value = value + 10;
-            controll();
-            text.setText("" + value);
-        });
+        dec.addActionListener(a -> changeValue(text, -LITTLE_RANGE));
+        ddec.addActionListener(a -> changeValue(text, -BIG_RANGE));
+        inc.addActionListener(a -> changeValue(text, +LITTLE_RANGE));
+        dinc.addActionListener(a -> changeValue(text, +BIG_RANGE));
         panel.add(ddec);
         panel.add(dec);
         panel.add(text);
@@ -75,18 +67,22 @@ public class AddWorldSize extends JPanel implements AddElemValue<Integer> {
         return panel;
     }
 
-    private void controll() {
-        inc.setEnabled(oneControll(1, data.getMaximumValue().intValue()));
-        dinc.setEnabled(oneControll(10, data.getMaximumValue().intValue()));
-        dec.setEnabled(oneControll(1, data.getMinimumValue().intValue()));
-        ddec.setEnabled(oneControll(10, data.getMinimumValue().intValue()));
+    private void changeValue(final JLabel text, final int v) {
+        value = value + v;
+        text.setText("" + value);
+
+        inc.setEnabled(limitControll(LITTLE_RANGE, data.getMaximumValue().intValue()));
+        dinc.setEnabled(limitControll(BIG_RANGE, data.getMaximumValue().intValue()));
+        dec.setEnabled(limitControll(LITTLE_RANGE, data.getMinimumValue().intValue()));
+        ddec.setEnabled(limitControll(BIG_RANGE, data.getMinimumValue().intValue()));
+
     }
 
-    private boolean oneControll(final int n, final int lim) {
+    private boolean limitControll(final int n, final int lim) {
         if (lim == data.getMaximumValue().intValue()) {
-            return (value + n <= lim);
+            return value + n <= lim;
         } else {
-            return (value - n >= lim);
+            return value - n >= lim;
         }
     }
 

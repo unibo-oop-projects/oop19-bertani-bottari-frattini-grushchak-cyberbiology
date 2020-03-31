@@ -1,25 +1,17 @@
 package view.menu.language;
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.GridLayout;
+
 import java.io.File;
 import java.net.URL;
-import java.util.Arrays;
-import java.util.LinkedList;
-import java.util.List;
-
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
-import javax.swing.JRadioButtonMenuItem;
 
-import data.Language;
-import data.LanguageSet;
-import data.Languages;
+import model.language.Language;
+import model.language.LanguageSet;
+import model.language.Languages;
 import utilities.DimensionComponent;
 import utilities.Icon;
 import view.menu.data.setting.AddElemValue;
@@ -27,7 +19,7 @@ import view.menu.data.setting.DataMenu;
 import view.menu.data.setting.DataMenuImpl;
 
 /**
- * Class that implements a window with the logo and the possibility to select the language.
+ * Class that manages a window with the logo and the possibility to select the language.
  *
  */
 public class LanguageMenuImpl extends JFrame implements LanguageMenu {
@@ -37,11 +29,14 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     private static final long serialVersionUID = -4256558330444585208L;
     private AddElemValue<Languages> buttons = new ButtonLanguage();
 
+    /**
+     * Builder that implements a panel with the logo and as many radio buttons as there are languages that can be selected 
+     * with their icons.
+     */
     public LanguageMenuImpl() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        this.getContentPane().add(BorderLayout.CENTER, panel);
-        panel.add(addAll());
+        this.getContentPane().setLayout(new BoxLayout(getContentPane(), BoxLayout.LINE_AXIS));
+        this.add(addLogo());
+        this.add(addLanguage());
         this.setIconImage(Icon.LOGO.getIcon().getImage());
         this.setTitle("SELECT LANGUAGE");
         this.pack();
@@ -52,15 +47,6 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     @Override
     public final void showLanguageMenu() {
         this.setVisible(true);
-    }
-
-    private JPanel addAll() {
-        JPanel panel = new JPanel();
-        panel.setAlignmentY(CENTER_ALIGNMENT);
-        panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
-        panel.add(addLogo());
-        panel.add(addLanguage());
-        return panel;
     }
 
     private JPanel addLanguage() {

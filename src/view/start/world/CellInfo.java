@@ -7,11 +7,11 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import data.Language;
 import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
+import model.language.Language;
 import model.square.SquareImp;
 import utilities.Icon;
 import view.menu.data.setting.AddElem;

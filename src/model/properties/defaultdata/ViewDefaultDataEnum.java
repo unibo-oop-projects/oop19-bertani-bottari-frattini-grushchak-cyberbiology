@@ -10,7 +10,7 @@ public enum ViewDefaultDataEnum implements DefaultDataEnum {
      * Contains integer values of the minimum, maximum and default number that represents after how
      * many cycles the world must be redesigned on screen.
      */
-    UPDATE_VIEW(new DefaultDataContainerImpl<Integer>(1, 200, 1)),
+    UPDATE_VIEW(new DefaultDataContainerImpl<Integer>(1, 30, 1)),
     /**
      * Contains the integer values of the minimum, maximum and default number of hue values in the HSB model.
      */

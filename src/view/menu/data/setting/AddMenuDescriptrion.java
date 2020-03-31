@@ -5,7 +5,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import data.Language;
+import model.language.Language;
 import utilities.DimensionComponent;
 
 /**
@@ -16,14 +16,17 @@ public class AddMenuDescriptrion extends JPanel implements AddElem {
     /**
      */
     private static final long serialVersionUID = -3347005479021142881L;
+
+    /**
+     * Constructor that implements a panel containing separators and a string with the description of the menu.
+     */
     public AddMenuDescriptrion() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.add(new JSeparator());
-        panel.add(text(Language.getkeyofbundle("MenuDescription")));
-        panel.add(new JSeparator());
-        panel.add(new JSeparator());
-        this.add(panel);
+        this.setPreferredSize(DimensionComponent.MENU_DESCRIPTION_PANEL.getDimension());
+        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.add(new JSeparator());
+        this.add(text(Language.getkeyofbundle("MenuDescription")));
+        this.add(new JSeparator());
+        this.add(new JSeparator());
     }
 
     @Override
@@ -31,11 +34,10 @@ public class AddMenuDescriptrion extends JPanel implements AddElem {
         return this;
     }
 
-    private JPanel text(final String text) {
-        JPanel panel = new JPanel();
-        panel.setPreferredSize(DimensionComponent.MENU_DESCRIPTION_PANEL.getDimension());
-        panel.add(new JLabel(text));
-        return panel;
+    private JLabel text(final String text) {
+        JLabel jl = new JLabel(text);
+        jl.setAlignmentX(CENTER_ALIGNMENT);
+        return jl;
     }
 
 }

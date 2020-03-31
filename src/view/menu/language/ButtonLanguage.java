@@ -11,7 +11,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 
-import data.Languages;
+import model.language.Languages;
 import view.menu.data.setting.AddElemValue;
 
 public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {

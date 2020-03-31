@@ -4,20 +4,21 @@ import java.util.Arrays;
 import java.util.Optional;
 
 /**
- *Describes all types of color filters in the program.
+ * Enumeration that describes the different types of color filters with which you can view the world and its entities.
  *
  */
 public enum Filters {
     /**
-     *Describes the filter that returns the color of the cells according to their age.
+     * Describes the type of filter that returns the color of standard cells according to their age.
      */
     AGE("Age", 0), 
     /**
-     *Describes the filter that returns the color of the cells based on their energy.
+     * Describes the type of filter that returns the color of standard cells according to their energy.
      */
     ENERGY("Energy", 1), 
     /**
-     *Describes the filter that returns the color of the cells according to their nutrition.
+     * Describes the type of filter that restores the color of standard cells based on the nutrient 
+     * they have used during their lifetime.
      */
     NUTRITION("Nutrition", 2);
 

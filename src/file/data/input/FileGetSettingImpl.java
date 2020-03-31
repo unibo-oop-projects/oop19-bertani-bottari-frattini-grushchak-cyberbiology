@@ -7,7 +7,6 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Optional;
 
 import color.filter.Filters;
 import model.world.initialization.Modality;
@@ -18,7 +17,7 @@ import model.world.initialization.Modality;
  */
 public class FileGetSettingImpl implements FileGetSetting {
 
-    //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
+    //private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
     private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
     private int maxEnergy;
     private int maxSunLight;
@@ -33,6 +32,10 @@ public class FileGetSettingImpl implements FileGetSetting {
     private float mineralDepth;
     private float hue;
 
+    /**
+     * Builder that uploads user-set data from file.
+     *
+     */
     public FileGetSettingImpl() {
         FileSet f = new FileSetImpl();
         try (DataInputStream dstream = new DataInputStream(
@@ -89,7 +92,7 @@ public class FileGetSettingImpl implements FileGetSetting {
     }
 
     @Override
-    public final int getUpDateFrame() {
+    public final int getUpDateView() {
         return upDateFrame;
     }
 

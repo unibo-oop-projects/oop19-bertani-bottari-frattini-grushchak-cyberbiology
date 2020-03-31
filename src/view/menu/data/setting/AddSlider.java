@@ -7,8 +7,9 @@ import javax.swing.JSeparator;
 import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+
 /**
- * Class that implements a panel to set values between two extremes inserted in the constructor.
+ * Class that manages a panel to set the values between two extremes passed to the manufacturer starting from a default value.
  *
  */
 public class AddSlider extends JPanel implements AddElemValue<Integer> {
@@ -20,6 +21,14 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
     private final JLabel text = new JLabel("" + 1); 
     private int value;
 
+    /**
+     * Constructor that implements a panel with a title passed to the constructor and a slicer between a range 
+     * passed per value and a default value passed to the constructor.
+     * @param string title
+     * @param min minimum range value
+     * @param max maximum range value
+     * @param valDefault default value
+     */
     public AddSlider(final String string, final int min, final int max, final int valDefault) {
         this.value = valDefault;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -28,7 +37,7 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
         this.add(new JSeparator());
     }
 
-    public AddSlider(String string, float min, float max, float valDefault) {
+    public AddSlider(final String string, final float min, final float max, final float valDefault) {
         this.value = (int) (valDefault * 100);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(text(string));

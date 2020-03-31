@@ -12,13 +12,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import color.filter.Filters;
-import data.Language;
-import data.Languages;
+import model.language.Language;
 
 /**
- * Class that implements a panel containing a ComboBox in which are set the types of color filters 
- * that can be set in the program.
- *
+ * Class that manages a panel containing a ComboBox in which are set the types of color filters that can be set in the 
+ * program, also has a button that according to the filter chosen can allow you to set a tone for the filter.
  */
 public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
     /**
@@ -28,6 +26,11 @@ public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
     private final JButton colorChoose = new JButton();
     private final AddElemValue<Float> frameColorChoose;
 
+    /**
+     * Builder that implements a panel containing a ComboBox with the types of color filters, and a button that if pressed 
+     * allows you to choose the tone of the filter by opening a new window.
+     * @param frameColorChoose object containing the window for choosing the color
+     */
     public AddFilterColor(final AddElemValue<Float> frameColorChoose) {
         this.frameColorChoose = frameColorChoose;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -60,12 +63,10 @@ public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
         return panel;
     }
 
-    private JPanel text() {
-        final JPanel textpanel = new JPanel();
-        textpanel.setLayout(new BoxLayout(textpanel, BoxLayout.X_AXIS));
-        textpanel.add(new JLabel(Language.getkeyofbundle("Colorfilter")));
-
-        return textpanel;
+    private JLabel text() {
+        final JLabel jl = new JLabel(Language.getkeyofbundle("Colorfilter"));
+        jl.setAlignmentX(CENTER_ALIGNMENT);
+        return jl;
     }
 
     private JPanel buttonColor() {
