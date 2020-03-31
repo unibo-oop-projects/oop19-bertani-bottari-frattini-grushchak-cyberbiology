@@ -71,7 +71,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
         JButton start = new JButton("START");
         start.addActionListener(a -> {
             LanguageSet l = new Language();
-            l.setcurrentbundle(buttons.getValue().getValue());
+            l.setcurrentbundle(buttons.getValue());
             this.dispose();
             DataMenu secondMenu = new DataMenuImpl();
             secondMenu.showDataMenu();
@@ -81,3 +81,4 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     }
 
 }
+

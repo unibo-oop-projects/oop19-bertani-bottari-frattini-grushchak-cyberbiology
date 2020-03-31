@@ -11,6 +11,6 @@ public interface LanguageSet {
      * @param value value for the language you want to set 
      * @throws IllegalArgumentException if the value does not correspond to any language enum Languages
     */
-    void setcurrentbundle(int value);
+    void setcurrentbundle(Languages value);
 
 }

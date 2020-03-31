@@ -13,6 +13,7 @@ import javax.swing.JPanel;
 
 import color.filter.Filters;
 import model.language.Language;
+import model.language.LanguageSet;
 import model.language.Languages;
 import utilities.DimensionComponent;
 import view.clock.ViewClock;
@@ -88,9 +89,10 @@ public class ChangeDate extends JPanel implements AddElem {
     }
 
     private JButton selectButtons(final AddElemValue<Languages> buttonLanguage, final SpecificWorld specific, final ViewClock clockPanel) {
+        LanguageSet l = new Language();
         jb.setAlignmentX(Component.CENTER_ALIGNMENT);
         jb.addActionListener(a -> {
-            Language.setLocale(buttonLanguage.getValue());
+            l.setcurrentbundle(buttonLanguage.getValue());
             clockPanel.updateLanguageElem();
             specific.updateLanguageElem();
             changeLangDesc.setText(Language.getkeyofbundle("ChangeL"));
