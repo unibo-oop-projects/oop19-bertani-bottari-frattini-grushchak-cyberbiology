@@ -6,20 +6,21 @@ import model.genome.genes.Gene;
 
 /**
  * 
- * A interface for handle created genes.
+ * A interface for handle created genes, and offer access to them.
  *
  */
 public interface GenesTable {
 
     /**
-     * @param geneEnum one enum that represent the gene.
-     * @return the gene that is associated with param.
+     * @param geneEnum one {@link GenesEnum} that represent a gene.
+     * @return the gene that is associated with enum given in input.
+     * @throws IllegalArgumentException if enum of input is not associated with a gene.
      */
     Gene getGene(GenesEnum geneEnum);
 
     /**
-     * @param geneEnumList a list with enums that represent the genes.
-     * @return the list with genes that are associate with param values.
+     * @param geneEnumList a list of {@link GenesEnum}.
+     * @return the list with {@link Gene}s that are associated with GenesEnums.
      */
     List<Gene> getGenesList(List<GenesEnum> geneEnumList);
 }

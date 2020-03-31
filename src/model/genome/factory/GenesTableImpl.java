@@ -8,7 +8,7 @@ import model.genome.genes.Gene;
 
 /**
  * 
- * This instance allow fast access to created genes.
+ * This instance allows fast access to created genes.
  *
  */
 public class GenesTableImpl implements GenesTable {

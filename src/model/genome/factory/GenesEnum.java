@@ -74,5 +74,4 @@ public enum GenesEnum {
      * Death.
      */
     DEATH;
-
 }

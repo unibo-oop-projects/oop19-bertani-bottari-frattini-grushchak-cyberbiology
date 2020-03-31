@@ -22,7 +22,7 @@ import model.world.World;
 
 /**
  * 
- * A simple instance of GenesFactory.
+ * A class for simple creating of genes.
  *
  */
 public class GenesFactoryImpl implements GenesFactory {
