@@ -91,8 +91,8 @@ public class ChangeDate extends JPanel implements AddElem {
         jb.setAlignmentX(Component.CENTER_ALIGNMENT);
         jb.addActionListener(a -> {
             Language.setLocale(buttonLanguage.getValue());
-            clockPanel.updateElem();
-            specific.updateElem();
+            clockPanel.updateLanguageElem();
+            specific.updateLanguageElem();
             changeLangDesc.setText(Language.getkeyofbundle("ChangeL"));
             changeFiltDesc.setText(Language.getkeyofbundle("ChangeF"));
             updateNameFilter();

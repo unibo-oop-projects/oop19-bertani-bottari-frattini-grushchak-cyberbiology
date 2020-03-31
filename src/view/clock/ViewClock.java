@@ -10,13 +10,13 @@ import javax.swing.border.TitledBorder;
 import model.language.Language;
 import utilities.DimensionComponent;
 import view.menu.data.setting.AddElemValue;
-import view.start.world.UpDateElem;
+import view.start.world.UpdateLanguageElem;
 
 /**
  * Class that implements a panel that displays a clock screen in "00:00" format.
  *
  */
-public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpDateElem {
+public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpdateLanguageElem {
 
     /** 
      */
@@ -47,7 +47,7 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpDateEle
     }
 
     @Override
-    public final void updateElem() {
+    public final void updateLanguageElem() {
         TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
         mainpanel.setBorder(titleBorder);
     }

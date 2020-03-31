@@ -15,7 +15,7 @@ public class Start implements Runnable {
     private TurnOver t;
 
     /**
-     * Builder who loses the world as a parameter and launches the graphics and iteration of the world
+     * Builder who loses the world as a parameter and launches the graphics and iteration of the world.
      * @param world the world to view
      */
     public Start(final World world) {

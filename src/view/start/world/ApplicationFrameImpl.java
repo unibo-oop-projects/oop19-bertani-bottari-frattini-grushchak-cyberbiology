@@ -10,7 +10,6 @@ import javax.swing.JPanel;
 
 import model.world.CellInfosImp;
 import model.world.World;
-import model.world.WorldImp;
 import utilities.Icon;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
