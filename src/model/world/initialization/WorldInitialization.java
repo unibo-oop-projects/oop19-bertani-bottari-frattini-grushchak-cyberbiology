@@ -37,7 +37,6 @@ public class WorldInitialization {
     private void randomicInitialization(final World world, final CellCreator creator) {
         final int numCells = (int) Math.sqrt((double) (world.getWorldHeight() * world.getWorldWidth())) * 3;
         final Random ran = new Random();
-        System.out.println(numCells);
         Stream.generate(() -> new Pair<Integer, Integer>(ran.nextInt(world.getWorldWidth()), ran.nextInt(world.getWorldHeight())))
                 .filter(f -> world.getSquare(f.getX(), f.getY()).getEntity().isEmpty())
                 .limit(numCells)

@@ -1,7 +1,6 @@
 package model.properties.cells;
 
 import model.genome.decryptor.GeneDecryptor;
-import model.genome.factory.GenesTable;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.DefaultDataEnum;
 import model.properties.utilities.NumbersComparator;
