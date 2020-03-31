@@ -2,7 +2,6 @@ package model.genome.genes.internals;
 
 
 import model.entity.cell.standard.CellStandard;
-import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.genome.genes.Gene;
 
 /**
@@ -14,7 +13,7 @@ public class MineralsAbsorptionGene implements Gene {
     private final float mineralsDepth;
 
     /**
-     * @param worldHeight  How effective is absorbing of minerals.
+     * @param worldHeight  world height.
      * @param mineralsAbsorption how effective is absorbing of minerals.
      * @param mineralsDepth at what depth cells can start absorb minerals.
      */

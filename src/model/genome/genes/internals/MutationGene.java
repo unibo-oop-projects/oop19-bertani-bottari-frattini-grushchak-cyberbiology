@@ -3,12 +3,11 @@ package model.genome.genes.internals;
 import java.util.Random;
 import model.entity.cell.standard.CellStandard;
 import model.genome.genes.Gene;
-import model.genome.genes.steps.GenomeStepEnum;
 
 
 /**
  * 
- * Mutation gene in some cases changes one gene in genome of cell.
+ * Mutation gene in some cases changes one gene in genome of cell or changes size of genome.
  *
  */
 public class MutationGene implements Gene {
@@ -33,14 +32,18 @@ public class MutationGene implements Gene {
                 try {
                     cell.changeSideLength(Math.random() < 0.5F ? numNewGenes : -numNewGenes);
                 } catch (IndexOutOfBoundsException e) {
-                   //do nothing
+                    mutate(cell);
                 }
             } else {
-                final int position = rand.nextInt(cell.getNumberOfGenes());
-                final int newGeneIndex = rand.nextInt(cell.getGenome().size());
-                cell.mutateGene(position, newGeneIndex);
+               mutate(cell);
             }
         }
+    }
+
+    private void mutate(final CellStandard cell) {
+        final int position = rand.nextInt(cell.getNumberOfGenes());
+        final int newGeneIndex = rand.nextInt(cell.getGenome().size());
+        cell.mutateGene(position, newGeneIndex);
     }
 
     @Override

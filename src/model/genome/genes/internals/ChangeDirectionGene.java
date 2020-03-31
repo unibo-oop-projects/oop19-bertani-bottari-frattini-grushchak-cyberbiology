@@ -1,7 +1,6 @@
 package model.genome.genes.internals;
 
 
-import model.direction.Direction;
 import model.direction.DirectionDecryptor;
 
 import model.entity.cell.standard.CellStandard;
@@ -18,8 +17,7 @@ public class ChangeDirectionGene implements Gene {
     @Override
     public final void launch(final CellStandard cell) {
          final int parameter = cell.getGeneValueWithOffsetAndJump(GenomeStepEnum.ONE.getStep());
-         final Direction direction = DirectionDecryptor.getDirection(parameter);
-         cell.setDirection(direction);
+         cell.setDirection(DirectionDecryptor.getDirection(parameter));
     }
 
     @Override
