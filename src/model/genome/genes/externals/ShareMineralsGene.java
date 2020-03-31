@@ -1,42 +1,34 @@
 package model.genome.genes.externals;
 
-import java.util.Optional;
-
-import model.entity.Entity;
-import model.entity.EntityTypeNameEnum;
-import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.standard.CellStandard;
 import model.world.World;
 
 /**
  * 
- * If in direction of the cell is an another cell with less mineral, the cell
- * share mineral with another for make their energies equal.
+ * If in direction of the cell is an another cell with less minerals, the cell
+ * share mineral with another for make their minerals equal.
  * 
  */
-public class ShareMineralsGene extends AbstractExternalGene {
+public class ShareMineralsGene extends GiveResourcesGene {
     /**
-     * @param world       the current world of simulation.
+     * @param world the current world of simulation.
      */
     public ShareMineralsGene(final World world) {
         super(world);
     }
 
+    /**
+     * Make a cell share minerals with an another cell.
+     * @param cell that shares minerals.
+     * @param receiverCell cell that receives minerals.
+     */
     @Override
-    public final void launch(final CellStandard cell) {
-        final Optional<Entity> something = getEntityInDirection(cell.getX(), cell.getY(), cell.getDirection());
-
-        if (something.isPresent() && something.get().getEntityType().equals(EntityTypeNameEnum.CELL)) {
-            
-            final Optional<CellStandard> receiverCell = (Optional<CellStandard>) tryCastToSpecificCell(something.get(), CellTypeNameEnum.CELL_STANDARD_ALIVE);
-
-            if (receiverCell.isPresent() && cell.getMineral() > receiverCell.get().getMineral()) {
-                final int mineral = (cell.getMineral() - receiverCell.get().getMineral()) / 2;
-                cell.decrementMineral(mineral);
-                receiverCell.get().incrementMineral(mineral);
-            }
+    protected final void share(final CellStandard cell, final CellStandard receiverCell) {
+        if (cell.getMineral() > receiverCell.getMineral()) {
+            final int minerals = (cell.getMineral() - receiverCell.getMineral()) / 2;
+            cell.decrementMineral(minerals);
+            receiverCell.incrementMineral(minerals);
         }
-
     }
 
     @Override

@@ -32,20 +32,31 @@ public class GiveResourcesGene extends AbstractExternalGene {
             final Optional<CellStandard> receiverCell = (Optional<CellStandard>) tryCastToSpecificCell(something.get(), CellTypeNameEnum.CELL_STANDARD_ALIVE);
 
             if (receiverCell.isPresent()) {
-                final int minerals = cell.getMineral() / 4;
-                cell.decrementMineral(minerals);
-                receiverCell.get().incrementMineral(minerals);
-
-                final int energy = cell.getEnergy() / 4;
-                cell.decrementEnergy(energy);
-                receiverCell.get().incrementEnergy(energy, EnergyTypeEnum.ALTRUISM);
+                share(cell, receiverCell.get());
             }
         }
-
     }
 
+    /**
+     * Make cell gives 1/4 of energy and minerals to an another cell.
+     * @param cell a cell that give resources.
+     * @param receiverCell a cell that receive resources.
+     */
+    protected void share(final CellStandard cell, final CellStandard receiverCell) {
+        final int minerals = cell.getMineral() / 4;
+        cell.decrementMineral(minerals);
+        receiverCell.incrementMineral(minerals);
+
+        final int energy = cell.getEnergy() / 4;
+        cell.decrementEnergy(energy);
+        receiverCell.incrementEnergy(energy, EnergyTypeEnum.ALTRUISM);
+    }
+
+    /**
+     * The class that extends this must override getDesctiption method.
+     */
     @Override
-    public final String getDescription() {
+    public String getDescription() {
         return "Give resources";
     }
 
