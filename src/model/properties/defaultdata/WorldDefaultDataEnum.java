@@ -9,11 +9,11 @@ public enum WorldDefaultDataEnum implements DefaultDataEnum {
     /**
      * Contains integer values of the minimum, maximum and default world height size.
      */
-    WORLD_HEIGHT(new DefaultDataContainerImpl<Integer>(10, 135, 75)),
+    WORLD_HEIGHT(new DefaultDataContainerImpl<Integer>(10, 140, 70)),
     /**
      * Contains integer values of the minimum, maximum and default world width size.
      */
-    WORLD_WIDTH(new DefaultDataContainerImpl<Integer>(10, 180, 110));
+    WORLD_WIDTH(new DefaultDataContainerImpl<Integer>(10, 180, 100));
 
     private final DefaultDataContainer<? extends Number> data;
 
