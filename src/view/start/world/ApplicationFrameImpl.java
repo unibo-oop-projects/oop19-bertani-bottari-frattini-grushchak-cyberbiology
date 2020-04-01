@@ -1,7 +1,7 @@
 package view.start.world;
 
 import java.awt.Color;
-import java.awt.Component;
+
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -39,13 +39,13 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());
         panel.add(otherPanel());
-        AddElem menuUpdate = new ChangeDate((ViewWorldImpl) world, (SpecificWorld) specific, (ViewClock) clockPanel);
+        AddElem menuUpdate = new ChangeDate((ViewWorldImpl) world, (SpecificWorld) specific, (ViewClock) clockPanel, st);
         panel.add(menuUpdate.getElem());
         startFrame.add(panel);
         startFrame.setIconImage(Icon.APPLICATION.getIcon().getImage());
         startFrame.setTitle("GENOMY");
-        startFrame.pack();
         startFrame.setResizable(false);
+        startFrame.pack();
         startFrame.setLocationRelativeTo(null);
     }
 
@@ -76,12 +76,10 @@ public class ApplicationFrameImpl implements ApplicationFrame {
 
     private JPanel otherPanel() {
         JPanel panel = new JPanel();
-        JPanel stopanel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(clockPanel.getElem());
-        stopanel.add(stop.getElem());
         panel.add(specific.getElem());
-        panel.add(stopanel);
+        panel.add(stop.getElem());
         return panel;
     }
 
@@ -93,8 +91,10 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         });
         return new AddElemValue<Boolean>() {
             @Override
-            public Component getElem() {
-                return jb;
+            public JPanel getElem() {
+                JPanel panel = new JPanel();
+                panel.add(jb);
+                return panel;
             }
 
             @Override
