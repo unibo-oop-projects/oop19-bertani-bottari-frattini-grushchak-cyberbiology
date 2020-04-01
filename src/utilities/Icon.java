@@ -41,6 +41,10 @@ public enum Icon {
         this.icon = new ImageIcon(iconURL);
     }
 
+    /**
+     * Method that returns the corresponding enum icon
+     * @return icon
+     */
     public ImageIcon getIcon() {
         return icon;
     }
