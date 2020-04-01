@@ -1,5 +1,5 @@
 package model.properties.genes;
-// The imported class utilized by the documentation references
+
 import model.properties.defaultdata.GenesDefaultDataEnum;
 
 /**
@@ -12,7 +12,8 @@ public interface GenesDataBuilder {
      * 
      * @param cost of reproduction.
      * @return this builder.
-     * @throws IlleagalArgumentException if the passed param is out of limits
+     * @throws IllegalStateException if the builder has already built.
+     * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#REPRODUCTION_COST}
      */
@@ -23,7 +24,8 @@ public interface GenesDataBuilder {
      * 
      * @param penetration of sun light into water.
      * @return this builder.
-     * @throws IlleagalArgumentException if the passed param is out of limits
+     * @throws IllegalStateException if the builder has already built.
+     * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#SUN_PENETRATION}
      */
@@ -34,18 +36,20 @@ public interface GenesDataBuilder {
      * 
      * @param depth of the minerals zone start.
      * @return this builder.
-     * @throws IlleagalArgumentException if the passed param is out of limits
+     * @throws IllegalStateException if the builder has already built.
+     * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#MINERALS_DEPTH}
      */
     GenesDataBuilder setMineralsDepth(float depth);
 
     /**
-     * How effective is photosynthesis.
+     * How many energy give sun.
      * 
      * @param energy of sun.
      * @return this builder.
-     * @throws IlleagalArgumentExceptionif the passed param is out of limits defined
+     * @throws IllegalStateException if the builder has already built.
+     * @throws IlleagalArgumentExceptionif the passed parameter is out of limits defined
      *                                     by
      *                                     {@link GenesDefaultDataEnum#SUN_ENERGY}
      */
@@ -56,7 +60,8 @@ public interface GenesDataBuilder {
      * 
      * @param absorption is maximum of minerals that cell can receive in one turn.
      * @return this builder.
-     * @throws IlleagalArgumentException if the passed param is out of limits
+     * @throws IllegalStateException if the builder has already built.
+     * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#MINERALS_ABSORPTION}
      */
@@ -67,7 +72,8 @@ public interface GenesDataBuilder {
      * 
      * @param rate of mutation.
      * @return this builder.
-     * @throws IlleagalArgumentException if the passed param is out of limits
+     * @throws IllegalStateException if the builder has already built.
+     * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#MUTATION_RATE}
      */
@@ -78,7 +84,8 @@ public interface GenesDataBuilder {
      * 
      * @param nutrition of a dead cell.
      * @return this builder.
-     * @throws IlleagalArgumentException if the passed param is out of limits
+     * @throws IllegalStateException if the builder has already built.
+     * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
      *                                   {@link GenesDefaultDataEnum#NUTRITION_OF_DEAD_CELL}
      */
@@ -86,10 +93,10 @@ public interface GenesDataBuilder {
 
     /**
      * Build a GenesData class. All uninitialized fields will be set by default. The
-     * default values will be taken from
-     * {@link GenesDefaultDataEnum}
+     * default values will be taken from {@link GenesDefaultDataEnum}.
      * 
      * @return completed {@link GenesData} class.
+     * @throws IllegalStateException if the builder has already built.
      */
     GenesData build();
 

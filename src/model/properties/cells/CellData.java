@@ -10,7 +10,7 @@ import model.genome.decryptor.GeneDecryptor;
 public interface CellData {
     /**
      * 
-     * @return genes' decryptor used for read the cell's genome.
+     * @return genes' decryptor used for accessing to genes.
      */
     GeneDecryptor getGeneDecryptor();
 
@@ -44,7 +44,7 @@ public interface CellData {
     /**
      * The number of possible genes.
      * 
-     * @return a multiple of 8.
+     * @return an integer multiple of 8.
      */
     int getNumberOfGenes();
 }

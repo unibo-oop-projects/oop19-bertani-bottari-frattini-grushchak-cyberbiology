@@ -14,7 +14,7 @@ class TestFileGet {
     void test() {
         // GENERAL TEST
         final FileSet setterTest = new FileSetImpl();
-        setterTest.addtoFile(10, 20, 30, 40, 50, 60, 70, 2, Modality.RANDOMS_GENOME_CELLS, (float) 0.2, (float) 0.1, (float) 0.7);
+        setterTest.addtoFile(10, 20, 30, 40, 50, 60, 70, 2, Modality.RANDOM_GENOME_CELLS, (float) 0.2, (float) 0.1, (float) 0.7);
 
         FileGetSetting getterTest = new FileGetSettingImpl();
         assertEquals(10, getterTest.getMaxEnery());
@@ -25,7 +25,7 @@ class TestFileGet {
         assertEquals(60, getterTest.getWidthWorld());
         assertEquals(70, getterTest.getUpDateView());
         assertEquals(Filters.NUTRITION, getterTest.getColorFilter());
-        assertEquals(Modality.RANDOMS_GENOME_CELLS, getterTest.getMod());
+        assertEquals(Modality.RANDOM_GENOME_CELLS, getterTest.getMod());
         assertEquals((float) 0.2, getterTest.getSunPenetration());
         assertEquals((float) 0.1, getterTest.getMineralDepth());
         assertEquals((float) 0.7, getterTest.getHue());

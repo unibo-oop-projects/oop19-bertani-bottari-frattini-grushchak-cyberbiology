@@ -2,8 +2,8 @@ package model.genome.genes.steps;
 
 /**
  * 
- * The interface for transfer a relative distance from current genome index of
- * cell to the next genome index to decrypt.
+ * The interface for hold relative distance from current genome index of
+ * cell to the next genome index.
  *
  */
 public interface GenomeStep {

@@ -151,8 +151,6 @@ public class GenesDataBuilderImpl implements GenesDataBuilder {
             public int getNutritionOfDeadCell() {
                 return nutritionOfDeadCell;
             }
-
         };
     }
-
 }

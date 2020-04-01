@@ -65,7 +65,7 @@ public class FileGetSettingImpl implements FileGetSetting {
     @Override
     public final Modality getMod() {
         switch (mod) {
-            case 0: return Modality.RANDOMS_GENOME_CELLS;
+            case 0: return Modality.RANDOM_GENOME_CELLS;
             case 1: return Modality.SINGLE_PHOTOSYNTHESIS_CELL;
             default: throw new IllegalArgumentException("MODALITY NON ESISTENTE");
         }

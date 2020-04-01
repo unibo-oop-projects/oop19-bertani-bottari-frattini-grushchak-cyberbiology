@@ -1,34 +1,40 @@
-package model.properties;
+package model.properties.genes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
-import model.properties.genes.GenesData;
-import model.properties.genes.GenesDataBuilder;
-import model.properties.genes.GenesDataBuilderImpl;
 import model.world.WorldImp;
 
 /**
- * Al moment serve per testare GenesDataBuilder.
- * In futuro questa classe sarà sostituita con un'altra.
+ * Test of {@link GenesDataBuilder}.
  */
-public class TestProperties {
+public class TestGenesData {
+    private GenesDataBuilder builder;
 
     /**
-     * Test for GenesDataBuilder.
+     * Initialization.
+     */
+    @BeforeEach
+    public void init() {
+        this.builder = new GenesDataBuilderImpl(new WorldImp(10, 10));
+    }
+
+    /**
+     * Test builder.
      */
     @Test
     public void genesBuilderTest() {
         final int cost = 200;
         final int absorption = 3;
-        final int depth = 50;
-        final int mutation = 20;
         final int nutrition = 300;
         final int sun = 15;
-        final int penetration = 50;
-        final GenesDataBuilder builder = new GenesDataBuilderImpl(new WorldImp(10, 10));
-        final GenesData data = builder.setReproductionCost(cost)
+        final float mutation = 0.2F;
+        final float penetration = 0.5F;
+        final float depth = 0.5F;
+        final GenesData data = this.builder.setReproductionCost(cost)
                                 .setMineralsAbsorption(absorption)
                                 .setMineralsDepth(depth)
                                 .setMutationRate(mutation)
@@ -36,6 +42,7 @@ public class TestProperties {
                                 .setSunEnergy(sun)
                                 .setSunPenetration(penetration)
                                 .build();
+
         assertEquals(cost, data.getReproductionCost(), "test reproduntion cost");
         assertEquals(absorption, data.getMineralsAbsorption(), "test minerals absorption");
         assertEquals(depth, data.getMineralsDepth(), "test minerals depth");
@@ -49,10 +56,21 @@ public class TestProperties {
     /**
      * Test for GenesDataBuilder exception.
      */
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void genesBuilderExeptionTest() {
-        final GenesDataBuilder builder = new GenesDataBuilderImpl(new WorldImp(10, 10));
-        builder.setReproductionCost(-1).build();
-    }
+        assertThrows(IllegalArgumentException.class, () -> this.builder.setMineralsAbsorption(-1).build());
+        assertThrows(IllegalArgumentException.class, () -> this.builder.setMineralsDepth(-1F).build());
+        assertThrows(IllegalArgumentException.class, () -> this.builder.setReproductionCost(-1).build());
 
+        builder.build();
+        assertThrows(IllegalStateException.class, () -> {
+            this.builder.build();
+        });
+        assertThrows(IllegalStateException.class, () -> {
+            this.builder.setMineralsAbsorption(1);
+        });
+        assertThrows(IllegalStateException.class, () -> {
+            this.builder.setMutationRate(1F);
+        });
+    }
 }

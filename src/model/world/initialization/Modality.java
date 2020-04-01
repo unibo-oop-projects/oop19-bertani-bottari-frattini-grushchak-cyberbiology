@@ -11,7 +11,7 @@ public enum Modality {
      */
     SINGLE_PHOTOSYNTHESIS_CELL,
     /**
-     * Modality with a lot of cells with random generated genomes..
+     * Modality with a lot of cells with random generated genomes.
      */
-    RANDOMS_GENOME_CELLS;
+    RANDOM_GENOME_CELLS;
 }

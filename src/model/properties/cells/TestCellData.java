@@ -3,9 +3,7 @@ package model.properties.cells;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
-import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
-import model.genome.factory.GenesFactory;
 import model.genome.factory.GenesFactoryImpl;
 import model.genome.factory.GenesTable;
 import model.genome.factory.GenesTableImpl;
@@ -32,10 +30,8 @@ public class TestCellData {
     @BeforeEach
     public void init() {
         final GenesData genesData = new GenesDataBuilderImpl(new WorldImp(10, 10)).build();
-        final GenesFactory factory = new GenesFactoryImpl(genesData);
-        final GenesTable table = new GenesTableImpl(factory);
-        final GeneDecryptor decryptor = new GeneDecryptorImpl(NUM_GENES, table);
-        this.builder =  new CellDataBuilderImpl(decryptor);
+        final GenesTable table = new GenesTableImpl(new GenesFactoryImpl(genesData));
+        this.builder =  new CellDataBuilderImpl(new GeneDecryptorImpl(NUM_GENES, table));
     }
 
     /**
@@ -45,7 +41,8 @@ public class TestCellData {
     public void testCellBuilder() {
         final int age = 666;
         System.out.println(this.builder);
-        final CellData data = this.builder.setMaxAge(age).build();
+        final CellData data = this.builder.setMaxAge(age)
+                                          .build();
 
         assertEquals(CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue(), data.getTurnCost(), "test turn cost");
         assertEquals(CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue(), data.getGenomeSize(), "test genome size");
@@ -72,8 +69,5 @@ public class TestCellData {
         assertThrows(IllegalStateException.class, () -> {
             this.builder.setTurnCost(1);
         });
-
     }
-
-
 }

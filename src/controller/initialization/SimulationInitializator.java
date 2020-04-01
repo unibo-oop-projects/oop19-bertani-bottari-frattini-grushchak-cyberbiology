@@ -38,7 +38,7 @@ public class SimulationInitializator {
 
         //create a gene decryptor needed for creating CellData. 
         final GeneDecryptor decryptor = new GeneDecryptorImpl(
-                CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue(),
+                CellsDefaultDataEnum.NUMBER_OF_GENES.getData().getDafaultValue().intValue(),
                 new GenesTableImpl(new GenesFactoryImpl(genesData)));
 
         //create cell data needed for creating a first cell.

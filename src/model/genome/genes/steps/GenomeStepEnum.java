@@ -2,12 +2,14 @@ package model.genome.genes.steps;
 
 /**
  * 
- * Enumeration that can return the relative to the next genome index of a cell
- * to decrypt.
+ * Enumeration that hold relative step to the next gene from the current gene index of a cell.
  *
  */
 public enum GenomeStepEnum implements GenomeStep {
 
+    /**
+     * 
+     */
     ONE, TWO, THREE, FOUR, FIVE;
 
     @Override

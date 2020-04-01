@@ -26,7 +26,7 @@ public class WorldInitialization {
             final Cell cell = creator.newAllPhotosyntesisCell(world.getWorldWidth() / 2, world.getWorldHeight() / 4);
             world.putCell(cell.getX(), cell.getY(), cell);
             break;
-        case RANDOMS_GENOME_CELLS:
+        case RANDOM_GENOME_CELLS:
             randomicInitialization(world, creator);
             break;
         default:

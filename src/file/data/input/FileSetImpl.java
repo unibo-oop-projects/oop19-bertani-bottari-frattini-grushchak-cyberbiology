@@ -40,7 +40,7 @@ public class FileSetImpl implements FileSet {
             dstream.writeInt(upDateview);
             dstream.writeInt(filterValue);
             switch (mod) {
-                case RANDOMS_GENOME_CELLS: dstream.writeInt(0); break;
+                case RANDOM_GENOME_CELLS: dstream.writeInt(0); break;
                 case SINGLE_PHOTOSYNTHESIS_CELL: dstream.writeInt(1); break;
                 default: throw new IllegalArgumentException("ENUM NON ESISTENTE");
             }
