@@ -2,6 +2,7 @@ package model.genome.genes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -43,7 +44,7 @@ public class TestExternalGenes implements CellFamily {
         this.world = new WorldImp(10, 10);
 
         this.decryptor = new GeneDecryptorImpl(
-                CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue(),
+                CellsDefaultDataEnum.NUMBER_OF_GENES.getData().getDafaultValue().intValue(),
                 new GenesTableImpl(
                         new GenesFactoryImpl(
                                 new GenesDataBuilderImpl(this.world).build())));
@@ -129,15 +130,15 @@ public class TestExternalGenes implements CellFamily {
         cellB.incrementMineral(minerals / 2);
 
         this.decryptor.getGeneOfEnum(GenesEnum.SHARE_ENERGY).launch(cellA);
-        assertEquals(cellA.getEnergy(), cellB.getEnergy());
-        assertFalse(cellA.getMineral() == cellB.getMineral());
+        assertEquals(cellA.getEnergy(), cellB.getEnergy(), "cellA share energy with cellB");
+        assertNotSame(cellA.getMineral(), cellB.getMineral(), "minerals was not shared");
 
         this.decryptor.getGeneOfEnum(GenesEnum.SHARE_MINERALS).launch(cellA);
-        assertEquals(cellA.getMineral(), cellB.getMineral());
+        assertEquals(cellA.getMineral(), cellB.getMineral(), "CellA share minerals with cellB");
 
         this.decryptor.getGeneOfEnum(GenesEnum.GIVE_RESOURCES).launch(cellA);
-        assertTrue(cellA.getEnergy() < cellB.getEnergy());
-        assertTrue(cellA.getMineral() < cellB.getMineral());
+        assertTrue(cellA.getEnergy() < cellB.getEnergy(), "CellA give part of energy to CellB");
+        assertTrue(cellA.getMineral() < cellB.getMineral(), "CellA five part of minerals to CellB");
     }
 
     /**
@@ -149,8 +150,9 @@ public class TestExternalGenes implements CellFamily {
         this.world.putCell(cell.getX(), cell.getY(), cell);
         cell.setDirection(DirectionEnum.EAST);
 
-        assertFalse(world.isThereAnything(1, 0));
+        assertFalse(world.isThereAnything(1, 0), "this place is free");
         this.decryptor.getGeneOfEnum(GenesEnum.REPRODUCTION).launch(cell);
-        assertTrue(world.isThereAnything(1, 0));
+        assertTrue(world.isThereAnything(0, 0), "cell mother remain as its place");
+        assertTrue(world.isThereAnything(1, 0), "cell child was placed there");
     }
 }
