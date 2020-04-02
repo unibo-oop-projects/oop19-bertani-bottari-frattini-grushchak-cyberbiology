@@ -20,7 +20,7 @@ import model.world.World;
  */
 public abstract class AbstractExternalGene implements Gene {
     private final World world;
-    private final CastClass typeCast;
+    private CastClass typeCast;
 
     /**
      * @param world  the current world of simulation.
@@ -28,7 +28,6 @@ public abstract class AbstractExternalGene implements Gene {
     protected AbstractExternalGene(final World world) {
         super();
         this.world = world;
-        this.typeCast = new CastClassImp();
     }
 
     @Override
@@ -63,7 +62,7 @@ public abstract class AbstractExternalGene implements Gene {
      * @return an cell of the specified type if the cast was successful, otherwise returns Optional.empty().
      */
     protected Optional<? extends Cell> tryCastToSpecificCell(final Entity entity, final CellTypeNameEnum type) {
-        final Cell cell = castToCell(entity);
+        final Cell cell = castToCell(entity); // if you remove this line, you must add checkCaster() to this method
         if (cell.getCellTypeName().equals(type)) {
             switch (type) {
             case CELL_DEAD:
@@ -82,6 +81,14 @@ public abstract class AbstractExternalGene implements Gene {
      * @return Optional of {@link Cell} if cast was successful, otherwise returns Optional.empty(). 
      */
     protected Cell castToCell(final Entity entity) {
+        checkCaster();
         return this.typeCast.cellCast(entity);
+    }
+
+    // Not all external genes use typeCast, so create it only when it needed.
+    private void checkCaster() {
+        if (this.typeCast == null) {
+            this.typeCast = new CastClassImp();
+        }
     }
 }
