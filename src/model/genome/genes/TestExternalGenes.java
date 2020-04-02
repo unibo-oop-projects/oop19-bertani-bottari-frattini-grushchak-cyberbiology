@@ -16,7 +16,7 @@ import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesEnum;
 import model.genome.factory.GenesFactoryImpl;
-import model.genome.factory.GenesTableImpl;
+import model.genome.factory.GenesMenegerImpl;
 import model.genome.genes.externals.CellFamily;
 import model.genome.genes.externals.DeathGene;
 import model.genome.genes.externals.ReproductionGene;
@@ -45,7 +45,7 @@ public class TestExternalGenes implements CellFamily {
 
         this.decryptor = new GeneDecryptorImpl(
                 CellsDefaultDataEnum.NUMBER_OF_GENES.getData().getDafaultValue().intValue(),
-                new GenesTableImpl(
+                new GenesMenegerImpl(
                         new GenesFactoryImpl(
                                 new GenesDataBuilderImpl(this.world).build())));
 

@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.genome.factory.GenesEnum;
-import model.genome.factory.GenesTable;
+import model.genome.factory.GenesMeneger;
 import model.genome.genes.Gene;
 
 /**
@@ -26,14 +26,14 @@ public class GeneDecryptorImpl implements GeneDecryptor {
     /**
      * Allows get genes of GenesEnum's.
      */
-    private final GenesTable genesTable;
+    private final GenesMeneger genesMeneger;
 
     /**
      * @param numberOfGenes the number of possible genes.
-     * @param table that can give access to genes.
+     * @param genesMeneger that can give access to genes.
      */
-    public GeneDecryptorImpl(final int numberOfGenes, final GenesTable table) {
-        this.genesTable = table;
+    public GeneDecryptorImpl(final int numberOfGenes, final GenesMeneger genesMeneger) {
+        this.genesMeneger = genesMeneger;
         this.genomeMap = new InitializeGenomeMap(numberOfGenes).createMap();
     }
 
@@ -62,7 +62,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
 
     @Override
     public final Gene getGeneOfEnum(final GenesEnum geneEnum) {
-        return this.genesTable.getGene(geneEnum);
+        return this.genesMeneger.getGene(geneEnum);
     }
 
     private void check(final boolean exception) {
@@ -106,7 +106,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
                 enums.add(GenesEnum.MOVEMENT);
             }
 
-            return genesTable.getGenesList(enums)
+            return genesMeneger.getGenesList(enums)
                             .stream()
                             .collect(Collectors.toMap(l -> getRandomIndex(), g -> g));
         }

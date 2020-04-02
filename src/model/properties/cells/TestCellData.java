@@ -5,8 +5,8 @@ import org.junit.jupiter.api.BeforeEach;
 
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesFactoryImpl;
-import model.genome.factory.GenesTable;
-import model.genome.factory.GenesTableImpl;
+import model.genome.factory.GenesMeneger;
+import model.genome.factory.GenesMenegerImpl;
 import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilderImpl;
@@ -30,8 +30,8 @@ public class TestCellData {
     @BeforeEach
     public void init() {
         final GenesData genesData = new GenesDataBuilderImpl(new WorldImp(10, 10)).build();
-        final GenesTable table = new GenesTableImpl(new GenesFactoryImpl(genesData));
-        this.builder =  new CellDataBuilderImpl(new GeneDecryptorImpl(NUM_GENES, table));
+        final GenesMeneger genesMeneger = new GenesMenegerImpl(new GenesFactoryImpl(genesData));
+        this.builder =  new CellDataBuilderImpl(new GeneDecryptorImpl(NUM_GENES, genesMeneger));
     }
 
     /**
