@@ -7,7 +7,7 @@ public class TestColorChoose {
 
     // Launch AddColorChoose with default language
     public static void main(final String[] args) throws java.io.IOException {
-        new Language().setcurrentbundle(Languages.ITALIAN.getValue());
+        new Language().setcurrentbundle(Languages.ITALIAN);
         AddColorChoose c = new AddColorChoose();
         c.getElem();
     }
