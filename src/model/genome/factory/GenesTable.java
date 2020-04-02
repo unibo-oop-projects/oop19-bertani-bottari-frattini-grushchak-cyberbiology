@@ -1,6 +1,7 @@
 package model.genome.factory;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import model.genome.genes.Gene;
 
@@ -22,5 +23,8 @@ public interface GenesTable {
      * @param geneEnumList a list of {@link GenesEnum}.
      * @return the list with {@link Gene}s that are associated with GenesEnums.
      */
-    List<Gene> getGenesList(List<GenesEnum> geneEnumList);
+    default List<Gene> getGenesList(final List<GenesEnum> geneEnumList) {
+        return geneEnumList.stream().map(this::getGene)
+                                    .collect(Collectors.toList());
+    }
 }

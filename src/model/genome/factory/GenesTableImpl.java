@@ -1,8 +1,6 @@
 package model.genome.factory;
 
 import java.util.EnumMap;
-import java.util.List;
-import java.util.stream.Collectors;
 
 import model.genome.genes.Gene;
 
@@ -49,10 +47,4 @@ public class GenesTableImpl implements GenesTable {
         }
         return map.get(geneEnum);
     }
-
-    @Override
-    public final List<Gene> getGenesList(final List<GenesEnum> geneEnumList) {
-        return geneEnumList.stream().map(m -> getGene(m)).collect(Collectors.toList());
-    }
-
 }
