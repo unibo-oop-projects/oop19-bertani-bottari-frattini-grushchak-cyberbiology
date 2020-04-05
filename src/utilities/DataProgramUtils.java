@@ -3,28 +3,28 @@ package utilities;
 import color.filter.Filters;
 import file.data.input.FileGetSetting;
 import file.data.input.FileGetSettingImpl;
-import model.properties.defaultdata.CellsDefaultDataEnum;
-import model.properties.defaultdata.GenesDefaultDataEnum;
-import model.properties.defaultdata.ViewDefaultDataEnum;
-import model.properties.defaultdata.WorldDefaultDataEnum;
+import model.properties.defaultdata.CellsDefaultUtils;
+import model.properties.defaultdata.GenesDefaultUtils;
+import model.properties.defaultdata.ViewDefaultUtils;
+import model.properties.defaultdata.WorldDefaultUtils;
 import model.world.initialization.Modality;
 
 /**
  * Utility class containing all the values necessary for the operation of the program entered by the user or taken for default.
  */
 public final class DataProgramUtils {
-    private static int maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
-    private static int maxLight = GenesDefaultDataEnum.SUN_ENERGY.getData().getDafaultValue().intValue();
-    private static int sizeGenoma = CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue().intValue();
-    private static int maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue().intValue();
-    private static int upDateView = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
-    private static int worldHeight = WorldDefaultDataEnum.WORLD_HEIGHT.getData().getDafaultValue().intValue();
-    private static int worldWidth = WorldDefaultDataEnum.WORLD_WIDTH.getData().getDafaultValue().intValue();
+    private static int maxEnergy = CellsDefaultUtils.MAX_CELL_ENERGY.getDafaultValue();
+    private static int maxLight = GenesDefaultUtils.SUN_ENERGY.getDafaultValue();
+    private static int sizeGenoma = CellsDefaultUtils.GENOME_SIZE.getDafaultValue();
+    private static int maxAge = CellsDefaultUtils.MAX_AGE.getDafaultValue();
+    private static int upDateView = ViewDefaultUtils.UPDATE_VIEW.getDafaultValue();
+    private static int worldHeight = WorldDefaultUtils.WORLD_HEIGHT.getDafaultValue();
+    private static int worldWidth = WorldDefaultUtils.WORLD_WIDTH.getDafaultValue();
     private static Filters colorFilter = Filters.AGE;
     private static Modality modProg = Modality.SINGLE_PHOTOSYNTHESIS_CELL;
-    private static float hueColor = ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().intValue();
-    private static float sunPenetration = GenesDefaultDataEnum.SUN_PENETRATION.getData().getDafaultValue().intValue();
-    private static float mineralDepth = GenesDefaultDataEnum.MINERALS_DEPTH.getData().getDafaultValue().intValue();
+    private static float hueColor = ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue();
+    private static float sunPenetration = GenesDefaultUtils.SUN_PENETRATION.getDafaultValue();
+    private static float mineralDepth = GenesDefaultUtils.MINERALS_DEPTH.getDafaultValue();
     private static FileGetSetting file = new FileGetSettingImpl();
 
     private DataProgramUtils() {

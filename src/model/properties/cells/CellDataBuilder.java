@@ -1,7 +1,7 @@
 
 package model.properties.cells;
 
-import model.properties.defaultdata.CellsDefaultDataEnum;
+import model.properties.defaultdata.CellsDefaultUtils;
 
 /**
  * 
@@ -15,7 +15,7 @@ public interface CellDataBuilder {
      * @return this builder.
      * @throws IllegalStateException if the object has already being built.
      * @throws IllegalArgumentException if the passed parameter is out of limits
-     *                                   defined by {@link CellsDefaultDataEnum#TURN_COST}
+     *                                   defined by {@link CellsDefaultUtils#TURN_COST}
      */
     CellDataBuilder setTurnCost(int cost);
 
@@ -24,7 +24,7 @@ public interface CellDataBuilder {
      * @return this builder.
      * @throws IllegalStateException  if the object has already being built.
      * @throws IllegalArgumentException if the passed parameter is out of limits
-     *                                   defined by {@link CellsDefaultDataEnum#GENOME_SIZE}
+     *                                   defined by {@link CellsDefaultUtils#GENOME_SIZE}
      */
     CellDataBuilder setGenomeSize(int size);
 
@@ -33,7 +33,7 @@ public interface CellDataBuilder {
      * @return this builder.
      * @throws IllegalStateException  if the object has already being built. 
      * @throws IllegalArgumentException if the passed parameter is out of limits
-     *                                   defined by {@link CellsDefaultDataEnum#MAX_CELL_ENERGY}
+     *                                   defined by {@link CellsDefaultUtils#MAX_CELL_ENERGY}
      */
     CellDataBuilder setMaxEnergy(int maxEnergy);
 
@@ -42,7 +42,7 @@ public interface CellDataBuilder {
      * @return this builder.
      * @throws IllegalStateException  if the object has already being built. 
      * @throws IllegalArgumentException if the passed parameter is out of limits
-     *                                   defined by {@link CellsDefaultDataEnum#MAX_CELL_MINERALS}
+     *                                   defined by {@link CellsDefaultUtils#MAX_CELL_MINERALS}
      */
     CellDataBuilder setMaxMinerals(int maxMinerals);
 
@@ -51,7 +51,7 @@ public interface CellDataBuilder {
      * @return this builder.
      * @throws IllegalStateException  if the object has already being built.
      * @throws IllegalArgumentException if the passed parameter is out of limits
-     *                                   defined by {@link CellsDefaultDataEnum#MAX_AGE}
+     *                                   defined by {@link CellsDefaultUtils#MAX_AGE}
      */
     CellDataBuilder setMaxAge(int maxAge);
 
@@ -62,16 +62,16 @@ public interface CellDataBuilder {
      * @return builder.
      * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
-     *                                   {@link CellsDefaultDataEnum#NUMBER_OF_GENES}
+     *                                   {@link CellsDefaultUtils#NUMBER_OF_GENES}
      *                                   or if is not multiple of 
-     *                                   {@link CellsDefaultDataEnum#NUMBER_GENES_MULTIPLE}.
+     *                                   {@link CellsDefaultUtils#NUMBER_GENES_MULTIPLE}.
      */
     CellDataBuilder setNumberOfGenes(int number);
 
     /**
      * Build a CellData class. All uninitialized fields will be set by default.
      * The default values will be taken from
-     * {@link model.properties.defaultdata.CellsDefaultDataEnum}
+     * {@link model.properties.defaultdata.CellsDefaultUtils}
      * 
      * @return new CellData class
      * @throws IllegalStateException  if the object has already being built.

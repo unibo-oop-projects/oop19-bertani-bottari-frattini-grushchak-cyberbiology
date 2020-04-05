@@ -1,8 +1,8 @@
 package model.properties.cells;
 
 import model.genome.decryptor.GeneDecryptor;
-import model.properties.defaultdata.CellsDefaultDataEnum;
-import model.properties.defaultdata.DefaultDataEnum;
+import model.properties.defaultdata.CellsDefaultUtils;
+import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.utilities.NumbersComparator;
 
 /**
@@ -27,12 +27,12 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     public CellDataBuilderImpl(final GeneDecryptor decryptor) {
         this.geneDecryptor = decryptor;
 
-        this.turnCost = CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue().intValue();
-        this.genomeSize = CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue().intValue();
-        this.maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
-        this.maxMinerals = CellsDefaultDataEnum.MAX_CELL_MINERALS.getData().getDafaultValue().intValue();
-        this.maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue().intValue();
-        this.numberOfGenes = CellsDefaultDataEnum.NUMBER_OF_GENES.getData().getDafaultValue().intValue();
+        this.turnCost = CellsDefaultUtils.TURN_COST.getDafaultValue();
+        this.genomeSize = CellsDefaultUtils.GENOME_SIZE.getDafaultValue();
+        this.maxEnergy = CellsDefaultUtils.MAX_CELL_ENERGY.getDafaultValue();
+        this.maxMinerals = CellsDefaultUtils.MAX_CELL_MINERALS.getDafaultValue();
+        this.maxAge = CellsDefaultUtils.MAX_AGE.getDafaultValue();
+        this.numberOfGenes = CellsDefaultUtils.NUMBER_OF_GENES.getDafaultValue();
     }
 
     private void controlIsBuilt() {
@@ -41,9 +41,9 @@ public class CellDataBuilderImpl implements CellDataBuilder {
         }
     }
 
-    private void checkLimits(final int value, final DefaultDataEnum defaultData) {
-        check(NumbersComparator.isBiggerThan(defaultData.getData().getMinimumValue(), value)
-                || NumbersComparator.isBiggerThan(value, defaultData.getData().getMaximumValue()));
+    private void checkLimits(final int value, final DefaultDataContainer<? extends Number> defaultData) {
+        check(NumbersComparator.isBiggerThan(defaultData.getMinimumValue(), value)
+                || NumbersComparator.isBiggerThan(value, defaultData.getMaximumValue()));
     }
 
     private void check(final boolean bool) {
@@ -55,7 +55,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setTurnCost(final int cost) {
         controlIsBuilt();
-        checkLimits(cost, CellsDefaultDataEnum.TURN_COST);
+        checkLimits(cost, CellsDefaultUtils.TURN_COST);
         this.turnCost = cost;
         return this;
     }
@@ -63,7 +63,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setGenomeSize(final int size) {
         controlIsBuilt();
-        checkLimits(size, CellsDefaultDataEnum.GENOME_SIZE);
+        checkLimits(size, CellsDefaultUtils.GENOME_SIZE);
         this.genomeSize = size;
         return this;
     }
@@ -71,7 +71,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setMaxEnergy(final int maxEnergy) {
         controlIsBuilt();
-        checkLimits(maxEnergy, CellsDefaultDataEnum.MAX_CELL_ENERGY);
+        checkLimits(maxEnergy, CellsDefaultUtils.MAX_CELL_ENERGY);
         this.maxEnergy = maxEnergy;
         return this;
     }
@@ -79,7 +79,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setMaxMinerals(final int maxMinerals) {
         controlIsBuilt();
-        checkLimits(maxMinerals, CellsDefaultDataEnum.MAX_CELL_MINERALS);
+        checkLimits(maxMinerals, CellsDefaultUtils.MAX_CELL_MINERALS);
         this.maxMinerals = maxMinerals;
         return this;
     }
@@ -87,7 +87,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setMaxAge(final int maxAge) {
         controlIsBuilt();
-        checkLimits(maxAge, CellsDefaultDataEnum.MAX_AGE);
+        checkLimits(maxAge, CellsDefaultUtils.MAX_AGE);
         this.maxAge = maxAge;
         return this;
     }
@@ -95,9 +95,9 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setNumberOfGenes(final int number) {
         controlIsBuilt();
-        checkLimits(number, CellsDefaultDataEnum.NUMBER_OF_GENES);
-        if ((number % CellsDefaultDataEnum.NUMBER_GENES_MULTIPLE != 0)) {
-            throw new IllegalArgumentException("The number of genes must be multple of " + CellsDefaultDataEnum.NUMBER_GENES_MULTIPLE);
+        checkLimits(number, CellsDefaultUtils.NUMBER_OF_GENES);
+        if ((number % CellsDefaultUtils.NUMBER_GENES_MULTIPLE != 0)) {
+            throw new IllegalArgumentException("The number of genes must be multple of " + CellsDefaultUtils.NUMBER_GENES_MULTIPLE);
         }
         this.numberOfGenes = number;
         return this;

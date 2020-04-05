@@ -39,7 +39,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());
         panel.add(otherPanel());
-        AddElem menuUpdate = new ChangeDate((ViewWorldImpl) world, (SpecificWorld) specific, (ViewClock) clockPanel, st);
+        AddElem menuUpdate = new ChangeDate((ViewWorldImpl) world, (SpecificWorld) specific, (ViewClock) clockPanel, stop);
         panel.add(menuUpdate.getElem());
         startFrame.add(panel);
         startFrame.setIconImage(Icon.APPLICATION.getIcon().getImage());

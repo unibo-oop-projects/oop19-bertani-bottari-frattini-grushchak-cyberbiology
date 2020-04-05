@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
 import model.language.Language;
-import model.properties.defaultdata.ViewDefaultDataEnum;
+import model.properties.defaultdata.ViewDefaultUtils;
 
 /**
  * Class that manages a panel containing checkBoxes and a button to set the number of frames 
@@ -22,7 +22,7 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
     /**
      */
     private static final long serialVersionUID = -3059697665791907178L;
-    private Integer value = ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue();
+    private Integer value = ViewDefaultUtils.UPDATE_VIEW.getDafaultValue();
     private JCheckBox cbDefault = new JCheckBox("" + value);
     private JCheckBox cbOther = new JCheckBox(Language.getkeyofbundle("ClickSet"));
 
@@ -92,8 +92,8 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
         boolean exceptionVerificate = false;
         try {
             value = Integer.parseInt(input); 
-            if (value >= ViewDefaultDataEnum.UPDATE_VIEW.getData().getMinimumValue().intValue() &&
-                    value <= ViewDefaultDataEnum.UPDATE_VIEW.getData().getMaximumValue().intValue()) {
+            if (value >= ViewDefaultUtils.UPDATE_VIEW.getMinimumValue() 
+                    && value <= ViewDefaultUtils.UPDATE_VIEW.getMaximumValue()) {
                 cbOther.setSelected(true);
             } else {
                 throw new NumberFormatException();
@@ -113,8 +113,8 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
         cb.setSelected(true);
         value = n;
     }
-    
+
     private void defaltvalue() {
-        updateValue(cbDefault, ViewDefaultDataEnum.UPDATE_VIEW.getData().getDafaultValue().intValue());
+        updateValue(cbDefault, ViewDefaultUtils.UPDATE_VIEW.getDafaultValue());
     }
 }

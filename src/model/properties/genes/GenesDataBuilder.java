@@ -1,6 +1,6 @@
 package model.properties.genes;
 
-import model.properties.defaultdata.GenesDefaultDataEnum;
+import model.properties.defaultdata.GenesDefaultUtils;
 
 /**
  * 
@@ -15,7 +15,7 @@ public interface GenesDataBuilder {
      * @throws IllegalStateException if the builder has already built.
      * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
-     *                                   {@link GenesDefaultDataEnum#REPRODUCTION_COST}
+     *                                   {@link GenesDefaultUtils#REPRODUCTION_COST}
      */
     GenesDataBuilder setReproductionCost(int cost);
 
@@ -27,7 +27,7 @@ public interface GenesDataBuilder {
      * @throws IllegalStateException if the builder has already built.
      * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
-     *                                   {@link GenesDefaultDataEnum#SUN_PENETRATION}
+     *                                   {@link GenesDefaultUtils#SUN_PENETRATION}
      */
     GenesDataBuilder setSunPenetration(float penetration);
 
@@ -39,7 +39,7 @@ public interface GenesDataBuilder {
      * @throws IllegalStateException if the builder has already built.
      * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
-     *                                   {@link GenesDefaultDataEnum#MINERALS_DEPTH}
+     *                                   {@link GenesDefaultUtils#MINERALS_DEPTH}
      */
     GenesDataBuilder setMineralsDepth(float depth);
 
@@ -51,7 +51,7 @@ public interface GenesDataBuilder {
      * @throws IllegalStateException if the builder has already built.
      * @throws IlleagalArgumentExceptionif the passed parameter is out of limits defined
      *                                     by
-     *                                     {@link GenesDefaultDataEnum#SUN_ENERGY}
+     *                                     {@link GenesDefaultUtils#SUN_ENERGY}
      */
     GenesDataBuilder setSunEnergy(int energy);
 
@@ -63,7 +63,7 @@ public interface GenesDataBuilder {
      * @throws IllegalStateException if the builder has already built.
      * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
-     *                                   {@link GenesDefaultDataEnum#MINERALS_ABSORPTION}
+     *                                   {@link GenesDefaultUtils#MINERALS_ABSORPTION}
      */
     GenesDataBuilder setMineralsAbsorption(int absorption);
 
@@ -75,7 +75,7 @@ public interface GenesDataBuilder {
      * @throws IllegalStateException if the builder has already built.
      * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
-     *                                   {@link GenesDefaultDataEnum#MUTATION_RATE}
+     *                                   {@link GenesDefaultUtils#MUTATION_RATE}
      */
     GenesDataBuilder setMutationRate(float rate);
 
@@ -87,13 +87,13 @@ public interface GenesDataBuilder {
      * @throws IllegalStateException if the builder has already built.
      * @throws IlleagalArgumentException if the passed parameter is out of limits
      *                                   defined by
-     *                                   {@link GenesDefaultDataEnum#NUTRITION_OF_DEAD_CELL}
+     *                                   {@link GenesDefaultUtils#NUTRITION_OF_DEAD_CELL}
      */
     GenesDataBuilder setNutritionOfDeadCell(int nutrition);
 
     /**
      * Build a GenesData class. All uninitialized fields will be set by default. The
-     * default values will be taken from {@link GenesDefaultDataEnum}.
+     * default values will be taken from {@link GenesDefaultUtils}.
      * 
      * @return completed {@link GenesData} class.
      * @throws IllegalStateException if the builder has already built.

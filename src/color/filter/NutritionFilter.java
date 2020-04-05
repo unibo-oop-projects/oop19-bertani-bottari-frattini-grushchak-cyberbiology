@@ -4,7 +4,7 @@ import java.awt.Color;
 
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
-import model.properties.defaultdata.ViewDefaultDataEnum;
+import model.properties.defaultdata.ViewDefaultUtils;
 
 /**
  * Class that manages the color of standard cells according to their nutrition. The color of the cell takes on different 
@@ -13,7 +13,7 @@ import model.properties.defaultdata.ViewDefaultDataEnum;
  */
 public class NutritionFilter extends FilterImpl {
 
-    private static final int MAX_RANGE_COLOR = ViewDefaultDataEnum.COLOR_RGB_RANGE.getData().getMaximumValue().intValue();
+    private static final int MAX_RANGE_COLOR = ViewDefaultUtils.COLOR_RGB_RANGE.getMaximumValue();
     private int r;
     private int g;
     private int b;

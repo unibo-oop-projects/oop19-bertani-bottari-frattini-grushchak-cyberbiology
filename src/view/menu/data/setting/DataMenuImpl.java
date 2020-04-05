@@ -12,10 +12,10 @@ import controller.initialization.SimulationInitializator;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
 import model.language.Language;
-import model.properties.defaultdata.CellsDefaultDataEnum;
+import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.defaultdata.DefaultDataContainer;
-import model.properties.defaultdata.GenesDefaultDataEnum;
-import model.properties.defaultdata.WorldDefaultDataEnum;
+import model.properties.defaultdata.GenesDefaultUtils;
+import model.properties.defaultdata.WorldDefaultUtils;
 import model.world.initialization.Modality;
 import utilities.Icon;
 
@@ -28,18 +28,18 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
-    @SuppressWarnings("unchecked")
-    private final DefaultDataContainer<Integer> sunRangeData = (DefaultDataContainer<Integer>) GenesDefaultDataEnum.SUN_ENERGY.getData();
-    @SuppressWarnings("unchecked")
-    private final DefaultDataContainer<Integer> energyRangeData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.MAX_CELL_ENERGY.getData();
-    @SuppressWarnings("unchecked")
-    private final DefaultDataContainer<Float> sunPenetrationData = (DefaultDataContainer<Float>) GenesDefaultDataEnum.SUN_PENETRATION.getData();
-    @SuppressWarnings("unchecked")
-    private final DefaultDataContainer<Float> mineralDepthData = (DefaultDataContainer<Float>) GenesDefaultDataEnum.MINERALS_DEPTH.getData();
-    @SuppressWarnings("unchecked")
-    private final DefaultDataContainer<Integer> maxAgeData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.MAX_AGE.getData();
-    @SuppressWarnings("unchecked")
-    private final DefaultDataContainer<Integer> sizeGenData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.GENOME_SIZE.getData();
+
+    private final DefaultDataContainer<Integer> sunRangeData = GenesDefaultUtils.SUN_ENERGY;
+
+    private final DefaultDataContainer<Integer> energyRangeData = CellsDefaultUtils.MAX_CELL_ENERGY;
+
+    private final DefaultDataContainer<Float> sunPenetrationData = GenesDefaultUtils.SUN_PENETRATION;
+
+    private final DefaultDataContainer<Float> mineralDepthData = GenesDefaultUtils.MINERALS_DEPTH;
+
+    private final DefaultDataContainer<Integer> maxAgeData = CellsDefaultUtils.MAX_AGE;
+
+    private final DefaultDataContainer<Integer> sizeGenData = CellsDefaultUtils.GENOME_SIZE;
 
     private AddElem menuDesc = new AddMenuDescriptrion();
     private AddElemValue<Modality> modProgram = new AddModality(Language.getkeyofbundle("Modality"));
@@ -56,10 +56,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private AddElemValue<Integer> maxAge = new AddSlider(Language.getkeyofbundle("MaxAge"), 
             maxAgeData.getMinimumValue().intValue(), maxAgeData.getMaximumValue().intValue(), maxAgeData.getDafaultValue().intValue());
 
-    @SuppressWarnings("unchecked")
-    private AddElemValue<Integer> worldHSize = new AddWorldSize(Language.getkeyofbundle("SizeHWorld"), (DefaultDataContainer<Integer>) WorldDefaultDataEnum.WORLD_HEIGHT.getData());
-    @SuppressWarnings("unchecked")
-    private AddElemValue<Integer> worldWSize = new AddWorldSize(Language.getkeyofbundle("SizeWWorld"), (DefaultDataContainer<Integer>) WorldDefaultDataEnum.WORLD_WIDTH.getData());
+    private AddElemValue<Integer> worldHSize = new AddWorldSize(Language.getkeyofbundle("SizeHWorld"), WorldDefaultUtils.WORLD_HEIGHT);
+    private AddElemValue<Integer> worldWSize = new AddWorldSize(Language.getkeyofbundle("SizeWWorld"), WorldDefaultUtils.WORLD_WIDTH);
     private AddElemValue<Integer> upDateview = new AddUpDateView();
     private AddElemValue<Float> colorChoose = new AddColorChoose();
     private AddElemValue<Integer> filterColor = new AddFilterColor(colorChoose);

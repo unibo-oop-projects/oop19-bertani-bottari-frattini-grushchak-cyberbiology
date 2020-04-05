@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import color.filter.Filters;
-import model.properties.defaultdata.ViewDefaultDataEnum;
+import model.properties.defaultdata.ViewDefaultUtils;
 import model.world.initialization.Modality;
 
 class TestFileGet {
@@ -48,7 +48,7 @@ class TestFileGet {
         assertEquals(Modality.SINGLE_PHOTOSYNTHESIS_CELL, getterHueTest.getMod());
         assertEquals((float) 0.6, getterHueTest.getSunPenetration());
         assertEquals((float) 0.4, getterHueTest.getMineralDepth());
-        assertEquals(ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue(), getterHueTest.getHue());
+        assertEquals(ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue(), getterHueTest.getHue());
 
 
         // EXEPTION TYPE FILTER TEST
@@ -68,7 +68,7 @@ class TestFileGet {
         assertEquals(Modality.SINGLE_PHOTOSYNTHESIS_CELL, getterExepTest.getMod());
         assertEquals((float) 0.6, getterExepTest.getSunPenetration());
         assertEquals((float) 0.4, getterExepTest.getMineralDepth()); 
-        assertEquals(ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue(), getterExepTest.getHue());
+        assertEquals(ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue(), getterExepTest.getHue());
     }
 
 }

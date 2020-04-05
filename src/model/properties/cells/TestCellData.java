@@ -7,7 +7,7 @@ import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesFactoryImpl;
 import model.genome.factory.GenesMeneger;
 import model.genome.factory.GenesMenegerImpl;
-import model.properties.defaultdata.CellsDefaultDataEnum;
+import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilderImpl;
 import model.world.WorldImp;
@@ -44,8 +44,8 @@ public class TestCellData {
         final CellData data = this.builder.setMaxAge(age)
                                           .build();
 
-        assertEquals(CellsDefaultDataEnum.TURN_COST.getData().getDafaultValue(), data.getTurnCost(), "test turn cost");
-        assertEquals(CellsDefaultDataEnum.GENOME_SIZE.getData().getDafaultValue(), data.getGenomeSize(), "test genome size");
+        assertEquals(CellsDefaultUtils.TURN_COST.getDafaultValue(), data.getTurnCost(), "test turn cost");
+        assertEquals(CellsDefaultUtils.GENOME_SIZE.getDafaultValue(), data.getGenomeSize(), "test genome size");
         assertEquals(age, data.getMaxAge(), "test max age");
     }
 
@@ -58,7 +58,7 @@ public class TestCellData {
         assertThrows(IllegalArgumentException.class, () -> this.builder.setNumberOfGenes(1000).build());
         assertThrows(IllegalArgumentException.class, () -> this.builder.setNumberOfGenes(10).build()); //is not multiple of 8
         assertThrows(IllegalArgumentException.class,
-                () -> this.builder.setMaxAge(CellsDefaultDataEnum.MAX_AGE.getData().getMaximumValue().intValue() + 1).build());
+                () -> this.builder.setMaxAge(CellsDefaultUtils.MAX_AGE.getMaximumValue() + 1).build());
         this.builder.build();
         assertThrows(IllegalStateException.class, () -> {
             this.builder.setMaxAge(1000);

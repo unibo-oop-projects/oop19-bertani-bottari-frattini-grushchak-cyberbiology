@@ -8,7 +8,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
 
-import model.properties.defaultdata.ViewDefaultDataEnum;
+import model.properties.defaultdata.ViewDefaultUtils;
 import model.world.initialization.Modality;
 
 /**
@@ -58,7 +58,7 @@ public class FileSetImpl implements FileSet {
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize,
             final int worldWSize, final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth) {
         addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, worldHSize, worldWSize, upDateview, filterValue, mod,
-                sunPenetration, mineralDepth, ViewDefaultDataEnum.COLOR_HSB_RANGE.getData().getDafaultValue().floatValue());
+                sunPenetration, mineralDepth, ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue());
     }
 
     private void checkFile(final File f) {
