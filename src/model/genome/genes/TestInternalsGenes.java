@@ -1,6 +1,7 @@
 package model.genome.genes;
 
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -36,7 +37,7 @@ public class TestInternalsGenes {
     @BeforeEach
     public void init() {
         this.decryptor = new GeneDecryptorImpl(
-                CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue(),
+                CellsDefaultDataEnum.NUMBER_OF_GENES.getData().getDafaultValue().intValue(),
                 new GenesTableImpl(
                         new GenesFactoryImpl(
                                 new GenesDataBuilderImpl(new WorldImp(10, 10)).build())));
@@ -54,16 +55,19 @@ public class TestInternalsGenes {
         cell.setGene(1, DirectionEnum.EAST.getIndex());
         cell.setGene(1, 0);
 
-        assertFalse(cell.getDirection().equals(DirectionEnum.EAST));
+        assertFalse(cell.getDirection().equals(DirectionEnum.EAST), "Cell direction must be not EAST");
         this.decryptor.getGeneOfEnum(GenesEnum.CHANGE_DIRECTION).launch(cell);
-        assertTrue(cell.getDirection().equals(DirectionEnum.EAST));
+        assertTrue(cell.getDirection().equals(DirectionEnum.EAST), "Direction was changed to EAST");
 
         this.decryptor.getGeneOfEnum(GenesEnum.TURN_FROM_CURRENT_DIRECTION).launch(cell);
-        assertFalse(cell.getDirection().equals(DirectionEnum.EAST));
+        assertFalse(cell.getDirection().equals(DirectionEnum.EAST), "direction was changed");
+        assertTrue(cell.getDirection().equals(DirectionEnum.NORTHEAST) 
+                || cell.getDirection().equals(DirectionEnum.SOUTHEAST), "Cell turn from its direction");
 
         cell.setDirection(DirectionEnum.NORTH);
         this.decryptor.getGeneOfEnum(GenesEnum.HORIZONTALLY_ALIGNING).launch(cell);
-        assertTrue(cell.getDirection() == DirectionEnum.EAST || cell.getDirection() == DirectionEnum.WEST);
+        assertTrue(cell.getDirection() == DirectionEnum.EAST 
+                || cell.getDirection() == DirectionEnum.WEST, "Direction muts me to east or west");
     }
 
     /**
@@ -75,13 +79,14 @@ public class TestInternalsGenes {
         cell.decrementEnergy(100);
         final int energy = cell.getEnergy();
 
-        assertTrue(cell.getMineral() == 0);
+        assertEquals(cell.getMineral(), 0, "cell has not minerals");
         this.decryptor.getGeneOfEnum(GenesEnum.MINERALS_ABSORPTION).launch(cell);
-        assertTrue(cell.getMineral() > 0);
+        assertTrue(cell.getMineral() > 0, "cell absorbed minerals");
 
-        assertTrue(cell.getEnergy() == energy);
+        assertEquals(cell.getEnergy(), energy, "cell energy was not changed");
         this.decryptor.getGeneOfEnum(GenesEnum.DIGEST_MINERALS).launch(cell);
-        assertTrue(cell.getEnergy() > energy);
+        assertTrue(cell.getEnergy() > energy, "Cell digest minerals and receive energy");
+        assertEquals(cell.getMineral(), 0, "cell has spend its minerals");
     }
 
     /**
@@ -94,7 +99,18 @@ public class TestInternalsGenes {
         final int energy = cell.getEnergy();
 
         this.decryptor.getGeneOfEnum(GenesEnum.PHOTOSYNTHESIS).launch(cell);
-        assertTrue(cell.getEnergy() > energy);
+        assertTrue(cell.getEnergy() > energy, "cell received energy from photosynthesis");
+
+        final int diffA = cell.getEnergy() - energy;
+        cell.decrementEnergy(diffA);
+        cell.setY(3);
+
+        assertEquals(energy, cell.getEnergy(), "cell energy reseted");
+        this.decryptor.getGeneOfEnum(GenesEnum.PHOTOSYNTHESIS).launch(cell);
+        assertTrue(cell.getEnergy() > energy, "cell received energy from photosynthesis");
+
+        final int diffB = cell.getEnergy() - energy;
+        assertTrue(diffA > diffB, "in first place cell received more energy");
     }
 
 }

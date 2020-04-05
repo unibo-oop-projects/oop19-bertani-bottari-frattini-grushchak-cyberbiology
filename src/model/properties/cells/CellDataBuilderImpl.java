@@ -7,7 +7,7 @@ import model.properties.utilities.NumbersComparator;
 
 /**
  * 
- * A builder for an {@link CellData}. Can create only a single instance.
+ * A builder that can build a {@link CellData}. Can create only a single instance.
  *
  */
 public class CellDataBuilderImpl implements CellDataBuilder {
@@ -22,7 +22,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     private boolean isBuild;
 
     /**
-     * @param decryptor used for read the cell's genome.
+     * @param decryptor that give access to genes.
      */
     public CellDataBuilderImpl(final GeneDecryptor decryptor) {
         this.geneDecryptor = decryptor;
@@ -32,7 +32,7 @@ public class CellDataBuilderImpl implements CellDataBuilder {
         this.maxEnergy = CellsDefaultDataEnum.MAX_CELL_ENERGY.getData().getDafaultValue().intValue();
         this.maxMinerals = CellsDefaultDataEnum.MAX_CELL_MINERALS.getData().getDafaultValue().intValue();
         this.maxAge = CellsDefaultDataEnum.MAX_AGE.getData().getDafaultValue().intValue();
-        this.numberOfGenes = CellsDefaultDataEnum.NUMBER_GENE_TYPES.getData().getDafaultValue().intValue();
+        this.numberOfGenes = CellsDefaultDataEnum.NUMBER_OF_GENES.getData().getDafaultValue().intValue();
     }
 
     private void controlIsBuilt() {
@@ -95,9 +95,9 @@ public class CellDataBuilderImpl implements CellDataBuilder {
     @Override
     public final CellDataBuilder setNumberOfGenes(final int number) {
         controlIsBuilt();
-        checkLimits(number, CellsDefaultDataEnum.NUMBER_GENE_TYPES);
-        if ((number % CellsDefaultDataEnum.GENE_TYPES_MULTIPLE != 0)) {
-            throw new IllegalArgumentException("The number of genes must be multple of " + CellsDefaultDataEnum.GENE_TYPES_MULTIPLE);
+        checkLimits(number, CellsDefaultDataEnum.NUMBER_OF_GENES);
+        if ((number % CellsDefaultDataEnum.NUMBER_GENES_MULTIPLE != 0)) {
+            throw new IllegalArgumentException("The number of genes must be multple of " + CellsDefaultDataEnum.NUMBER_GENES_MULTIPLE);
         }
         this.numberOfGenes = number;
         return this;

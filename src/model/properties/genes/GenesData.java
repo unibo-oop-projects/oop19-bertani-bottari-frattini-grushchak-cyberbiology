@@ -9,7 +9,7 @@ import model.world.World;
  */
 public interface GenesData {
     /**
-     * @return current simulation world.
+     * @return current world of simulation.
      */
     World getWorld();
 
@@ -29,7 +29,7 @@ public interface GenesData {
     int getSunEnergy();
 
     /**
-     * @return At what depth cells can absorb minerals.
+     * @return At what depth cells can start absorb minerals.
      */
     float getMineralsDepth();
 
