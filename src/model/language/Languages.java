@@ -13,53 +13,43 @@ public enum Languages {
      /**
      *Describes language English.
      */
-     ENGLISH("English", 0, Locale.US),
+     ENGLISH("English", Locale.US),
     /**
      *Describes language Italian.
      */
-     ITALIAN("Italiano", 1, Locale.ITALY),
+     ITALIAN("Italiano", Locale.ITALY),
     /**
      *Describes language Spanish.
      */
-     ESPANOL("Español", 2, new Locale("es", "ES")); 
+     ESPANOL("Español", new Locale("es", "ES")); 
 
      private String name;
-     private int value;
      private Locale loc;
 
-     Languages(final String name, final int value, final Locale loc) { 
+     Languages(final String name, final Locale loc) { 
          this.name = name;
-         this.value = value;
          this.loc = loc;
      }
+
+     /**
+      * Method that returns the name of the corresponding enum.
+      * @return name
+      */
      public String getName() {
          return name;
      }
-     public int getValue() {
-         return value;
-     }
+
+     /**
+      * Method that returns the room to set a bundle, of the corresponding enum.
+      * @return Locale
+      */
      public Locale getLocale() {
          return loc;
      }
 
      /**
       * Calculates the Languages enum relating to the specified value.
-      * @param value the value relative to the enum you want to look for
-      * @return enum Languages related to the value entered
-      * @throws IllegalArgumentException if the value entered does not belong to any enum Languages
-      */
-     public static Languages getEnum(final int value) {
-         Optional<Languages> language = Arrays.asList(Languages.values()).stream().filter(l -> l.getValue() == value).findFirst();
-         if (language.isPresent()) {
-             return language.get();
-         } else {
-             throw new IllegalArgumentException();
-         }
-     }
-     
-     /**
-      * Calculates the Languages enum relating to the specified value.
-      * @param value the value relative to the enum you want to look for
+      * @param name the name relative to the enum you want to look for
       * @return enum Languages related to the value entered
       * @throws IllegalArgumentException if the value entered does not belong to any enum Languages
       */

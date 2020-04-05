@@ -13,8 +13,9 @@ public class Language implements LanguageSet {
     private static Languages currentLanguage = null;
 
     @Override
-    public final void setcurrentbundle(final int value) {
-        setLocale(Languages.getEnum(value));
+    public final void setcurrentbundle(final Languages l) {
+        currentLanguage = l;
+        currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", l.getLocale());
     }
 
     /**
@@ -29,11 +30,6 @@ public class Language implements LanguageSet {
         }
         return currentbundle.getString(key);
     }
-
-    public static void setLocale(final Languages l) {
-        currentLanguage = l;
-        currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", l.getLocale());
-   }
 
     public static final Languages getCurrentLanguage() {
         if (currentLanguage == null) {

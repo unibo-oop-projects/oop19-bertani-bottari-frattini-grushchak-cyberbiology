@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
@@ -24,9 +25,13 @@ public class AddModality extends JPanel implements AddElemValue<Modality> {
 
     /**
      * Manufacturer that implements a panel containing as many keys as there are modes that you can set.
+     * @param desc panel description
      */
-    public AddModality() {
+    public AddModality(final String desc) {
+        JLabel jl = new JLabel(desc);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        jl.setAlignmentX(CENTER_ALIGNMENT);
+        this.add(jl);
         this.add(addButtons());
         this.add(new JSeparator());
     }

@@ -13,6 +13,7 @@ import javax.swing.JPanel;
 
 import color.filter.Filters;
 import model.language.Language;
+import model.language.LanguageSet;
 import model.language.Languages;
 import utilities.DimensionComponent;
 import view.clock.ViewClock;
@@ -38,12 +39,13 @@ public class ChangeDate extends JPanel implements AddElem {
      * @param world graphic interface of the world 
      * @param specific interface of the specific's world
      * @param clockPanel graphic interface of the clock
+     * @param stop button to stop the program
      */
-    public ChangeDate(final ViewWorldImpl world, final SpecificWorld specific, final ViewClock clockPanel) {
+    public ChangeDate(final ViewWorldImpl world, final SpecificWorld specific, final ViewClock clockPanel, AddElemValue<Boolean> stop) {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setAlignmentY(BOTTOM_ALIGNMENT);
         this.add(changeLanguage(specific, clockPanel));
-        this.add(changeFilter(world));
+        this.add(changeFilter(world, stop));
     }
 
     @Override
@@ -51,7 +53,7 @@ public class ChangeDate extends JPanel implements AddElem {
         return this;
     }
 
-    private JPanel changeFilter(final ViewWorldImpl world) {
+    private JPanel changeFilter(final ViewWorldImpl world, final AddElemValue<Boolean> stop) {
         final JPanel panel = new JPanel(new GridLayout(Filters.values().length + 1, 1));
         panel.setBorder(BorderFactory.createLoweredBevelBorder());
         panel.add(changeFiltDesc);
@@ -60,7 +62,12 @@ public class ChangeDate extends JPanel implements AddElem {
             JButton jb = new JButton(Language.getkeyofbundle(filter.getName()));
             panel.add(jb);
             filters.put(jb, filter);
-            jb.addActionListener(a -> world.updateFilter(filters.get(a.getSource()).getName()));
+            jb.addActionListener(a -> {
+                world.updateFilter(filters.get(a.getSource()).getName());
+                if (!stop.getValue()) {
+                    world.updateStatus();
+                }
+            });
         });
         return panel;
     }
@@ -88,9 +95,10 @@ public class ChangeDate extends JPanel implements AddElem {
     }
 
     private JButton selectButtons(final AddElemValue<Languages> buttonLanguage, final SpecificWorld specific, final ViewClock clockPanel) {
+        LanguageSet l = new Language();
         jb.setAlignmentX(Component.CENTER_ALIGNMENT);
         jb.addActionListener(a -> {
-            Language.setLocale(buttonLanguage.getValue());
+            l.setcurrentbundle(buttonLanguage.getValue());
             clockPanel.updateLanguageElem();
             specific.updateLanguageElem();
             changeLangDesc.setText(Language.getkeyofbundle("ChangeL"));

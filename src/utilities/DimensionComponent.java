@@ -73,7 +73,11 @@ public enum DimensionComponent {
     DimensionComponent(final double width, final double height) { 
         this.size = new Dimension((int) (screenSize.getWidth() / width), (int) (screenSize.getHeight() / height));
     }
-
+    
+    /**
+     * Method that returns the dimension of the corresponding enum
+     * @return dimension
+     */
     public Dimension getDimension() {
         return size;
     }
