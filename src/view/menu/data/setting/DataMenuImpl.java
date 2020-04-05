@@ -44,17 +44,17 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private AddElem menuDesc = new AddMenuDescriptrion();
     private AddElemValue<Modality> modProgram = new AddModality(Language.getkeyofbundle("Modality"));
     private AddElemValue<Integer> maxEnergy = new AddSlider(Language.getkeyofbundle("MaxEnergy"), 
-            energyRangeData.getMinimumValue().intValue(), energyRangeData.getMaximumValue().intValue(), energyRangeData.getDafaultValue().intValue());
+            energyRangeData.getMinimumValue(), energyRangeData.getMaximumValue(), energyRangeData.getDafaultValue());
     private AddElemValue<Integer> maxSunLight = new AddSlider(Language.getkeyofbundle("MaxSunLight"), 
-            sunRangeData.getMinimumValue().intValue(), sunRangeData.getMaximumValue().intValue(), sunRangeData.getDafaultValue().intValue());
+            sunRangeData.getMinimumValue(), sunRangeData.getMaximumValue(), sunRangeData.getDafaultValue());
     private AddElemValue<Integer> sunPenetration = new AddSlider(Language.getkeyofbundle("SunPenetration"), 
-            sunPenetrationData.getMinimumValue().floatValue(), sunPenetrationData.getMaximumValue().floatValue(), sunPenetrationData.getDafaultValue().floatValue());
+            sunPenetrationData.getMinimumValue(), sunPenetrationData.getMaximumValue(), sunPenetrationData.getDafaultValue());
     private AddElemValue<Integer> mineralDepth = new AddSlider(Language.getkeyofbundle("MineralDepth"), 
-            mineralDepthData.getMinimumValue().floatValue(), mineralDepthData.getMaximumValue().floatValue(), mineralDepthData.getDafaultValue().floatValue());
+            mineralDepthData.getMinimumValue(), mineralDepthData.getMaximumValue(), mineralDepthData.getDafaultValue());
     private AddElemValue<Integer> sizeGenoma = new AddSlider(Language.getkeyofbundle("GenomSize"), 
-            sizeGenData.getMinimumValue().intValue(), sizeGenData.getMaximumValue().intValue(), sizeGenData.getDafaultValue().intValue());
+            sizeGenData.getMinimumValue(), sizeGenData.getMaximumValue(), sizeGenData.getDafaultValue());
     private AddElemValue<Integer> maxAge = new AddSlider(Language.getkeyofbundle("MaxAge"), 
-            maxAgeData.getMinimumValue().intValue(), maxAgeData.getMaximumValue().intValue(), maxAgeData.getDafaultValue().intValue());
+            maxAgeData.getMinimumValue(), maxAgeData.getMaximumValue(), maxAgeData.getDafaultValue());
 
     private AddElemValue<Integer> worldHSize = new AddWorldSize(Language.getkeyofbundle("SizeHWorld"), WorldDefaultUtils.WORLD_HEIGHT);
     private AddElemValue<Integer> worldWSize = new AddWorldSize(Language.getkeyofbundle("SizeWWorld"), WorldDefaultUtils.WORLD_WIDTH);
