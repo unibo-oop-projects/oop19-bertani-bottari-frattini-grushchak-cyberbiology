@@ -41,7 +41,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     @SuppressWarnings("unchecked")
     private final DefaultDataContainer<Integer> sizeGenData = (DefaultDataContainer<Integer>) CellsDefaultDataEnum.GENOME_SIZE.getData();
 
-    private AddElem menuDesc = new AddMenuDescriptrion();
+    private AddElem menuDesc = new AddMenuDescriptrion(); 
     private AddElemValue<Modality> modProgram = new AddModality(Language.getkeyofbundle("Modality"));
     private AddElemValue<Integer> maxEnergy = new AddSlider(Language.getkeyofbundle("MaxEnergy"), 
             energyRangeData.getMinimumValue().intValue(), energyRangeData.getMaximumValue().intValue(), energyRangeData.getDafaultValue().intValue());

@@ -1,7 +1,7 @@
 package view.clock;
 
-import java.time.LocalTime;
-import java.time.temporal.ChronoUnit;
+import java.time.Duration;
+import java.time.LocalDateTime;
 
 /**
  * Class that implements a clock from the instant of instantiation to 00:00 .
@@ -9,19 +9,19 @@ import java.time.temporal.ChronoUnit;
  */
 public class LogicClockImpl implements LogicClock {
 
-    private LocalTime start;
+    private LocalDateTime start;
     private static final int SECONDS_IN_MINUTE = 60;
 
     /**
      * Builder that initializes the clock from the current instant to 00:00.
      */
     public LogicClockImpl() {
-        start = LocalTime.now();
+        start = LocalDateTime.now();
     }
 
     @Override
     public final String getSecond() {
-        String s = String.format("%02d", getIntSecond() % SECONDS_IN_MINUTE);
+        String s = String.format("%02d", getIntSecond());
         return s;
     }
 
@@ -33,13 +33,14 @@ public class LogicClockImpl implements LogicClock {
 
     @Override
     public final int getIntSecond() {
-       LocalTime current = LocalTime.now();
-       return (int) ChronoUnit.SECONDS.between(start, current);
+        LocalDateTime current = LocalDateTime.now();
+       return (int) (Duration.between(start, current).toSeconds() % SECONDS_IN_MINUTE);
     }
 
     private int getIntMinute() {
-        LocalTime current = LocalTime.now();
-        return (int) ChronoUnit.MINUTES.between(start, current);
+        LocalDateTime current = LocalDateTime.now();
+        System.out.println(current.toString());
+        return (int) Duration.between(start, current).toMinutes();
     }
 
 }
