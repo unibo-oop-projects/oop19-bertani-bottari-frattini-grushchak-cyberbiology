@@ -2,11 +2,11 @@ package model.language;
 
 import static org.junit.Assert.assertEquals;
 
-class Test {
+class TestLanguage {
 
     @org.junit.jupiter.api.Test
     void test() {
-        //test for the enum corresponding to a string name
+        //Test for the enum corresponding to a string name
         assertEquals(Languages.ENGLISH, Languages.getEnum(Languages.ENGLISH.getName()));
         assertEquals(Languages.ITALIAN, Languages.getEnum(Languages.ITALIAN.getName()));
         assertEquals(Languages.ESPANOL, Languages.getEnum(Languages.ESPANOL.getName()));

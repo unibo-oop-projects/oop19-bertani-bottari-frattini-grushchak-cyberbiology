@@ -17,7 +17,6 @@ import model.world.initialization.Modality;
  */
 public class FileGetSettingImpl implements FileGetSetting {
 
-    //private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
     private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
     private int maxEnergy;
     private int maxSunLight;
