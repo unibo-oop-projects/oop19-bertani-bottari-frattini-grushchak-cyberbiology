@@ -1,6 +1,5 @@
 package utilities;
 
-import java.io.File;
 import java.net.URL;
 import javax.swing.ImageIcon;
 
