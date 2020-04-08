@@ -34,12 +34,11 @@ public class LogicClockImpl implements LogicClock {
     @Override
     public final int getIntSecond() {
         LocalDateTime current = LocalDateTime.now();
-       return (int) (Duration.between(start, current).toSeconds() % SECONDS_IN_MINUTE);
+        return (int) (Duration.between(start, current).toSeconds() % SECONDS_IN_MINUTE);
     }
 
     private int getIntMinute() {
         LocalDateTime current = LocalDateTime.now();
-        System.out.println(current.toString());
         return (int) Duration.between(start, current).toMinutes();
     }
 
