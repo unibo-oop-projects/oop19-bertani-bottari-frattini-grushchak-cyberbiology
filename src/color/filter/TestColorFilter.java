@@ -16,7 +16,7 @@ import model.entity.cell.standard.CellStandardImpl;
 import model.entity.stone.Stone;
 import model.square.Square;
 import model.square.SquareImp;
-import model.world.initialization.Modality;
+import model.world.initialization.StartingMode;
 import utilities.DataProgramUtils;
 
 class TestColorFilter {
@@ -24,7 +24,7 @@ class TestColorFilter {
     @Test
     void test() {
         FileSet f = new FileSetImpl();
-        f.addtoFile(100, 100, 1, 100, 1, 1, 1, 0, Modality.SINGLE_PHOTOSYNTHESIS_CELL, 0, 0, 0);
+        f.addtoFile(100, 100, 1, 100, 1, 1, 1, 0, StartingMode.SINGLE_PHOTOSYNTHESIS_CELL, 0, 0, 0);
 
         Filter ageFilter = new AgeFilter();
         Filter energyFilter = new EnergyFilter();

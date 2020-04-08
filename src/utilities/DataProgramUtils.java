@@ -7,7 +7,7 @@ import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.ViewDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
-import model.world.initialization.Modality;
+import model.world.initialization.StartingMode;
 
 /**
  * Utility class containing all the values necessary for the operation of the program entered by the user or taken for default.
@@ -21,7 +21,7 @@ public final class DataProgramUtils {
     private static int worldHeight = WorldDefaultUtils.WORLD_HEIGHT.getDafaultValue();
     private static int worldWidth = WorldDefaultUtils.WORLD_WIDTH.getDafaultValue();
     private static Filters colorFilter = Filters.AGE;
-    private static Modality modProg = Modality.SINGLE_PHOTOSYNTHESIS_CELL;
+    private static StartingMode modProg = StartingMode.SINGLE_PHOTOSYNTHESIS_CELL;
     private static float hueColor = ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue();
     private static float sunPenetration = GenesDefaultUtils.SUN_PENETRATION.getDafaultValue();
     private static float mineralDepth = GenesDefaultUtils.MINERALS_DEPTH.getDafaultValue();
@@ -31,11 +31,11 @@ public final class DataProgramUtils {
     }
 
     /**
-     * Method that returns the modality in which the program will take place either with random gene or with gene 
+     * Method that returns the starting mode in which the program will take place either with random gene or with gene 
      * given by photosynthesis set by the user.
-     * @return modality
+     * @return starting mode
      */
-    public static Modality getModProg() {
+    public static StartingMode getModProg() {
         if (modProg != file.getMod()) {
             modProg = file.getMod();
         }

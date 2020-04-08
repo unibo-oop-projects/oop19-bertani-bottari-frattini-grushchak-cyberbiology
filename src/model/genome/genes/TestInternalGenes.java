@@ -27,7 +27,7 @@ import model.world.WorldImp;
  * Simple tests for genes.
  *
  */
-public class TestInternalsGenes {
+public class TestInternalGenes {
     private CellCreator creator;
     private GeneDecryptor decryptor;
 
