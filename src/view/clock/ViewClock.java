@@ -56,7 +56,6 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpdateLan
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         text.setFont(new Font("Agency FB", Font.PLAIN, sizeText()));
-        System.out.print(text.getFont().getSize());
         panel.add(text);
         return panel;
     }
