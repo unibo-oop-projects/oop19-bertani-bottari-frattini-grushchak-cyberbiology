@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.net.URL;
 
 import model.properties.defaultdata.ViewDefaultUtils;
-import model.world.initialization.Modality;
+import model.world.initialization.StartingMode;
 
 /**
  * Class that uploads data passed to a file by argument.
@@ -23,7 +23,7 @@ public class FileSetImpl implements FileSet {
 
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize, final int worldWSize,
-            final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth,
+            final int upDateview, final int filterValue, final StartingMode mod, final float sunPenetration, final float mineralDepth,
             final float hue) {
         f = new File(FILE_SETTINGS_URL.getFile());
         checkFile(f);
@@ -56,7 +56,7 @@ public class FileSetImpl implements FileSet {
 
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize,
-            final int worldWSize, final int upDateview, final int filterValue, final Modality mod, final float sunPenetration, final float mineralDepth) {
+            final int worldWSize, final int upDateview, final int filterValue, final StartingMode mod, final float sunPenetration, final float mineralDepth) {
         addtoFile(maxEnergy, maxSunLight, sizeGenoma, maxAge, worldHSize, worldWSize, upDateview, filterValue, mod,
                 sunPenetration, mineralDepth, ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue());
     }

@@ -18,10 +18,10 @@ public class WorldInitialization {
     /**
      * @param world of current simulation.
      * @param creator of new cells.
-     * @param modality modality of initialization.
+     * @param startingMode starting mode of simulation.
      */
-    public WorldInitialization(final World world, final CellCreator creator, final Modality modality) {
-        switch (modality) {
+    public WorldInitialization(final World world, final CellCreator creator, final StartingMode startingMode) {
+        switch (startingMode) {
         case SINGLE_PHOTOSYNTHESIS_CELL:
             final Cell cell = creator.newAllPhotosyntesisCell(world.getWorldWidth() / 2, world.getWorldHeight() / 4);
             world.putCell(cell.getX(), cell.getY(), cell);
@@ -30,7 +30,7 @@ public class WorldInitialization {
             randomicInitialization(world, creator);
             break;
         default:
-            throw new IllegalStateException("modality is not implemented");
+            throw new IllegalStateException("Starting mode is not implemented");
         }
     }
 

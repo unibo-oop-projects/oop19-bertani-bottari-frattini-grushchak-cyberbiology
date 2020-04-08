@@ -1,7 +1,7 @@
 package file.data.input;
 
 import color.filter.Filters;
-import model.world.initialization.Modality;
+import model.world.initialization.StartingMode;
 
 /**
  * Interface that will be implemented classes that load from file the data inherent to the parameters set by the user.
@@ -76,10 +76,10 @@ public interface FileGetSetting {
     int getSizeGenoma();
 
     /**
-     * Method that returns the modality in which the program will take place either with random gene or with gene 
+     * Method that returns the starting mode in which the program will take place either with random gene or with gene 
      * given by photosynthesis set by the user.
-     * @return modality
+     * @return starting mode
      */
-    Modality getMod();
+    StartingMode getMod();
 
 }

@@ -99,7 +99,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
             // make the list with all possible genes enums.
             final List<GenesEnum> enums = new LinkedList<>(Arrays.asList(GenesEnum.values()));
 
-            //add some copies of genes enums. So some genes will be appear more frequently.
+            //add some copies of gene enums. So some genes will be appear more frequently.
             for (int i = 0; i < 2; i++) {
                 enums.add(GenesEnum.LOOK_AHEAD);
                 enums.add(GenesEnum.TURN_FROM_CURRENT_DIRECTION);
@@ -115,6 +115,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
          * Extract casual index.
          * 
          * @return index for a gene.
+         * @throws IllegalStateException if is requested more indexes than the number of genes defined in the constructor.
          */
         private Integer getRandomIndex() {
             if (indexes.isEmpty()) {

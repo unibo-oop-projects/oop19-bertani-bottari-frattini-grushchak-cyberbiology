@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.net.URL;
 
 import color.filter.Filters;
-import model.world.initialization.Modality;
+import model.world.initialization.StartingMode;
 
 /**
  * Classes that manage the loading of user-set from specific files.
@@ -63,11 +63,11 @@ public class FileGetSettingImpl implements FileGetSetting {
     }
 
     @Override
-    public final Modality getMod() {
+    public final StartingMode getMod() {
         switch (mod) {
-            case 0: return Modality.RANDOM_GENOME_CELLS;
-            case 1: return Modality.SINGLE_PHOTOSYNTHESIS_CELL;
-            default: throw new IllegalArgumentException("MODALITY NON ESISTENTE");
+            case 0: return StartingMode.RANDOM_GENOME_CELLS;
+            case 1: return StartingMode.SINGLE_PHOTOSYNTHESIS_CELL;
+            default: throw new IllegalArgumentException("STARTING MODE NON ESISTENTE");
         }
     }
 

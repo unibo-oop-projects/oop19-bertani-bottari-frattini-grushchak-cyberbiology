@@ -16,7 +16,7 @@ import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
-import model.world.initialization.Modality;
+import model.world.initialization.StartingMode;
 import utilities.Icon;
 
 /**
@@ -42,7 +42,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     private final DefaultDataContainer<Integer> sizeGenData = CellsDefaultUtils.GENOME_SIZE;
 
     private AddElem menuDesc = new AddMenuDescriptrion();
-    private AddElemValue<Modality> modProgram = new AddModality(Language.getkeyofbundle("Modality"));
+    private AddElemValue<StartingMode> modProgram = new AddStartingMode(Language.getkeyofbundle("Modality"));
     private AddElemValue<Integer> maxEnergy = new AddSlider(Language.getkeyofbundle("MaxEnergy"), 
             energyRangeData.getMinimumValue(), energyRangeData.getMaximumValue(), energyRangeData.getDafaultValue());
     private AddElemValue<Integer> maxSunLight = new AddSlider(Language.getkeyofbundle("MaxSunLight"), 

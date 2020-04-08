@@ -1,6 +1,6 @@
 package file.data.input;
 
-import model.world.initialization.Modality;
+import model.world.initialization.StartingMode;
 
 /**
  * Interface that will be implemented classes that uploads data passed to file by argument.
@@ -25,7 +25,7 @@ public interface FileSet {
      * 
      */
      void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
-             int filterValue, Modality mod, float sunPenetration, float mineralDepth, float hue);
+             int filterValue, StartingMode mod, float sunPenetration, float mineralDepth, float hue);
 
     /**
      * Method that takes all the parameters passed by topic and writes them to a given file with the default color shade.
@@ -43,6 +43,6 @@ public interface FileSet {
      * 
      */
      void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
-             int filterValue, Modality mod, float sunPenetration, float mineralDepth);
+             int filterValue, StartingMode mod, float sunPenetration, float mineralDepth);
 
 }
