@@ -15,7 +15,7 @@ public class Language implements LanguageSet {
     @Override
     public final void setcurrentbundle(final Languages l) {
         currentLanguage = l;
-        currentbundle = ResourceBundle.getBundle("resource.i18n" + java.io.File.separator + "Bundle", l.getLocale());
+        currentbundle = ResourceBundle.getBundle("resource.i18n/Bundle", l.getLocale());
     }
 
     /**
