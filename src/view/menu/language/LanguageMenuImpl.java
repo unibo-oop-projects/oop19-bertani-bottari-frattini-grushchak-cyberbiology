@@ -58,11 +58,9 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     }
 
     private JPanel addLogo() {
-        final URL imgURL = ClassLoader.getSystemResource("image" + File.separator + "genomy.logo.png");
-        final ImageIcon icon = new ImageIcon(imgURL);
         JPanel panel = new JPanel();
         panel.setSize(DimensionComponent.LOGO_IMAGE.getDimension());
-        panel.add(new JLabel(icon));
+        panel.add(new JLabel(new ImageIcon(Icon.LOGO.getIcon().getImage())));
         return panel;
     }
 
