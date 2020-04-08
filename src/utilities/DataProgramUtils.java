@@ -31,9 +31,9 @@ public final class DataProgramUtils {
     }
 
     /**
-     * Method that returns the modality in which the program will take place either with random gene or with gene 
+     * Method that returns the starting mode in which the program will take place either with random gene or with gene 
      * given by photosynthesis set by the user.
-     * @return modality
+     * @return starting mode
      */
     public static StartingMode getModProg() {
         if (modProg != file.getMod()) {
