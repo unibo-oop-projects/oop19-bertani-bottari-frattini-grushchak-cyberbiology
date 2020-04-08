@@ -17,7 +17,6 @@ import model.world.initialization.Modality;
  */
 public class FileSetImpl implements FileSet {
 
-    //private static final URL FILE_URL = ClassLoader.getSystemResource("data" + File.separator + "data.user.txt");
     private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
     private static File f; 
 

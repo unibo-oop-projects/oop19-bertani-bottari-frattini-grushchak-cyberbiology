@@ -25,7 +25,7 @@ public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
         Arrays.asList(Languages.values()).forEach(l -> {
-            final URL iconURL = ClassLoader.getSystemResource("image" + File.separator + "language.flag." + l.getName() + ".png");
+            final URL iconURL = ClassLoader.getSystemResource("image/language.flag." + l.getName() + ".png");
             final ImageIcon icon = new ImageIcon(iconURL);
             JRadioButtonMenuItem jb = new JRadioButtonMenuItem(" ", icon);
             this.setAlignmentX(CENTER_ALIGNMENT);
