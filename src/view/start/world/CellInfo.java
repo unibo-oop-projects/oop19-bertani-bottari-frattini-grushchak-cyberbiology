@@ -13,8 +13,8 @@ import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.language.Language;
 import model.square.SquareImp;
-import utilities.Icon;
 import view.menu.data.setting.AddElem;
+import view.menu.data.setting.Icon;
 
 /**
  * Class that implements a graphic window related to a world location, specifying its content and properties and displaying 

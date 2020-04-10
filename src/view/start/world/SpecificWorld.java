@@ -10,8 +10,8 @@ import javax.swing.border.TitledBorder;
 
 import model.language.Language;
 import model.world.CellInfos;
-import utilities.DimensionComponent;
 import view.menu.data.setting.AddElem;
+import view.menu.data.setting.DimensionComponent;
 
 /**
  * Class that implements a panel with information about the world.

@@ -3,9 +3,9 @@ package controller.clock;
 import javax.swing.JLabel;
 
 import controller.TurnOver;
+import file.data.input.DataProgram;
 import model.clock.LogicClock;
 import model.clock.LogicClockImpl;
-import utilities.DataProgramUtils;
 import view.menu.data.setting.AddElemValue;
 import view.start.world.ApplicationFrame;
 import view.start.world.UpdateSpecific;
@@ -19,7 +19,7 @@ import view.start.world.UpdateWorld;
 public class ControlClockImpl implements ControlClock {
 
     private static LogicClock time;
-    private static int upDateFrame = DataProgramUtils.getUpDateView();
+    private static int upDateFrame = DataProgram.getUpDateView();
     private JLabel clockPanel;
     private UpdateWorld viewWorld;
     private AddElemValue<Boolean> stop;

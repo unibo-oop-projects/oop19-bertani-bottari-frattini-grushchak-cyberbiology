@@ -17,7 +17,6 @@ import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
 import model.world.initialization.StartingMode;
-import utilities.Icon;
 
 /**
  * Class that manages a frame containing all the panels to set the values by the user.

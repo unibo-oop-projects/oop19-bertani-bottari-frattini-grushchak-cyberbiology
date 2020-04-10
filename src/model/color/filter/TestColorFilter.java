@@ -7,6 +7,7 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import file.data.input.DataProgram;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
 import model.entity.cell.Cell;
@@ -17,7 +18,6 @@ import model.entity.stone.Stone;
 import model.square.Square;
 import model.square.SquareImp;
 import model.world.initialization.StartingMode;
-import utilities.DataProgramUtils;
 
 class TestColorFilter {
 

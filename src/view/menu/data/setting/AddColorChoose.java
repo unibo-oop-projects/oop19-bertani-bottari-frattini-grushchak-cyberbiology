@@ -15,8 +15,6 @@ import javax.swing.JPanel;
 
 import model.language.Language;
 import model.properties.defaultdata.ViewDefaultUtils;
-import utilities.DimensionComponent;
-import utilities.Icon;
 
 /**
  * Class that implements a frame that contains buttons of different shades to set the one 
