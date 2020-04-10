@@ -1,4 +1,4 @@
-package controller.initialization;
+package model.runner.initialization;
 
 import model.entity.cell.standard.prefabCell.CellCreatorImpl;
 import model.genome.decryptor.GeneDecryptor;

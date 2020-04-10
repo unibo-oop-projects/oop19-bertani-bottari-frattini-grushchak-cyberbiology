@@ -1,4 +1,4 @@
-package controller;
+package model.runner;
 
 public interface Runner {
     /**

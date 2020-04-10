@@ -7,7 +7,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import controller.initialization.SimulationInitializator;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
 import model.color.filter.Filters;
@@ -17,6 +16,8 @@ import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
 import model.world.initialization.StartingMode;
+import model.runner.initialization.SimulationInitializator;
+import utilities.DimensionComponent;
 import utilities.Icon;
 
 /**

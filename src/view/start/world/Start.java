@@ -1,7 +1,7 @@
 package view.start.world;
 
-import controller.TurnOver;
-import controller.clock.ControlClockImpl;
+import model.runner.clock.clock.ControlClockImpl;
+import model.runner.TurnOver;
 import model.world.World;
 import model.world.WorldImp;
 
