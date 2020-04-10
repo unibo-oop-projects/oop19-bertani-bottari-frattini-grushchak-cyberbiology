@@ -16,11 +16,7 @@ import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
 import model.world.initialization.StartingMode;
-<<<<<<< HEAD
 import model.runner.initialization.SimulationInitializator;
-import utilities.Icon;
-=======
->>>>>>> e900c0e12888f60c982771ebd07c0d744c7c2c95
 
 /**
  * Class that manages a frame containing all the panels to set the values by the user.

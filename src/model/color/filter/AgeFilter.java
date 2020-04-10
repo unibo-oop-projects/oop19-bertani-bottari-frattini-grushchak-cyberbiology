@@ -2,7 +2,7 @@ package model.color.filter;
 
 import java.awt.Color;
 
-import file.data.input.DataProgram;
+import file.data.input.DataProgramUtils;
 import model.entity.cell.standard.CellStandard;
 
 /**
@@ -12,8 +12,8 @@ import model.entity.cell.standard.CellStandard;
  */
 public class AgeFilter extends FilterImpl {
 
-    private static final int MAX_AGE = DataProgram.getMaxAge();
-    private static final float HUE = DataProgram.getHueColor();
+    private static final int MAX_AGE = DataProgramUtils.getMaxAge();
+    private static final float HUE = DataProgramUtils.getHueColor();
 
     /**
      * Calculates the color of the passed STANDARD_CELL as a parameter based on its age.
