@@ -11,7 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import color.filter.Filters;
+import model.color.filter.Filters;
 import model.language.Language;
 import model.language.LanguageSet;
 import model.language.Languages;

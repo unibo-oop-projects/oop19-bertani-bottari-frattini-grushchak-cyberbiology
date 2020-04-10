@@ -1,4 +1,4 @@
-package color.filter;
+package model.color.filter;
 
 import static org.junit.Assert.assertEquals;
 

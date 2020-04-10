@@ -8,7 +8,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
 
-import color.filter.Filters;
+import model.color.filter.Filters;
 import model.world.initialization.StartingMode;
 
 /**
@@ -17,7 +17,7 @@ import model.world.initialization.StartingMode;
  */
 public class FileGetSettingImpl implements FileGetSetting {
 
-    private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.user.txt");
+    private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.txt");
     private int maxEnergy;
     private int maxSunLight;
     private int sizeGenoma;

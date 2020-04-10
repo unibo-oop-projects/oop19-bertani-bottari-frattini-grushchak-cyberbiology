@@ -1,4 +1,4 @@
-package view.clock;
+package model.clock;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
