@@ -1,4 +1,4 @@
-package view.clock;
+package model.clock;
 
 /**
  * Interface related to a clock that takes as its initial instant the instant

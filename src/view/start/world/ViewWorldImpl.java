@@ -11,12 +11,12 @@ import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.border.EtchedBorder;
 
-import color.filter.AgeFilter;
-import color.filter.ColorProgram;
-import color.filter.EnergyFilter;
-import color.filter.Filter;
-import color.filter.Filters;
-import color.filter.NutritionFilter;
+import model.color.filter.AgeFilter;
+import model.color.filter.ColorProgram;
+import model.color.filter.EnergyFilter;
+import model.color.filter.Filter;
+import model.color.filter.Filters;
+import model.color.filter.NutritionFilter;
 import model.world.World;
 import utilities.DataProgramUtils;
 import utilities.DimensionComponent;

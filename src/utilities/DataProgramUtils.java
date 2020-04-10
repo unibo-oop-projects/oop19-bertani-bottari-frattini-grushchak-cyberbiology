@@ -1,8 +1,8 @@
 package utilities;
 
-import color.filter.Filters;
 import file.data.input.FileGetSetting;
 import file.data.input.FileGetSettingImpl;
+import model.color.filter.Filters;
 import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.ViewDefaultUtils;

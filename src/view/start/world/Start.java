@@ -1,9 +1,9 @@
 package view.start.world;
 
 import controller.TurnOver;
+import controller.clock.ControlClockImpl;
 import model.world.World;
 import model.world.WorldImp;
-import view.clock.ControlClockImpl;
 
 /**
  * Class that launches the application.

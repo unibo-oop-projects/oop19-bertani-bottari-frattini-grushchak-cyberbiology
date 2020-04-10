@@ -1,4 +1,4 @@
-package color.filter;
+package model.color.filter;
 
 import java.util.Arrays;
 import java.util.Optional;

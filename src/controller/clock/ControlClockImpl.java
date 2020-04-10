@@ -1,8 +1,10 @@
-package view.clock;
+package controller.clock;
 
 import javax.swing.JLabel;
 
 import controller.TurnOver;
+import model.clock.LogicClock;
+import model.clock.LogicClockImpl;
 import utilities.DataProgramUtils;
 import view.menu.data.setting.AddElemValue;
 import view.start.world.ApplicationFrame;

@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
-import color.filter.Filters;
+import model.color.filter.Filters;
 import model.properties.defaultdata.ViewDefaultUtils;
 import model.world.initialization.StartingMode;
 

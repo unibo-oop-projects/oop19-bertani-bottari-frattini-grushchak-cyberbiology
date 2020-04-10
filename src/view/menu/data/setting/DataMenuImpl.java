@@ -7,10 +7,10 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import color.filter.Filters;
 import controller.initialization.SimulationInitializator;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
+import model.color.filter.Filters;
 import model.language.Language;
 import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.defaultdata.DefaultDataContainer;

@@ -1,6 +1,6 @@
 package file.data.input;
 
-import color.filter.Filters;
+import model.color.filter.Filters;
 import model.world.initialization.StartingMode;
 
 /**
