@@ -1,4 +1,4 @@
-package controller;
+package model.runner;
 import java.util.stream.Stream;
 
 import model.caster.CastClass;

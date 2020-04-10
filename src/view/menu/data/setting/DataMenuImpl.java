@@ -10,7 +10,6 @@ import javax.swing.JSeparator;
 import javax.swing.plaf.basic.BasicInternalFrameTitlePane.SizeAction;
 
 import color.filter.Filters;
-import controller.initialization.SimulationInitializator;
 import data.Language;
 import file.data.input.FileSet;
 import file.data.input.FileSetImpl;
@@ -18,6 +17,7 @@ import model.properties.defaultdata.CellsDefaultDataEnum;
 import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultDataEnum;
 import model.properties.defaultdata.WorldDefaultDataEnum;
+import model.runner.initialization.SimulationInitializator;
 import model.world.initialization.Modality;
 import utilities.DimensionComponent;
 import utilities.Icon;

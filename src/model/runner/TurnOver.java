@@ -1,4 +1,4 @@
-package controller;
+package model.runner;
 import model.world.WorldImp;
 
 public class TurnOver {

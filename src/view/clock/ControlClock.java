@@ -1,6 +1,6 @@
 package view.clock;
 
-import controller.TurnOver;
+import model.runner.TurnOver;
 
 /**
  * Control interface that manages the connection of the world, and of the clock.

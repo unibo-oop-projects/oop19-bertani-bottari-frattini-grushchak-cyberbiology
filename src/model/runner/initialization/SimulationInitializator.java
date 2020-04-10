@@ -1,4 +1,4 @@
-package controller.initialization;
+package model.runner.initialization;
 
 import data.DataProgramImpl;
 import model.entity.cell.standard.prefabCell.CellCreatorImpl;
