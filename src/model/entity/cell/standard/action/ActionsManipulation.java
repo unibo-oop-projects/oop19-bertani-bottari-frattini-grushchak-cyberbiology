@@ -3,7 +3,11 @@ package model.entity.cell.standard.action;
 import model.entity.cell.standard.CellStandard;
 import model.entity.cell.standard.CellStandardImpl;
 import model.properties.cells.CellData;
-
+/**
+ * 
+ * interface to manipulate action in standard cell.
+ *
+ */
 public interface ActionsManipulation extends Action {
     /**
      * kill the cell, comunicate with the world and create a dead cell.

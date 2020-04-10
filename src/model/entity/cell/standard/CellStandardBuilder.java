@@ -44,6 +44,7 @@ public interface CellStandardBuilder {
     /**
      * 
      * @param energy
+     * the energy.
      * @return
      * the builder
      */
@@ -51,6 +52,7 @@ public interface CellStandardBuilder {
     /**
      * 
      * @param mineral
+     * the mineral.
      * @return
      * the builder
      */
@@ -66,7 +68,7 @@ public interface CellStandardBuilder {
     /**
      * 
      * @param actions
-     * the action 
+     * the action.
      * @return
      * the builder
      */
