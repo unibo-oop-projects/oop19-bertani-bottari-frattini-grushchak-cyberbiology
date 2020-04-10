@@ -15,10 +15,10 @@ import model.color.filter.Filters;
 import model.language.Language;
 import model.language.LanguageSet;
 import model.language.Languages;
-import utilities.DimensionComponent;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
 import view.menu.data.setting.AddElemValue;
+import view.menu.data.setting.DimensionComponent;
 import view.menu.language.ButtonLanguage;
 
 /**

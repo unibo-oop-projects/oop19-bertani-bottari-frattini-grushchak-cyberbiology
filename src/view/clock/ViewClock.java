@@ -8,8 +8,8 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import model.language.Language;
-import utilities.DimensionComponent;
 import view.menu.data.setting.AddElemValue;
+import view.menu.data.setting.DimensionComponent;
 import view.start.world.UpdateLanguageElem;
 
 /**

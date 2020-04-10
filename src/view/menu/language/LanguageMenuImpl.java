@@ -12,11 +12,11 @@ import javax.swing.JPanel;
 import model.language.Language;
 import model.language.LanguageSet;
 import model.language.Languages;
-import utilities.DimensionComponent;
-import utilities.Icon;
 import view.menu.data.setting.AddElemValue;
 import view.menu.data.setting.DataMenu;
 import view.menu.data.setting.DataMenuImpl;
+import view.menu.data.setting.DimensionComponent;
+import view.menu.data.setting.Icon;
 
 /**
  * Class that manages a window with the logo and the possibility to select the language.

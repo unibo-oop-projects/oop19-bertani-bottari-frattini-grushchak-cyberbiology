@@ -1,4 +1,4 @@
-package utilities;
+package view.menu.data.setting;
 
 import java.net.URL;
 import javax.swing.ImageIcon;

@@ -11,6 +11,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.border.EtchedBorder;
 
+import file.data.input.DataProgram;
 import model.color.filter.AgeFilter;
 import model.color.filter.ColorProgram;
 import model.color.filter.EnergyFilter;
@@ -18,10 +19,9 @@ import model.color.filter.Filter;
 import model.color.filter.Filters;
 import model.color.filter.NutritionFilter;
 import model.world.World;
-import utilities.DataProgramUtils;
-import utilities.DimensionComponent;
 import utilities.Pair;
 import view.menu.data.setting.AddElem;
+import view.menu.data.setting.DimensionComponent;
 
 /**
  * Class that implements a panel that encloses the interface of the world made up of click-able squares at the end 
@@ -33,8 +33,8 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private int countUpDate = 0;
-    private final int width = DataProgramUtils.getWorldWidth();
-    private final int height =  DataProgramUtils.getWorldHeight();
+    private final int width = DataProgram.getWorldWidth();
+    private final int height =  DataProgram.getWorldHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
     private World world;
@@ -60,7 +60,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     public final void updateStatus() {
         countUpDate++;
         if (filter == null) {
-            setectFilter(DataProgramUtils.getColorFilter());
+            setectFilter(DataProgram.getColorFilter());
         }
         if (filter != temfilter) {
             filter = temfilter;

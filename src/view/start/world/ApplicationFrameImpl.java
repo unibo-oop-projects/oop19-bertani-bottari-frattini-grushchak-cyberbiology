@@ -10,10 +10,10 @@ import javax.swing.JPanel;
 
 import model.world.CellInfosImp;
 import model.world.World;
-import utilities.Icon;
 import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
 import view.menu.data.setting.AddElemValue;
+import view.menu.data.setting.Icon;
 
 /**
  * Class that implements the main window of the program with the specifications related to the world, the clock, button of stop,

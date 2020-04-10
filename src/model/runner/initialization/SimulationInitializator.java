@@ -1,5 +1,6 @@
 package model.runner.initialization;
 
+import file.data.input.DataProgram;
 import model.entity.cell.standard.prefabCell.CellCreatorImpl;
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
@@ -13,7 +14,6 @@ import model.properties.genes.GenesDataBuilderImpl;
 import model.world.World;
 import model.world.WorldImp;
 import model.world.initialization.WorldInitialization;
-import utilities.DataProgramUtils;
 import view.start.world.Start;
 
 /**
@@ -28,12 +28,12 @@ public class SimulationInitializator {
      */
     public SimulationInitializator() {
         //create world
-        final World world = new WorldImp(DataProgramUtils.getWorldWidth(), DataProgramUtils.getWorldHeight());
+        final World world = new WorldImp(DataProgram.getWorldWidth(), DataProgram.getWorldHeight());
         //create the data needed for creating genes by GenesFactory
         final GenesData genesData = new GenesDataBuilderImpl(world)
-                                .setSunEnergy(DataProgramUtils.getMaxLight())
-                                .setSunPenetration(DataProgramUtils.getSunPenetration())
-                                .setMineralsDepth(DataProgramUtils.getMineralDepth())
+                                .setSunEnergy(DataProgram.getMaxLight())
+                                .setSunPenetration(DataProgram.getSunPenetration())
+                                .setMineralsDepth(DataProgram.getMineralDepth())
                                 .build();
 
         //create a gene decryptor needed for creating CellData. 
@@ -43,12 +43,12 @@ public class SimulationInitializator {
 
         //create cell data needed for creating a first cell.
         final CellData cellData = new CellDataBuilderImpl(decryptor)
-                                .setMaxAge(DataProgramUtils.getMaxAge())
-                                .setGenomeSize(DataProgramUtils.getSizeGenoma())
+                                .setMaxAge(DataProgram.getMaxAge())
+                                .setGenomeSize(DataProgram.getSizeGenoma())
                                 .build();
 
         //initialize world with the first cells.
-        new WorldInitialization(world, new CellCreatorImpl(cellData), DataProgramUtils.getModProg());
+        new WorldInitialization(world, new CellCreatorImpl(cellData), DataProgram.getModProg());
         //start simulation.
         new Thread(new Start(world)).start();
     }

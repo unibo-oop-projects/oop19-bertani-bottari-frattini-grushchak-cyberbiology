@@ -6,7 +6,6 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
 import model.language.Language;
-import utilities.DimensionComponent;
 
 /**
  * Class that implements a panel containing the description of the menu to set the parameters.
