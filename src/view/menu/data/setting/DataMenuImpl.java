@@ -17,7 +17,6 @@ import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
 import model.world.initialization.StartingMode;
 import model.runner.initialization.SimulationInitializator;
-import utilities.DimensionComponent;
 import utilities.Icon;
 
 /**

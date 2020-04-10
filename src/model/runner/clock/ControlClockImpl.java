@@ -1,16 +1,12 @@
-package controller.clock;
+package model.runner.clock;
 
 import javax.swing.JLabel;
 
-<<<<<<< HEAD:src/model/runner/clock/ControlClockImpl.java
-import controller.TurnOver;
+import model.runner.TurnOver;
 import model.clock.LogicClock;
 import model.clock.LogicClockImpl;
 import utilities.DataProgramUtils;
-=======
 import data.DataProgramImpl;
-import model.runner.TurnOver;
->>>>>>> world:src/view/clock/ControlClockImpl.java
 import view.menu.data.setting.AddElemValue;
 import view.start.world.ApplicationFrame;
 import view.start.world.UpdateSpecific;
