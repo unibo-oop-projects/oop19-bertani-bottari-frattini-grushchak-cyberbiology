@@ -2,8 +2,19 @@ package model.entity.cell;
 
 import model.entity.AbstractEntity;
 import model.entity.EntityTypeNameEnum;
-
+/**
+ * 
+ * tthe abstract class for cell working, have a set method.
+ *
+ */
 public abstract class AbstractCell extends AbstractEntity implements Cell {
+    /**
+     * 
+     * @param x
+     * the x.
+     * @param y
+     * the y.
+     */
     protected AbstractCell(final int x, final int y) {
         super(x, y);
     }

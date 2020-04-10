@@ -61,6 +61,7 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
      * @param y
      * place in the world
      * @param direction
+     * the direction of the cell.
      * @param energy
      * the energy of the start
      * @param mineral

@@ -11,7 +11,9 @@ public class CellDeadImpl extends AbstractCell implements CellDead {
     /**
      * a classic constructor.
      * @param x
+     * the x.
      * @param y
+     * the y.
      */
     public CellDeadImpl(final int x, final int y) {
         super(x, y);

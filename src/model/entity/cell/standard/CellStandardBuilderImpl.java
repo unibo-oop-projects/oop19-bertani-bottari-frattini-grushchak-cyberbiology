@@ -43,7 +43,13 @@ public class CellStandardBuilderImpl implements CellStandardBuilder {
      * Actions are some action that the cell can do.
      */
     private ActionsManipulation actions;
+    /**
+     * the standard cell data.
+     */
     private final CellData cellData;
+    /**
+     * the generation of the cell.
+     */
     private int generation;
     /**
      * a classic and simple constructor.
