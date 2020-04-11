@@ -4,6 +4,8 @@ bin/
 
 *.class
 
+*.ucls
+
 # Package Files #
 *.jar
 *.war
