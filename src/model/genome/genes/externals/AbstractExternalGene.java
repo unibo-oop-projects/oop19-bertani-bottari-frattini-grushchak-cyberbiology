@@ -8,7 +8,6 @@ import model.direction.Direction;
 import model.entity.Entity;
 import model.entity.cell.Cell;
 import model.entity.cell.CellTypeNameEnum;
-import model.entity.cell.standard.CellStandard;
 import model.genome.genes.Gene;
 import model.world.NoSquareException;
 import model.world.World;
@@ -29,9 +28,6 @@ public abstract class AbstractExternalGene implements Gene {
         super();
         this.world = world;
     }
-
-    @Override
-    public abstract void launch(CellStandard cell);
 
     /**
      * @return the current world of simulation.
