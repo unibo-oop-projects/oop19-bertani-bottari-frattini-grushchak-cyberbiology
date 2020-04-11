@@ -1,11 +1,11 @@
-package file.data.input;
+package controller.file.data.input;
 
+import controller.StartingMode;
 import model.color.filter.Filters;
 import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.ViewDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
-import model.world.initialization.StartingMode;
 
 /**
  * Utility class containing all the values necessary for the operation of the program entered by the user or taken for default.

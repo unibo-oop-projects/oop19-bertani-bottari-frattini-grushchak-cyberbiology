@@ -1,7 +1,7 @@
-package file.data.input;
+package controller.file.data.input;
 
+import controller.StartingMode;
 import model.color.filter.Filters;
-import model.world.initialization.StartingMode;
 
 /**
  * Interface that will be implemented classes that load from file the data inherent to the parameters set by the user.

@@ -19,7 +19,7 @@ public class RunnerImp implements Runner {
 
     private final Gravity gravity;
 
-    RunnerImp(final WorldImp world) {
+    public RunnerImp(final WorldImp world) {
         this.screen = world;
         this.gravity = new GravityImp(this.screen);
     }

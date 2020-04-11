@@ -11,7 +11,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.border.EtchedBorder;
 
-import file.data.input.DataProgramUtils;
+import controller.file.data.input.DataProgramUtils;
 import model.color.filter.AgeFilter;
 import model.color.filter.ColorProgram;
 import model.color.filter.EnergyFilter;

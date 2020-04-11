@@ -1,9 +1,10 @@
-package model.world.initialization;
+package model.initialization;
 
 
 import java.util.Random;
 import java.util.stream.Stream;
 
+import controller.StartingMode;
 import model.entity.cell.Cell;
 import model.entity.cell.standard.prefabCell.CellCreator;
 import model.world.World;

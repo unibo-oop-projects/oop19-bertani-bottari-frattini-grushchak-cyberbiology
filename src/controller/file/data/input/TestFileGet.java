@@ -1,4 +1,4 @@
-package file.data.input;
+package controller.file.data.input;
 
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -6,9 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import controller.StartingMode;
 import model.color.filter.Filters;
 import model.properties.defaultdata.ViewDefaultUtils;
-import model.world.initialization.StartingMode;
 
 class TestFileGet {
 

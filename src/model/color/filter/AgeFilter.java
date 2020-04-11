@@ -2,7 +2,7 @@ package model.color.filter;
 
 import java.awt.Color;
 
-import file.data.input.DataProgramUtils;
+import controller.file.data.input.DataProgramUtils;
 import model.entity.cell.standard.CellStandard;
 
 /**

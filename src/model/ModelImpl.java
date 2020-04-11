@@ -1,21 +1,24 @@
-package model.runner;
+package model;
+import model.runner.RunnerImp;
 import model.world.WorldImp;
 
-public class TurnOver {
+public class ModelImpl implements Model {
 
     private final RunnerImp starter;
     private int iteration = 0;
 
-     public TurnOver(final WorldImp screen) {
+     public ModelImpl(final WorldImp screen) {
          starter = new RunnerImp(screen);
      }
 
+    @Override
     public final void start() {
         iteration++;
         starter.aliveCells();
         starter.deadCells();
     }
 
+    @Override
     public final int getIteration() {
         return iteration;
     }

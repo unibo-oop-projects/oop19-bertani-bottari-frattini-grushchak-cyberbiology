@@ -1,4 +1,4 @@
-package file.data.input;
+package controller.file.data.input;
 
 import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
@@ -8,8 +8,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
 
+import controller.StartingMode;
 import model.properties.defaultdata.ViewDefaultUtils;
-import model.world.initialization.StartingMode;
 
 /**
  * Class that uploads data passed to a file by argument.

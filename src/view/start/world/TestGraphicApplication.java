@@ -1,12 +1,13 @@
 package view.start.world;
 
-import file.data.input.FileSet;
-import file.data.input.FileSetImpl;
+import controller.Start;
+import controller.StartingMode;
+import controller.file.data.input.FileSet;
+import controller.file.data.input.FileSetImpl;
 import model.language.Language;
 import model.language.LanguageSet;
 import model.language.Languages;
 import model.world.WorldImp;
-import model.world.initialization.StartingMode;
 
 public class TestGraphicApplication {
 

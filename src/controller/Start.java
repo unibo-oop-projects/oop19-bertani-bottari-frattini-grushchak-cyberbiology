@@ -1,9 +1,12 @@
-package view.start.world;
+package controller;
 
-import controller.clock.ControlClockImpl;
-import model.runner.TurnOver;
+import controller.clock.ControllerImpl;
+import model.Model;
+import model.ModelImpl;
 import model.world.World;
 import model.world.WorldImp;
+import view.start.world.ApplicationFrame;
+import view.start.world.ApplicationFrameImpl;
 
 /**
  * Class that launches the application.
@@ -12,7 +15,7 @@ import model.world.WorldImp;
 public class Start implements Runnable {
 
     private final World world;
-    private TurnOver t;
+    private Model t;
 
     /**
      * Builder who loses the world as a parameter and launches the graphics and iteration of the world.
@@ -20,13 +23,13 @@ public class Start implements Runnable {
      */
     public Start(final World world) {
        this.world = world;
-       t = new TurnOver((WorldImp) world);
+       t = new ModelImpl((WorldImp) world);
     }
 
     @Override
     public final void run() {
         ApplicationFrame f = new ApplicationFrameImpl(world);
         f.show();
-        new ControlClockImpl(f).start(t);
+        new ControllerImpl(f).start(t);
     }
 }

@@ -1,11 +1,12 @@
-package model.runner.initialization;
+package controller;
 
-import file.data.input.DataProgramUtils;
+import controller.file.data.input.DataProgramUtils;
 import model.entity.cell.standard.prefabCell.CellCreatorImpl;
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesFactoryImpl;
 import model.genome.factory.GenesMenegerImpl;
+import model.initialization.WorldInitialization;
 import model.properties.cells.CellData;
 import model.properties.cells.CellDataBuilderImpl;
 import model.properties.defaultdata.CellsDefaultUtils;
@@ -13,8 +14,6 @@ import model.properties.genes.GenesData;
 import model.properties.genes.GenesDataBuilderImpl;
 import model.world.World;
 import model.world.WorldImp;
-import model.world.initialization.WorldInitialization;
-import view.start.world.Start;
 
 /**
  * 

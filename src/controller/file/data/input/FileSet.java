@@ -1,6 +1,6 @@
-package file.data.input;
+package controller.file.data.input;
 
-import model.world.initialization.StartingMode;
+import controller.StartingMode;
 
 /**
  * Interface that will be implemented classes that uploads data passed to file by argument.

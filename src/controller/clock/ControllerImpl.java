@@ -2,10 +2,10 @@ package controller.clock;
 
 import javax.swing.JLabel;
 
-import model.runner.TurnOver;
+import controller.file.data.input.DataProgramUtils;
+import model.Model;
 import model.clock.LogicClock;
 import model.clock.LogicClockImpl;
-import file.data.input.DataProgramUtils;
 import view.menu.data.setting.AddElemValue;
 import view.start.world.ApplicationFrame;
 import view.start.world.UpdateSpecific;
@@ -16,7 +16,7 @@ import view.start.world.UpdateWorld;
  * and stops the update as soon as the stop button is pressed.
  *
  */
-public class ControlClockImpl implements ControlClock {
+public class ControllerImpl implements Controller {
 
     private static LogicClock time;
     private static int upDateFrame = DataProgramUtils.getUpDateView();
@@ -30,7 +30,7 @@ public class ControlClockImpl implements ControlClock {
      * Builder that initializes all the elements of the application window that will be to be synchronized.
      * @param mainFrame the main application window
      */
-    public ControlClockImpl(final ApplicationFrame mainFrame) {
+    public ControllerImpl(final ApplicationFrame mainFrame) {
         this.stop = mainFrame.getButton();
         this.viewWorld = mainFrame.getWorld();
         this.clockPanel = mainFrame.getClockView();
@@ -38,7 +38,7 @@ public class ControlClockImpl implements ControlClock {
     }
 
     @Override
-    public final void start(final TurnOver t) {
+    public final void start(final Model t) {
         int thisSecond;
         int lastSecond = 1;
         time = new LogicClockImpl();

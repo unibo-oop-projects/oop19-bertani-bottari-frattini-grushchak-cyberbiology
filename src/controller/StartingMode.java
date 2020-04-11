@@ -1,4 +1,4 @@
-package model.world.initialization;
+package controller;
 
 /**
  * 

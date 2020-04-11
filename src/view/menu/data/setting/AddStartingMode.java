@@ -9,7 +9,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import model.world.initialization.StartingMode;
+import controller.StartingMode;
 
 /**
  * Class that manages a panel to set how the world will be initialized.

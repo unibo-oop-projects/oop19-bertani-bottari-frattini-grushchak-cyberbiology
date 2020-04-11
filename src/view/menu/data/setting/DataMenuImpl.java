@@ -7,16 +7,16 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 
-import file.data.input.FileSet;
-import file.data.input.FileSetImpl;
+import controller.SimulationInitializator;
+import controller.StartingMode;
+import controller.file.data.input.FileSet;
+import controller.file.data.input.FileSetImpl;
 import model.color.filter.Filters;
 import model.language.Language;
 import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
-import model.world.initialization.StartingMode;
-import model.runner.initialization.SimulationInitializator;
 
 /**
  * Class that manages a frame containing all the panels to set the values by the user.

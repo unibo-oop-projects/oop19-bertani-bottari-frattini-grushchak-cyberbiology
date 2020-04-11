@@ -1,4 +1,4 @@
-package file.data.input;
+package controller.file.data.input;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
@@ -8,8 +8,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
 
+import controller.StartingMode;
 import model.color.filter.Filters;
-import model.world.initialization.StartingMode;
 
 /**
  * Classes that manage the loading of user-set from specific files.
