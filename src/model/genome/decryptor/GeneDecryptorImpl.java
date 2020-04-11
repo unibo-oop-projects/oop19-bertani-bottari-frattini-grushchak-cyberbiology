@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.genome.factory.GenesEnum;
-import model.genome.factory.GenesMeneger;
+import model.genome.factory.GenesManager;
 import model.genome.genes.Gene;
 
 /**
@@ -26,13 +26,13 @@ public class GeneDecryptorImpl implements GeneDecryptor {
     /**
      * Allows get genes of GenesEnum's.
      */
-    private final GenesMeneger genesMeneger;
+    private final GenesManager genesMeneger;
 
     /**
      * @param numberOfGenes the number of possible genes.
      * @param genesMeneger that can give access to genes.
      */
-    public GeneDecryptorImpl(final int numberOfGenes, final GenesMeneger genesMeneger) {
+    public GeneDecryptorImpl(final int numberOfGenes, final GenesManager genesMeneger) {
         this.genesMeneger = genesMeneger;
         this.genomeMap = new InitializeGenomeMap(numberOfGenes).createMap();
     }

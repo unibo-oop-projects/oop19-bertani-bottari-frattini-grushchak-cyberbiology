@@ -5,7 +5,7 @@ import model.entity.cell.standard.prefabCell.CellCreatorImpl;
 import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesFactoryImpl;
-import model.genome.factory.GenesMenegerImpl;
+import model.genome.factory.GenesManagerImpl;
 import model.initialization.WorldInitialization;
 import model.properties.cells.CellData;
 import model.properties.cells.CellDataBuilderImpl;
@@ -38,7 +38,7 @@ public class SimulationInitializator {
         //create a gene decryptor needed for creating CellData. 
         final GeneDecryptor decryptor = new GeneDecryptorImpl(
                 CellsDefaultUtils.NUMBER_OF_GENES.getDafaultValue(),
-                new GenesMenegerImpl(new GenesFactoryImpl(genesData)));
+                new GenesManagerImpl(new GenesFactoryImpl(genesData)));
 
         //create cell data needed for creating a first cell.
         final CellData cellData = new CellDataBuilderImpl(decryptor)

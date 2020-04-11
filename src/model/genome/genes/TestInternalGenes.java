@@ -16,7 +16,7 @@ import model.genome.decryptor.GeneDecryptor;
 import model.genome.decryptor.GeneDecryptorImpl;
 import model.genome.factory.GenesEnum;
 import model.genome.factory.GenesFactoryImpl;
-import model.genome.factory.GenesMenegerImpl;
+import model.genome.factory.GenesManagerImpl;
 import model.properties.cells.CellDataBuilderImpl;
 import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.genes.GenesDataBuilderImpl;
@@ -38,7 +38,7 @@ public class TestInternalGenes {
     public void init() {
         this.decryptor = new GeneDecryptorImpl(
                 CellsDefaultUtils.NUMBER_OF_GENES.getDafaultValue(),
-                new GenesMenegerImpl(
+                new GenesManagerImpl(
                         new GenesFactoryImpl(
                                 new GenesDataBuilderImpl(new WorldImp(10, 10)).build())));
 

@@ -10,7 +10,7 @@ import model.genome.genes.Gene;
  * A interface for handle created genes, and offer access to them.
  *
  */
-public interface GenesMeneger {
+public interface GenesManager {
 
     /**
      * @param geneEnum one {@link GenesEnum} that represent a gene.

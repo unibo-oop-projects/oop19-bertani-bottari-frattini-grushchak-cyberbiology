@@ -9,13 +9,13 @@ import model.genome.genes.Gene;
  * This instance allows fast access to created genes.
  *
  */
-public class GenesMenegerImpl implements GenesMeneger {
+public class GenesManagerImpl implements GenesManager {
     private final EnumMap<GenesEnum, Gene> map;
 
     /**
      * @param factory that can create different genes.
      */
-    public GenesMenegerImpl(final GenesFactory factory) {
+    public GenesManagerImpl(final GenesFactory factory) {
         this.map = new EnumMap<>(GenesEnum.class) {
             private static final long serialVersionUID = -1274143813439230557L;
             {
