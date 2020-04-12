@@ -6,10 +6,6 @@ class TestLanguage {
 
     @org.junit.jupiter.api.Test
     void test() {
-        //Test for the enum corresponding to a string name
-        assertEquals(Languages.ENGLISH, Languages.getEnum(Languages.ENGLISH.getName()));
-        assertEquals(Languages.ITALIAN, Languages.getEnum(Languages.ITALIAN.getName()));
-        assertEquals(Languages.ESPANOL, Languages.getEnum(Languages.ESPANOL.getName()));
 
         LanguageSet l = new Language();
 

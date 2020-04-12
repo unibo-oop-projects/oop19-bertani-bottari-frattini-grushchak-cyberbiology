@@ -1,12 +1,9 @@
 package view.menu.language;
 
-import java.net.URL;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-
 import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 
@@ -24,11 +21,9 @@ public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
         Arrays.asList(Languages.values()).forEach(l -> {
-            final URL iconURL = ClassLoader.getSystemResource("image/language.flag." + l.getName() + ".png");
-            final ImageIcon icon = new ImageIcon(iconURL);
-            JRadioButtonMenuItem jb = new JRadioButtonMenuItem(" ", icon);
+            JRadioButtonMenuItem jb = new JRadioButtonMenuItem();
             this.setAlignmentX(CENTER_ALIGNMENT);
-            jb.setIcon(icon);
+            jb.setIcon(l.getIcon());
             if (l.equals(Languages.ENGLISH)) {
                 jb.setSelected(true);
             }
