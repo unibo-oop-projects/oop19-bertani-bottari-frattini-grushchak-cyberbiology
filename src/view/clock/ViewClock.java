@@ -21,7 +21,7 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpdateLan
     /** 
      */
     private static final long serialVersionUID = 4501339558652460035L;
-    private JLabel text = new JLabel();
+    private final JLabel text = new JLabel();
     private static final int SCALE_FONT = 5;
     private final JPanel mainpanel = new JPanel();
 
@@ -29,7 +29,8 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpdateLan
      * Constructor initializing the clock display.
      */
     public ViewClock() {
-        TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
+        super();
+        final TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
         mainpanel.setBorder(titleBorder);
         mainpanel.setPreferredSize(DimensionComponent.CLOCK_DISPLAY.getDimension());
         mainpanel.add(setJLabel(), BorderLayout.CENTER);
@@ -48,12 +49,12 @@ public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpdateLan
 
     @Override
     public final void updateLanguageElem() {
-        TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
+        final TitledBorder titleBorder = new TitledBorder(Language.getkeyofbundle("Time"));
         mainpanel.setBorder(titleBorder);
     }
 
     private JPanel setJLabel() {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         text.setFont(new Font("Agency FB", Font.PLAIN, sizeText()));
         panel.add(text);

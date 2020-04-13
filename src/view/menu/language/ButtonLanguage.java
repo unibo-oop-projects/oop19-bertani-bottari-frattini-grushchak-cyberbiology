@@ -18,10 +18,10 @@ public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {
     private final Map<JRadioButtonMenuItem, Languages> buttons = new HashMap<>();
 
     public ButtonLanguage() {
+        super();
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-
         Arrays.asList(Languages.values()).forEach(l -> {
-            JRadioButtonMenuItem jb = new JRadioButtonMenuItem();
+            final JRadioButtonMenuItem jb = new JRadioButtonMenuItem();
             this.setAlignmentX(CENTER_ALIGNMENT);
             jb.setIcon(l.getIcon());
             if (l.equals(Languages.ENGLISH)) {
@@ -43,7 +43,7 @@ public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {
 
     @Override
     public final Languages getValue() {
-        JRadioButtonMenuItem select = buttons.keySet().stream().filter(jb -> jb.isSelected()).findFirst().get();
+        final JRadioButtonMenuItem select = buttons.keySet().stream().filter(jb -> jb.isSelected()).findFirst().get();
         return buttons.get(select);
     }
 

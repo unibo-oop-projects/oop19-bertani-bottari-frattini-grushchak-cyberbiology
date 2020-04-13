@@ -3,12 +3,22 @@ package view.menu.data.setting;
 import model.language.Language;
 import model.language.Languages;
 
-public class TestColorChoose {
+/**
+ * Class that tests the setting of the color tones of the filters.
+ *
+ */
+public final class TestColorChoose {
 
-    // Launch AddColorChoose with default language
+    private TestColorChoose() { };
+
+    /**
+     * Launch AddColorChoose with default language.
+     * @param args default
+     * @throws java.io.IOException default
+     */
     public static void main(final String[] args) throws java.io.IOException {
         new Language().setcurrentbundle(Languages.ITALIAN);
-        AddColorChoose c = new AddColorChoose();
+        final AddColorChoose c = new AddColorChoose();
         c.getElem();
     }
 

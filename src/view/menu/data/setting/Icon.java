@@ -35,8 +35,12 @@ public enum Icon {
 
     private ImageIcon icon;
 
+    /**
+     * Constructor that initializes an enum by assigning it its icon from the string that identifies its path.
+     * @param name the string that identifies path
+     */
     Icon(final String name) { 
-        URL iconURL = ClassLoader.getSystemResource(name);
+        final URL iconURL = ClassLoader.getSystemResource(name);
         this.icon = new ImageIcon(iconURL);
     }
 

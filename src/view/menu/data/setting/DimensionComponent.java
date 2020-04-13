@@ -70,12 +70,17 @@ public enum DimensionComponent {
     private Dimension size;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
+    /**
+     * Constructor that initializes an enum by assigning it the height and width of the object it represents.
+     * @param width width of the object
+     * @param height height of the object
+     */
     DimensionComponent(final double width, final double height) { 
         this.size = new Dimension((int) (screenSize.getWidth() / width), (int) (screenSize.getHeight() / height));
     }
-    
+
     /**
-     * Method that returns the dimension of the corresponding enum
+     * Method that returns the dimension of the corresponding enum.
      * @return dimension
      */
     public Dimension getDimension() {

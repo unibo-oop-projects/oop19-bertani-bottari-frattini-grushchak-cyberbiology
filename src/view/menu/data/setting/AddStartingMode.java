@@ -20,15 +20,16 @@ public class AddStartingMode extends JPanel implements AddElemValue<StartingMode
     /**
      */
     private static final long serialVersionUID = -411327285799347463L;
-    private StartingMode modSelect = null;
-    private List<JButton> buttons = new LinkedList<>();
+    private final List<JButton> buttons = new LinkedList<>();
+    private StartingMode modSelect;
 
     /**
-     * Manufacturer that implements a panel containing as many keys as there are modes that you can set.
+     * Constructor that implements a panel containing as many keys as there are modes that you can set.
      * @param desc panel description
      */
     public AddStartingMode(final String desc) {
-        JLabel jl = new JLabel(desc);
+        super();
+        final JLabel jl = new JLabel(desc);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         jl.setAlignmentX(CENTER_ALIGNMENT);
         this.add(jl);
@@ -37,15 +38,15 @@ public class AddStartingMode extends JPanel implements AddElemValue<StartingMode
     }
 
     private JPanel addButtons() {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         Arrays.asList(StartingMode.values()).forEach(mod -> {
-            JButton jb = new JButton(mod.toString());
+            final JButton jb = new JButton(mod.toString());
             if (mod == StartingMode.SINGLE_PHOTOSYNTHESIS_CELL) {
                 jb.setEnabled(false);
                 modSelect = StartingMode.SINGLE_PHOTOSYNTHESIS_CELL;
             }
             jb.addActionListener(a -> {
-                JButton jbSelect = (JButton) a.getSource();
+                final JButton jbSelect = (JButton) a.getSource();
                 buttons.forEach(bt -> bt.setEnabled(true));
                 jbSelect.setEnabled(false);
                 modSelect = StartingMode.valueOf(jbSelect.getText());

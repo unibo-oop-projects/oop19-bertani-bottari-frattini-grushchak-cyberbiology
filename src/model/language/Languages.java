@@ -23,8 +23,12 @@ public enum Languages {
      ESPANOL(new Locale("es", "ES")); 
 
     private ImageIcon icon;
-     private Locale loc;
+    private Locale loc;
 
+     /**
+      * Constructor that initializes an enum by assigning it a Locale passed by argument and an icon.
+      * @param loc Locale
+      */
      Languages(final Locale loc) { 
          this.loc = loc;
          this.icon = new ImageIcon(ClassLoader.getSystemResource("image/language.flag." + this.name() + ".png"));

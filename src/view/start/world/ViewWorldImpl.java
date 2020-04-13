@@ -9,7 +9,6 @@ import java.util.Map;
 
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
-import javax.swing.border.EtchedBorder;
 
 import file.data.input.DataProgramUtils;
 import model.color.filter.AgeFilter;
@@ -32,14 +31,14 @@ import view.menu.data.setting.DimensionComponent;
 public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     private static final long serialVersionUID = 1L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
-    private int countUpDate = 0;
     private final int width = DataProgramUtils.getWorldWidth();
     private final int height =  DataProgramUtils.getWorldHeight();
     private final int sizeSquare = Math.min(DimensionComponent.WORLD_FRAME.getDimension().height / height,
             DimensionComponent.WORLD_FRAME.getDimension().width / width);
-    private World world;
-    private Filter filter = null;
-    private Filter temfilter = null;
+    private final World world;
+    private Filter filter;
+    private Filter temfilter;
+    private int countUpDate;
 
     /**
      * Constructor that generates a panel that contains mxn entities (with m n chosen by the user) representing 
@@ -47,6 +46,10 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
      * @param world the world to represent.
      */
     public ViewWorldImpl(final World world) {
+        super();
+        setectFilter(DataProgramUtils.getColorFilter());
+        filter = new AgeFilter();
+        countUpDate = 0;
         this.world = world;
         this.add(grid());
     }
@@ -59,10 +62,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     @Override
     public final void updateStatus() {
         countUpDate++;
-        if (filter == null) {
-            setectFilter(DataProgramUtils.getColorFilter());
-        }
-        if (filter != temfilter) {
+        if (!filter.equals(temfilter)) {
             filter = temfilter;
         }
         squares.forEach((sq, pos) -> sq.setBackground(filter.getColor(world.getSquare(pos.getX(), pos.getY()).getEntity())));
@@ -83,8 +83,8 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
         squares.keySet().stream().parallel()
         .forEach(s -> {
             s.addMouseListener(new MouseAdapter() { 
-                public  void mousePressed(final MouseEvent me) {
-                    Pair<Integer, Integer> pos = squares.get(me.getSource());
+                public void mousePressed(final MouseEvent me) {
+                    final Pair<Integer, Integer> pos = squares.get(me.getSource());
                     new CellInfo(world.getSquare(pos.getX(), pos.getY())).getElem();
                   } 
                 });
@@ -101,14 +101,14 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
     }
 
     private JPanel getSquare() {
-        JPanel square = new JPanel();
+        final JPanel square = new JPanel();
         square.setPreferredSize(new Dimension(sizeSquare, sizeSquare));
         square.setBackground(ColorProgram.BACKGROUND_COLOR.getColor());
         return square;
     }
 
     private JPanel grid() {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(height, width));
         panel.setBorder(BorderFactory.createLoweredBevelBorder());
         for (int y = 0; y < height; y++) {

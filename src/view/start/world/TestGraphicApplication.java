@@ -8,15 +8,21 @@ import model.language.Languages;
 import model.world.WorldImp;
 import model.world.initialization.StartingMode;
 
-public class TestGraphicApplication {
+public final class TestGraphicApplication {
 
+    private TestGraphicApplication() { };
+
+    /**
+     * Launch the main application window.
+     * @param args default
+     */
     public static void main(final String[] args) {
-        LanguageSet l = new Language();
+        final LanguageSet l = new Language();
         l.setcurrentbundle(Languages.ENGLISH);
         final FileSet setterTest = new FileSetImpl();
-        setterTest.addtoFile(10, 20, 30, 40, 50, 60, 70, 2, StartingMode.RANDOM_GENOME_CELLS, (float) 0.2, (float) 0.1, (float) 0.7);
+        setterTest.addtoFile(10, 10, 10, 10, 10, 10, 10, 1, StartingMode.RANDOM_GENOME_CELLS, (float) 1, (float) 1, (float) 1);
 
-        Thread t = new Thread(new Start(new WorldImp(10, 10)));
+        final Thread t = new Thread(new Start(new WorldImp(10, 10)));
         t.start();
     }
 }

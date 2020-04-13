@@ -25,16 +25,17 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     /**
      */
     private static final long serialVersionUID = -7335472278869528332L;
-    private Map<JButton, Float> buttons = new HashMap<>();
+    private final Map<JButton, Float> buttons = new HashMap<>();
     private static Float value = ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue();
-    private List<JButton> control = new LinkedList<JButton>();
+    private final List<JButton> control = new LinkedList<JButton>();
 
 
     /**
-     * Builder that sets all the elements inside the JFrame that will then be returned.
+     * Constructor that sets all the elements inside the JFrame that will then be returned.
      */
     public AddColorChoose() {
-        JPanel panel = new JPanel();
+        super();
+        final JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(colorButton());
         panel.add(checkButton());
@@ -62,13 +63,13 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
         final int minColor = ViewDefaultUtils.COLOR_HSB_RANGE.getMinimumValue().intValue();
         final int maxColor = ViewDefaultUtils.COLOR_HSB_RANGE.getMaximumValue().intValue();
         final int numberColor = (int) (maxColor / range);
-        List<Float> hue = Stream.iterate(minColor, h -> h + range)
+        final List<Float> hue = Stream.iterate(minColor, h -> h + range)
                 .limit(numberColor).map(h -> (float) h / maxColor).collect(Collectors.toList());
 
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         hue.forEach(h -> {
-            JButton jb = new JButton();
+            final JButton jb = new JButton();
             jb.addActionListener(a -> {
                 value = buttons.get(a.getSource());
                 control.forEach(b -> b.setBackground(Color.getHSBColor(value, 1, 1)));
@@ -83,11 +84,11 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
     }
 
     private JPanel checkButton() {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setAlignmentY(CENTER_ALIGNMENT);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.add(control());
-        JButton confirmBotton = new JButton(Language.getkeyofbundle("ButtonConfirmd"));
+        panel.add(addControl());
+        final JButton confirmBotton = new JButton(Language.getkeyofbundle("ButtonConfirmd"));
         confirmBotton.addActionListener(a -> {
             this.dispose();
         });
@@ -97,8 +98,8 @@ public class AddColorChoose extends JFrame implements AddElemValue<Float> {
         return panel;
     }
 
-    private JPanel control() {
-        JPanel panel = new JPanel();
+    private JPanel addControl() {
+        final JPanel panel = new JPanel();
         panel.setAlignmentY(CENTER_ALIGNMENT);
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
 

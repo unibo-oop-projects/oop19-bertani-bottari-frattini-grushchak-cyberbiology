@@ -1,7 +1,5 @@
 package view.menu.language;
 
-import java.io.File;
-import java.net.URL;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -27,13 +25,14 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
-    private AddElemValue<Languages> buttons = new ButtonLanguage();
+    private final AddElemValue<Languages> buttons = new ButtonLanguage();
 
     /**
-     * Builder that implements a panel with the logo and as many radio buttons as there are languages that can be selected 
+     * Constructor that implements a panel with the logo and as many radio buttons as there are languages that can be selected 
      * with their icons.
      */
     public LanguageMenuImpl() {
+        super();
         this.getContentPane().setLayout(new BoxLayout(getContentPane(), BoxLayout.LINE_AXIS));
         this.add(addLogo());
         this.add(addLanguage());
@@ -50,7 +49,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     }
 
     private JPanel addLanguage() {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(buttons.getElem());
         panel.add(addButtonStart());
@@ -58,20 +57,20 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     }
 
     private JPanel addLogo() {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setSize(DimensionComponent.LOGO_IMAGE.getDimension());
         panel.add(new JLabel(new ImageIcon(Icon.LOGO.getIcon().getImage())));
         return panel;
     }
 
     private JPanel addButtonStart() {
-        JPanel panel = new JPanel();
-        JButton start = new JButton("START");
+        final JPanel panel = new JPanel();
+        final JButton start = new JButton("START");
         start.addActionListener(a -> {
-            LanguageSet l = new Language();
+            final LanguageSet l = new Language();
             l.setcurrentbundle(buttons.getValue());
             this.dispose();
-            DataMenu secondMenu = new DataMenuImpl();
+            final DataMenu secondMenu = new DataMenuImpl();
             secondMenu.showDataMenu();
         });
         panel.add(start);
