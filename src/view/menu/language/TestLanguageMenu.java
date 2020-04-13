@@ -1,9 +1,16 @@
 package view.menu.language;
 
-public class TestLanguageMenu {
+public final class TestLanguageMenu {
 
-    public static void main(final String[] args) throws java.io.IOException {
-        LanguageMenu firstMenu = new LanguageMenuImpl();
+    private TestLanguageMenu() { };
+
+    /**
+     * Launch LanguageMenu.
+     * @param args default
+     * @throws java.io.IOException default
+     */
+    public static void main(final String[] args) {
+        final LanguageMenu firstMenu = new LanguageMenuImpl();
         firstMenu.showLanguageMenu();
     }
 }

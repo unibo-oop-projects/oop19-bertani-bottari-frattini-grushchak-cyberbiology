@@ -1,8 +1,7 @@
 package model.language;
 
-import java.util.Arrays;
 import java.util.Locale;
-import java.util.Optional;
+import javax.swing.ImageIcon;
 
 /**
  *Describes the possible languages into which the program can be translated.
@@ -13,30 +12,34 @@ public enum Languages {
      /**
      *Describes language English.
      */
-     ENGLISH("English", Locale.US),
+     ENGLISH(Locale.US),
     /**
      *Describes language Italian.
      */
-     ITALIAN("Italiano", Locale.ITALY),
+     ITALIAN(Locale.ITALY),
     /**
      *Describes language Spanish.
      */
-     ESPANOL("Español", new Locale("es", "ES")); 
+     ESPANOL(new Locale("es", "ES")); 
 
-     private String name;
-     private Locale loc;
+    private ImageIcon icon;
+    private Locale loc;
 
-     Languages(final String name, final Locale loc) { 
-         this.name = name;
+     /**
+      * Constructor that initializes an enum by assigning it a Locale passed by argument and an icon.
+      * @param loc Locale
+      */
+     Languages(final Locale loc) { 
          this.loc = loc;
+         this.icon = new ImageIcon(ClassLoader.getSystemResource("image/language.flag." + this.name() + ".png"));
      }
 
      /**
-      * Method that returns the name of the corresponding enum.
-      * @return name
+      * Method that returns the icon of the corresponding enum.
+      * @return icon
       */
-     public String getName() {
-         return name;
+     public ImageIcon getIcon() {
+         return icon;
      }
 
      /**
@@ -46,20 +49,4 @@ public enum Languages {
      public Locale getLocale() {
          return loc;
      }
-
-     /**
-      * Calculates the Languages enum relating to the specified value.
-      * @param name the name relative to the enum you want to look for
-      * @return enum Languages related to the value entered
-      * @throws IllegalArgumentException if the value entered does not belong to any enum Languages
-      */
-     public static Languages getEnum(final String name) {
-         Optional<Languages> language = Arrays.asList(Languages.values()).stream().filter(l -> l.getName().equals(name)).findFirst();
-         if (language.isPresent()) {
-             return language.get();
-         } else {
-             throw new IllegalArgumentException();
-         }
-     }
-
 }

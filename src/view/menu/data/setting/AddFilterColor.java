@@ -25,16 +25,19 @@ public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
     private int value = Filters.AGE.getValue();
     private final JButton colorChoose = new JButton();
     private final AddElemValue<Float> frameColorChoose;
+    private final JLabel description = new JLabel(Language.getkeyofbundle("Colorfilter"));
 
     /**
-     * Builder that implements a panel containing a ComboBox with the types of color filters, and a button that if pressed 
+     * Constructor that implements a panel containing a ComboBox with the types of color filters, and a button that if pressed 
      * allows you to choose the tone of the filter by opening a new window.
      * @param frameColorChoose object containing the window for choosing the color
      */
     public AddFilterColor(final AddElemValue<Float> frameColorChoose) {
+        super();
         this.frameColorChoose = frameColorChoose;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.add(text());
+        description.setAlignmentX(CENTER_ALIGNMENT);
+        this.add(description);
         this.add(colorfilter());
         this.add(buttonColor());
     }
@@ -51,7 +54,7 @@ public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
 
     private JPanel colorfilter() {
         final JPanel panel = new JPanel();
-        JComboBox<String> combo = new JComboBox<>();
+        final JComboBox<String> combo = new JComboBox<>();
         Arrays.asList(Filters.values()).forEach(filter -> combo.addItem(Language.getkeyofbundle(filter.getName())));
         panel.add(combo);
         combo.addActionListener(new ActionListener() {
@@ -61,12 +64,6 @@ public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
             }
         });
         return panel;
-    }
-
-    private JLabel text() {
-        final JLabel jl = new JLabel(Language.getkeyofbundle("Colorfilter"));
-        jl.setAlignmentX(CENTER_ALIGNMENT);
-        return jl;
     }
 
     private JPanel buttonColor() {

@@ -1,12 +1,9 @@
 package view.menu.language;
 
-import java.net.URL;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-
 import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 
@@ -21,14 +18,12 @@ public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {
     private final Map<JRadioButtonMenuItem, Languages> buttons = new HashMap<>();
 
     public ButtonLanguage() {
+        super();
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-
         Arrays.asList(Languages.values()).forEach(l -> {
-            final URL iconURL = ClassLoader.getSystemResource("image/language.flag." + l.getName() + ".png");
-            final ImageIcon icon = new ImageIcon(iconURL);
-            JRadioButtonMenuItem jb = new JRadioButtonMenuItem(" ", icon);
+            final JRadioButtonMenuItem jb = new JRadioButtonMenuItem();
             this.setAlignmentX(CENTER_ALIGNMENT);
-            jb.setIcon(icon);
+            jb.setIcon(l.getIcon());
             if (l.equals(Languages.ENGLISH)) {
                 jb.setSelected(true);
             }
@@ -48,7 +43,7 @@ public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {
 
     @Override
     public final Languages getValue() {
-        JRadioButtonMenuItem select = buttons.keySet().stream().filter(jb -> jb.isSelected()).findFirst().get();
+        final JRadioButtonMenuItem select = buttons.keySet().stream().filter(jb -> jb.isSelected()).findFirst().get();
         return buttons.get(select);
     }
 

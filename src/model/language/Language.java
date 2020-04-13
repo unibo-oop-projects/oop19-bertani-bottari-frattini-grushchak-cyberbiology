@@ -9,8 +9,8 @@ import java.util.ResourceBundle;
  */
 public class Language implements LanguageSet {
 
-    private static ResourceBundle currentbundle = null;
-    private static Languages currentLanguage = null;
+    private static ResourceBundle currentbundle;
+    private static Languages currentLanguage;
 
     @Override
     public final void setcurrentbundle(final Languages l) {
@@ -31,6 +31,10 @@ public class Language implements LanguageSet {
         return currentbundle.getString(key);
     }
 
+    /**
+     * Method that returns the language the program is translated into .
+     * @return language
+     */
     public static final Languages getCurrentLanguage() {
         if (currentLanguage == null) {
             throw new IllegalStateException();

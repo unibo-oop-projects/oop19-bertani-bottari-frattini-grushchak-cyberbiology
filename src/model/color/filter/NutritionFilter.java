@@ -30,7 +30,7 @@ public class NutritionFilter extends FilterImpl {
      */
     @Override
     protected final Color getCellStandardColor(final CellStandard cellstandard) {
-        int energyTot = cellstandard.getTotalEnergyGained();
+        final int energyTot = cellstandard.getTotalEnergyGained();
         if (energyTot == 0) {
             return new Color(MAX_RANGE_COLOR, MAX_RANGE_COLOR, MAX_RANGE_COLOR);
         } else {

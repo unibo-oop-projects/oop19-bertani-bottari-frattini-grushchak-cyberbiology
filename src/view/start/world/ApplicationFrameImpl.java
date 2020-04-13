@@ -21,11 +21,11 @@ import view.menu.data.setting.Icon;
  */
 public class ApplicationFrameImpl implements ApplicationFrame {
 
-    private AddElemValue<Boolean> stop = stopButton();
-    private AddElem world;
-    private AddElem specific;
-    private AddElemValue<JLabel> clockPanel = new ViewClock();
-    private JFrame startFrame = new JFrame();
+    private final AddElemValue<Boolean> stop = stopButton();
+    private final AddElem world;
+    private final AddElem specific;
+    private final AddElemValue<JLabel> clockPanel = new ViewClock();
+    private final JFrame startFrame = new JFrame();
 
     /**
      * Builder that creates a graphical window by entering the world view from the one passed by parameter and adding 
@@ -33,13 +33,14 @@ public class ApplicationFrameImpl implements ApplicationFrame {
      * @param worldImpl the implemented world containing the elements you want to display
      */
     public ApplicationFrameImpl(final World worldImpl) {
+        super();
         this.world = new ViewWorldImpl(worldImpl);
         this.specific = new SpecificWorld(new CellInfosImp(worldImpl));
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(world.getElem());
         panel.add(otherPanel());
-        AddElem menuUpdate = new ChangeDate((ViewWorldImpl) world, (SpecificWorld) specific, (ViewClock) clockPanel, stop);
+        final AddElem menuUpdate = new ChangeDate((ViewWorldImpl) world, (SpecificWorld) specific, (ViewClock) clockPanel, stop);
         panel.add(menuUpdate.getElem());
         startFrame.add(panel);
         startFrame.setIconImage(Icon.APPLICATION.getIcon().getImage());
@@ -75,7 +76,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     }
 
     private JPanel otherPanel() {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(clockPanel.getElem());
         panel.add(specific.getElem());
@@ -84,7 +85,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     }
 
     private AddElemValue<Boolean> stopButton() {
-        JButton jb = new JButton("STOP");
+        final JButton jb = new JButton("STOP");
         jb.addActionListener(a -> {
             jb.setEnabled(false);
             jb.setBackground(Color.LIGHT_GRAY);
@@ -92,7 +93,7 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         return new AddElemValue<Boolean>() {
             @Override
             public JPanel getElem() {
-                JPanel panel = new JPanel();
+                final JPanel panel = new JPanel();
                 panel.add(jb);
                 return panel;
             }

@@ -29,10 +29,10 @@ public class ChangeDate extends JPanel implements AddElem {
     /**
      */
     private static final long serialVersionUID = -6659193328896165020L;
-    private JLabel changeLangDesc = new JLabel(Language.getkeyofbundle("ChangeL"));
-    private JLabel changeFiltDesc = new JLabel(Language.getkeyofbundle("ChangeF"));
+    private final JLabel changeLangDesc = new JLabel(Language.getkeyofbundle("ChangeL"));
+    private final JLabel changeFiltDesc = new JLabel(Language.getkeyofbundle("ChangeF"));
     private final Map<JButton, Filters> filters = new HashMap<>();
-    private JButton jb = new JButton(Language.getkeyofbundle("Confirm"));
+    private final JButton jb = new JButton(Language.getkeyofbundle("Confirm"));
 
     /**
      * Builder that adds menus to a panel that allows you to update the values used as parameters.
@@ -41,7 +41,8 @@ public class ChangeDate extends JPanel implements AddElem {
      * @param clockPanel graphic interface of the clock
      * @param stop button to stop the program
      */
-    public ChangeDate(final ViewWorldImpl world, final SpecificWorld specific, final ViewClock clockPanel, AddElemValue<Boolean> stop) {
+    public ChangeDate(final ViewWorldImpl world, final SpecificWorld specific, final ViewClock clockPanel, final AddElemValue<Boolean> stop) {
+        super();
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setAlignmentY(BOTTOM_ALIGNMENT);
         this.add(changeLanguage(specific, clockPanel));
@@ -59,7 +60,7 @@ public class ChangeDate extends JPanel implements AddElem {
         panel.add(changeFiltDesc);
         panel.setMaximumSize(DimensionComponent.CHANGED_FILTER.getDimension());
         Arrays.asList(Filters.values()).forEach(filter -> {
-            JButton jb = new JButton(Language.getkeyofbundle(filter.getName()));
+            final JButton jb = new JButton(Language.getkeyofbundle(filter.getName()));
             panel.add(jb);
             filters.put(jb, filter);
             jb.addActionListener(a -> {
@@ -79,13 +80,13 @@ public class ChangeDate extends JPanel implements AddElem {
     }
 
     private JPanel changeLanguage(final SpecificWorld specific, final ViewClock clockPanel) {
-        AddElemValue<Languages> buttonLanguage = new ButtonLanguage();
-        JPanel panel = new JPanel();
+        final AddElemValue<Languages> buttonLanguage = new ButtonLanguage();
+        final JPanel panel = new JPanel();
         panel.setPreferredSize(DimensionComponent.CHANGED_LANGUAGE.getDimension());
         panel.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(BorderFactory.createLoweredBevelBorder());
-        JPanel btpanel = (JPanel) buttonLanguage.getElem();
+        final JPanel btpanel = (JPanel) buttonLanguage.getElem();
         btpanel.setLayout(new BoxLayout(btpanel, BoxLayout.Y_AXIS));
         changeLangDesc.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(changeLangDesc);
@@ -95,7 +96,7 @@ public class ChangeDate extends JPanel implements AddElem {
     }
 
     private JButton selectButtons(final AddElemValue<Languages> buttonLanguage, final SpecificWorld specific, final ViewClock clockPanel) {
-        LanguageSet l = new Language();
+        final LanguageSet l = new Language();
         jb.setAlignmentX(Component.CENTER_ALIGNMENT);
         jb.addActionListener(a -> {
             l.setcurrentbundle(buttonLanguage.getValue());

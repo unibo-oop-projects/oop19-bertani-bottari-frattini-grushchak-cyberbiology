@@ -23,16 +23,19 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
      */
     private static final long serialVersionUID = -3059697665791907178L;
     private Integer value = ViewDefaultUtils.UPDATE_VIEW.getDafaultValue();
-    private JCheckBox cbDefault = new JCheckBox("" + value);
-    private JCheckBox cbOther = new JCheckBox(Language.getkeyofbundle("ClickSet"));
+    private final JCheckBox cbDefault = new JCheckBox(value.toString());
+    private final JCheckBox cbOther = new JCheckBox(Language.getkeyofbundle("ClickSet"));
+    private final JLabel description = new JLabel(Language.getkeyofbundle("FrequenceUpDateView"));
 
     /**
      * Constructor that implements a panel to set the seconds after which the view must be set. 
      * Consisting of check box and the possibility to set a value chosen by keyboard provided that it is acceptable.
      */
     public AddUpDateView() {
+        super();
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.add(text(Language.getkeyofbundle("FrequenceUpDateView")));
+        description.setAlignmentX(CENTER_ALIGNMENT);
+        this.add(description);
         this.add(addBox());
         this.add(new JSeparator());
     }
@@ -47,16 +50,10 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
         return this;
     }
 
-    private JPanel text(final String string) {
-        JPanel panel = new JPanel();
-        panel.add(new JLabel(string));
-        return panel;
-    }
-
     private JPanel addBox() {
-        List<Integer> numberFrame = new LinkedList<>(List.of(1, 2, 3, 5, 10));
-        JPanel panel = new JPanel();
-        List<JCheckBox> checkboxs = new LinkedList<>();
+        final List<Integer> numberFrame = new LinkedList<>(List.of(1, 2, 3, 5, 10));
+        final JPanel panel = new JPanel();
+        final List<JCheckBox> checkboxs = new LinkedList<>();
 
         numberFrame.forEach(n -> {
             JCheckBox cb;
@@ -64,7 +61,7 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
                 cb = cbDefault;
                 defaltvalue();
             } else {
-            cb = new JCheckBox("" + n);
+            cb = new JCheckBox(n.toString());
             }
             checkboxs.add(cb);
         });
@@ -74,11 +71,11 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
             ckb.addActionListener(e -> {
                 final JCheckBox cb = (JCheckBox) e.getSource();
                 checkboxs.forEach(b -> b.setSelected(false));
-                if (cb == cbOther) {
+                if (cb.equals(cbOther)) {
                     tempFrame();
                 } else {
                     updateValue(cb, Integer.parseInt(cb.getText()));
-                    cbOther.setText(" (" + Language.getkeyofbundle("ClickChange") + ")");
+                    cbOther.setText(Language.getkeyofbundle("ClickSet"));
                 }
             });
             panel.add(ckb);
@@ -87,7 +84,7 @@ public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
     }
 
     private void tempFrame() {
-        String input = JOptionPane.showInputDialog(null, Language.getkeyofbundle("InfoMex"), Language.getkeyofbundle("TitleInfo"),
+        final String input = JOptionPane.showInputDialog(null, Language.getkeyofbundle("InfoMex"), Language.getkeyofbundle("TitleInfo"),
                 JOptionPane.QUESTION_MESSAGE);
         boolean exceptionVerificate = false;
         try {

@@ -22,13 +22,14 @@ public class Start implements Runnable {
      * @param world the world to view
      */
     public Start(final World world) {
+       super();
        this.world = world;
        t = new ModelImpl((WorldImp) world);
     }
 
     @Override
     public final void run() {
-        ApplicationFrame f = new ApplicationFrameImpl(world);
+        final ApplicationFrame f = new ApplicationFrameImpl(world);
         f.show();
         new ControllerImpl(f).start(t);
     }
