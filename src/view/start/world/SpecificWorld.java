@@ -47,6 +47,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         panel.add(addCont(labels.get("CountCellAlive"), contCellAlive));
         panel.add(addCont(labels.get("CountCellDeath"), contCellDeath));
         panel.add(addCont(labels.get("AgeMedium"), contAge));
+        panel.add(addCont(labels.get("EnergyMedium"), contEnergy));
         this.add(panel);
     }
 
