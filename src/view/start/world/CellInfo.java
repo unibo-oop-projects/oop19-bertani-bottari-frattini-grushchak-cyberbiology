@@ -72,7 +72,7 @@ public class CellInfo extends JFrame implements AddElem {
                 typeCell((Cell) entity);
                 break;
             default:
-                throw new IllegalArgumentException("TIPO ENTITY NON IMPLENETATO");
+                throw new IllegalArgumentException("TIPO ENTITY NON IMPLEMENTATO");
         }
 
     }
@@ -89,7 +89,7 @@ public class CellInfo extends JFrame implements AddElem {
                 infoCell((CellStandard) cell);
                 break;
             default:
-                throw new IllegalArgumentException("TIPO ENTITY NON IMPLENETATO");
+                throw new IllegalArgumentException("TIPO ENTITY NON IMPLEMENTATO");
         }
     }
 
@@ -98,14 +98,14 @@ public class CellInfo extends JFrame implements AddElem {
         panel.add(new JLabel(Language.getkeyofbundle("CellEnergy") + cell.getEnergy()));
         panel.add(new JLabel(Language.getkeyofbundle("CellNGenes") + cell.getNumberOfGenes()));
         panel.add(new JLabel(Language.getkeyofbundle("CellNutr")));
-        panel.add(new JLabel(Language.getkeyofbundle("CellCarn") + percEnergy(cell, EnergyTypeEnum.EATING) * 100 + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellAltr") + percEnergy(cell, EnergyTypeEnum.ALTRUISM) * 100 + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellMineral") + percEnergy(cell, EnergyTypeEnum.CONVERTING_MINERAL) * 100 + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellPhotos") + percEnergy(cell, EnergyTypeEnum.PHOTOSYNTHESIS) * 100 + "%"));
+        panel.add(new JLabel(Language.getkeyofbundle("CellCarn") + percEnergy(cell, EnergyTypeEnum.EATING) + "%"));
+        panel.add(new JLabel(Language.getkeyofbundle("CellAltr") + percEnergy(cell, EnergyTypeEnum.ALTRUISM) + "%"));
+        panel.add(new JLabel(Language.getkeyofbundle("CellMineral") + percEnergy(cell, EnergyTypeEnum.CONVERTING_MINERAL) + "%"));
+        panel.add(new JLabel(Language.getkeyofbundle("CellPhotos") + percEnergy(cell, EnergyTypeEnum.PHOTOSYNTHESIS) + "%"));
     }
 
-    private float percEnergy(final CellStandard cell, final EnergyTypeEnum nutrition) {
-        return cell.getSpecificEnergyGained(nutrition) / cell.getTotalEnergyGained();
+    private int percEnergy(final CellStandard cell, final EnergyTypeEnum nutrition) {
+        return Math.round(((float) cell.getSpecificEnergyGained(nutrition) * 100) / (float) cell.getTotalEnergyGained());
     }
 
 }
