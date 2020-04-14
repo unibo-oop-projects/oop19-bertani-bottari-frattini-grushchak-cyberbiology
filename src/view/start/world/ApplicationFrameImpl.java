@@ -1,6 +1,8 @@
 package view.start.world;
 
 import java.awt.Color;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -48,6 +50,12 @@ public class ApplicationFrameImpl implements ApplicationFrame {
         startFrame.setResizable(false);
         startFrame.pack();
         startFrame.setLocationRelativeTo(null);
+        startFrame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(final WindowEvent e) {
+                startFrame.dispose();
+            }
+        });
     }
 
     @Override

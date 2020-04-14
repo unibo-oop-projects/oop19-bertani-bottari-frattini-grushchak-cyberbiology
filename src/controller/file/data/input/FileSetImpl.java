@@ -18,7 +18,7 @@ import model.properties.defaultdata.ViewDefaultUtils;
 public class FileSetImpl implements FileSet {
 
    // private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.txt");
-    public static File f = new File(System.getProperty("user.dir"), "dat.txt"); 
+    public static File f = new File(System.getProperty("user.dir"), "data.txt"); 
 
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize, final int worldWSize,
