@@ -13,25 +13,25 @@ import model.entity.stone.Stone;
 public interface CastClass {
 
     /**
-     * @param entity
+     * @param entity the entity to cast
      * @return Entity casted as StandardCell, or throw an IllegalStateException if it isn't
      */
     Cell cellCast(Entity entity);
     /**
      * 
-     * @param entity
+     * @param entity the entity to cast
      * @return Entity casted as a dead cell, or throw an IllegalStateException if it isn't
      */
     CellDead cellDeadCast(Entity entity);
     /**
      * 
-     * @param entity
+     * @param entity the entity to cast
      * @return Entity casted as Stone, or throw an IllegalStateException if it isn't
      */
     Stone stoneCast(Entity entity);
     /**
      * 
-     * @param entity
+     * @param entity the entity to cast
      * @return Entity or Cell casted as a StandardCell, or throw an IllegalStateException if it isn't
      */
     CellStandard cellStandardCast(Entity entity);

@@ -11,6 +11,11 @@ import model.gravity.GravityImp;
 import model.world.World;
 import model.world.WorldImp;
 
+/**
+ * 
+ * class that runs alive and dead cells.
+ *
+ */
 public class RunnerImp implements Runner {
 
     private final CastClass cast = new CastClassImp();
@@ -19,11 +24,19 @@ public class RunnerImp implements Runner {
 
     private final Gravity gravity;
 
+    /**
+     * default constructor for Runner class.
+     * @param world the world we're working with
+     */
     public RunnerImp(final WorldImp world) {
         this.screen = world;
         this.gravity = new GravityImp(this.screen);
     }
 
+    /**
+     * common code part for the below methods.
+     * @return a stream of filtered cells
+     */
     private Stream<Cell> initialPart() {
         return screen.getMap().values().stream()
                 .map(m -> m.getEntity())

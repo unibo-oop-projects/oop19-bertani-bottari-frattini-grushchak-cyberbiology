@@ -25,18 +25,19 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     private final Map<String, JLabel> labels = initMap();
     private final CellInfos worldInfo;
     private final JPanel panel = new JPanel();
-    private JLabel contUpdateFrame = new JLabel();
-    private JLabel contCellAlive = new JLabel();
-    private JLabel contCellDeath = new JLabel();
-    private JLabel contDay = new JLabel();
-    private JLabel contAge = new JLabel();
-    private JLabel contEnergy = new JLabel();
+    private final JLabel contUpdateFrame = new JLabel();
+    private final JLabel contCellAlive = new JLabel();
+    private final JLabel contCellDeath = new JLabel();
+    private final JLabel contDay = new JLabel();
+    private final JLabel contAge = new JLabel();
+    private final JLabel contEnergy = new JLabel();
 
     /**
-     * Builder that generates a JPanel and adds the strings and values that you want to display in the specifications.
+     * Constructor that generates a JPanel and adds the strings and values that you want to display in the specifications.
      * @param worldInfo the specifications related to the world
      */
     public SpecificWorld(final CellInfos worldInfo) {
+        super();
         this.worldInfo = worldInfo;
         panel.setBorder(new TitledBorder(Language.getkeyofbundle("Specific")));
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -74,7 +75,7 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
 
 
     private JPanel addCont(final JLabel descLabel, final JLabel contLabel) {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.setAlignmentX(LEFT_ALIGNMENT);
         panel.add(descLabel);
@@ -83,13 +84,11 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     }
 
     private Map<String, JLabel> initMap() {
-        Map<String, JLabel> map = new HashMap<>();
+        final Map<String, JLabel> map = new HashMap<>();
         map.put("CountUpDate", new JLabel(Language.getkeyofbundle("CountUpDate")));
         map.put("CountCellAlive", new JLabel(Language.getkeyofbundle("CountCellAlive")));
         map.put("CountCellDeath", new JLabel(Language.getkeyofbundle("CountCellDeath")));
         map.put("CountDay", new JLabel(Language.getkeyofbundle("CountDay")));
-        map.put("AgeMedium", new JLabel(Language.getkeyofbundle("AgeMedium")));
-        map.put("EnergyMedium", new JLabel(Language.getkeyofbundle("EnergyMedium")));
         map.put("AgeMedium", new JLabel(Language.getkeyofbundle("AgeMedium")));
         map.put("EnergyMedium", new JLabel(Language.getkeyofbundle("EnergyMedium")));
         return map;

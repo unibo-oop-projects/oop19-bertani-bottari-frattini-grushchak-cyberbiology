@@ -18,8 +18,8 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
      */
     private static final long serialVersionUID = -3677584699835834509L;
     private JSlider slider;
-    private final JLabel text = new JLabel("" + 1); 
     private int value;
+    private final JLabel val = new JLabel();
 
     /**
      * Constructor that implements a panel with a title passed to the constructor and a slicer between a range 
@@ -30,6 +30,7 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
      * @param valDefault default value
      */
     public AddSlider(final String string, final int min, final int max, final int valDefault) {
+        super();
         this.value = valDefault;
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.add(text(string));
@@ -38,11 +39,7 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
     }
 
     public AddSlider(final String string, final float min, final float max, final float valDefault) {
-        this.value = (int) (valDefault * 100);
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.add(text(string));
-        this.add(setSlicer((int) (min * 100), (int) (max * 100)));
-        this.add(new JSeparator());
+        this(string, (int) (min * 100), (int) (max * 100), (int) (valDefault * 100));
     }
 
     @Override
@@ -55,6 +52,13 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
         return this;
     }
 
+    private JPanel text(final String string) {
+        final JPanel panel = new JPanel();
+        panel.add(new JLabel(string));
+        panel.add(val);
+        return panel;
+    }
+
     private JSlider setSlicer(final int min, final int max) {
         slider = new JSlider(min, max);
         slider.setValue(value);
@@ -62,25 +66,15 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
         slider.setPaintTicks(true);
         slider.setMajorTickSpacing(max / 2); 
         slider.setMinorTickSpacing(max / 4);
-        text.setText("" + slider.getValue());
+        val.setText(" " + slider.getValue());
 
 
         slider.addChangeListener(new ChangeListener() {
             public void stateChanged(final ChangeEvent e) {
-                text.setText("" + slider.getValue());
+                val.setText(" " + slider.getValue());
                 value = slider.getValue();
             }
         });
         return slider;
-    }
-
-    private JPanel text(final String string) {
-        final JPanel textpanel = new JPanel();
-        textpanel.setLayout(new BoxLayout(textpanel, BoxLayout.X_AXIS));
-
-        textpanel.add(new JLabel(string));
-        textpanel.add(text);
-
-        return textpanel;
     }
 }

@@ -34,6 +34,7 @@ public class CellInfo extends JFrame implements AddElem {
      * @throws IllegalArgumentException if the type of entity or cell does not belong to those defined
      */
     public CellInfo(final SquareImp square) {
+        super();
         this.setIconImage(Icon.INFO.getIcon().getImage());
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(BorderFactory.createTitledBorder(Language.getkeyofbundle("TitleInfoCell")));

@@ -11,10 +11,8 @@ import utilities.Pair;
 
 
 /**
- * a class that creates the world where the cells lives.
+ * interface of the world where the cells lives.
  */
-
-
 public interface World {
 
     /**
@@ -87,7 +85,7 @@ public interface World {
      * something free.
      * @param x width
      * @param y height
-     * @param cell
+     * @param cell cell to insert
      * @param direction
      */
     void putChild(int x, int y, CellStandard cell, Direction direction);
@@ -110,15 +108,15 @@ public interface World {
 
     /**
      * put a cell in the given postion, if it's free.
-     * @param x
-     * @param y
-     * @param cell
+     * @param x width
+     * @param y height
+     * @param cell cell to insert
      */
     void putCell(int x, int y, Entity cell);
 
     /**
-     * @param x
-     * @param y
+     * @param x width
+     * @param y height
      * @return true if the square in the given position is occuped by an entity, false otherwise
      */
     boolean isThereAnything(int x, int y);

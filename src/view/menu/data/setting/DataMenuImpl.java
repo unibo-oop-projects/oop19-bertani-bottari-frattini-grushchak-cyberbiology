@@ -14,7 +14,6 @@ import controller.file.data.input.FileSetImpl;
 import model.color.filter.Filters;
 import model.language.Language;
 import model.properties.defaultdata.CellsDefaultUtils;
-import model.properties.defaultdata.DefaultDataContainer;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
 
@@ -28,44 +27,32 @@ public class DataMenuImpl extends JFrame implements DataMenu {
      */
     private static final long serialVersionUID = -4256558330444585208L;
 
-    private final DefaultDataContainer<Integer> sunRangeData = GenesDefaultUtils.SUN_ENERGY;
+    private final AddElem menuDesc = new AddMenuDescriptrion();
+    private final AddElemValue<StartingMode> modProgram = new AddStartingMode(Language.getkeyofbundle("Modality"));
+    private final AddElemValue<Integer> worldHSize = new AddWorldSize(Language.getkeyofbundle("SizeHWorld"), WorldDefaultUtils.WORLD_HEIGHT);
+    private final AddElemValue<Integer> worldWSize = new AddWorldSize(Language.getkeyofbundle("SizeWWorld"), WorldDefaultUtils.WORLD_WIDTH);
+    private final AddElemValue<Integer> upDateview = new AddUpDateView();
+    private final AddElemValue<Float> colorChoose = new AddColorChoose();
+    private final AddElemValue<Integer> filterColor = new AddFilterColor(colorChoose);
 
-    private final DefaultDataContainer<Integer> energyRangeData = CellsDefaultUtils.MAX_CELL_ENERGY;
-
-    private final DefaultDataContainer<Float> sunPenetrationData = GenesDefaultUtils.SUN_PENETRATION;
-
-    private final DefaultDataContainer<Float> mineralDepthData = GenesDefaultUtils.MINERALS_DEPTH;
-
-    private final DefaultDataContainer<Integer> maxAgeData = CellsDefaultUtils.MAX_AGE;
-
-    private final DefaultDataContainer<Integer> sizeGenData = CellsDefaultUtils.GENOME_SIZE;
-
-
-    private AddElem menuDesc = new AddMenuDescriptrion();
-    private AddElemValue<StartingMode> modProgram = new AddStartingMode(Language.getkeyofbundle("Modality"));
-    private AddElemValue<Integer> maxEnergy = new AddSlider(Language.getkeyofbundle("MaxEnergy"), 
-            energyRangeData.getMinimumValue(), energyRangeData.getMaximumValue(), energyRangeData.getDafaultValue());
-    private AddElemValue<Integer> maxSunLight = new AddSlider(Language.getkeyofbundle("MaxSunLight"), 
-            sunRangeData.getMinimumValue(), sunRangeData.getMaximumValue(), sunRangeData.getDafaultValue());
-    private AddElemValue<Integer> sunPenetration = new AddSlider(Language.getkeyofbundle("SunPenetration"), 
-            sunPenetrationData.getMinimumValue(), sunPenetrationData.getMaximumValue(), sunPenetrationData.getDafaultValue());
-    private AddElemValue<Integer> mineralDepth = new AddSlider(Language.getkeyofbundle("MineralDepth"), 
-            mineralDepthData.getMinimumValue(), mineralDepthData.getMaximumValue(), mineralDepthData.getDafaultValue());
-    private AddElemValue<Integer> sizeGenoma = new AddSlider(Language.getkeyofbundle("GenomSize"), 
-            sizeGenData.getMinimumValue(), sizeGenData.getMaximumValue(), sizeGenData.getDafaultValue());
-    private AddElemValue<Integer> maxAge = new AddSlider(Language.getkeyofbundle("MaxAge"), 
-            maxAgeData.getMinimumValue(), maxAgeData.getMaximumValue(), maxAgeData.getDafaultValue());
-
-    private AddElemValue<Integer> worldHSize = new AddWorldSize(Language.getkeyofbundle("SizeHWorld"), WorldDefaultUtils.WORLD_HEIGHT);
-    private AddElemValue<Integer> worldWSize = new AddWorldSize(Language.getkeyofbundle("SizeWWorld"), WorldDefaultUtils.WORLD_WIDTH);
-    private AddElemValue<Integer> upDateview = new AddUpDateView();
-    private AddElemValue<Float> colorChoose = new AddColorChoose();
-    private AddElemValue<Integer> filterColor = new AddFilterColor(colorChoose);
+    private final AddElemValue<Integer> maxEnergy = new AddSlider(Language.getkeyofbundle("MaxEnergy"), CellsDefaultUtils.MAX_CELL_ENERGY.getMinimumValue(), 
+            CellsDefaultUtils.MAX_CELL_ENERGY.getMaximumValue(), CellsDefaultUtils.MAX_CELL_ENERGY.getDafaultValue());
+    private final AddElemValue<Integer> maxSunLight = new AddSlider(Language.getkeyofbundle("MaxSunLight"), GenesDefaultUtils.SUN_ENERGY.getMinimumValue(),
+            GenesDefaultUtils.SUN_ENERGY.getMaximumValue(), GenesDefaultUtils.SUN_ENERGY.getDafaultValue());
+    private final AddElemValue<Integer> sunPenetration = new AddSlider(Language.getkeyofbundle("SunPenetration"), GenesDefaultUtils.SUN_PENETRATION.getMinimumValue(),
+            GenesDefaultUtils.SUN_PENETRATION.getMaximumValue(), GenesDefaultUtils.SUN_PENETRATION.getDafaultValue());
+    private final AddElemValue<Integer> mineralDepth = new AddSlider(Language.getkeyofbundle("MineralDepth"), GenesDefaultUtils.MINERALS_DEPTH.getMinimumValue(),
+            GenesDefaultUtils.MINERALS_DEPTH.getMaximumValue(), GenesDefaultUtils.MINERALS_DEPTH.getDafaultValue());
+    private final AddElemValue<Integer> sizeGenoma = new AddSlider(Language.getkeyofbundle("GenomSize"), CellsDefaultUtils.GENOME_SIZE.getMinimumValue(),
+            CellsDefaultUtils.GENOME_SIZE.getMaximumValue(), CellsDefaultUtils.GENOME_SIZE.getDafaultValue());
+    private final AddElemValue<Integer> maxAge = new AddSlider(Language.getkeyofbundle("MaxAge"), CellsDefaultUtils.MAX_AGE.getMinimumValue(),
+            CellsDefaultUtils.MAX_AGE.getMaximumValue(), CellsDefaultUtils.MAX_AGE.getDafaultValue());
  
     /**
-     * constructor that adds all the elements to the window and sets its basic features.
+     * Constructor that adds all the elements to the window and sets its basic features.
      */
     public DataMenuImpl() {
+        super();
         this.setIconImage(Icon.SETTING.getIcon().getImage());
         this.setTitle(Language.getkeyofbundle("TitleMenu"));
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -80,8 +67,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     }
 
     private void setValue() {
-        FileSet f = new FileSetImpl();
-        int filterValue = filterColor.getValue();
+        final FileSet f = new FileSetImpl();
+        final int filterValue = filterColor.getValue();
 
         if (filterValue != Filters.NUTRITION.getValue()) {
             f.addtoFile(maxEnergy.getValue(), maxSunLight.getValue(), sizeGenoma.getValue(), maxAge.getValue(),
@@ -95,7 +82,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     }
 
     private JPanel addElem() {
-        JPanel panel = new JPanel();
+        final JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         this.getContentPane().add(BorderLayout.CENTER, panel);
 
@@ -118,8 +105,8 @@ public class DataMenuImpl extends JFrame implements DataMenu {
 
 
     private JPanel startButton() {
-        JPanel panel = new JPanel();
-        JButton jb = new JButton(Language.getkeyofbundle("ButtonStart"));
+        final JPanel panel = new JPanel();
+        final JButton jb = new JButton(Language.getkeyofbundle("ButtonStart"));
         jb.addActionListener(a -> {
             setValue();
             this.dispose();

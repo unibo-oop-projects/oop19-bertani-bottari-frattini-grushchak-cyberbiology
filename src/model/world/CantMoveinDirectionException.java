@@ -1,14 +1,18 @@
 package model.world;
 
+/**
+ * exception throws when a cell can't move in a given direction.
+ *
+ */
 public class CantMoveinDirectionException extends RuntimeException {
 
     /**
-     * automtically generated
+     * automatically generated.
      */
     private static final long serialVersionUID = 1L;
 
     /**
-     * construct a new CantMoveinDirectionException with a given error message
+     * construct a new CantMoveinDirectionException with a given error message.
      * @param message
      *                  the error message
      */

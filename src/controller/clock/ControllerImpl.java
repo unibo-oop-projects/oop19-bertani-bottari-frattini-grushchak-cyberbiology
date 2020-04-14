@@ -19,11 +19,11 @@ import view.start.world.UpdateWorld;
 public class ControllerImpl implements Controller {
 
     private static LogicClock time;
-    private static int upDateFrame = DataProgramUtils.getUpDateView();
-    private JLabel clockPanel;
-    private UpdateWorld viewWorld;
-    private AddElemValue<Boolean> stop;
-    private UpdateSpecific specific;
+    private static final int UPDATE_FRAME = DataProgramUtils.getUpDateView();
+    private final JLabel clockPanel;
+    private final UpdateWorld viewWorld;
+    private final AddElemValue<Boolean> stop;
+    private final UpdateSpecific specific;
     private static final int MILLS_PAUSE = 100;
 
     /**
@@ -31,6 +31,7 @@ public class ControllerImpl implements Controller {
      * @param mainFrame the main application window
      */
     public ControllerImpl(final ApplicationFrame mainFrame) {
+        super();
         this.stop = mainFrame.getButton();
         this.viewWorld = mainFrame.getWorld();
         this.clockPanel = mainFrame.getClockView();
@@ -45,7 +46,7 @@ public class ControllerImpl implements Controller {
         while (stop.getValue()) {
             clockPanel.setText(time.getMinute() + " : " + time.getSecond());
             thisSecond = time.getIntSecond();
-            if (thisSecond % upDateFrame == 0 && thisSecond != lastSecond) {
+            if (thisSecond % UPDATE_FRAME == 0 && thisSecond != lastSecond) {
                 lastSecond = thisSecond;
                 thisSecond = time.getIntSecond();
                 updateFrame(t.getIteration());

@@ -18,7 +18,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-
+/**
+ * 
+ *the base of the application, where all cells are managed.
+ */
 public class WorldImp implements World {
 
     /**
@@ -47,8 +50,8 @@ public class WorldImp implements World {
 
     /**
      * start the world, add stones in the height borders and add some cells in random positions.
-     * @param height
-     * @param width
+     * @param height world height
+     * @param width world width
      */
     public WorldImp(final int height, final int width) {
         this.size = new Dimension(height, width);

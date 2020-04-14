@@ -24,13 +24,29 @@ public enum Filters {
 
     private String name;
     private int value;
+
+    /**
+     * Constructor that initializes an enum by giving it a name (also the bundol key) and a value.
+     * @param name enum name
+     * @param value enum value 
+     */
     Filters(final String name, final int value) { 
         this.name = name;
         this.value = value;
     }
+
+    /**
+     * Method that returns the name of the respective enum.
+     * @return name
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * Method that returns the value of the respective enum.
+     * @return value
+     */
     public int getValue() {
         return value;
     }
@@ -42,7 +58,7 @@ public enum Filters {
      * @throws IllegalArgumentException if the name entered does not correspond to any existing enum Filters
      */
     public static Filters getEnum(final String name) {
-       Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getName().equals(name)).findFirst();
+       final Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getName().equals(name)).findFirst();
        if (filter.isPresent()) {
            return filter.get();
        } else {
@@ -57,7 +73,7 @@ public enum Filters {
      * @throws IllegalArgumentException if the value entered does not correspond to any existing enum Filters
      */
     public static Filters getEnum(final int value) {
-        Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getValue() == value).findFirst();
+        final Optional<Filters> filter = Arrays.asList(Filters.values()).stream().filter(x -> x.getValue() == value).findFirst();
         if (filter.isPresent()) {
             return filter.get();
         } else {

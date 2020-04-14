@@ -6,7 +6,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.URL;
 
 import controller.StartingMode;
 import model.color.filter.Filters;
@@ -17,7 +16,7 @@ import model.color.filter.Filters;
  */
 public class FileGetSettingImpl implements FileGetSetting {
 
-    private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.txt");
+    private static final String FILE_NAME = ClassLoader.getSystemResource("data/data.txt").getFile();
     private int maxEnergy;
     private int maxSunLight;
     private int sizeGenoma;
@@ -40,6 +39,8 @@ public class FileGetSettingImpl implements FileGetSetting {
         try (DataInputStream dstream = new DataInputStream(
                 new BufferedInputStream(
                         new FileInputStream(FileSetImpl.f)));) {
+       // final FileSet f = new FileSetImpl();
+       // try (DataInputStream dstream = new DataInputStream(new BufferedInputStream(new FileInputStream(new File(FILE_NAME))))) {
             maxEnergy = dstream.readInt();
             maxSunLight = dstream.readInt();
             sizeGenoma = dstream.readInt();

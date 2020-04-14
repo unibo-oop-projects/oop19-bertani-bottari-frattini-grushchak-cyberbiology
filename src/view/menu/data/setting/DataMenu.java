@@ -8,6 +8,7 @@ package view.menu.data.setting;
 public interface DataMenu {
 
     /**
+     * Method showing the value setting menu.
      */
     void showDataMenu();
 
