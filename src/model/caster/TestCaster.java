@@ -8,7 +8,13 @@ import model.entity.cell.cellDead.CellDeadImpl;
 import model.world.World;
 import model.world.WorldImp;
 
-public class Test {
+/**
+ * 
+ * test for CastClass.
+ * use of magic numbers
+ *
+ */
+public class TestCaster {
 
     @org.junit.Test
     void testCaster() {

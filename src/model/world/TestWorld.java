@@ -8,8 +8,12 @@ import java.util.Optional;
 import model.entity.EntityTypeNameEnum;
 import model.entity.cell.CellTypeNameEnum;
 import model.entity.cell.cellDead.CellDeadImpl;
-
-public class Test {
+/**
+ * 
+ * test for World package.
+ * 
+ */
+public class TestWorld {
 
     @org.junit.Test
     void testWorld() {

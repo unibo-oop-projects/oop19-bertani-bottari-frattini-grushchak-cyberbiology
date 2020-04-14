@@ -2,6 +2,10 @@ package model;
 import model.runner.RunnerImp;
 import model.world.WorldImp;
 
+/**
+ * starts the simulation.
+ *
+ */
 public class ModelImpl implements Model {
 
     private final RunnerImp starter;
@@ -11,14 +15,20 @@ public class ModelImpl implements Model {
          starter = new RunnerImp(screen);
      }
 
-    @Override
+     /**
+      * method that runs all cells in the simulation.
+      */
+
     public final void start() {
         iteration++;
         starter.aliveCells();
         starter.deadCells();
     }
 
-    @Override
+    /**
+     * 
+     * @return number of iterations 'til now.
+     */
     public final int getIteration() {
         return iteration;
     }

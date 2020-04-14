@@ -7,6 +7,15 @@ import model.entity.cell.cellDead.CellDead;
 import model.entity.cell.standard.CellStandard;
 import model.entity.stone.Stone;
 
+/**
+ * 
+ * class that casts entity to:
+ * - stone
+ * - standard cell
+ * - alive cell
+ * - dead cell.
+ *
+ */
 public class CastClassImp implements CastClass {
 
     @Override

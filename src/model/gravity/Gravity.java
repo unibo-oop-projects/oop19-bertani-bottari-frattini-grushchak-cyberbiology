@@ -2,6 +2,10 @@ package model.gravity;
 
 import model.entity.cell.cellDead.CellDead;
 
+/**
+ * gravity's interface.
+ *
+ */
 public interface Gravity {
 
     /**
