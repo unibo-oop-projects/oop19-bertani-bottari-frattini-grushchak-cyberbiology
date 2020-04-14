@@ -28,7 +28,7 @@ public class RunnerImp implements Runner {
      * default constructor for Runner class.
      * @param world the world we're working with
      */
-    RunnerImp(final WorldImp world) {
+    public RunnerImp(final WorldImp world) {
         this.screen = world;
         this.gravity = new GravityImp(this.screen);
     }
