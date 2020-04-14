@@ -17,15 +17,15 @@ import model.properties.defaultdata.ViewDefaultUtils;
  */
 public class FileSetImpl implements FileSet {
 
-    private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.txt");
-    private static File f = new File(FILE_SETTINGS_URL.getFile()); 
+   // private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.txt");
+    public static File f = new File(System.getProperty("user.dir"), "dat.txt"); 
 
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize, final int worldWSize,
             final int upDateview, final int filterValue, final StartingMode mod, final float sunPenetration, final float mineralDepth,
             final float hue) {
-        f = new File(FILE_SETTINGS_URL.getFile());
-        checkFile(f);
+       // f = new File(FILE_SETTINGS_URL.getFile());
+       // checkFile(f);
         try (DataOutputStream dstream = new DataOutputStream(
                 new BufferedOutputStream(
                         new FileOutputStream(f)));) {

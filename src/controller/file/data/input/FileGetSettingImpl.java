@@ -39,7 +39,7 @@ public class FileGetSettingImpl implements FileGetSetting {
         FileSet f = new FileSetImpl();
         try (DataInputStream dstream = new DataInputStream(
                 new BufferedInputStream(
-                        new FileInputStream(new File(FILE_SETTINGS_URL.getFile()))));) {
+                        new FileInputStream(FileSetImpl.f)));) {
             maxEnergy = dstream.readInt();
             maxSunLight = dstream.readInt();
             sizeGenoma = dstream.readInt();
