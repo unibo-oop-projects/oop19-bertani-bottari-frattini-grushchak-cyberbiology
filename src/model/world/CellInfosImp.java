@@ -26,8 +26,9 @@ public class CellInfosImp implements CellInfos {
     private int counter;
 
     /**
+     * default constructor for CellInfos class.
+     * @param world the world to work with
      * 
-     * @param world
      */
     public CellInfosImp(final World world) {
         this.world = world;
@@ -84,11 +85,11 @@ public class CellInfosImp implements CellInfos {
             this.partial = Math.addExact(this.partial, c.getSpecificEnergyGained(EnergyTypeEnum.EATING));
             this.total = Math.addExact(this.total, c.getTotalEnergyGained());
         });
-
         if (this.total == 0) {
             return 0;
     }
-        return (this.partial * 100) / this.total;
+
+        return Math.round(((float) this.partial * 100) / (float) this.total);
     }
 
     @Override
@@ -114,7 +115,7 @@ public class CellInfosImp implements CellInfos {
         if (this.total == 0) {
             return 0;
         }
-        return (this.partial * 100) / this.total;
+        return Math.round(((float) this.partial * 100) / (float) this.total);
     }
 
     @Override
@@ -140,7 +141,7 @@ public class CellInfosImp implements CellInfos {
         if (this.total == 0) {
             return 0;
         }
-        return (this.partial * 100) / this.total;
+        return Math.round(((float) this.partial * 100) / (float) this.total);
     }
 
     @Override
@@ -166,7 +167,7 @@ public class CellInfosImp implements CellInfos {
         if (this.total == 0) {
             return 0;
         }
-        return (this.partial * 100) / this.total;
+        return Math.round(((float) this.partial * 100) / (float) this.total);
     }
 
     @Override
@@ -185,7 +186,7 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.isActive())
         .forEach(c -> this.total = Math.addExact(this.total, c.getEnergy()));
 
-        return this.total / this.counter;
+        return Math.round((float) this.total / (float) this.counter);
 
     }
 
