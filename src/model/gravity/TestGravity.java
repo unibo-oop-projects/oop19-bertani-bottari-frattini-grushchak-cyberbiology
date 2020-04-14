@@ -9,7 +9,13 @@ import model.entity.stone.Stone;
 import model.world.World;
 import model.world.WorldImp;
 
-public class Test {
+/**
+ * 
+ * test for Gravity class.
+ * use of magic numbers
+ *
+ */
+public class TestGravity {
 
     @org.junit.Test
     public void testGravity() {

@@ -6,6 +6,11 @@ import model.entity.cell.standard.obtainable.EnergyTypeEnum;
 import model.caster.CastClass;
 import model.caster.CastClassImp;
 
+/**
+ * 
+ * returns medium values of alive cells.
+ *
+ */
 public class CellInfosImp implements CellInfos {
 
     private final World world;
@@ -20,6 +25,10 @@ public class CellInfosImp implements CellInfos {
      */
     private int counter;
 
+    /**
+     * 
+     * @param world
+     */
     public CellInfosImp(final World world) {
         this.world = world;
     }
