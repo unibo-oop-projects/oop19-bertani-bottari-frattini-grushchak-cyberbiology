@@ -26,14 +26,14 @@ public class GeneDecryptorImpl implements GeneDecryptor {
     /**
      * Allows get genes of GenesEnum's.
      */
-    private final GenesManager genesMeneger;
+    private final GenesManager genesManager;
 
     /**
      * @param numberOfGenes the number of possible genes.
-     * @param genesMeneger that can give access to genes.
+     * @param genesManager that can give access to genes.
      */
-    public GeneDecryptorImpl(final int numberOfGenes, final GenesManager genesMeneger) {
-        this.genesMeneger = genesMeneger;
+    public GeneDecryptorImpl(final int numberOfGenes, final GenesManager genesManager) {
+        this.genesManager = genesManager;
         this.genomeMap = new InitializeGenomeMap(numberOfGenes).createMap();
     }
 
@@ -62,7 +62,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
 
     @Override
     public final Gene getGeneOfEnum(final GenesEnum geneEnum) {
-        return this.genesMeneger.getGene(geneEnum);
+        return this.genesManager.getGene(geneEnum);
     }
 
     private void check(final boolean exception) {
@@ -106,7 +106,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
                 enums.add(GenesEnum.MOVEMENT);
             }
 
-            return genesMeneger.getGenesList(enums)
+            return genesManager.getGenesList(enums)
                             .stream()
                             .collect(Collectors.toMap(l -> getRandomIndex(), g -> g));
         }
