@@ -56,7 +56,7 @@ public class ApplicationFrameImpl implements ApplicationFrame, MenuFrame {
             @Override
             public void windowClosing(final WindowEvent e) {
                 ((JButton) stop.getElem()).doClick();
-                startFrame.dispose();
+                System.exit(0);
             }
         });
     }
