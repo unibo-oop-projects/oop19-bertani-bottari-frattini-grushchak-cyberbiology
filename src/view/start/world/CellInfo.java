@@ -106,11 +106,6 @@ public class CellInfo extends JFrame implements AddElem {
             panel.add(new JLabel(Language.getkeyofbundle("CellMineral") + percEnergy(cell, EnergyTypeEnum.CONVERTING_MINERAL) + "%"));
             panel.add(new JLabel(Language.getkeyofbundle("CellPhotos") + percEnergy(cell, EnergyTypeEnum.PHOTOSYNTHESIS) + "%"));
         }
-        panel.add(new JLabel(Language.getkeyofbundle("CellNutr")));
-        panel.add(new JLabel(Language.getkeyofbundle("CellCarn") + percEnergy(cell, EnergyTypeEnum.EATING) + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellAltr") + percEnergy(cell, EnergyTypeEnum.ALTRUISM) + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellMineral") + percEnergy(cell, EnergyTypeEnum.CONVERTING_MINERAL) + "%"));
-        panel.add(new JLabel(Language.getkeyofbundle("CellPhotos") + percEnergy(cell, EnergyTypeEnum.PHOTOSYNTHESIS) + "%"));
     }
 
     private int percEnergy(final CellStandard cell, final EnergyTypeEnum nutrition) {
