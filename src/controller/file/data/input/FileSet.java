@@ -1,5 +1,7 @@
 package controller.file.data.input;
 
+import java.io.File;
+
 import controller.StartingMode;
 
 /**
@@ -45,4 +47,9 @@ public interface FileSet {
      void addtoFile(int maxEnergy, int maxSunLight, int sizeGenoma, int maxAge, int worldHSize, int worldWSize, int upDateview,
              int filterValue, StartingMode mod, float sunPenetration, float mineralDepth);
 
+     /**
+      * Method that returns the file to which you want to save the data
+      * @return file
+      */
+     File getFile();
 }

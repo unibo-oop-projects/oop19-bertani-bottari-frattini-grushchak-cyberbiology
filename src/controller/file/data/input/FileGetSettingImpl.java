@@ -2,7 +2,6 @@ package controller.file.data.input;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -16,7 +15,6 @@ import model.color.filter.Filters;
  */
 public class FileGetSettingImpl implements FileGetSetting {
 
-    private static final String FILE_NAME = ClassLoader.getSystemResource("data/data.txt").getFile();
     private int maxEnergy;
     private int maxSunLight;
     private int sizeGenoma;
@@ -35,12 +33,8 @@ public class FileGetSettingImpl implements FileGetSetting {
      *
      */
     public FileGetSettingImpl() {
-        FileSet f = new FileSetImpl();
-        try (DataInputStream dstream = new DataInputStream(
-                new BufferedInputStream(
-                        new FileInputStream(FileSetImpl.f)));) {
-       // final FileSet f = new FileSetImpl();
-       // try (DataInputStream dstream = new DataInputStream(new BufferedInputStream(new FileInputStream(new File(FILE_NAME))))) {
+        final FileSet f = new FileSetImpl();
+        try (DataInputStream dstream = new DataInputStream(new BufferedInputStream(new FileInputStream(f.getFile())));) {
             maxEnergy = dstream.readInt();
             maxSunLight = dstream.readInt();
             sizeGenoma = dstream.readInt();
