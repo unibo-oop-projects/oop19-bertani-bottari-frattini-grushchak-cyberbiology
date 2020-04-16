@@ -11,7 +11,6 @@ import model.language.Language;
 import model.language.LanguageSet;
 import model.language.Languages;
 import view.menu.data.setting.AddElemValue;
-import view.menu.data.setting.DataMenu;
 import view.menu.data.setting.DataMenuImpl;
 import view.menu.data.setting.DimensionComponent;
 import view.menu.data.setting.Icon;
@@ -20,7 +19,7 @@ import view.menu.data.setting.Icon;
  * Class that manages a window with the logo and the possibility to select the language.
  *
  */
-public class LanguageMenuImpl extends JFrame implements LanguageMenu {
+public class LanguageMenuImpl extends JFrame implements MenuFrame {
 
     /** 
      */
@@ -44,7 +43,7 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
     }
 
     @Override
-    public final void showLanguageMenu() {
+    public final void showMenu() {
         this.setVisible(true);
     }
 
@@ -70,8 +69,8 @@ public class LanguageMenuImpl extends JFrame implements LanguageMenu {
             final LanguageSet l = new Language();
             l.setcurrentbundle(buttons.getValue());
             this.dispose();
-            final DataMenu secondMenu = new DataMenuImpl();
-            secondMenu.showDataMenu();
+            final MenuFrame secondMenu = new DataMenuImpl();
+            secondMenu.showMenu();
         });
         panel.add(start);
         return panel;

@@ -5,14 +5,10 @@ import javax.swing.JLabel;
 import view.menu.data.setting.AddElemValue;
 
 /**
- * Interface that will be implemented by the class that will generate the main window of the program.
+ * Interface that will be implemented by the class that will return the elements that make up the Application Frame.
  *
  */
 public interface ApplicationFrame {
-    /*
-     * Shows the main frame of the application.
-     */
-    void show();
 
     /*
      * Method that returns the visible object of the world that will have to be updated.

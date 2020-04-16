@@ -16,13 +16,14 @@ import model.language.Language;
 import model.properties.defaultdata.CellsDefaultUtils;
 import model.properties.defaultdata.GenesDefaultUtils;
 import model.properties.defaultdata.WorldDefaultUtils;
+import view.menu.language.MenuFrame;
 
 /**
  * Class that manages a frame containing all the panels to set the values by the user.
  * Once you press the start button, call the FileSet class and upload the set data to file.
  *
  */
-public class DataMenuImpl extends JFrame implements DataMenu {
+public class DataMenuImpl extends JFrame implements MenuFrame {
     /** 
      */
     private static final long serialVersionUID = -4256558330444585208L;
@@ -62,7 +63,7 @@ public class DataMenuImpl extends JFrame implements DataMenu {
     }
 
     @Override
-    public final void showDataMenu() {
+    public final void showMenu() {
         this.setVisible(true);
     }
 

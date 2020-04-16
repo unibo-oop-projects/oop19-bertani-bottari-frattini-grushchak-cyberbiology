@@ -5,6 +5,7 @@ import model.Model;
 import model.ModelImpl;
 import model.world.World;
 import model.world.WorldImp;
+import view.menu.language.MenuFrame;
 import view.start.world.ApplicationFrame;
 import view.start.world.ApplicationFrameImpl;
 
@@ -29,8 +30,8 @@ public class Start implements Runnable {
 
     @Override
     public final void run() {
-        final ApplicationFrame f = new ApplicationFrameImpl(world);
-        f.show();
-        new ControllerImpl(f).start(t);
+        final MenuFrame f = new ApplicationFrameImpl(world);
+        f.showMenu();
+        new ControllerImpl((ApplicationFrame) f).start(t);
     }
 }

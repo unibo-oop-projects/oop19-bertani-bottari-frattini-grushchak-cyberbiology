@@ -10,7 +10,7 @@ public final class TestLanguageMenu {
      * @throws java.io.IOException default
      */
     public static void main(final String[] args) {
-        final LanguageMenu firstMenu = new LanguageMenuImpl();
-        firstMenu.showLanguageMenu();
+        final MenuFrame firstMenu = new LanguageMenuImpl();
+        firstMenu.showMenu();
     }
 }
