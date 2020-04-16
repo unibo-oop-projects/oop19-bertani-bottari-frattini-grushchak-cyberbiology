@@ -48,7 +48,7 @@ public interface FileSet {
              int filterValue, StartingMode mod, float sunPenetration, float mineralDepth);
 
      /**
-      * Method that returns the file to which you want to save the data
+      * Method that returns the file to which you want to save the data.
       * @return file
       */
      File getFile();

@@ -1,6 +1,7 @@
 package view.start.world;
 
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -54,6 +55,7 @@ public class ApplicationFrameImpl implements ApplicationFrame, MenuFrame {
         startFrame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(final WindowEvent e) {
+                ((JButton) stop.getElem()).doClick();
                 startFrame.dispose();
             }
         });
@@ -89,7 +91,9 @@ public class ApplicationFrameImpl implements ApplicationFrame, MenuFrame {
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(clockPanel.getElem());
         panel.add(specific.getElem());
-        panel.add(stop.getElem());
+        final JPanel stopPanel = new JPanel();
+        stopPanel.add(stop.getElem());
+        panel.add(stopPanel);
         return panel;
     }
 
@@ -101,10 +105,10 @@ public class ApplicationFrameImpl implements ApplicationFrame, MenuFrame {
         });
         return new AddElemValue<Boolean>() {
             @Override
-            public JPanel getElem() {
-                final JPanel panel = new JPanel();
-                panel.add(jb);
-                return panel;
+            public JButton getElem() {
+                jb.setAlignmentX(Component.CENTER_ALIGNMENT);
+                jb.setAlignmentX(Component.CENTER_ALIGNMENT);
+                return jb;
             }
 
             @Override
