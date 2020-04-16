@@ -36,7 +36,6 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
     private final JLabel contMin = new JLabel();
     private final JLabel contCarn = new JLabel();
     private final JLabel contAltr = new JLabel();
-    private final JLabel empty = new JLabel();
 
     /**
      * Constructor that generates a JPanel and adds the strings and values that you want to display in the specifications.
@@ -55,7 +54,6 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         panel.add(addCont(labels.get("AgeMedium"), contAge));
         panel.add(addCont(labels.get("NGenesMedium"), contGenes));
         panel.add(addCont(labels.get("EnergyMedium"), contEnergy));
-        panel.add(addCont(labels.get("Filler"), empty));
         panel.add(addCont(labels.get("EnergyPhot"), contPhoto));
         panel.add(addCont(labels.get("EnergyMin"), contMin));
         panel.add(addCont(labels.get("EnergyCarn"), contCarn));
@@ -77,11 +75,10 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         contAge.setText(" " + worldInfo.getMediumAge());
         contGenes.setText(" " + worldInfo.getMediumNumberofGenes());
         contEnergy.setText(" " + worldInfo.getMediumTotalEnergy());
-        empty.setText(" ");
-        contPhoto.setText(" " + worldInfo.getMediumPercPhotosyntesisEnergy());
-        contMin.setText(" " + worldInfo.getMediumPercMineralEnergy());
-        contCarn.setText(" " + worldInfo.getMediumPercEatingEnergies());
-        contAltr.setText(" " + worldInfo.getMediumPercAltruismEnergy());
+        contPhoto.setText(" " + worldInfo.getMediumPercPhotosyntesisEnergy() + " %");
+        contMin.setText(" " + worldInfo.getMediumPercMineralEnergy() + " %");
+        contCarn.setText(" " + worldInfo.getMediumPercEatingEnergies() + " %");
+        contAltr.setText(" " + worldInfo.getMediumPercAltruismEnergy() + " %");
     }
 
     @Override
@@ -111,7 +108,6 @@ public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, Up
         map.put("AgeMedium", new JLabel(Language.getkeyofbundle("AgeMedium")));
         map.put("NGenesMedium", new JLabel(Language.getkeyofbundle("NGenesMedium")));
         map.put("EnergyMedium", new JLabel(Language.getkeyofbundle("EnergyMedium")));
-        map.put("Filler", new JLabel(Language.getkeyofbundle("Filler")));
         map.put("EnergyPhot", new JLabel(Language.getkeyofbundle("EnergyPhot")));
         map.put("EnergyMin", new JLabel(Language.getkeyofbundle("EnergyMin")));
         map.put("EnergyCarn", new JLabel(Language.getkeyofbundle("EnergyCarn")));
