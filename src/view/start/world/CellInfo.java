@@ -96,7 +96,7 @@ public class CellInfo extends JFrame implements AddElem {
     private void infoCell(final CellStandard cell) {
         panel.add(new JLabel(Language.getkeyofbundle("CellAge") + cell.getAge()));
         panel.add(new JLabel(Language.getkeyofbundle("CellEnergy") + cell.getEnergy()));
-        panel.add(new JLabel(Language.getkeyofbundle("CellNGenes") + cell.getNumberOfGenes()));
+        panel.add(new JLabel(Language.getkeyofbundle("CellNGenes") + cell.getGenome().size()));
         panel.add(new JLabel(Language.getkeyofbundle("CellNutr")));
         panel.add(new JLabel(Language.getkeyofbundle("CellCarn") + percEnergy(cell, EnergyTypeEnum.EATING) + "%"));
         panel.add(new JLabel(Language.getkeyofbundle("CellAltr") + percEnergy(cell, EnergyTypeEnum.ALTRUISM) + "%"));

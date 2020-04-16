@@ -204,7 +204,7 @@ public class CellInfosImp implements CellInfos {
         .filter(f -> f.getCellTypeName().equals(CellTypeNameEnum.CELL_STANDARD_ALIVE))
         .map(m -> cast.cellStandardCast(m))
         .filter(f -> f.isActive())
-        .forEach(c -> this.total = Math.addExact(this.total, c.getNumberOfGenes()));
+        .forEach(c -> this.total = Math.addExact(this.total, c.getGenome().size()));
 
         return this.total / this.counter;
     }
