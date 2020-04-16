@@ -47,7 +47,7 @@ public class SimulationInitializator {
                                 .build();
 
         //initialize world with the first cells.
-        new WorldInitialization(world, new CellCreatorImpl(cellData), DataProgramUtils.getModProg());
+        new WorldInitialization(world, new CellCreatorImpl(cellData)).initialize(DataProgramUtils.getModProg());
         //start simulation.
         new Thread(new Start(world)).start();
     }
