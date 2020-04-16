@@ -2,6 +2,7 @@ package view.menu.data.setting;
 
 import model.language.Language;
 import model.language.Languages;
+import view.menu.language.MenuFrame;
 
 public final class TestDataMenu {
 
@@ -14,8 +15,8 @@ public final class TestDataMenu {
      */
     public static void main(final String[] args) throws java.io.IOException {
         new Language().setcurrentbundle(Languages.ITALIAN);
-        final DataMenu d = new DataMenuImpl();
-        d.showDataMenu();
+        final MenuFrame d = new DataMenuImpl();
+        d.showMenu();
     }
 
 }

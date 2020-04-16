@@ -16,12 +16,13 @@ import view.clock.ViewClock;
 import view.menu.data.setting.AddElem;
 import view.menu.data.setting.AddElemValue;
 import view.menu.data.setting.Icon;
+import view.menu.language.MenuFrame;
 
 /**
  * Class that implements the main window of the program with the specifications related to the world, the clock, button of stop,
  * the world and the ability to reset the language and filter for updating the world.
  */
-public class ApplicationFrameImpl implements ApplicationFrame {
+public class ApplicationFrameImpl implements ApplicationFrame, MenuFrame {
 
     private final AddElemValue<Boolean> stop = stopButton();
     private final AddElem world;
@@ -59,6 +60,11 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     }
 
     @Override
+    public final void showMenu() {
+        startFrame.setVisible(true);
+    }
+
+    @Override
     public final UpdateWorld getWorld() {
         return (UpdateWorld) world;
     }
@@ -71,11 +77,6 @@ public class ApplicationFrameImpl implements ApplicationFrame {
     @Override
     public final JLabel getClockView() {
         return clockPanel.getValue();
-    }
-
-    @Override
-    public final void show() {
-        startFrame.setVisible(true);
     }
 
     @Override

@@ -6,7 +6,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.net.URL;
 
 import controller.StartingMode;
 import model.properties.defaultdata.ViewDefaultUtils;
@@ -17,15 +16,16 @@ import model.properties.defaultdata.ViewDefaultUtils;
  */
 public class FileSetImpl implements FileSet {
 
-   // private static final URL FILE_SETTINGS_URL = ClassLoader.getSystemResource("data/data.txt");
-    public static File f = new File(System.getProperty("user.dir"), "data.txt"); 
+    /**
+     * Files on which data will be saved.
+     * 
+     */
+    private final File f = new File(System.getProperty("user.dir"), "data.txt"); 
 
     @Override
     public final void addtoFile(final int maxEnergy, final int maxSunLight, final int sizeGenoma, final int maxAge, final int worldHSize, final int worldWSize,
             final int upDateview, final int filterValue, final StartingMode mod, final float sunPenetration, final float mineralDepth,
             final float hue) {
-       // f = new File(FILE_SETTINGS_URL.getFile());
-       // checkFile(f);
         try (DataOutputStream dstream = new DataOutputStream(
                 new BufferedOutputStream(
                         new FileOutputStream(f)));) {
@@ -60,13 +60,8 @@ public class FileSetImpl implements FileSet {
                 sunPenetration, mineralDepth, ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue());
     }
 
-    private void checkFile(final File f) {
-        if (!f.exists()) {
-            try {
-                f.createNewFile();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+    @Override
+    public final File getFile() {
+        return f;
     }
 }

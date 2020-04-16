@@ -1,6 +1,6 @@
 package application;
 
-import view.menu.language.LanguageMenu;
+import view.menu.language.MenuFrame;
 import view.menu.language.LanguageMenuImpl;
 
 /**
@@ -10,13 +10,13 @@ import view.menu.language.LanguageMenuImpl;
  */
 final class CyberBiology {
 
-    private final LanguageMenu languageMenu;
+    private final MenuFrame languageMenu;
 
     private CyberBiology() {
         this.languageMenu = new LanguageMenuImpl();
     }
     private void start() {
-        this.languageMenu.showLanguageMenu();
+        this.languageMenu.showMenu();
     }
 
     /**
