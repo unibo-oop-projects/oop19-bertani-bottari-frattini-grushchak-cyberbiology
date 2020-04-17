@@ -14,7 +14,7 @@ public interface GeneDecryptor {
      * @return A gene that correspond to the index.
      * @throws IllegalArgumentException if the index has not corresponded gene.
      */
-    Gene getGene(int index);
+    Gene getGeneOfIndex(int index);
 
     /**
      * Controls if index has a correspond gene.

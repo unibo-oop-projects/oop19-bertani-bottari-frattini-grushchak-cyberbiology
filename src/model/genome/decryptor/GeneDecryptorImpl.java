@@ -38,7 +38,7 @@ public class GeneDecryptorImpl implements GeneDecryptor {
     }
 
     @Override
-    public final Gene getGene(final int index) {
+    public final Gene getGeneOfIndex(final int index) {
         check(!isGenePresent(index));
         return this.genomeMap.get(index);
     }
