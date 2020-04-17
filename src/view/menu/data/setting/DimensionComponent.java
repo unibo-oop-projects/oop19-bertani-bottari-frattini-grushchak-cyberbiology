@@ -65,7 +65,7 @@ public enum DimensionComponent {
     /**
      * Contains the width and height value of the World frame.
      */
-    WORLD_FRAME(1.2, 1.1);
+    WORLD_FRAME(1.3, 1.1);
 
     private Dimension size;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

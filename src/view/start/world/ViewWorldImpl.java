@@ -118,6 +118,7 @@ public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
                 panel.add(square);
             }
         }
+        this.setSize(panel.getPreferredSize());
         return panel;
     }
 }
