@@ -44,10 +44,11 @@ public class SimulationInitializator {
         final CellData cellData = new CellDataBuilderImpl(decryptor)
                                 .setMaxAge(DataProgramUtils.getMaxAge())
                                 .setGenomeSize(DataProgramUtils.getSizeGenoma())
+                                .setMaxEnergy(DataProgramUtils.getMaxEnergy())
                                 .build();
 
         //initialize world with the first cells.
-        new WorldInitialization(world, new CellCreatorImpl(cellData), DataProgramUtils.getModProg());
+        new WorldInitialization(world, new CellCreatorImpl(cellData)).initialize(DataProgramUtils.getModProg());
         //start simulation.
         new Thread(new Start(world)).start();
     }

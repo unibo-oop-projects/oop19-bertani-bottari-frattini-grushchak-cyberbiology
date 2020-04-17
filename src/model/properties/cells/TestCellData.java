@@ -30,8 +30,8 @@ public class TestCellData {
     @BeforeEach
     public void init() {
         final GenesData genesData = new GenesDataBuilderImpl(new WorldImp(10, 10)).build();
-        final GenesManager genesMeneger = new GenesManagerImpl(new GenesFactoryImpl(genesData));
-        this.builder =  new CellDataBuilderImpl(new GeneDecryptorImpl(NUM_GENES, genesMeneger));
+        final GenesManager genesManager = new GenesManagerImpl(new GenesFactoryImpl(genesData));
+        this.builder =  new CellDataBuilderImpl(new GeneDecryptorImpl(NUM_GENES, genesManager));
     }
 
     /**

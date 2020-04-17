@@ -24,7 +24,7 @@ public class ControllerImpl implements Controller {
     private final UpdateWorld viewWorld;
     private final AddElemValue<Boolean> stop;
     private final UpdateSpecific specific;
-    private static final int MILLS_PAUSE = 100;
+    private static final int MILLS_PAUSE = 40;
 
     /**
      * Builder that initializes all the elements of the application window that will be to be synchronized.
