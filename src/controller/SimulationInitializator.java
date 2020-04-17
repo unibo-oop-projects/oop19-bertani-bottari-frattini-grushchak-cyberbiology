@@ -44,6 +44,7 @@ public class SimulationInitializator {
         final CellData cellData = new CellDataBuilderImpl(decryptor)
                                 .setMaxAge(DataProgramUtils.getMaxAge())
                                 .setGenomeSize(DataProgramUtils.getSizeGenoma())
+                                .setMaxEnergy(DataProgramUtils.getMaxEnergy())
                                 .build();
 
         //initialize world with the first cells.
