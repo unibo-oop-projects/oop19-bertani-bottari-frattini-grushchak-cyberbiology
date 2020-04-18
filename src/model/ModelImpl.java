@@ -11,6 +11,10 @@ public class ModelImpl implements Model {
     private final RunnerImp starter;
     private int iteration = 0;
 
+    /**
+     * default constructor for class ModelImpl.
+     * @param screen the world to work with
+     */
      public ModelImpl(final WorldImp screen) {
          starter = new RunnerImp(screen);
      }

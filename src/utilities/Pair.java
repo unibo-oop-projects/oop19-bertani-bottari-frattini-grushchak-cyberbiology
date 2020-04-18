@@ -1,9 +1,10 @@
 package utilities;
 
-/*
+/**
  * A standard generic Pair<X,Y>, with getters, hashCode, equals, and toString well implemented. 
+ * @param <X> first eement of the pair
+ * @param <Y> second element of the pair
  */
-
 public class Pair<X, Y> {
 	
 	private final X x;
