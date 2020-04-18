@@ -1,5 +1,10 @@
 package model.entity.cell.standard.age;
 
+/**
+ * 
+ * All method and fields for the cell age.
+ *
+ */
 public class AgeImpl implements AgeManipulation {
     /**
      * the age of the cell.
@@ -10,6 +15,9 @@ public class AgeImpl implements AgeManipulation {
      */
     private final int maxAge;
 
+    /**
+     * @param maxAge the maximum cell age.
+     */
     public AgeImpl(final int maxAge) {
         this.maxAge = maxAge;
     }

@@ -9,12 +9,23 @@ import model.genome.genes.externals.ReproductionGene;
 import model.genome.genes.internals.MineralsAbsorptionGene;
 import model.properties.cells.CellData;
 
+/**
+ * 
+ * The action class, is used for all the actions that the cell can do.
+ *
+ */
 public class ActionsImpl implements ActionsManipulation {
 
     private final DeathGene deathGene;
     private final ReproductionGene reproductionGene;
     private final MineralsAbsorptionGene mineralsAbsorptionGene;
 
+    /**
+     * Standard constructor that maintains the index to genes to increase performance and decrease dependencies.
+     * @param deathGene a gene that kill cell.
+     * @param reproductionGene a gene that reproduce cell.
+     * @param mineralsAbsorptionGene a gene that make cell absorb minerals.
+     */
     public ActionsImpl(final Gene deathGene, final Gene reproductionGene, final Gene mineralsAbsorptionGene) {
         this.deathGene = (DeathGene) deathGene;
         this.reproductionGene = (ReproductionGene) reproductionGene;

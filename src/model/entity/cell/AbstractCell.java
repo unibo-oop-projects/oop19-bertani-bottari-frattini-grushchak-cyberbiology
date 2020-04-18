@@ -28,14 +28,14 @@ public abstract class AbstractCell extends AbstractEntity implements Cell {
     public abstract CellTypeNameEnum getCellTypeName();
     /**
      * a standard setter.
-     * @param x
+     * @param x coordinate.
      */
     public void setX(final int x) {
         super.setX(x);
     }
     /**
      * a standard setter.
-     * @param y
+     * @param y coordinate.
      */
     public void setY(final int y) {
         super.setY(y);

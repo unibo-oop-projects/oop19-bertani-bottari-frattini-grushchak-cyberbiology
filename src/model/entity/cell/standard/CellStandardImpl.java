@@ -188,9 +188,12 @@ public class CellStandardImpl extends AbstractCell implements CellStandard {
     public final int getNumberOfGenes() {
         return this.genome.getNumberOfGenes();
     }
+
+    @Override
     public final List<Integer> getGenome() {
         return this.genome.getGenome();
     }
+
     @Override
     public final void changeSideLength(final int value) {
         this.genome.changeSideLength(value);

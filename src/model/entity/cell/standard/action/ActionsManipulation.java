@@ -17,14 +17,14 @@ public interface ActionsManipulation extends Action {
     void becomeDead(CellStandard cell);
     /**
      * 
-     * @param cellStandardImpl
-     * @param cellData
+     * @param cellStandardImpl a cell
+     * @param cellData date of cells.
      * @return the copy of the cell
      */
     CellStandard dupicate(CellStandardImpl cellStandardImpl, CellData cellData);
     /**
      * reproduce the current cell.
-     * @param cell
+     * @param cell a simple cell.
      */
     void reproduce(CellStandard cell);
     /**

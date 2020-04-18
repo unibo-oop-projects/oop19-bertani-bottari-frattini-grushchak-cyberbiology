@@ -33,7 +33,7 @@ public interface CellStandard extends Cell, Genome, Age, Action, Obtainable, His
     /**
      * a standard setter.
      * 
-     * @param direction
+     * @param direction a direction.
      */
     void setDirection(Direction direction);
 

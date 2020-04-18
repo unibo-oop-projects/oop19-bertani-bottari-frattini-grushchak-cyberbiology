@@ -6,6 +6,11 @@ import java.util.Random;
 import model.entity.cell.standard.CellStandard;
 import model.genome.decryptor.GeneDecryptor;
 
+/**
+ * 
+ * Methods the cell can use to work on genome.
+ *
+ */
 public class GenomeImpl implements GenomeManipulation {
     /**
      * the genome list. i choose a linked list because i assume that there is a lot
@@ -24,6 +29,12 @@ public class GenomeImpl implements GenomeManipulation {
 
     private final GeneDecryptor geneDecryptor;
 
+    /**
+     * Standard manufacturer that requires the genome list and various information to decrypt genes.
+     * @param geneDecryptor decryptor of genes.
+     * @param numberOfGenes number of genes.
+     * @param list a list with indexes of genes.
+     */
     public GenomeImpl(final GeneDecryptor geneDecryptor, final int numberOfGenes, final List<Integer> list) {
 
         this.geneDecryptor = geneDecryptor;

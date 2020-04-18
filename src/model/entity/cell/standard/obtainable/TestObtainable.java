@@ -7,6 +7,11 @@ import org.junit.Test;
 import model.entity.cell.standard.age.AgeImpl;
 import model.entity.cell.standard.age.AgeManipulation;
 
+/**
+ * 
+ * A simple test to see the energy and mineral fields.
+ *
+ */
 public class TestObtainable {
 
     /**

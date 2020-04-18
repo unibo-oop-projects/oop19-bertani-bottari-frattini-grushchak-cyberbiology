@@ -1,5 +1,11 @@
 package model.entity.cell.standard.obtainable;
 
+
+/**
+ * 
+ * All method to change the obtainable of the cell (energy and mineral).
+ *
+ */
 public interface Obtainable {
     /**
      * 

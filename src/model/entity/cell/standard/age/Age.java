@@ -1,5 +1,10 @@
 package model.entity.cell.standard.age;
 
+/**
+ * 
+ * The age of the cell (number of cycle of the created cell).
+ *
+ */
 public interface Age {
     /**
      * a simple get.

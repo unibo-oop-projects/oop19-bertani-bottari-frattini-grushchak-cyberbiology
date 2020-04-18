@@ -18,12 +18,12 @@ public interface Cell extends Entity {
     CellTypeNameEnum getCellTypeName();
     /**
      * a setter.
-     * @param x
+     * @param x coordinate.
      */
     void setX(int x);
     /**
      * a setter.
-     * @param y
+     * @param y coordinate.
      */
     void setY(int y);
 }
