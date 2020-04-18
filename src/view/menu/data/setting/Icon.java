@@ -3,7 +3,7 @@ package view.menu.data.setting;
 import java.net.URL;
 import javax.swing.ImageIcon;
 
-/*
+/**
  * Enumeration of the icon used by the application.
  */
 public enum Icon {

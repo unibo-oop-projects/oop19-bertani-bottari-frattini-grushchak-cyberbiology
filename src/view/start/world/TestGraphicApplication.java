@@ -9,6 +9,10 @@ import model.language.LanguageSet;
 import model.language.Languages;
 import model.world.WorldImp;
 
+/**
+ * Test class that launches the application graphic interface, without implemented world, to view its structure.
+ *
+ */
 public final class TestGraphicApplication {
 
     private TestGraphicApplication() { };
