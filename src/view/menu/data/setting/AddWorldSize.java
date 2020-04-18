@@ -13,8 +13,7 @@ import model.properties.defaultdata.DefaultDataContainer;
  *
  */
 public class AddWorldSize extends JPanel implements AddElemValue<Integer> {
-    /**
-     */
+
     private static final long serialVersionUID = -4009059151616472243L;
     private static final int LITTLE_RANGE = 1;
     private static final int BIG_RANGE = 10;

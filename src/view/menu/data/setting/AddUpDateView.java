@@ -19,8 +19,6 @@ import model.properties.defaultdata.ViewDefaultUtils;
  */
 public class AddUpDateView extends JPanel implements AddElemValue<Integer> {
 
-    /**
-     */
     private static final long serialVersionUID = -3059697665791907178L;
     private Integer value = ViewDefaultUtils.UPDATE_VIEW.getDafaultValue();
     private final JCheckBox cbDefault = new JCheckBox(value.toString());

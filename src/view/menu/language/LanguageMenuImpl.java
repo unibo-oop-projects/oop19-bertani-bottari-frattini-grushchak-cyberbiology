@@ -21,8 +21,6 @@ import view.menu.data.setting.Icon;
  */
 public class LanguageMenuImpl extends JFrame implements MenuFrame {
 
-    /** 
-     */
     private static final long serialVersionUID = -4256558330444585208L;
     private final AddElemValue<Languages> buttons = new ButtonLanguage();
 

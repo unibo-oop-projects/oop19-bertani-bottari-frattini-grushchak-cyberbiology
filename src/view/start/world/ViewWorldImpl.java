@@ -29,7 +29,8 @@ import view.menu.data.setting.DimensionComponent;
  *
  */
 public class ViewWorldImpl extends JPanel implements UpdateWorld, AddElem {
-    private static final long serialVersionUID = 1L;
+
+    private static final long serialVersionUID = 6623418927483874311L;
     private final Map<JPanel, Pair<Integer, Integer>> squares = new HashMap<>();
     private final int width = DataProgramUtils.getWorldWidth();
     private final int height =  DataProgramUtils.getWorldHeight();

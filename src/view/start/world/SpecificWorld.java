@@ -19,8 +19,6 @@ import view.menu.data.setting.DimensionComponent;
  */
 public class SpecificWorld extends JPanel implements UpdateSpecific, AddElem, UpdateLanguageElem {
 
-    /**
-     */
     private static final long serialVersionUID = 745320494116267779L;
     private final Map<String, JLabel> labels = initMap();
     private final CellInfos worldInfo;

@@ -23,8 +23,6 @@ import view.menu.data.setting.Icon;
  */
 public class CellInfo extends JFrame implements AddElem {
 
-    /**
-     */
     private static final long serialVersionUID = -3966652292876353602L;
     private final JPanel panel = new JPanel();
 

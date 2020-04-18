@@ -24,8 +24,7 @@ import view.menu.language.MenuFrame;
  *
  */
 public class DataMenuImpl extends JFrame implements MenuFrame {
-    /** 
-     */
+
     private static final long serialVersionUID = -4256558330444585208L;
 
     private final AddElem menuDesc = new AddMenuDescriptrion();

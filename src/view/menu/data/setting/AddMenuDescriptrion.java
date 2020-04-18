@@ -12,8 +12,7 @@ import model.language.Language;
  *
  */
 public class AddMenuDescriptrion extends JPanel implements AddElem {
-    /**
-     */
+
     private static final long serialVersionUID = -3347005479021142881L;
     private final JLabel description = new JLabel(Language.getkeyofbundle("MenuDescription"));
 
