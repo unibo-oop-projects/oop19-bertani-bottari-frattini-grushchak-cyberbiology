@@ -22,8 +22,7 @@ import model.properties.defaultdata.ViewDefaultUtils;
  *
  */
 public class AddColorChoose extends JFrame implements AddElemValue<Float> {
-    /**
-     */
+
     private static final long serialVersionUID = -7335472278869528332L;
     private final Map<JButton, Float> buttons = new HashMap<>();
     private static Float value = ViewDefaultUtils.COLOR_HSB_RANGE.getDafaultValue();

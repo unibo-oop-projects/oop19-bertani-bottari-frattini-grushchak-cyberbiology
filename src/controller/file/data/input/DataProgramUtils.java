@@ -67,9 +67,10 @@ public final class DataProgramUtils {
      * @return maximum energy
      */
     public static int getMaxEnergy() {
-        if (maxAge != file.getMaxEnery()) {
-            maxAge = file.getMaxEnery();
+        if (maxEnergy != file.getMaxEnery()) {
+            maxEnergy = file.getMaxEnery();
         }
+        System.out.println("" + maxEnergy);
         return maxEnergy;
     }
 

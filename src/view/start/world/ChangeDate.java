@@ -26,8 +26,6 @@ import view.menu.language.ButtonLanguage;
  */
 public class ChangeDate extends JPanel implements AddElem {
 
-    /**
-     */
     private static final long serialVersionUID = -6659193328896165020L;
     private final JLabel changeLangDesc = new JLabel(Language.getkeyofbundle("ChangeL"));
     private final JLabel changeFiltDesc = new JLabel(Language.getkeyofbundle("ChangeF"));

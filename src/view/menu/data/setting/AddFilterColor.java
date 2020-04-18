@@ -19,8 +19,7 @@ import model.language.Language;
  * program, also has a button that according to the filter chosen can allow you to set a tone for the filter.
  */
 public class AddFilterColor extends JPanel implements AddElemValue<Integer> {
-    /**
-     */
+
     private static final long serialVersionUID = 2751971486480470019L;
     private int value = Filters.AGE.getValue();
     private final JButton colorChoose = new JButton();

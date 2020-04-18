@@ -16,8 +16,6 @@ import view.menu.data.setting.AddElemValue;
  */
 public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {
 
-    /**
-     */
     private static final long serialVersionUID = 7435970164445667330L;
     private final Map<JRadioButtonMenuItem, Languages> buttons = new HashMap<>();
 

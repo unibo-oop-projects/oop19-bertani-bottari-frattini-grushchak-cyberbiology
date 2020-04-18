@@ -14,8 +14,6 @@ import javax.swing.event.ChangeListener;
  */
 public class AddSlider extends JPanel implements AddElemValue<Integer> {
 
-    /*
-     */
     private static final long serialVersionUID = -3677584699835834509L;
     private JSlider slider;
     private int value;

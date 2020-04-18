@@ -18,8 +18,6 @@ import view.start.world.UpdateLanguageElem;
  */
 public class ViewClock extends JPanel implements AddElemValue<JLabel>, UpdateLanguageElem {
 
-    /** 
-     */
     private static final long serialVersionUID = 4501339558652460035L;
     private final JLabel text = new JLabel();
     private static final int SCALE_FONT = 5;
