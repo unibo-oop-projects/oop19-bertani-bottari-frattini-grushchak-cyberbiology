@@ -1,5 +1,9 @@
 package view.menu.language;
 
+/**
+ * Test class that launches the graphical language setting interface.
+ *
+ */
 public final class TestLanguageMenu {
 
     private TestLanguageMenu() { };
@@ -7,7 +11,6 @@ public final class TestLanguageMenu {
     /**
      * Launch LanguageMenu.
      * @param args default
-     * @throws java.io.IOException default
      */
     public static void main(final String[] args) {
         final MenuFrame firstMenu = new LanguageMenuImpl();

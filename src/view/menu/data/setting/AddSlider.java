@@ -38,6 +38,14 @@ public class AddSlider extends JPanel implements AddElemValue<Integer> {
         this.add(new JSeparator());
     }
 
+    /**
+     * Constructor that implements a panel with a title passed to the constructor and a slicer between a range 
+     * passed per value and a default value passed to the constructor, multiplied by 100.
+     * @param string title
+     * @param min minimum range value
+     * @param max maximum range value
+     * @param valDefault default value
+     */
     public AddSlider(final String string, final float min, final float max, final float valDefault) {
         this(string, (int) (min * 100), (int) (max * 100), (int) (valDefault * 100));
     }
