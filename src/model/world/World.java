@@ -67,7 +67,7 @@ public interface World {
      * if the position is already occupated, method is aborted.
      * @param x width
      * @param y height
-     * @param direction
+     * @param direction direction where move the cell
      */
     void tryMoveCell(int x, int y, Direction direction);
 
@@ -86,7 +86,7 @@ public interface World {
      * @param x width
      * @param y height
      * @param cell cell to insert
-     * @param direction
+     * @param direction direction to move the cell
      */
     void putChild(int x, int y, CellStandard cell, Direction direction);
 
