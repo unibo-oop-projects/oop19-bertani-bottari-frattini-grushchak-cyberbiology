@@ -70,7 +70,6 @@ public final class DataProgramUtils {
         if (maxEnergy != file.getMaxEnery()) {
             maxEnergy = file.getMaxEnery();
         }
-        System.out.println("" + maxEnergy);
         return maxEnergy;
     }
 
