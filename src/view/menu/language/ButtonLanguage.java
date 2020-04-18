@@ -10,6 +10,10 @@ import javax.swing.JRadioButtonMenuItem;
 import model.language.Languages;
 import view.menu.data.setting.AddElemValue;
 
+/**
+ * Class that manages a panel containing a button for each implemented language.
+ *
+ */
 public class ButtonLanguage extends JPanel implements AddElemValue<Languages> {
 
     /**
