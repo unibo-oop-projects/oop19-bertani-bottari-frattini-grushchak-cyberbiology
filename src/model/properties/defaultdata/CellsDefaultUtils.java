@@ -9,7 +9,7 @@ public final class CellsDefaultUtils {
     /**
      *  Contains integer values of the minimum, maximum and default number of the maximum cell energy.
      */
-    public static final DefaultDataContainer<Integer> MAX_CELL_ENERGY = new DefaultDataContainerImpl<Integer>(100, 5000, 1000);
+    public static final DefaultDataContainer<Integer> MAX_CELL_ENERGY = new DefaultDataContainerImpl<Integer>(250, 2000, 1000);
     /**
      *  Contains integer values of the minimum, maximum and default number of the maximum minerals that can be contained into cell.
      */
@@ -21,7 +21,7 @@ public final class CellsDefaultUtils {
     /**
      * Contains integer values of the minimum, maximum and default number of the maximum age of cells.
      */
-    public static final DefaultDataContainer<Integer> MAX_AGE = new DefaultDataContainerImpl<Integer>(500, 10000, 3000);
+    public static final DefaultDataContainer<Integer> MAX_AGE = new DefaultDataContainerImpl<Integer>(200, 10000, 3000);
     /**
      * Contains integer values of the minimum, maximum and default number of the initial cell genome size.
      */
