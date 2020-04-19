@@ -5,6 +5,7 @@ bin/
 *.class
 
 *.ucls
+data.txt
 
 # Package Files #
 *.jar
@@ -17,6 +18,3 @@ bin/
 
 # Log file
 *.log
-
-
-./data.txt
