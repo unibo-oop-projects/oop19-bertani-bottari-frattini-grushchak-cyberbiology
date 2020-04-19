@@ -17,3 +17,6 @@ bin/
 
 # Log file
 *.log
+
+
+./data.txt
