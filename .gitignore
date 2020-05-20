@@ -18,3 +18,7 @@ data.txt
 
 # Log file
 *.log
+.gradle/
+.idea/
+build/
+.idea/

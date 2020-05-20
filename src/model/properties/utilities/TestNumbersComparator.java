@@ -14,7 +14,6 @@ public class TestNumbersComparator {
      * test.
      */
     @Test
-    @SuppressWarnings("magicnumber")
     public void test() {
         final String s = "first number is bigger";
         assertTrue(NumbersComparator.isBiggerThan(0.5F, 0.04999999999999d), s);
